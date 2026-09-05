@@ -1,0 +1,1118 @@
+{
+  "totalUsd": 3.25,
+  "runs": [
+    {
+      "caseId": "hp-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:25:53.495Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:27:01.615Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:27:12.205Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:27:52.037Z"
+    },
+    {
+      "caseId": "dr-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:28:05.658Z"
+    },
+    {
+      "caseId": "hp-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:28:54.113Z"
+    },
+    {
+      "caseId": "hp-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:29:47.377Z"
+    },
+    {
+      "caseId": "hp-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:29:47.378Z"
+    },
+    {
+      "caseId": "hp-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:29:47.375Z"
+    },
+    {
+      "caseId": "hp-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:29:51.786Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:29:50.589Z"
+    },
+    {
+      "caseId": "hp-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:29:52.146Z"
+    },
+    {
+      "caseId": "hp-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:01.880Z"
+    },
+    {
+      "caseId": "hp-09",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:02.059Z"
+    },
+    {
+      "caseId": "hp-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:01.649Z"
+    },
+    {
+      "caseId": "hp-11",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:13.612Z"
+    },
+    {
+      "caseId": "hp-12",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:13.619Z"
+    },
+    {
+      "caseId": "hp-10",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:11.840Z"
+    },
+    {
+      "caseId": "hp-13",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:25.121Z"
+    },
+    {
+      "caseId": "hp-15",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:26.711Z"
+    },
+    {
+      "caseId": "hp-14",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:25.520Z"
+    },
+    {
+      "caseId": "hp-17",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:39.186Z"
+    },
+    {
+      "caseId": "hp-18",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:40.903Z"
+    },
+    {
+      "caseId": "hp-16",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:37.224Z"
+    },
+    {
+      "caseId": "hp-19",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:42.971Z"
+    },
+    {
+      "caseId": "hp-20",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:30:45.065Z"
+    },
+    {
+      "caseId": "hp-21",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:48.173Z"
+    },
+    {
+      "caseId": "hp-22",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:53.252Z"
+    },
+    {
+      "caseId": "tc-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:30:54.829Z"
+    },
+    {
+      "caseId": "tc-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:01.739Z"
+    },
+    {
+      "caseId": "tc-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:04.887Z"
+    },
+    {
+      "caseId": "tc-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:09.678Z"
+    },
+    {
+      "caseId": "tc-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:13.698Z"
+    },
+    {
+      "caseId": "tc-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:20.238Z"
+    },
+    {
+      "caseId": "tc-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:20.597Z"
+    },
+    {
+      "caseId": "tc-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:18.420Z"
+    },
+    {
+      "caseId": "tc-10",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:27.512Z"
+    },
+    {
+      "caseId": "tc-11",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:30.682Z"
+    },
+    {
+      "caseId": "tc-09",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:25.464Z"
+    },
+    {
+      "caseId": "tc-12",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:37.388Z"
+    },
+    {
+      "caseId": "tc-14",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:31:41.650Z"
+    },
+    {
+      "caseId": "tc-13",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:39.674Z"
+    },
+    {
+      "caseId": "tc-15",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:49.557Z"
+    },
+    {
+      "caseId": "tc-16",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:31:52.128Z"
+    },
+    {
+      "caseId": "tc-17",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:31:52.146Z"
+    },
+    {
+      "caseId": "tc-18",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:03.208Z"
+    },
+    {
+      "caseId": "tc-19",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:07.440Z"
+    },
+    {
+      "caseId": "tc-20",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:12.289Z"
+    },
+    {
+      "caseId": "tc-21",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:32:16.253Z"
+    },
+    {
+      "caseId": "tc-22",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:32:18.365Z"
+    },
+    {
+      "caseId": "dc-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:24.768Z"
+    },
+    {
+      "caseId": "dc-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:26.231Z"
+    },
+    {
+      "caseId": "dc-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:32:30.452Z"
+    },
+    {
+      "caseId": "dc-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:38.842Z"
+    },
+    {
+      "caseId": "dc-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:42.829Z"
+    },
+    {
+      "caseId": "dc-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:32:51.890Z"
+    },
+    {
+      "caseId": "dc-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:53.048Z"
+    },
+    {
+      "caseId": "dc-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:32:58.037Z"
+    },
+    {
+      "caseId": "dc-10",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:33:07.568Z"
+    },
+    {
+      "caseId": "dc-09",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:33:00.851Z"
+    },
+    {
+      "caseId": "dc-11",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:33:13.775Z"
+    },
+    {
+      "caseId": "dc-12",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:33:19.014Z"
+    },
+    {
+      "caseId": "dc-13",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:33:23.292Z"
+    },
+    {
+      "caseId": "dc-14",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:33:25.909Z"
+    },
+    {
+      "caseId": "db-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:33:42.819Z"
+    },
+    {
+      "caseId": "db-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:33:44.330Z"
+    },
+    {
+      "caseId": "db-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:33:44.369Z"
+    },
+    {
+      "caseId": "db-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:33:51.810Z"
+    },
+    {
+      "caseId": "db-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:33:59.532Z"
+    },
+    {
+      "caseId": "db-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:33:54.864Z"
+    },
+    {
+      "caseId": "db-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:34:06.444Z"
+    },
+    {
+      "caseId": "db-09",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:34:07.852Z"
+    },
+    {
+      "caseId": "db-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:06.388Z"
+    },
+    {
+      "caseId": "db-10",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:13.172Z"
+    },
+    {
+      "caseId": "db-11",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:13.209Z"
+    },
+    {
+      "caseId": "db-12",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:17.427Z"
+    },
+    {
+      "caseId": "db-13",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:27.336Z"
+    },
+    {
+      "caseId": "db-14",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:31.031Z"
+    },
+    {
+      "caseId": "db-15",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:34.503Z"
+    },
+    {
+      "caseId": "db-16",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:40.280Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:43.552Z"
+    },
+    {
+      "caseId": "dr-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:51.953Z"
+    },
+    {
+      "caseId": "dr-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:56.234Z"
+    },
+    {
+      "caseId": "dr-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:34:58.176Z"
+    },
+    {
+      "caseId": "dr-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:05.002Z"
+    },
+    {
+      "caseId": "rv-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:14.607Z"
+    },
+    {
+      "caseId": "rv-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:11.396Z"
+    },
+    {
+      "caseId": "rv-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:18.735Z"
+    },
+    {
+      "caseId": "dr-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:35:09.107Z"
+    },
+    {
+      "caseId": "rv-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:21.956Z"
+    },
+    {
+      "caseId": "rv-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:22.310Z"
+    },
+    {
+      "caseId": "rv-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:23.960Z"
+    },
+    {
+      "caseId": "rv-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:30.472Z"
+    },
+    {
+      "caseId": "td-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:30.603Z"
+    },
+    {
+      "caseId": "rv-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:25.545Z"
+    },
+    {
+      "caseId": "td-02",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:34.948Z"
+    },
+    {
+      "caseId": "td-03",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:36.558Z"
+    },
+    {
+      "caseId": "td-04",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:35:36.578Z"
+    },
+    {
+      "caseId": "td-05",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:38.218Z"
+    },
+    {
+      "caseId": "td-07",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:48.083Z"
+    },
+    {
+      "caseId": "td-06",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:35:40.754Z"
+    },
+    {
+      "caseId": "td-08",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:35:49.480Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:36:45.350Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "resume",
+      "costUsd": 0,
+      "at": "2026-09-05T03:37:02.761Z"
+    },
+    {
+      "caseId": "dr-01",
+      "topology": "single",
+      "model": "resume",
+      "costUsd": 0,
+      "at": "2026-09-05T03:37:25.718Z"
+    },
+    {
+      "caseId": "hp-02",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:37:56.067Z"
+    },
+    {
+      "caseId": "hp-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:37:56.064Z"
+    },
+    {
+      "caseId": "hp-03",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:38:10.798Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:38:14.183Z"
+    },
+    {
+      "caseId": "hp-06",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:38:35.687Z"
+    },
+    {
+      "caseId": "hp-07",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:39:01.542Z"
+    },
+    {
+      "caseId": "hp-09",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.08,
+      "at": "2026-09-05T03:39:26.400Z"
+    },
+    {
+      "caseId": "hp-10",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:40:13.831Z"
+    },
+    {
+      "caseId": "hp-16",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:40:34.990Z"
+    },
+    {
+      "caseId": "tc-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.05,
+      "at": "2026-09-05T03:41:03.004Z"
+    },
+    {
+      "caseId": "hp-05",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:38:26.766Z"
+    },
+    {
+      "caseId": "tc-07",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:49:59.917Z"
+    },
+    {
+      "caseId": "tc-09",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.05,
+      "at": "2026-09-05T03:50:14.185Z"
+    },
+    {
+      "caseId": "tc-12",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.07,
+      "at": "2026-09-05T03:50:45.004Z"
+    },
+    {
+      "caseId": "tc-05",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.08,
+      "at": "2026-09-05T03:41:35.085Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:53:35.893Z"
+    },
+    {
+      "caseId": "hp-07",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:53:35.904Z"
+    },
+    {
+      "caseId": "hp-13",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:53:35.907Z"
+    },
+    {
+      "caseId": "tc-01",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:53:50.309Z"
+    },
+    {
+      "caseId": "hp-21",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:53:49.174Z"
+    },
+    {
+      "caseId": "tc-07",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:54:09.110Z"
+    },
+    {
+      "caseId": "tc-02",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:53:54.852Z"
+    },
+    {
+      "caseId": "tc-05",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:54:05.940Z"
+    },
+    {
+      "caseId": "tc-09",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:54:17.080Z"
+    },
+    {
+      "caseId": "tc-12",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:54:25.870Z"
+    },
+    {
+      "caseId": "dc-01",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:54:26.407Z"
+    },
+    {
+      "caseId": "dc-05",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:54:39.333Z"
+    },
+    {
+      "caseId": "db-01",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:54:51.063Z"
+    },
+    {
+      "caseId": "dc-06",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:54:45.828Z"
+    },
+    {
+      "caseId": "db-03",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:55:00.379Z"
+    },
+    {
+      "caseId": "rv-03",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:55:19.577Z"
+    },
+    {
+      "caseId": "db-10",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:55:06.169Z"
+    },
+    {
+      "caseId": "td-01",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0,
+      "at": "2026-09-05T03:55:24.413Z"
+    },
+    {
+      "caseId": "dr-05",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:55:13.418Z"
+    },
+    {
+      "caseId": "td-05",
+      "topology": "single",
+      "model": "claude-sonnet-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:55:29.889Z"
+    },
+    {
+      "caseId": "hp-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T03:56:00.029Z"
+    },
+    {
+      "caseId": "hp-02",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T03:56:00.039Z"
+    },
+    {
+      "caseId": "hp-03",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T03:56:19.295Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T03:56:23.292Z"
+    },
+    {
+      "caseId": "hp-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.02,
+      "at": "2026-09-05T04:01:02.017Z"
+    },
+    {
+      "caseId": "hp-02",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T04:01:02.026Z"
+    },
+    {
+      "caseId": "hp-03",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.01,
+      "at": "2026-09-05T04:01:18.142Z"
+    },
+    {
+      "caseId": "hp-05",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T04:01:25.359Z"
+    },
+    {
+      "caseId": "hp-06",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T04:01:45.005Z"
+    },
+    {
+      "caseId": "hp-07",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T04:02:11.981Z"
+    },
+    {
+      "caseId": "hp-04",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.05,
+      "at": "2026-09-05T04:01:18.552Z"
+    },
+    {
+      "caseId": "hp-10",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T04:13:02.782Z"
+    },
+    {
+      "caseId": "hp-16",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T04:13:20.504Z"
+    },
+    {
+      "caseId": "hp-09",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.04,
+      "at": "2026-09-05T04:02:31.141Z"
+    },
+    {
+      "caseId": "tc-01",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.05,
+      "at": "2026-09-05T04:13:48.910Z"
+    },
+    {
+      "caseId": "tc-07",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.05,
+      "at": "2026-09-05T04:25:36.411Z"
+    },
+    {
+      "caseId": "tc-05",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.09,
+      "at": "2026-09-05T04:14:07.627Z"
+    },
+    {
+      "caseId": "tc-09",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.03,
+      "at": "2026-09-05T04:26:07.105Z"
+    },
+    {
+      "caseId": "tc-12",
+      "topology": "coordinator",
+      "model": "claude-haiku-4-5",
+      "costUsd": 0.06,
+      "at": "2026-09-05T04:26:16.396Z"
+    }
+  ]
+}

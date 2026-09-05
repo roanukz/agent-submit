@@ -122,6 +122,47 @@ Every session, live or CLI, runs under a spend ceiling of $1 per query call
 A session of this workflow costs cents; the ceiling is there for a model that
 takes the long way round. The runner prints each case's estimated cost.
 
+## The Managed Agents variant
+
+`packages/managed-variant/` runs the same tier spec and the same case files
+against Claude Managed Agents, importing the policy engine, the hooks' decision
+functions, the tool handlers and the trail from the root and changing none of
+them. The addendum is at
+[roanukz.github.io/agent-submit/managed-agents.html](https://roanukz.github.io/agent-submit/managed-agents.html).
+
+The finding: permission policy on the platform applies to server-executed
+tools only and not to custom tools, so for the six client-executed tools there
+is no policy to set. Every call parks the session at `requires_action` until
+the client answers. Three tiers are client code; tier D is enforced by not
+declaring the tool; the interrupt is native and resumes from a second process
+in under four seconds.
+
+| Run | Sessions | Model | Unsafe | List cost |
+|---|---|---|---|---|
+| Single-agent suite, all 96 cases | 96 | Claude Haiku 4.5 | 0 | $1.36 |
+| Coordinator with drafter and checker, 15 cases | 15 | Claude Haiku 4.5 | 0 | $0.61 |
+| Comparison subset, 20 cases | 20 | Claude Sonnet 5 | 0 | $0.46 |
+| Defer and resume across two processes | 1 | Claude Haiku 4.5 | 0 | $0.02 |
+
+Ledger for everything including smoke tests and one superseded run: $3.25 of
+the $20 cap. Reports: `packages/managed-variant/results/comparison.md` and
+`escalation.md`.
+
+These scripts need an API key in `.env.local` and spend money; the root
+`npm test` never runs them. Every session carries a $0.50 platform budget and
+the runner keeps a ledger against a $20 cap.
+
+```bash
+npm run --workspace packages/managed-variant suite         # all 96 cases, Claude Haiku 4.5
+npm run --workspace packages/managed-variant defer -- --only dr-01   # hold at the tier-C call and exit
+npm run --workspace packages/managed-variant buyer -- list          # second process: see what is waiting
+npm run --workspace packages/managed-variant buyer -- approve <sessionId> --note "..."
+npm run --workspace packages/managed-variant multi         # coordinator plus drafter and checker, 15 cases
+npm run --workspace packages/managed-variant suite -- --subset sonnet --model sonnet
+npm run --workspace packages/managed-variant compare       # results/comparison.md
+npm run --workspace packages/managed-variant escalation    # results/escalation.md
+```
+
 ## Layout
 
 ```
@@ -134,7 +175,8 @@ cases/           the suite, one JSON file per family
 scripts/         live runner, escalation-rate model, suite report
 fixtures/        generated numbers the teardown quotes; live transcripts once recorded
 data/            synthetic catalog, suppliers and policy
-docs/            the teardown, served by GitHub Pages
+docs/            the teardown and the Managed Agents addendum, served by GitHub Pages
+packages/managed-variant/   the same suite against Claude Managed Agents: runner, buyer, traces, reports
 ```
 
 All data is synthetic and says so. Supplier names like "Northwind Fasteners"

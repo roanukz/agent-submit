@@ -16,7 +16,8 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
-const SKIP_DIRS = new Set(['node_modules', 'state', '.git', 'coverage', 'live'])
+/** live, traces and results hold model output: data, never edited for style. */
+const SKIP_DIRS = new Set(['node_modules', 'state', '.git', 'coverage', 'live', 'traces', 'results'])
 const SKIP_FILES = new Set(['package-lock.json', 'spelling.test.ts'])
 const EXTENSIONS = ['.ts', '.js', '.mjs', '.css', '.html', '.md', '.json', '.svg', '.yml']
 

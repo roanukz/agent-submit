@@ -84,6 +84,17 @@ ERP integration, a web UI, multi-agent handoff, cost controls.
 - `scripts/live.ts` the live half; `escalation-rate.ts` the fatigue model; `suite-report.ts` the numbers
 - `docs/index.html` the teardown; `tokens.css` shared with the sibling repos
 
+## The Managed Agents variant
+`packages/managed-variant/` runs the same tier spec and the same case files
+against Claude Managed Agents. It imports the policy engine, the hooks' decision
+functions, the tool handlers and the trail from the root and changes none of
+them. Its scripts need an API key and cost money; the root `npm test` never
+runs them. Three things it found, all recorded in `DECISIONS.md`: permission
+policies do not apply to custom tools, so every tier but D is client code
+there; a custom tool call parks the session until the client answers, so the
+interrupt is native; and Claude Haiku 4.5 needs to be told the requester cannot
+answer questions.
+
 ## Rules for you
 - Ask before adding a dependency. The list is the Agent SDK, zod, and dev tooling.
 - Verify SDK option and hook names against the current docs; the SDK moves.

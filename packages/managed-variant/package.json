@@ -1,0 +1,20 @@
+{
+  "name": "agent-submit-managed-variant",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The same tier spec and case suite run against Claude Managed Agents. Additive to agent-submit: imports the policy engine, reads the case files, never changes either.",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "setup": "tsx src/agent.ts",
+    "suite": "tsx src/runner.ts",
+    "defer": "tsx src/runner.ts --defer",
+    "buyer": "tsx src/buyer.ts",
+    "multi": "tsx src/multi.ts",
+    "compare": "tsx src/compare.ts",
+    "escalation": "tsx src/escalation.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0"
+  }
+}
