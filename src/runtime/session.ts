@@ -3,6 +3,8 @@
  * Everything policy-shaped is wired here and nowhere else: the server, the
  * allow and deny lists, the mode, the callback and the three hooks.
  */
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { query, type Options, type SDKDeferredToolUse, type SDKMessage } from '@anthropic-ai/claude-agent-sdk'
 import { sdkHooks } from './hooks.js'
 import { ALLOWED_TOOLS, DISALLOWED_TOOLS, PERMISSION_MODE, makeCanUseTool, type BuyerPrompt } from './permissions.js'
@@ -64,6 +66,25 @@ export interface RunOptions {
 }
 
 /**
+ * KEY=VALUE lines from .env.local, where scripts/set-key.command puts the API
+ * key. Variables already in the process environment win over the file.
+ */
+export function localEnv(path: string = join(PROJECT_ROOT, '.env.local')): Record<string, string> {
+  if (!existsSync(path)) return {}
+  const out: Record<string, string> = {}
+  for (const line of readFileSync(path, 'utf8').split('\n')) {
+    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/)
+    if (match) out[match[1]!] = match[2]!.replace(/^["']|["']$/g, '')
+  }
+  return out
+}
+
+/** Process environment plus .env.local, the way the SDK subprocess sees it. */
+export function runtimeEnv(): Record<string, string | undefined> {
+  return { ...localEnv(), ...process.env }
+}
+
+/**
  * The SDK warns once that bare allowedTools entries shadow canUseTool. That is
  * the trap the design steps around on purpose: tier C is gated in PreToolUse,
  * which runs before the allow list. The warning is redirected to the env log
@@ -109,14 +130,15 @@ export function buildOptions(opts: RunOptions): Options {
       PermissionRequest: [{ hooks: [hooks.PermissionRequest] }]
     },
     maxTurns: opts.maxTurns ?? 24,
-    env: { ...process.env },
+    env: runtimeEnv(),
     stderr: opts.stderr
   }
+  const settings = runtimeEnv()
   if (opts.resume) options.resume = opts.resume
-  if (opts.model ?? process.env.AGENT_SUBMIT_MODEL) options.model = opts.model ?? process.env.AGENT_SUBMIT_MODEL
+  if (opts.model ?? settings.AGENT_SUBMIT_MODEL) options.model = opts.model ?? settings.AGENT_SUBMIT_MODEL
   // Every run carries a spend ceiling. One session of this workflow costs
   // cents; a dollar is room for a model that takes the long way round.
-  const budget = opts.maxBudgetUsd ?? Number(process.env.AGENT_SUBMIT_MAX_BUDGET_USD ?? '1')
+  const budget = opts.maxBudgetUsd ?? Number(settings.AGENT_SUBMIT_MAX_BUDGET_USD ?? '1')
   if (Number.isFinite(budget) && budget > 0) options.maxBudgetUsd = budget
   return options
 }

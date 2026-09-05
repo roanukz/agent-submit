@@ -82,7 +82,10 @@ npm run cli:buyer -- approve <sessionId> --note "Budget confirmed"
 
 Add `--interactive` to the requester to play both sides in one terminal.
 
-The live half, which needs `ANTHROPIC_API_KEY` or a logged-in Claude Code:
+The live half needs an Anthropic API key. Double-click
+`scripts/set-key.command` in Finder, or run `npm run key`, paste the key when
+asked, and it is saved to `.env.local`, which is gitignored and read by the
+runtime. Then:
 
 ```bash
 npm run live -- --record   # first time: record fixtures/live/*.json

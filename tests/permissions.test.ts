@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -6,7 +6,7 @@ import { qualified } from '../src/policy/tiers.js'
 import type { ToolName } from '../src/policy/types.js'
 import { decidePreToolUse, toHookOutput } from '../src/runtime/hooks.js'
 import { ALLOWED_TOOLS, DISALLOWED_TOOLS, PERMISSION_MODE, TOOLS_IN_CONTEXT, makeCanUseTool } from '../src/runtime/permissions.js'
-import { buildOptions } from '../src/runtime/session.js'
+import { buildOptions, localEnv } from '../src/runtime/session.js'
 import { createEnv } from '../src/runtime/state.js'
 
 const dirs: string[] = []
@@ -39,6 +39,16 @@ describe('permission wiring', () => {
     expect(Object.keys(options.mcpServers ?? {})).toEqual(['requisition'])
     expect(options.maxBudgetUsd).toBe(1)
     expect(buildOptions({ prompt: 'x', env, maxBudgetUsd: 0.25 }).maxBudgetUsd).toBe(0.25)
+  })
+})
+
+describe('localEnv', () => {
+  it('reads KEY=VALUE lines, strips quotes, and returns nothing for a missing file', () => {
+    const dir = tmp()
+    const path = join(dir, '.env.local')
+    writeFileSync(path, 'ANTHROPIC_API_KEY=sk-ant-test-1234\nAGENT_SUBMIT_MODEL="claude-sonnet-5"\n# comment\n')
+    expect(localEnv(path)).toEqual({ ANTHROPIC_API_KEY: 'sk-ant-test-1234', AGENT_SUBMIT_MODEL: 'claude-sonnet-5' })
+    expect(localEnv(join(dir, 'missing'))).toEqual({})
   })
 })
 
