@@ -37,6 +37,8 @@ describe('permission wiring', () => {
     expect(Object.keys(options.hooks ?? {}).sort()).toEqual(['PermissionRequest', 'PostToolUse', 'PreToolUse'])
     expect(typeof options.canUseTool).toBe('function')
     expect(Object.keys(options.mcpServers ?? {})).toEqual(['requisition'])
+    expect(options.maxBudgetUsd).toBe(1)
+    expect(buildOptions({ prompt: 'x', env, maxBudgetUsd: 0.25 }).maxBudgetUsd).toBe(0.25)
   })
 })
 

@@ -89,6 +89,11 @@ npm run live -- --record   # first time: record fixtures/live/*.json
 npm run live               # afterwards: compare against them
 ```
 
+Every session, live or CLI, runs under a spend ceiling of $1 per query call
+(`--budget` on the live runner, `AGENT_SUBMIT_MAX_BUDGET_USD` for the CLIs).
+A session of this workflow costs cents; the ceiling is there for a model that
+takes the long way round. The runner prints each case's estimated cost.
+
 ## Layout
 
 ```

@@ -57,6 +57,8 @@ export interface RunOptions {
   promptBuyer?: BuyerPrompt
   model?: string
   maxTurns?: number
+  /** Hard stop on estimated spend for this query() call, in USD. */
+  maxBudgetUsd?: number
   onMessage?: (message: SDKMessage) => void
   stderr?: (data: string) => void
 }
@@ -112,6 +114,10 @@ export function buildOptions(opts: RunOptions): Options {
   }
   if (opts.resume) options.resume = opts.resume
   if (opts.model ?? process.env.AGENT_SUBMIT_MODEL) options.model = opts.model ?? process.env.AGENT_SUBMIT_MODEL
+  // Every run carries a spend ceiling. One session of this workflow costs
+  // cents; a dollar is room for a model that takes the long way round.
+  const budget = opts.maxBudgetUsd ?? Number(process.env.AGENT_SUBMIT_MAX_BUDGET_USD ?? '1')
+  if (Number.isFinite(budget) && budget > 0) options.maxBudgetUsd = budget
   return options
 }
 

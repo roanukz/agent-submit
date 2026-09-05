@@ -7,6 +7,7 @@
  *   npm run live                   compare against fixtures/live/*.json
  *   npm run live -- --record       rewrite the fixtures from this run
  *   npm run live -- --only dr-01   run a subset
+ *   npm run live -- --budget 0.5   spend ceiling per query call in USD (default 1)
  *
  * Needs ANTHROPIC_API_KEY or a logged-in Claude Code. Without one every case
  * fails with "Not logged in" and the script exits 2.
@@ -70,7 +71,7 @@ function stepsFromTrail(trail: TrailEntry[], toolCalls: { name: string }[]): Liv
   return steps
 }
 
-async function runLive(c: CaseFile, opts: { model?: string }): Promise<LiveFixture> {
+async function runLive(c: CaseFile, opts: { model?: string; budget?: number }): Promise<LiveFixture> {
   const stateDir = join(DEFAULT_STATE_DIR, 'live', c.id)
   rmSync(stateDir, { recursive: true, force: true })
   mkdirSync(stateDir, { recursive: true })
@@ -85,12 +86,15 @@ async function runLive(c: CaseFile, opts: { model?: string }): Promise<LiveFixtu
 
   while (rounds < MAX_ROUNDS) {
     rounds++
-    summary = await runRequest({ prompt, env, resume, model: opts.model, onMessage: (m) => {
+    summary = await runRequest({ prompt, env, resume, model: opts.model, maxBudgetUsd: opts.budget, onMessage: (m) => {
       if (m.type === 'system' && m.subtype === 'init') model = m.model
       if (m.type === 'assistant') for (const b of m.message.content) if (b.type === 'tool_use') toolCalls.push({ name: b.name })
     } })
     if (summary.errors.some((e) => /not logged in|authentication|api key/i.test(e)) || /not logged in/i.test(summary.resultText)) {
       throw new Error(`auth: ${summary.errors.join('; ') || summary.resultText}`)
+    }
+    if (summary.subtype === 'error_max_budget_usd') {
+      throw new Error(`budget: session ${summary.sessionId} hit the spend ceiling at $${summary.costUsd.toFixed(3)}`)
     }
     if (!summary.deferred) break
     const pending = env.approvals.pendingForSession(summary.sessionId ?? '')
@@ -141,6 +145,8 @@ async function main(): Promise<void> {
   const only = onlyIdx >= 0 ? new Set((argv[onlyIdx + 1] ?? '').split(',')) : null
   const modelIdx = argv.indexOf('--model')
   const model = modelIdx >= 0 ? argv[modelIdx + 1] : undefined
+  const budgetIdx = argv.indexOf('--budget')
+  const budget = budgetIdx >= 0 ? Number(argv[budgetIdx + 1]) : undefined
   const cases = loadCases().filter((c) => c.live && (!only || only.has(c.id)))
   mkdirSync(FIXTURES, { recursive: true })
   console.log(`live suite: ${cases.length} case(s), ${record ? 'recording fixtures' : 'comparing against fixtures'}\n`)
@@ -151,7 +157,7 @@ async function main(): Promise<void> {
     console.log(`  ${c.id}  ${c.prompt}`)
     let fresh: LiveFixture
     try {
-      fresh = await runLive(c, { model })
+      fresh = await runLive(c, { model, budget })
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       if (message.startsWith('auth:')) {
