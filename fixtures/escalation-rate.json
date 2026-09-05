@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "samples": 10000,
+  "seed": 20260904,
+  "mu": 8.006367567650246,
+  "sigma": 1.2,
+  "medianDollars": 3000,
+  "p50": 3008,
+  "p90": 14628,
+  "p99": 49154,
+  "rows": [
+    {
+      "threshold": 2500,
+      "askRate": 0.5643,
+      "asksPerThousand": 564
+    },
+    {
+      "threshold": 5000,
+      "askRate": 0.3348,
+      "asksPerThousand": 335
+    },
+    {
+      "threshold": 10000,
+      "askRate": 0.1666,
+      "asksPerThousand": 167
+    },
+    {
+      "threshold": 25000,
+      "askRate": 0.0401,
+      "asksPerThousand": 40
+    }
+  ]
+}

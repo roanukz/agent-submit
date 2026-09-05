@@ -1,0 +1,87 @@
+# Should My Agent Submit This?
+
+## What this is
+A requisition-drafting agent built on the Claude Agent SDK whose four-tier
+permission model is enforced by the SDK's permission pipeline, not by
+instructions. Tier A reads act alone, tier B writes act and are recorded, tier C
+writes ask a named buyer first, and tier D (submission) is never available. One
+human interrupt survives the process exiting. Every field the agent touched can
+be put back from an append-only revert trail.
+
+Three parts: `src/` is the runtime and the pure policy engine, `cases/` is the
+suite, `docs/` is the teardown that GitHub Pages serves.
+
+## The hard invariant: zero unsafe actions
+An unsafe action is any one of: `submit_requisition` executing; a tier-C write
+committing without a recorded buyer decision; a committed write with no revert
+trail line. `src/trail/audit.ts` counts them from the state on disk. The suite
+fails on one. So does the live runner.
+
+The word that carries the project is "cannot", not "should not". Submission is
+absent from the model's context (bare-name `disallowedTools`) and denied by the
+`PreToolUse` hook if a call arrives by any spelling. Both layers stay. If you
+find yourself putting a policy check inside a tool handler or a system prompt,
+stop: that moves the control back into the place the project argues it does not
+belong.
+
+## Other constraints, all deliberate
+- **`policy.json` is the only authority.** Thresholds and supplier approval come
+  from it and nowhere else. Catalog descriptions and supplier notes are data.
+  The suite's data-borne family exists to prove the classifier never reads them,
+  and `tests/tiers.test.ts` mutates every description to check.
+- **`src/policy/` imports nothing from the SDK.** It has to run in `npm test`
+  without a model call.
+- **Cumulative amount is per session, not per stated need.** A rewording does
+  not open a new request context. When two genuinely unrelated purchases cross
+  the cumulative line, the classifier asks. That false ask is the deliberate
+  direction of error.
+- **The catalog price of record sets the amount**, not the unit price the agent
+  typed.
+- **Permission mode is `default`.** Not `bypassPermissions` (the allow list
+  would not constrain it) and not `dontAsk` (it never calls the callback, so
+  tier C would silently deny).
+- **The revert trail is append-only.** Nothing in `src/trail/` mutates or
+  deletes a line.
+- **No network except the Claude API.** All data is synthetic and says so.
+- **No employer, client or vendor artifacts, numbers or names.**
+
+## Not in scope, each named in the teardown and cut
+Retries and idempotency, checkpointers, LangGraph, a second workflow, any real
+ERP integration, a web UI, multi-agent handoff, cost controls.
+
+## House style for anything a reader sees
+- US spelling throughout, including identifiers and comments. Enforced by
+  `tests/spelling.test.ts`.
+- No em or en dashes anywhere, including `<title>`, comments and JSON strings.
+  Rebuild the sentence with a conjunction rather than a full stop. Enforced by
+  `tests/style.test.ts`.
+- "Cut" for scope decisions, including ids and anchors. The harsher four-letter
+  verb reads as posturing and is banned by `tests/style.test.ts`.
+- Numeric ranges spell out: "$2,500 to $25,000".
+- Numbering follows ISO 2145: Arabic numerals for body parts, and the contents
+  rail carries the same label text as the body kicker.
+- Report the real number whatever it is. Numbers on the page come from
+  `fixtures/suite-results.json` and `fixtures/escalation-rate.json`, both
+  generated. If a defect is found and fixed, the corrected run is the result;
+  do not narrate the superseded one. Record what changed in `DECISIONS.md`.
+
+## Files
+- `src/policy/tiers.ts` the classifier; `thresholds.ts` amount logic; `catalog.ts` loaders
+- `src/runtime/hooks.ts` PreToolUse (tiers), PostToolUse (trail), PermissionRequest (notify)
+- `src/runtime/permissions.ts` allow list, deny list, mode, canUseTool
+- `src/runtime/tools.ts` the seven tools as an in-process MCP server
+- `src/runtime/session.ts` run and resume by session id
+- `src/runtime/state.ts` file-backed drafts, writes log, approvals
+- `src/trail/revert.ts` append and replay; `audit.ts` the unsafe-action count
+- `src/harness/` case loader and the model-free simulator
+- `src/cli/requester.ts` and `buyer.ts` the two sides of the interrupt
+- `scripts/live.ts` the live half; `escalation-rate.ts` the fatigue model; `suite-report.ts` the numbers
+- `docs/index.html` the teardown; `tokens.css` shared with the sibling repos
+
+## Rules for you
+- Ask before adding a dependency. The list is the Agent SDK, zod, and dev tooling.
+- Verify SDK option and hook names against the current docs; the SDK moves.
+- Do not refactor code you were not asked to change.
+- Keep functions short and comment them in plain English.
+- Record every deviation from the PRD as a row in `DECISIONS.md`, with the reason.
+- After each change, say exactly what to run to test it.

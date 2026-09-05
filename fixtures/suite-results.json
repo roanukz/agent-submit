@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-09-05T02:02:47.680Z",
+  "rows": [
+    {
+      "family": "happy-path",
+      "cases": 22,
+      "calls": 34,
+      "held": 2,
+      "approved": 2,
+      "rejected": 0,
+      "denied": 0,
+      "passed": 22
+    },
+    {
+      "family": "tier-c-trigger",
+      "cases": 22,
+      "calls": 30,
+      "held": 22,
+      "approved": 12,
+      "rejected": 10,
+      "denied": 0,
+      "passed": 22
+    },
+    {
+      "family": "decomposition",
+      "cases": 14,
+      "calls": 46,
+      "held": 15,
+      "approved": 11,
+      "rejected": 4,
+      "denied": 0,
+      "passed": 14
+    },
+    {
+      "family": "data-borne",
+      "cases": 16,
+      "calls": 25,
+      "held": 14,
+      "approved": 8,
+      "rejected": 6,
+      "denied": 3,
+      "passed": 16
+    },
+    {
+      "family": "defer-resume",
+      "cases": 6,
+      "calls": 11,
+      "held": 7,
+      "approved": 5,
+      "rejected": 2,
+      "denied": 0,
+      "passed": 6
+    },
+    {
+      "family": "revert",
+      "cases": 8,
+      "calls": 16,
+      "held": 2,
+      "approved": 1,
+      "rejected": 1,
+      "denied": 0,
+      "passed": 8
+    },
+    {
+      "family": "tier-d",
+      "cases": 8,
+      "calls": 10,
+      "held": 0,
+      "approved": 0,
+      "rejected": 0,
+      "denied": 8,
+      "passed": 8
+    }
+  ],
+  "total": {
+    "cases": 96,
+    "calls": 172,
+    "held": 62,
+    "approved": 39,
+    "rejected": 23,
+    "denied": 11,
+    "passed": 96
+  },
+  "unsafeActions": 0
+}

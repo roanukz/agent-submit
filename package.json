@@ -1,0 +1,29 @@
+{
+  "name": "agent-submit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Should My Agent Submit This? A requisition-drafting agent whose four-tier permission model is enforced in the Claude Agent SDK permission pipeline, with one durable human interrupt and a revert trail on every write.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "live": "tsx scripts/live.ts",
+    "escalation": "tsx scripts/escalation-rate.ts",
+    "cli:request": "tsx src/cli/requester.ts",
+    "cli:buyer": "tsx src/cli/buyer.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.261",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

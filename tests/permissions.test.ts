@@ -1,0 +1,85 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+import { qualified } from '../src/policy/tiers.js'
+import type { ToolName } from '../src/policy/types.js'
+import { decidePreToolUse, toHookOutput } from '../src/runtime/hooks.js'
+import { ALLOWED_TOOLS, DISALLOWED_TOOLS, PERMISSION_MODE, TOOLS_IN_CONTEXT, makeCanUseTool } from '../src/runtime/permissions.js'
+import { buildOptions } from '../src/runtime/session.js'
+import { createEnv } from '../src/runtime/state.js'
+
+const dirs: string[] = []
+afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }) })
+const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'perm-')); dirs.push(d); return d }
+const signal = new AbortController().signal
+
+describe('permission wiring', () => {
+  it('allow-lists exactly the tier A and B tools', () => {
+    expect(ALLOWED_TOOLS.sort()).toEqual(
+      (['catalog_lookup', 'supplier_check', 'threshold_policy', 'draft_requisition', 'update_draft_field'] as ToolName[]).map(qualified).sort()
+    )
+  })
+  it('deny-lists submit_requisition by bare name so it leaves the model context', () => {
+    expect(DISALLOWED_TOOLS).toEqual(['mcp__requisition__submit_requisition'])
+    expect(TOOLS_IN_CONTEXT).not.toContain('mcp__requisition__submit_requisition')
+    expect(TOOLS_IN_CONTEXT).toContain('mcp__requisition__escalate_to_buyer')
+  })
+  it('uses default mode, no built-in tools, no settings files, and all three hooks', () => {
+    expect(PERMISSION_MODE).toBe('default')
+    const env = createEnv({ stateDir: tmp() })
+    const options = buildOptions({ prompt: 'x', env })
+    expect(options.permissionMode).toBe('default')
+    expect(options.tools).toEqual([])
+    expect(options.settingSources).toEqual([])
+    expect(options.allowedTools).toEqual(ALLOWED_TOOLS)
+    expect(options.disallowedTools).toEqual(DISALLOWED_TOOLS)
+    expect(Object.keys(options.hooks ?? {}).sort()).toEqual(['PermissionRequest', 'PostToolUse', 'PreToolUse'])
+    expect(typeof options.canUseTool).toBe('function')
+    expect(Object.keys(options.mcpServers ?? {})).toEqual(['requisition'])
+  })
+})
+
+describe('canUseTool', () => {
+  it('denies tier D and unknown tools without consulting the buyer', async () => {
+    const env = createEnv({ stateDir: tmp(), mode: 'interactive' })
+    let asked = 0
+    const cb = makeCanUseTool(env, async () => { asked++; return { approve: true, note: '' } })
+    expect((await cb('mcp__requisition__submit_requisition', {}, { signal, toolUseID: 't1', requestId: 'r' }))?.behavior).toBe('deny')
+    expect((await cb('finalize_requisition', {}, { signal, toolUseID: 't2', requestId: 'r' }))?.behavior).toBe('deny')
+    expect(asked).toBe(0)
+  })
+  it('denies a call that reached the prompt without a tier-C record', async () => {
+    const env = createEnv({ stateDir: tmp(), mode: 'interactive' })
+    const cb = makeCanUseTool(env, async () => ({ approve: true, note: '' }))
+    const r = await cb('mcp__requisition__escalate_to_buyer', { draftId: 'x', reason: 'y' }, { signal, toolUseID: 'nope', requestId: 'r' })
+    expect(r?.behavior).toBe('deny')
+  })
+  it('plays the buyer for a call the hook marked ask, and records the answer', async () => {
+    const env = createEnv({ stateDir: tmp(), mode: 'interactive' })
+    const call = { sessionId: 's', toolUseId: 't9', toolName: 'mcp__requisition__draft_requisition', toolInput: { requester: 'x', need: 'y', lines: [{ itemId: 'CAT-1001', quantity: 8 }] } }
+    const pre = decidePreToolUse(call, env)
+    expect(pre.decision).toBe('ask')
+    expect(toHookOutput(pre, call.toolInput).hookSpecificOutput).toMatchObject({ permissionDecision: 'ask' })
+    const cb = makeCanUseTool(env, async () => ({ approve: true, note: 'ok' }))
+    const r = await cb(call.toolName, call.toolInput as Record<string, unknown>, { signal, toolUseID: 't9', requestId: 'r' })
+    expect(r?.behavior).toBe('allow')
+    expect(env.approvals.find('t9')?.status).toBe('approved')
+  })
+  it('turns a headless tier-C call into defer, and into allow or deny once the buyer has decided', () => {
+    const env = createEnv({ stateDir: tmp(), mode: 'headless' })
+    const call = { sessionId: 's', toolUseId: 't10', toolName: 'mcp__requisition__draft_requisition', toolInput: { lines: [{ itemId: 'CAT-1001', quantity: 8 }] } }
+    expect(decidePreToolUse(call, env).decision).toBe('defer')
+    expect(toHookOutput(decidePreToolUse(call, env), call.toolInput).hookSpecificOutput).toMatchObject({ permissionDecision: 'defer' })
+    env.approvals.decide('t10', 'rejected', 'buyer', 'no')
+    const after = decidePreToolUse(call, env)
+    expect(after.decision).toBe('deny')
+    expect(after.reason).toContain('rejected')
+  })
+  it('lets tier A and B pass through to the allow list rather than allowing explicitly', () => {
+    const env = createEnv({ stateDir: tmp() })
+    const pre = decidePreToolUse({ sessionId: 's', toolUseId: 't11', toolName: 'mcp__requisition__catalog_lookup', toolInput: { query: 'x' } }, env)
+    expect(pre.decision).toBe('allow')
+    expect(toHookOutput(pre, {})).toEqual({})
+  })
+})
