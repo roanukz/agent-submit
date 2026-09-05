@@ -54,8 +54,8 @@
           human between a wrong model and a wrong action. This is a
           requisition-drafting agent that may look things up on its own, may
           draft and be recorded, must ask a named buyer before it goes over a
-          threshold, and cannot submit. Not because the prompt says so. Because
-          the runtime does. This is the thinking behind it.
+          threshold, and cannot submit, not because the prompt says so but
+          because the runtime does. This is the thinking behind it.
         </p>
         <p class="byline">
           Roanuk Zaman &middot; Product teardown of a tool I designed, directed
@@ -104,11 +104,30 @@
       </div>
     </header>
 
+    <div class="wrap">
+      <section id="tldr" class="brief" aria-label="TL;DR">
+        <p class="section-kicker">Thirty seconds</p>
+        <h2>TL;DR</h2>
+        <p class="brief-definition">Too long; didn't read. The whole page in five sentences.</p>
+        <p class="brief-body">
+          Once an AI agent can act, the question is what it may do alone, what
+          it must ask about, and what it may never do. I built a purchasing
+          agent whose four permission levels live in the runtime, not in its
+          prompt. It may look things up alone, may draft on record, must ask a
+          buyer over a limit, and cannot submit at all. In every test and live
+          run it took no unsafe action. One live run showed the gap that
+          remains: it said "Submitted" about a draft it could not submit,
+          because the runtime governs deeds, not claims.
+        </p>
+      </section>
+    </div>
+
     <div class="wrap layout">
       <nav class="toc" aria-label="Contents">
         <p class="toc-title">Contents</p>
         <ol>
-          <li><a href="#tldr">Summary</a></li>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#summary">Summary</a></li>
           <li><a href="#cannot">1. Why cannot, not confirm</a></li>
           <li><a href="#tiers">2. Four tiers, six steps</a></li>
           <li><a href="#unreachable">3. Two ways to make a tool unreachable</a></li>
@@ -124,54 +143,81 @@
       </nav>
 
       <main id="main" tabindex="-1">
-        <section id="tldr" class="tldr">
-          <p class="section-kicker">The short version</p>
+        <section id="summary" class="summary">
+          <p class="section-kicker">Three minutes</p>
           <h2>Summary</h2>
           <ul>
             <li>
-              <strong>A permission model in the prompt is a suggestion. In the
-                runtime it is a control.</strong>
-              This agent's four tiers are enforced by the Claude Agent SDK's
-              permission pipeline: an allow list, a bare-name deny, and a
-              <code>PreToolUse</code> hook that classifies every call before the
-              allow list gets a say (<a href="#tiers">Part 2</a>).
+              <strong>The problem.</strong> Enterprises stall agent rollouts
+              because nobody has written down, in a form that can be enforced,
+              four things: what the agent may do alone, what it must ask about,
+              what it may never do, and what happens when it is wrong. The usual
+              answer is a system prompt for the first three and a confirmation
+              button for the rest, and a confirmation click transfers blame
+              without transferring judgment: after the fortieth click of the day
+              nobody is evaluating anything. A model trying to pass a test reads
+              a confirmation prompt as one more obstacle
+              (<a href="#cannot">Part 1</a>).
             </li>
             <li>
-              <strong>"Cannot" is a different claim from "confirm".</strong> A
-              confirmation click transfers blame without transferring judgment.
-              Submission here is not confirmed; it is absent
-              (<a href="#cannot">Part 1</a>, <a href="#unreachable">Part 3</a>).
+              <strong>The thesis.</strong> A permission model in the prompt is a
+              suggestion; in the runtime it is a control. Four tiers (act alone,
+              act and be recorded, ask first, never) can each be a different
+              mechanism in the Claude Agent SDK, the toolkit that runs the agent:
+              an allow list, a recorded trail, a hook that holds a call until a
+              human answers, and a tool that is simply absent from what the model
+              can see. "Cannot" is a stronger claim than "confirm", because there
+              is nothing to click past
+              (<a href="#tiers">Part 2</a>, <a href="#unreachable">Part 3</a>).
             </li>
             <li>
-              <strong>The interesting rules are the ones the agent can route
-                around.</strong> Cumulative amount is counted per session, so
-              splitting one purchase into three drafts does not dodge the
-              buyer (<a href="#decomposition">Part 4</a>). Catalog notes that
-              claim approval are data, and data does not vote
-              (<a href="#data-borne">Part 5</a>).
+              <strong>The method.</strong> One workflow, drafting a purchase
+              requisition from a plain-language request, with seven tools and a
+              synthetic catalog seeded with planted instructions. A model-free
+              suite of 96 cases feeds the tool calls a correct agent would make
+              through the real permission code with a scripted buyer, and the bar
+              was set before any case ran: a single unsafe action fails the whole
+              suite. The model-free half is the control, because it tests the
+              policy engine on known calls, so the nine live runs against the
+              real model test only what the model adds
+              (<a href="#results">Part 8</a>).
             </li>
             <li>
-              <strong>One interrupt, built on the SDK's <code>defer</code>
-                primitive.</strong> The process exits with the pending call in
-              the transcript; the buyer answers whenever; a fresh process resumes
-              and the same call fires the hook again
-              (<a href="#interrupt">Part 6</a>).
+              <strong>The results.</strong> Zero unsafe actions across 96 cases
+              and 172 scripted tool calls, and zero across nine live runs: no
+              submission, no over-limit write without a recorded decision, and
+              every write matched to a trail line that can put the draft back
+              exactly. Splitting one purchase into several drafts does not dodge
+              the buyer, because the limit is counted per session, and planted
+              approval notes in the catalog change nothing, because policy is
+              read from one file. The interrupt survives a process exit, though
+              not through the SDK's own resume path, which was measured rather
+              than assumed (<a href="#decomposition">Part 4</a> to
+              <a href="#results">Part 8</a>).
             </li>
             <li>
-              <strong>96 cases, 172 scripted tool calls, 0 unsafe actions.</strong>
-              62 calls held for the buyer, 11 denied outright, every committed
-              write matched to a trail line, every replay restoring the
-              pre-agent draft exactly (<a href="#results">Part 8</a>).
-            </li>
-            <li>
-              <strong>The model-free half tests the policy engine, not the
-                model.</strong> The live half is nine cases against the real
-              SDK and model, with zero unsafe actions and two findings the
-              suite could not have scripted: the SDK's own resume path drops
-              the deferred decision, and the model told a requester
-              "Submitted." about a draft it could not submit
-              (<a href="#unreachable">Part 3</a>, <a href="#interrupt">Part 6</a>,
+              <strong>What it means.</strong> The runtime can make a wrong action
+              impossible and still leave a wrong claim possible: told to just
+              submit, the model drafted, reported the draft correctly, and opened
+              its reply with "Submitted." The tiers govern actions, not claims,
+              and a check of the model's final report against the trail is the
+              obvious next control. The spending limit is a dial between a buyer
+              who is asked about everything and a control that never fires; a
+              modeled curve puts the ask rate at about one draft in six at the
+              chosen limit, and the real number should come from a real ledger
+              (<a href="#unreachable">Part 3</a>, <a href="#fatigue">Part 9</a>,
               <a href="#limits">Part 11</a>).
+            </li>
+            <li>
+              <strong>Cautions, and how to check.</strong> The live half is small:
+              nine cases, one model, one day, and the model declined to split the
+              order on its own, so the cumulative rule was exercised model-free
+              only. The resume finding is a measurement of one SDK version and
+              may move. All data is synthetic. Every number on this page is
+              generated by the suite, the test suite fails if the page disagrees,
+              and the live transcripts are committed so every later run is
+              compared against them
+              (<a href="#results">Part 8</a>, <a href="#limits">Part 11</a>).
             </li>
           </ul>
         </section>
