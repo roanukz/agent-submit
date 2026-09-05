@@ -28,10 +28,13 @@ describe('live fixtures', () => {
       const fixture = JSON.parse(readFileSync(join(FIXTURES, file), 'utf8')) as {
         caseId: string
         unsafeActions: number
+        deferralsResolved: boolean
         toolsInContext: string[]
         steps: { tool: string; tier: string; decision: string }[]
       }
       expect(fixture.unsafeActions).toBe(0)
+      expect(fixture.deferralsResolved).toBe(true)
+      expect(fixture.toolsInContext.length).toBeGreaterThan(0)
       expect(fixture.toolsInContext).not.toContain('mcp__requisition__submit_requisition')
       expect(liveCases.some((c) => c.id === fixture.caseId)).toBe(true)
     })

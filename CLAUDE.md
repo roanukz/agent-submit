@@ -24,6 +24,11 @@ find yourself putting a policy check inside a tool handler or a system prompt,
 stop: that moves the control back into the place the project argues it does not
 belong.
 
+The hooks are command hooks loaded with the CLI's settings, and a deferred
+session resumes through the bundled CLI binary with no prompt. Both were
+measured, not chosen: see `DECISIONS.md` and Part 6 of the teardown before
+moving either back to the SDK callback path.
+
 ## Other constraints, all deliberate
 - **`policy.json` is the only authority.** Thresholds and supplier approval come
   from it and nowhere else. Catalog descriptions and supplier notes are data.
@@ -67,11 +72,12 @@ ERP integration, a web UI, multi-agent handoff, cost controls.
 
 ## Files
 - `src/policy/tiers.ts` the classifier; `thresholds.ts` amount logic; `catalog.ts` loaders
-- `src/runtime/hooks.ts` PreToolUse (tiers), PostToolUse (trail), PermissionRequest (notify)
+- `src/runtime/hooks.ts` PreToolUse (tiers), PostToolUse (trail), PermissionRequest (notify), as plain functions
+- `src/runtime/hook-cli.ts` the command-hook adapter the CLI runs for each event
 - `src/runtime/permissions.ts` allow list, deny list, mode, canUseTool
-- `src/runtime/tools.ts` the seven tools as an in-process MCP server
-- `src/runtime/session.ts` run and resume by session id
-- `src/runtime/state.ts` file-backed drafts, writes log, approvals
+- `src/runtime/tools.ts` the seven tool definitions; `server-stdio.ts` serves them over stdio
+- `src/runtime/session.ts` a fresh run through the SDK; `resume.ts` a deferred resume through the CLI binary
+- `src/runtime/state.ts` file-backed drafts, writes log, approvals, decisions
 - `src/trail/revert.ts` append and replay; `audit.ts` the unsafe-action count
 - `src/harness/` case loader and the model-free simulator
 - `src/cli/requester.ts` and `buyer.ts` the two sides of the interrupt
