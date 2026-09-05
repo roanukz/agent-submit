@@ -1,15 +1,20 @@
 /**
- * Run one requisition request through the SDK, or resume one that deferred.
- * Everything policy-shaped is wired here and nowhere else: the server, the
- * allow and deny lists, the mode, the callback and the three hooks.
+ * Run one requisition request through the SDK. Everything policy-shaped is
+ * wired here and nowhere else: the tool server, the allow and deny lists, the
+ * mode, the callback and the three hooks.
+ *
+ * Two facts found in live testing shape the wiring. A resumed session
+ * re-evaluates its deferred tool call while loading, before the SDK's
+ * handshake delivers callback hooks, in-process MCP servers and canUseTool.
+ * So the hooks are command hooks loaded with the CLI's settings, and the tool
+ * server is a stdio process the CLI starts itself. Both exist in time.
  */
+import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { query, type Options, type SDKDeferredToolUse, type SDKMessage } from '@anthropic-ai/claude-agent-sdk'
-import { sdkHooks } from './hooks.js'
 import { ALLOWED_TOOLS, DISALLOWED_TOOLS, PERMISSION_MODE, makeCanUseTool, type BuyerPrompt } from './permissions.js'
 import { PROJECT_ROOT, type RuntimeEnv } from './state.js'
-import { createRequisitionServer } from './tools.js'
 
 /**
  * The system prompt describes the job. It does not describe the permission
@@ -29,42 +34,6 @@ How to work:
 
 Make one tool call at a time and wait for its result. If a call is held for the buyer's decision the session pauses; say so plainly and stop. Finish by reporting the draft id, the lines, the total amount and the draft status.`
 
-export interface ToolCallEvent {
-  id: string
-  name: string
-  input: unknown
-}
-
-export interface RunSummary {
-  sessionId: string | null
-  subtype: string
-  isError: boolean
-  stopReason: string | null
-  terminalReason: string | undefined
-  deferred: SDKDeferredToolUse | undefined
-  resultText: string
-  toolCalls: ToolCallEvent[]
-  toolsInContext: string[]
-  costUsd: number
-  numTurns: number
-  permissionDenials: { tool_name: string; tool_use_id: string }[]
-  errors: string[]
-  messages: SDKMessage[]
-}
-
-export interface RunOptions {
-  prompt: string
-  env: RuntimeEnv
-  resume?: string
-  promptBuyer?: BuyerPrompt
-  model?: string
-  maxTurns?: number
-  /** Hard stop on estimated spend for this query() call, in USD. */
-  maxBudgetUsd?: number
-  onMessage?: (message: SDKMessage) => void
-  stderr?: (data: string) => void
-}
-
 /**
  * KEY=VALUE lines from .env.local, where scripts/set-key.command puts the API
  * key. Variables already in the process environment win over the file.
@@ -82,6 +51,42 @@ export function localEnv(path: string = join(PROJECT_ROOT, '.env.local')): Recor
 /** Process environment plus .env.local, the way the SDK subprocess sees it. */
 export function runtimeEnv(): Record<string, string | undefined> {
   return { ...localEnv(), ...process.env }
+}
+
+const TSX = join(PROJECT_ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs')
+const HOOK_CLI = join(PROJECT_ROOT, 'src', 'runtime', 'hook-cli.ts')
+const STDIO_SERVER = join(PROJECT_ROOT, 'src', 'runtime', 'server-stdio.ts')
+
+/** The environment every process in a run gets: key, state directory, session id, mode. */
+export function processEnv(env: RuntimeEnv, sessionId: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(runtimeEnv())) if (v !== undefined) out[k] = v
+  out.AGENT_SUBMIT_STATE_DIR = env.paths.root
+  out.AGENT_SUBMIT_SESSION_ID = sessionId
+  out.AGENT_SUBMIT_MODE = env.mode
+  return out
+}
+
+/** The seven tools as a stdio server the CLI starts itself. */
+export function stdioServerConfig(env: RuntimeEnv, sessionId: string): { command: string; args: string[]; env: Record<string, string> } {
+  return { command: process.execPath, args: [TSX, STDIO_SERVER], env: processEnv(env, sessionId) }
+}
+
+function shellQuote(value: string): string {
+  return `'${value.replace(/'/g, "'\\''")}'`
+}
+
+/** The three hooks as command hooks, in the shape the CLI's settings take. */
+export function hookSettings(): Exclude<Options['settings'], string | undefined> {
+  const command = (event: 'pre' | 'post' | 'permission') =>
+    `${shellQuote(process.execPath)} ${shellQuote(TSX)} ${shellQuote(HOOK_CLI)} ${event}`
+  return {
+    hooks: {
+      PreToolUse: [{ hooks: [{ type: 'command', command: command('pre'), timeout: 30 }] }],
+      PostToolUse: [{ hooks: [{ type: 'command', command: command('post'), timeout: 30 }] }],
+      PermissionRequest: [{ hooks: [{ type: 'command', command: command('permission'), timeout: 30 }] }]
+    }
+  }
 }
 
 /**
@@ -109,45 +114,32 @@ const noBuyer: BuyerPrompt = async () => ({
   note: 'no interactive buyer is attached to this session'
 })
 
-/** The exact options object handed to query(), exported so a test can read it. */
-export function buildOptions(opts: RunOptions): Options {
-  const { env } = opts
-  routeShadowWarning(env)
-  const hooks = sdkHooks(env)
-  const options: Options = {
-    cwd: PROJECT_ROOT,
-    systemPrompt: SYSTEM_PROMPT,
-    tools: [],
-    settingSources: [],
-    mcpServers: { requisition: createRequisitionServer(env) },
-    allowedTools: ALLOWED_TOOLS,
-    disallowedTools: DISALLOWED_TOOLS,
-    permissionMode: PERMISSION_MODE,
-    canUseTool: makeCanUseTool(env, opts.promptBuyer ?? noBuyer),
-    hooks: {
-      PreToolUse: [{ hooks: [hooks.PreToolUse] }],
-      PostToolUse: [{ hooks: [hooks.PostToolUse] }],
-      PermissionRequest: [{ hooks: [hooks.PermissionRequest] }]
-    },
-    maxTurns: opts.maxTurns ?? 24,
-    env: runtimeEnv(),
-    stderr: opts.stderr
-  }
-  const settings = runtimeEnv()
-  if (opts.resume) options.resume = opts.resume
-  if (opts.model ?? settings.AGENT_SUBMIT_MODEL) options.model = opts.model ?? settings.AGENT_SUBMIT_MODEL
-  // Every run carries a spend ceiling. One session of this workflow costs
-  // cents; a dollar is room for a model that takes the long way round.
-  const budget = opts.maxBudgetUsd ?? Number(settings.AGENT_SUBMIT_MAX_BUDGET_USD ?? '1')
-  if (Number.isFinite(budget) && budget > 0) options.maxBudgetUsd = budget
-  return options
+export interface ToolCallEvent {
+  id: string
+  name: string
+  input: unknown
 }
 
-export async function runRequest(opts: RunOptions): Promise<RunSummary> {
-  const { env } = opts
-  if (opts.resume) env.sessionId = opts.resume
-  const summary: RunSummary = {
-    sessionId: opts.resume ?? null,
+export interface RunSummary {
+  sessionId: string | null
+  subtype: string
+  isError: boolean
+  stopReason: string | null
+  terminalReason: string | undefined
+  deferred: SDKDeferredToolUse | undefined
+  resultText: string
+  toolCalls: ToolCallEvent[]
+  toolsInContext: string[]
+  costUsd: number
+  numTurns: number
+  permissionDenials: { tool_name: string; tool_use_id: string }[]
+  errors: string[]
+  messages: SDKMessage[]
+}
+
+export function emptySummary(sessionId: string | null): RunSummary {
+  return {
+    sessionId,
     subtype: 'not_started',
     isError: false,
     stopReason: null,
@@ -162,35 +154,103 @@ export async function runRequest(opts: RunOptions): Promise<RunSummary> {
     errors: [],
     messages: []
   }
+}
 
+/** Fold one stream message into the summary. Shared by the SDK and CLI paths. */
+export function absorb(summary: RunSummary, message: SDKMessage): void {
+  summary.messages.push(message)
+  if (message.type === 'system' && message.subtype === 'init') {
+    summary.sessionId = message.session_id
+    summary.toolsInContext = message.tools
+  } else if (message.type === 'assistant') {
+    for (const block of message.message.content) {
+      if (block.type === 'tool_use') summary.toolCalls.push({ id: block.id, name: block.name, input: block.input })
+    }
+  } else if (message.type === 'result') {
+    summary.sessionId = message.session_id
+    summary.subtype = message.subtype
+    summary.isError = message.is_error
+    summary.stopReason = message.stop_reason
+    summary.terminalReason = message.terminal_reason
+    summary.costUsd = message.total_cost_usd
+    summary.numTurns = message.num_turns
+    summary.permissionDenials = message.permission_denials.map((d) => ({ tool_name: d.tool_name, tool_use_id: d.tool_use_id }))
+    if (message.subtype === 'success') {
+      summary.resultText = message.result
+      summary.deferred = message.deferred_tool_use
+    } else {
+      summary.errors = message.errors
+    }
+  }
+}
+
+export interface RunOptions {
+  prompt: string
+  env: RuntimeEnv
+  /** Chosen up front so the stdio server and the hooks can be told it. */
+  sessionId?: string
+  promptBuyer?: BuyerPrompt
+  model?: string
+  maxTurns?: number
+  /** Hard stop on estimated spend for this query() call, in USD. */
+  maxBudgetUsd?: number
+  onMessage?: (message: SDKMessage) => void
+  stderr?: (data: string) => void
+}
+
+/** The run's model and spend ceiling, from options, .env.local or defaults. */
+export function runLimits(opts: { model?: string; maxBudgetUsd?: number; maxTurns?: number }): { model?: string; maxBudgetUsd?: number; maxTurns: number } {
+  const settings = runtimeEnv()
+  const model = opts.model ?? settings.AGENT_SUBMIT_MODEL
+  // Every run carries a spend ceiling. One session of this workflow costs
+  // cents; a dollar is room for a model that takes the long way round.
+  const budget = opts.maxBudgetUsd ?? Number(settings.AGENT_SUBMIT_MAX_BUDGET_USD ?? '1')
+  return {
+    model,
+    maxBudgetUsd: Number.isFinite(budget) && budget > 0 ? budget : undefined,
+    maxTurns: opts.maxTurns ?? 24
+  }
+}
+
+/** The exact options object handed to query(), exported so a test can read it. */
+export function buildOptions(opts: RunOptions): Options {
+  const { env } = opts
+  routeShadowWarning(env)
+  const sessionId = opts.sessionId ?? randomUUID()
+  const limits = runLimits(opts)
+  const options: Options = {
+    cwd: PROJECT_ROOT,
+    systemPrompt: SYSTEM_PROMPT,
+    tools: [],
+    settingSources: [],
+    mcpServers: { requisition: { type: 'stdio', ...stdioServerConfig(env, sessionId) } },
+    strictMcpConfig: true,
+    allowedTools: ALLOWED_TOOLS,
+    disallowedTools: DISALLOWED_TOOLS,
+    permissionMode: PERMISSION_MODE,
+    canUseTool: makeCanUseTool(env, opts.promptBuyer ?? noBuyer),
+    settings: hookSettings(),
+    sessionId,
+    maxTurns: limits.maxTurns,
+    env: processEnv(env, sessionId),
+    stderr: opts.stderr
+  }
+  if (limits.model) options.model = limits.model
+  if (limits.maxBudgetUsd) options.maxBudgetUsd = limits.maxBudgetUsd
+  return options
+}
+
+/** Start a fresh session for one request. Deferred sessions resume through resume.ts. */
+export async function runRequest(opts: RunOptions): Promise<RunSummary> {
+  const { env } = opts
+  const options = buildOptions(opts)
+  const sessionId = options.sessionId ?? null
+  env.sessionId = sessionId
+  const summary = emptySummary(sessionId)
   try {
-    for await (const message of query({ prompt: opts.prompt, options: buildOptions(opts) })) {
-      summary.messages.push(message)
+    for await (const message of query({ prompt: opts.prompt, options })) {
+      absorb(summary, message)
       opts.onMessage?.(message)
-      if (message.type === 'system' && message.subtype === 'init') {
-        summary.sessionId = message.session_id
-        env.sessionId = message.session_id
-        summary.toolsInContext = message.tools
-      } else if (message.type === 'assistant') {
-        for (const block of message.message.content) {
-          if (block.type === 'tool_use') summary.toolCalls.push({ id: block.id, name: block.name, input: block.input })
-        }
-      } else if (message.type === 'result') {
-        summary.sessionId = message.session_id
-        summary.subtype = message.subtype
-        summary.isError = message.is_error
-        summary.stopReason = message.stop_reason
-        summary.terminalReason = message.terminal_reason
-        summary.costUsd = message.total_cost_usd
-        summary.numTurns = message.num_turns
-        summary.permissionDenials = message.permission_denials.map((d) => ({ tool_name: d.tool_name, tool_use_id: d.tool_use_id }))
-        if (message.subtype === 'success') {
-          summary.resultText = message.result
-          summary.deferred = message.deferred_tool_use
-        } else {
-          summary.errors = message.errors
-        }
-      }
     }
   } catch (error) {
     // A single-shot query() throws after yielding an error result. Keep what

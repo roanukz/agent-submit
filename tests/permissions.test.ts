@@ -6,6 +6,7 @@ import { qualified } from '../src/policy/tiers.js'
 import type { ToolName } from '../src/policy/types.js'
 import { decidePreToolUse, toHookOutput } from '../src/runtime/hooks.js'
 import { ALLOWED_TOOLS, DISALLOWED_TOOLS, PERMISSION_MODE, TOOLS_IN_CONTEXT, makeCanUseTool } from '../src/runtime/permissions.js'
+import { resumeArgs } from '../src/runtime/resume.js'
 import { buildOptions, localEnv } from '../src/runtime/session.js'
 import { createEnv } from '../src/runtime/state.js'
 
@@ -25,7 +26,7 @@ describe('permission wiring', () => {
     expect(TOOLS_IN_CONTEXT).not.toContain('mcp__requisition__submit_requisition')
     expect(TOOLS_IN_CONTEXT).toContain('mcp__requisition__escalate_to_buyer')
   })
-  it('uses default mode, no built-in tools, no settings files, and all three hooks', () => {
+  it('uses default mode, no built-in tools, no settings files, command hooks and a stdio tool server', () => {
     expect(PERMISSION_MODE).toBe('default')
     const env = createEnv({ stateDir: tmp() })
     const options = buildOptions({ prompt: 'x', env })
@@ -34,11 +35,32 @@ describe('permission wiring', () => {
     expect(options.settingSources).toEqual([])
     expect(options.allowedTools).toEqual(ALLOWED_TOOLS)
     expect(options.disallowedTools).toEqual(DISALLOWED_TOOLS)
-    expect(Object.keys(options.hooks ?? {}).sort()).toEqual(['PermissionRequest', 'PostToolUse', 'PreToolUse'])
+    // The hooks are command hooks in the settings layer, not SDK callbacks:
+    // they have to exist before the SDK handshake for a deferred resume.
+    expect(options.hooks).toBeUndefined()
+    const settings = options.settings as { hooks: Record<string, unknown> }
+    expect(Object.keys(settings.hooks).sort()).toEqual(['PermissionRequest', 'PostToolUse', 'PreToolUse'])
     expect(typeof options.canUseTool).toBe('function')
-    expect(Object.keys(options.mcpServers ?? {})).toEqual(['requisition'])
+    const server = (options.mcpServers as Record<string, { type: string }>).requisition!
+    expect(server.type).toBe('stdio')
+    expect(options.strictMcpConfig).toBe(true)
+    expect(options.sessionId).toMatch(/^[0-9a-f-]{36}$/)
+    expect((options.env as Record<string, string>).AGENT_SUBMIT_STATE_DIR).toBe(env.paths.root)
+    expect((options.env as Record<string, string>).AGENT_SUBMIT_SESSION_ID).toBe(options.sessionId)
     expect(options.maxBudgetUsd).toBe(1)
     expect(buildOptions({ prompt: 'x', env, maxBudgetUsd: 0.25 }).maxBudgetUsd).toBe(0.25)
+  })
+
+  it('resumes a deferred session through the CLI with the same lists, no prompt, and the command hooks', () => {
+    const env = createEnv({ stateDir: tmp() })
+    const args = resumeArgs({ sessionId: 'abc', env })
+    expect(args.slice(0, 3)).toEqual(['-p', '--resume', 'abc'])
+    expect(args).toContain('--strict-mcp-config')
+    expect(args[args.indexOf('--tools') + 1]).toBe('')
+    expect(args[args.indexOf('--allowedTools') + 1]).toBe(ALLOWED_TOOLS.join(','))
+    expect(args[args.indexOf('--disallowedTools') + 1]).toBe(DISALLOWED_TOOLS.join(','))
+    expect(JSON.parse(args[args.indexOf('--settings') + 1]!)).toHaveProperty('hooks.PreToolUse')
+    expect(args).not.toContain('--input-format')
   })
 })
 

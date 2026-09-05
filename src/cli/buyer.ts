@@ -7,7 +7,7 @@
  *   npm run cli:buyer -- reject <sessionId> --reason "Not this quarter"
  */
 import { money } from '../policy/tiers.js'
-import { runRequest } from '../runtime/session.js'
+import { resumeDeferred } from '../runtime/resume.js'
 import { createEnv, type Approval } from '../runtime/state.js'
 import { auditUnsafe } from '../trail/audit.js'
 
@@ -66,10 +66,11 @@ async function main(): Promise<void> {
   console.log(`[buyer] ${status}: ${approval.tool} in session ${approval.sessionId}${note ? ` (${note})` : ''}`)
   console.log(`[buyer] resuming the session so the held call can complete\n`)
 
-  const summary = await runRequest({
-    prompt: `Buyer ${buyer.name} has recorded a decision on the held action: ${status}${note ? `, with the note "${note}"` : ''}. Continue, and finish by reporting the draft id, lines, total and status.`,
+  // No new prompt: the held call is what runs, with the decision applied by
+  // the PreToolUse command hook as the session loads.
+  const summary = await resumeDeferred({
+    sessionId: approval.sessionId,
     env,
-    resume: approval.sessionId,
     onMessage: (m) => {
       if (m.type === 'assistant') {
         for (const block of m.message.content) {

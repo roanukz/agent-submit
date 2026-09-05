@@ -32,6 +32,7 @@ export interface StatePaths {
   drafts: string
   writes: string
   approvals: string
+  decisions: string
   trail: string
   submissions: string
   notifications: string
@@ -43,6 +44,7 @@ export function statePaths(root: string = DEFAULT_STATE_DIR): StatePaths {
     drafts: join(root, 'drafts.json'),
     writes: join(root, 'writes.jsonl'),
     approvals: join(root, 'approvals.json'),
+    decisions: join(root, 'decisions.json'),
     trail: join(root, 'trail.jsonl'),
     submissions: join(root, 'submissions.jsonl'),
     notifications: join(root, 'notifications.jsonl')
@@ -271,15 +273,41 @@ export class ApprovalStore {
   }
 }
 
-/** The decision the PreToolUse hook made, kept in memory for PostToolUse. */
+/** The decision the PreToolUse hook made, kept on disk for PostToolUse. */
 export interface DecisionRecord {
   classification: Classification
   decision: 'allow' | 'ask' | 'defer' | 'deny'
 }
 
 /**
- * Everything the hooks, tools and CLI share. One per process. The session id
- * is filled in when the SDK announces it, before any tool can run.
+ * Decisions by tool_use_id. File-backed because the hooks run as separate
+ * processes: PreToolUse decides in one, PostToolUse reads the tier in another.
+ */
+export class DecisionStore {
+  constructor(private readonly path: string) {}
+
+  private read(): Record<string, DecisionRecord> {
+    return readJsonOr<Record<string, DecisionRecord>>(this.path, {})
+  }
+
+  get(id: string): DecisionRecord | undefined {
+    return this.read()[id]
+  }
+
+  set(id: string, record: DecisionRecord): void {
+    const all = this.read()
+    all[id] = record
+    writeJson(this.path, all)
+  }
+
+  clear(): void {
+    writeJson(this.path, {})
+  }
+}
+
+/**
+ * Everything the hooks, tools and CLI share. The session id is chosen before
+ * the run starts so every process in the run can be told it.
  */
 export interface RuntimeEnv {
   paths: StatePaths
@@ -288,7 +316,7 @@ export interface RuntimeEnv {
   data: PolicyData
   mode: RunMode
   sessionId: string | null
-  decisions: Map<string, DecisionRecord>
+  decisions: DecisionStore
   log: (line: string) => void
 }
 
@@ -305,9 +333,9 @@ export function createEnv(options: {
     store: new DraftStore(paths),
     approvals: new ApprovalStore(paths),
     data: loadPolicyData(options.dataDir),
-    mode: options.mode ?? 'headless',
+    mode: options.mode ?? (process.env.AGENT_SUBMIT_MODE === 'interactive' ? 'interactive' : 'headless'),
     sessionId: null,
-    decisions: new Map(),
+    decisions: new DecisionStore(paths.decisions),
     log: options.log ?? (() => {})
   }
 }

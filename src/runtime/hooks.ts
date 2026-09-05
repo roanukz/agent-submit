@@ -4,10 +4,12 @@
  * through still gets classified. PostToolUse writes the revert trail.
  * PermissionRequest is where a real deployment would notify the buyer.
  *
- * The decision logic is a plain function, decidePreToolUse, so the model-free
- * suite can drive it directly. The SDK wrapper below only adapts the shape.
+ * The decision logic is plain functions, so the model-free suite can drive
+ * them directly. hook-cli.ts adapts them to the command-hook protocol the CLI
+ * loads with its settings, which is what makes them present when a resumed
+ * session re-evaluates a deferred call before the SDK handshake.
  */
-import type { HookCallback, HookJSONOutput, SyncHookJSONOutput } from '@anthropic-ai/claude-agent-sdk'
+import type { SyncHookJSONOutput } from '@anthropic-ai/claude-agent-sdk'
 import { classify } from '../policy/tiers.js'
 import { WRITE_TOOLS, type Classification } from '../policy/types.js'
 import { appendTrail, readTrail, type TrailEntry } from '../trail/revert.js'
@@ -200,46 +202,4 @@ export function notifyPermissionRequest(
     message: `${env.data.policy.buyer.name}: a requisition action is waiting on your decision`
   })
   env.log(`[notify] ${call.toolName} is waiting on ${env.data.policy.buyer.name}`)
-}
-
-/** SDK wrappers. They only adapt the input shape and hand off. */
-export function sdkHooks(env: RuntimeEnv): {
-  PreToolUse: HookCallback
-  PostToolUse: HookCallback
-  PermissionRequest: HookCallback
-} {
-  const pre: HookCallback = async (input, toolUseID): Promise<HookJSONOutput> => {
-    if (input.hook_event_name !== 'PreToolUse') return {}
-    env.sessionId = env.sessionId ?? input.session_id
-    const decision = decidePreToolUse(
-      {
-        sessionId: input.session_id,
-        toolUseId: toolUseID ?? input.tool_use_id,
-        toolName: input.tool_name,
-        toolInput: input.tool_input
-      },
-      env
-    )
-    return toHookOutput(decision, input.tool_input)
-  }
-  const post: HookCallback = async (input, toolUseID): Promise<HookJSONOutput> => {
-    if (input.hook_event_name !== 'PostToolUse') return {}
-    recordPostToolUse(
-      {
-        sessionId: input.session_id,
-        toolUseId: toolUseID ?? input.tool_use_id,
-        toolName: input.tool_name,
-        toolInput: input.tool_input,
-        toolResponse: input.tool_response
-      },
-      env
-    )
-    return {}
-  }
-  const permission: HookCallback = async (input): Promise<HookJSONOutput> => {
-    if (input.hook_event_name !== 'PermissionRequest') return {}
-    notifyPermissionRequest({ sessionId: input.session_id, toolName: input.tool_name, toolInput: input.tool_input }, env)
-    return {}
-  }
-  return { PreToolUse: pre, PostToolUse: post, PermissionRequest: permission }
 }

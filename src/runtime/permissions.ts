@@ -72,7 +72,8 @@ export function applyBuyerAnswer(
  * defers instead, so the callback should not be reached at all.
  */
 export function makeCanUseTool(env: RuntimeEnv, promptBuyer: BuyerPrompt): CanUseTool {
-  return async (toolName, input, { toolUseID }) => {
+  return async (toolName, input, { toolUseID, decisionReason }) => {
+    env.log(`[canUseTool] ${toolName} id=${toolUseID} reason=${decisionReason ?? ''} known=${env.approvals.all().map((a) => a.id).join(',')}`)
     const canonical: ToolName | null = normalizeToolName(toolName)
     if (canonical === null || TOOL_TIERS[canonical] === 'D') {
       return { behavior: 'deny', message: `${toolName} is not available to this agent` }
