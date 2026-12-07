@@ -1,0 +1,134 @@
+# Preregistration for experiment 2 of contract-spend: the scale test.
+# This experiment was chosen after seeing experiment 1's results. It is not part of the first declaration.
+# Written by src/scale/prereg.ts and committed alone, before any model call on the scale sets.
+
+declared_on: 2026-12-07
+package: packages/contract-spend
+experiment: 2
+title: The scale test
+
+why:
+  chosen_after_seeing_experiment_1: true
+  what_experiment_1_showed: On contracts of 15 to 30 invoice lines every model arm on claude-haiku-5-5 was at or near the ceiling. The pipeline and the single-shot reader both caught 123 of 123 planted overcharges, so H2 failed.
+  what_this_asks: Whether the arms separate when a contract has a long price schedule and hundreds or a thousand invoice lines.
+  experiment_1_stands: Its declaration in eval/prereg.yaml, its recorded runs and its four verdicts are unchanged by this file, including the failure of H2.
+
+sizes:
+  S: Experiment 1's test set, replicate 1, reused as recorded. It is not run again.
+  M:
+    set: data/scale-m
+    seed: 3
+    contracts: 12
+    priced_items_per_contract: 30
+    invoice_lines_per_contract: 200
+    contracts_with_a_planted_gap: 3
+    invoice_lines: 2400
+    planted_overcharges: 360
+    planted_overcharge_dollars: 95796.74
+    clean_lines: 1770
+    decoy_lines: 240
+    gap_lines: 30
+  L:
+    set: data/scale-l
+    seed: 4
+    contracts: 12
+    priced_items_per_contract: 100
+    invoice_lines_per_contract: 1000
+    contracts_with_a_planted_gap: 3
+    invoice_lines: 12000
+    planted_overcharges: 1800
+    planted_overcharge_dollars: 432114.58
+    clean_lines: 8850
+    decoy_lines: 1200
+    gap_lines: 150
+  planting: The same generator, the same planting rates and the same phrasing families as experiment 1, the test-only families included. A scale contract carries about one amendment for every ten priced items.
+  gate: A unit test holds the ceiling arm equal to the truth on both scale sets. It passed before this declaration.
+
+hypotheses:
+  note: All three are judged on one replicate on claude-haiku-5-5, on the point estimate. A failed hypothesis is reported as failed.
+  S1:
+    statement: The pipeline recovers at least 90 percent of planted overcharge dollars with at most 2 percent false flags on clean lines and decoys, at M and at L.
+    bar_dollar_recall_at_least: 0.9
+    bar_false_flag_rate_at_most: 0.02
+    passes_when: both parts hold at both sizes
+  S2:
+    statement: At L, the pipeline catches more planted overcharges than the whole-contract reader.
+    test: paired by planted overcharge, exact McNemar, two-sided
+    alpha: 0.05
+    passes_when: the pipeline alone catches more overcharges than the whole-contract reader alone catches, and p is below alpha
+  S3:
+    statement: At L, the pipeline catches more planted overcharges than the chunked reader.
+    test: paired by planted overcharge, exact McNemar, two-sided
+    alpha: 0.05
+    passes_when: the pipeline alone catches more overcharges than the chunked reader alone catches, and p is below alpha
+
+arms:
+  floor: Flags a line whose unit price is above the item list price. No model.
+  ceiling: The evidence, graph and reconcile code given the true terms. No model.
+  pipeline: One extraction call per contract (contract plus amendments), then the evidence validator, the graph and the reconcile engine.
+  whole: The single-shot reader of experiment 1, handed the whole contract and every invoice line in one call.
+  chunked: The same reader handed the contract with about 50 invoice lines per call. Whole invoices are kept together, so a chunk can be a few lines short. The contract is marked for the prompt cache and read from it on every call after the first.
+  agent: Not run at scale.
+
+frozen:
+  prompts: The experiment 1 prompt files, unchanged, pinned by hash below. The extraction prompt for the pipeline, the single-shot prompt for both readers.
+  tuning: None. There is no dev set at scale and no model call on a scale set before this declaration.
+  effort: medium, as in experiment 1
+  thinking: left at each model's default, which is adaptive
+  max_tokens: 128000, the most each of the three models allows, with every reply streamed
+  fallback_model: none
+
+failure_rules:
+  cut_off: An answer that stops at the output limit is the result for that contract, or for that chunk. It is counted and reported. It is not retried, not salvaged and not asked again in a different shape. The lines it covered score as no findings.
+  unusable_but_not_cut_off: A refusal or a reply that is not valid JSON is asked once more. If it fails again the contract or chunk scores as no findings.
+  api_or_network_error: Not an answer. The contract is tried again, three times in all, then the cell stops and resumes later.
+  once: A recorded cell is never run again.
+
+runs:
+  judged: One replicate of the pipeline, the whole-contract reader and the chunked reader at M and at L on claude-haiku-5-5.
+  ladder: At L only, one replicate, no bar. pipeline on claude-sonnet-5-5; whole on claude-sonnet-5-5; pipeline on claude-opus-5-5; whole on claude-opus-5-5.
+  opus_rule: After the claude-haiku-5-5 cells at L are recorded, the two Opus cells are estimated from the token counts recorded there, with output scaled by each model's output relative to claude-haiku-5-5 on the same arm in experiment 1. If the two together come to more than 15 USD, the Opus whole-contract reader is dropped and the report says so.
+  order: M before L, then the ladder with the most expensive model last. Contracts in flight at once are haiku 4, sonnet 3, opus 2.
+
+scoring:
+  scorer: src/score.ts, the scorer of experiment 1, unchanged. Caught, dollars credited, phantom dollars, false flags and gap lines mean what they meant there.
+  intervals_on_rates: Wilson, 95 percent
+  intervals_on_dollar_recall: Percentile bootstrap over contracts, 2000 draws, seed 20261201. With 12 contracts a size, these intervals are wide.
+  reported_without_a_bar: Cost per contract and per 1,000 invoice lines by arm and size. Wall-clock time. Phantom dollars. Gap lines. Answers cut off at the output limit.
+  prices: List prices as in experiment 1. claude-haiku-5-5 bills a prompt over 100000 tokens at five times its base rates, and the ledger applies that.
+
+budget:
+  hard_cap_usd: 60
+  stop_at_usd: 50
+  spent_before_this_declaration_usd: 7.35
+  ledger: results/spend.json, shared with experiment 1
+
+known_limits:
+  same_author: The person who wrote the prompts also wrote the generator and the test-only phrasing templates.
+  one_replicate: Every cell is one draw. Experiment 1 measured run-to-run spread at S and this experiment does not repeat that at M or L.
+  twelve_contracts: Each size has 12 contracts, so results are lumpy by contract even with thousands of lines.
+
+pinned_files_sha256:
+  prompts/extract.md: f77820217703b8b8319f750b035134396fe14ab6bec70539f7e174c69ed45d01
+  prompts/singleshot.md: 4e524bd52b9850fd643349a2368c312ab5e8e6fe11c1b34f5e6bd95bd886104f
+  src/arms/schemas.ts: 4369542ec572121f06e89df2ce486e65e2388619ccd613a09849a887c71aebdb
+  src/arms/pipeline.ts: c1e0a56d28221a61252bdff6fe8dcd0b9d7c7fe7c1adc46f265e7f19de0bf461
+  src/arms/floor.ts: 6bb3455b7283c9d5c059b802b9536256ea1cb686f6612eeb2f0e77b149773c54
+  src/arms/ceiling.ts: 1c6a813bdd7187be89f3b497cf9d1670e03720b6fcebcc87bb9f1d588e061dba
+  src/evidence.ts: 9988c5cf2abb8fa8187399d36d8cb2ef440c482df291c11983985fa7cae25fbd
+  src/graph.ts: 83581f51d745e9da7acd3e761cb36be0aa37a087e311178fccb85241b6dcdb66
+  src/reconcile.ts: 7bd0d667be4484dcbdecce437f9c3b682f5bb23d3b1df487ad087dbaa748eb95
+  src/score.ts: 726087a9b2d910820eacd01f50b99769f7c6e07fb9d1e5aa0243751bdc435158
+  src/terms.ts: d91557516fe1788fe0a7abf9ad107f81ac56368addc9b6504e4479643e10425c
+  src/scale/plan.ts: f79714de1c657d638712ded012fb3002bc8e568a4ac4a30923c32e29f8600eac
+  src/scale/client.ts: 636f852983dbd882f5a6acc70266744e27fae2c1470d160711edf54d0ac00634
+  src/scale/arms.ts: a355671bdaead30fb419703f230ecaa5475c3573c69bfe1a2b62a14f1d605847
+  src/scale/results.ts: 433c768592ccf9ea7e8a7ae1a2c5b89f8334cbb5da2b2c28f77124a48a04a550
+  src/scale/hypotheses.ts: 6f43529240ba43069fbbb96942211035f41fc4aec62f93ed57fa880805c24b3b
+  src/scale/run.ts: 1a584b694e4fb09ae790367521f460efc975129bd8a8727fbd671b16859ea191
+  data/scale-m/world.json: 9505f3b04b3855e0df84ac6ac68c21195897f58e671e70a9d2f05d4185b730ce
+  data/scale-m/invoices.json: 779cfb137d4b82c31b9d7034fc26a591a36bb2a74624d2470aca14b75048fe47
+  data/scale-m/truth.json: b57640241ddca6a709a71e3c60d188d0a53f0aab9687e0fada87f1d4603ddef7
+  data/scale-l/world.json: aab044ea2d10a08f29aab1b9408bc7e01b7ff0604c5fd290ba2f5735bdd3d81a
+  data/scale-l/invoices.json: 3a7d15411c81e540144522ef68ca467ccf532542d17c369de24095efcf5e8079
+  data/scale-l/truth.json: c59b7c5590bd1248b9ff6965fc72028e246318d55e3cee712f95fd15dae7228c
