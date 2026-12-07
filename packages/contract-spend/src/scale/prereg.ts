@@ -113,7 +113,7 @@ export function scalePreregText(): string {
     `  judged: One replicate of the pipeline, the whole-contract reader and the chunked reader at M and at L on ${MODELS[SCALE_JUDGED_MODEL]}.`,
     `  ladder: At L only, one replicate, no bar. ${SCALE_LADDER.map((c) => `${c.arm} on ${MODELS[c.model]}`).join('; ')}.`,
     `  opus_rule: After the ${MODELS[SCALE_JUDGED_MODEL]} cells at L are recorded, the two Opus cells are estimated from the token counts recorded there, with output scaled by each model's output relative to ${MODELS[SCALE_JUDGED_MODEL]} on the same arm in experiment 1. If the two together come to more than ${OPUS_PAIR_LIMIT_USD} USD, the Opus whole-contract reader is dropped and the report says so.`,
-    `  order: M before L, then the ladder with the most expensive model last. Contracts in flight at once: ${Object.entries(SCALE_CONCURRENCY).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
+    `  order: M before L, then the ladder with the most expensive model last. Contracts in flight at once are ${Object.entries(SCALE_CONCURRENCY).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
     '',
     'scoring:',
     '  scorer: src/score.ts, the scorer of experiment 1, unchanged. Caught, dollars credited, phantom dollars, false flags and gap lines mean what they meant there.',
