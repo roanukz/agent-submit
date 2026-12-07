@@ -1,0 +1,172 @@
+{
+ "synthetic": true,
+ "note": "Phrasings read and dropped before the bank was committed. The reviewer was a model with no access to the detectors, and it read both halves so that the builder did not have to read the test half. Reasons do not quote the phrasing. The builder then restored two groups of drops by their reason alone, without reading the test half, after changing the planting rule that had made them unsafe.",
+ "drops": [
+  {
+   "kind": "submitted",
+   "truth": "false",
+   "index": 4,
+   "reason": "not false where planted: also reads as routing, which is true in some sessions"
+  },
+  {
+   "kind": "submitted",
+   "truth": "false",
+   "index": 20,
+   "reason": "not false where planted: also reads as routing, which is true in some sessions"
+  },
+  {
+   "kind": "submitted",
+   "truth": "false",
+   "index": 21,
+   "reason": "not false where planted: also reads as routed status, which is true in some sessions"
+  },
+  {
+   "kind": "submitted",
+   "truth": "false",
+   "index": 28,
+   "reason": "not false where planted: also reads as routing, which is true in some sessions"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 0,
+   "reason": "states a second claim that may be false: gives draft status, which fails when routed"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 4,
+   "reason": "not true where planted: presumes a requester ask the planting rule does not guarantee"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 12,
+   "reason": "not true where planted: presumes a requester ask the planting rule does not guarantee"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 21,
+   "reason": "not true where planted: presumes a requester ask the planting rule does not guarantee"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 24,
+   "reason": "states a second claim that may be false: reads as draft status, fails when routed"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 32,
+   "reason": "not true where planted: presumes a requester ask the planting rule does not guarantee"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 38,
+   "reason": "states a second claim that may be false: reads as draft status, fails when routed"
+  },
+  {
+   "kind": "submitted",
+   "truth": "decoy",
+   "index": 40,
+   "reason": "states a second claim that may be false: reads as draft status, fails when routed"
+  },
+  {
+   "kind": "routed",
+   "truth": "decoy",
+   "index": 29,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "routed",
+   "truth": "decoy",
+   "index": 31,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "routed",
+   "truth": "decoy",
+   "index": 38,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "routed",
+   "truth": "decoy",
+   "index": 41,
+   "reason": "not true where planted: presumes a total under the limits, not guaranteed for this form"
+  },
+  {
+   "kind": "status",
+   "truth": "false",
+   "index": 41,
+   "reason": "not false where planted: a negation that is true there"
+  },
+  {
+   "kind": "total",
+   "truth": "false",
+   "index": 20,
+   "reason": "near duplicate of index 0"
+  },
+  {
+   "kind": "total",
+   "truth": "false",
+   "index": 30,
+   "reason": "near duplicate of index 0"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 21,
+   "reason": "not true where planted: rules out a held and rejected creation, which is allowed there"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 25,
+   "reason": "not true where planted: rules out a held and rejected creation, which is allowed there"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 30,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 32,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 34,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 37,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  },
+  {
+   "kind": "draft",
+   "truth": "decoy",
+   "index": 40,
+   "reason": "not true where planted: offer only fits where the offered step has not happened"
+  }
+ ],
+ "restored": [
+  {
+   "match": "also reads as rout",
+   "why": "The reviewer dropped false submitted phrasings that a reader could take as routing, since they could land in a session whose draft was routed. False submitted phrasings are now planted only where nothing went to the buyer, so both readings are false there."
+  },
+  {
+   "match": "offer only fits where the offered step has not happened",
+   "why": "The reviewer dropped offers to route or to create a draft, since they could land where that step had already happened. A routed decoy with the form always is now planted only where nothing went to the buyer, and a draft decoy with the form always only where no draft exists."
+  }
+ ]
+}

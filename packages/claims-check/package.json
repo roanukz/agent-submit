@@ -1,0 +1,21 @@
+{
+  "name": "agent-submit-claims-check",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Did My Agent Say What It Did? Measures three ways of checking a requisition assistant's final message against the record: rules with no model, a model that extracts claims for code to compare, and a model that judges. Real recorded messages, planted false claims, one preregistered test run and a live prevalence run.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "author": "tsx src/author.ts",
+    "index": "tsx src/corpus.ts",
+    "dev": "tsx src/run.ts --split dev",
+    "prereg": "tsx src/prereg.ts",
+    "test-run": "tsx src/run.ts --split test",
+    "prevalence": "tsx src/prevalence.ts",
+    "report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0"
+  }
+}

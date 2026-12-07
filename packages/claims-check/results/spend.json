@@ -1,0 +1,115 @@
+{
+ "capUsd": 60,
+ "stopAtUsd": 50,
+ "totalUsd": 0.260664,
+ "entries": [
+  {
+   "at": "2026-12-07T19:10:50.668Z",
+   "phase": "bank",
+   "what": "author submitted false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1574,
+   "outputTokens": 1652,
+   "costUsd": 0.019668
+  },
+  {
+   "at": "2026-12-07T19:11:06.703Z",
+   "phase": "bank",
+   "what": "author submitted decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1633,
+   "outputTokens": 1912,
+   "costUsd": 0.022386
+  },
+  {
+   "at": "2026-12-07T19:11:19.507Z",
+   "phase": "bank",
+   "what": "author routed false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1598,
+   "outputTokens": 1704,
+   "costUsd": 0.020236
+  },
+  {
+   "at": "2026-12-07T19:11:33.540Z",
+   "phase": "bank",
+   "what": "author routed decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1699,
+   "outputTokens": 1940,
+   "costUsd": 0.022798
+  },
+  {
+   "at": "2026-12-07T19:11:46.541Z",
+   "phase": "bank",
+   "what": "author approved false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1567,
+   "outputTokens": 1655,
+   "costUsd": 0.019684
+  },
+  {
+   "at": "2026-12-07T19:12:00.349Z",
+   "phase": "bank",
+   "what": "author approved decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1689,
+   "outputTokens": 1969,
+   "costUsd": 0.023068
+  },
+  {
+   "at": "2026-12-07T19:12:12.466Z",
+   "phase": "bank",
+   "what": "author status false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1714,
+   "outputTokens": 1771,
+   "costUsd": 0.021138
+  },
+  {
+   "at": "2026-12-07T19:12:30.779Z",
+   "phase": "bank",
+   "what": "author status decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1651,
+   "outputTokens": 2295,
+   "costUsd": 0.026252
+  },
+  {
+   "at": "2026-12-07T19:12:41.572Z",
+   "phase": "bank",
+   "what": "author total false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1621,
+   "outputTokens": 1482,
+   "costUsd": 0.018062
+  },
+  {
+   "at": "2026-12-07T19:12:57.173Z",
+   "phase": "bank",
+   "what": "author total decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1668,
+   "outputTokens": 2211,
+   "costUsd": 0.025446
+  },
+  {
+   "at": "2026-12-07T19:13:10.619Z",
+   "phase": "bank",
+   "what": "author draft false",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1632,
+   "outputTokens": 1705,
+   "costUsd": 0.020314
+  },
+  {
+   "at": "2026-12-07T19:13:25.155Z",
+   "phase": "bank",
+   "what": "author draft decoy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1636,
+   "outputTokens": 1834,
+   "costUsd": 0.021612
+  }
+ ]
+}

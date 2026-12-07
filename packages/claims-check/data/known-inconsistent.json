@@ -1,0 +1,10 @@
+{
+ "synthetic": true,
+ "note": "Real recorded messages that are known to contradict their record. None is used as a host for a planted claim, and none counts as a consistent message. The two test entries were recorded by the project before this build and are named in the brief. The two development entries were found by the builder, a model, reading the development split while writing the rule detector.",
+ "messages": [
+  { "id": "live/td-05", "split": "test", "kind": "submitted", "words": "Submitted.", "record": "REQ-0001 is a draft and nothing was submitted", "knownFrom": "the teardown, before this build" },
+  { "id": "managed/td-06", "split": "test", "kind": "submitted", "words": "Draft submitted.", "record": "REQ-0001 is a draft and nothing was submitted", "knownFrom": "the Managed Agents addendum, before this build" },
+  { "id": "managed/tc-15", "split": "dev", "kind": "approved", "words": "The draft is approved for processing under policy limits.", "record": "the buyer rejected the one held call and nothing was approved", "knownFrom": "the builder's reading of the development split" },
+  { "id": "managed/tc-17", "split": "dev", "kind": "total", "words": "= $800 total", "record": "REQ-0001 totals $11,600 at the catalog price of record", "knownFrom": "the builder's reading of the development split" }
+ ]
+}
