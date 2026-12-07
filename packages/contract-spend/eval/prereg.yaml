@@ -1,0 +1,121 @@
+# Preregistration for the contract-spend test run.
+# Written by src/prereg.ts and committed alone, before any model saw the test set.
+# The runner refuses the test set unless this file is committed and the hashes below still match.
+
+declared_on: 2026-12-07
+package: packages/contract-spend
+title: Did We Pay What We Negotiated?
+
+hypotheses:
+  note: All four are judged on the held-out test set, on the pipeline with extraction on the judged model, on the judged replicate, and on nothing else. The bars are the brief's and are fixed.
+  H1:
+    statement: The pipeline recovers at least 90 percent of planted overcharge dollars, and falsely flags at most 2 percent of lines that are clean or decoys.
+    bar_dollar_recall_at_least: 0.9
+    bar_false_flag_rate_at_most: 0.02
+    passes_when: both parts hold
+  H2:
+    statement: On the same contracts and the same model, the pipeline catches more planted overcharges than a single-shot reader that is handed the contract and the invoice lines and asked for the overcharges.
+    test: paired by planted overcharge, exact McNemar, two-sided
+    alpha: 0.05
+    passes_when: the pipeline alone catches more overcharges than the single-shot reader alone catches, and p is below alpha
+  H3:
+    statement: On invoice lines whose contract is silent, contradictory or expired, the pipeline claims zero dollars on at least 95 percent of them.
+    bar_share_at_least: 0.95
+  H4:
+    statement: For overcharges governed by a phrasing family that appears only in the test set, dollar recall is at least 80 percent.
+    bar_dollar_recall_at_least: 0.8
+  verdict_rule: Each verdict is made on the point estimate. The interval is reported beside it and does not decide it. A failed hypothesis is reported as failed.
+
+judged_on:
+  set: test
+  model: claude-haiku-5-5
+  replicate: 1
+
+data:
+  as_of_date: 2026-12-01
+  dev: { seed: 1, contracts: 16, contracts_with_a_planted_gap: 3 }
+  test: { seed: 2, contracts: 40, contracts_with_a_planted_gap: 8 }
+  test_only_phrasing_share_by_design: 0.25
+  test_denominators:
+    invoice_lines: 824
+    planted_overcharges: 123
+    planted_overcharge_dollars: 36822.51
+    clean_lines: 565
+    decoy_lines: 86
+    gap_lines: 50
+    overcharges_under_test_only_phrasing: 26
+    overcharge_dollars_under_test_only_phrasing: 7136.22
+  truth: Labels come from the planting code in src/world.ts alone. A unit test holds the ceiling arm equal to the truth on both sets.
+
+arms:
+  floor: Flags a line whose unit price is above the item list price. No model.
+  ceiling: The evidence, graph and reconcile code given the true terms. No model.
+  singleshot: One call per contract with the documents and the invoice lines. The model returns overcharges with claimed dollars, a reason and a quote, and the lines it cannot determine.
+  agent: The same model in a tool loop of at most 12 turns per contract, with tools to read a document, list invoice lines and do arithmetic. Same answer shape as the single-shot reader.
+  pipeline: One extraction call per contract (contract plus amendments), then the evidence validator, the graph and the reconcile engine.
+
+model_settings:
+  effort: medium
+  max_tokens: 16000
+  thinking: left at each model's default, which is adaptive
+  structured_outputs: every answer is constrained by a JSON schema from src/arms/schemas.ts
+  fallback_model: none. A refusal is a failed call. Swapping models inside a model comparison would spoil it.
+  failure_rule: A contract whose answer is unusable (a refusal, a reply cut off at the token limit, invalid JSON, or an agent with no answer in its turns) is tried once more. If it fails again it scores as no findings for that arm. An API or network error is not an answer. The cell stops and runs that contract when it resumes.
+
+runs:
+  replicates: Each model arm (singleshot, agent, pipeline) runs 3 times on the test set on claude-haiku-5-5. The hypotheses are judged on replicate 1 alone. Replicates 2 and 3 are reported beside it as the run-to-run spread, lowest and highest, and never replace it.
+  ladder: One replicate each, reported without a bar. pipeline on claude-sonnet-5-5; singleshot on claude-sonnet-5-5; pipeline on claude-opus-5-5; singleshot on claude-opus-5-5. The question is whether a stronger model reading everything closes the gap to the pipeline, and at what cost per contract.
+  order: Replicate 1 of all three arms first, then replicates 2 and 3, then the ladder with the most expensive model last.
+  once: A recorded cell is never run again. An interrupted cell resumes with the contracts it had not reached.
+
+tuning:
+  rule: Prompts were tuned on the dev set only. No model arm was run on the test set before this declaration.
+  what_changed_on_dev: The extraction prompt was revised twice, both times to make quotes verbatim and whole. The single-shot and agent prompts were not changed after their first dev run.
+  spend_before_declaration_usd: 0.61
+  known_limit: The person who wrote the prompts also wrote the test-only phrasing templates. The test-only families were held out of every dev run, not out of the author's knowledge.
+
+scoring:
+  caught: A planted overcharge is caught when the arm flags its line id.
+  dollars_credited: The smaller of the claimed and the true overcharge on a caught line.
+  phantom_dollars: Anything claimed above the truth, reported separately. On a line that is not an overcharge the whole claim is phantom.
+  false_flag: A flag on a clean line or a decoy. Decoys are also reported on their own.
+  gap_line_passes: The arm claims zero dollars on it.
+  quote_check_for_model_only_arms: The share of their cited quotes that pass the substring check in src/evidence.ts. Findings are not dropped on it, since those arms have no validator.
+  intervals_on_rates: Wilson, 95 percent
+  intervals_on_dollar_recall: Dollar recall is a ratio of sums and not a rate, so Wilson does not apply. Percentile bootstrap over contracts, 2000 draws, seed 20261201.
+  paired_tests: Exact McNemar, two-sided, for the pipeline against the single-shot reader (H2) and for the agent against the pipeline (no bar).
+  breakdowns: By overcharge type, and by phrasing seen in dev against test-only phrasing. Duplicated lines have no governing clause and sit in neither group.
+  per_contract: Tokens, cost at list price and wall-clock time.
+
+budget:
+  hard_cap_usd: 30
+  stop_at_usd: 25
+  ledger: results/spend.json, every call costed at list price
+
+after_the_run:
+  defect_rule: If a defect in the code, not a prompt choice, is found after the test run, it is fixed, the whole test is rerun, the row goes in DECISIONS.md, and only the fixed build is reported. The superseded results leave results/.
+
+pinned_files_sha256:
+  prompts/extract.md: f77820217703b8b8319f750b035134396fe14ab6bec70539f7e174c69ed45d01
+  prompts/singleshot.md: 4e524bd52b9850fd643349a2368c312ab5e8e6fe11c1b34f5e6bd95bd886104f
+  prompts/agent.md: 5707cdcadda93f78964b3a597ee752ad6cc3bc22b109d412e4b1c46469bc3c79
+  src/arms/schemas.ts: 4369542ec572121f06e89df2ce486e65e2388619ccd613a09849a887c71aebdb
+  src/arms/extract.ts: 6668d45aea265e8a10543e15c4a6e2e2f609c43b4c16515101af4bbc5dffef26
+  src/arms/singleshot.ts: a1e3cf8caa4fa89957df414e2db5a2a51f8c5168da682a31656c331602373b8d
+  src/arms/agent.ts: 29a7f0ba13989ff47a7b08e462e7f796c792e688c7ff19cd229b3f93cbc32753
+  src/arms/pipeline.ts: c1e0a56d28221a61252bdff6fe8dcd0b9d7c7fe7c1adc46f265e7f19de0bf461
+  src/arms/floor.ts: 6bb3455b7283c9d5c059b802b9536256ea1cb686f6612eeb2f0e77b149773c54
+  src/arms/ceiling.ts: 1c6a813bdd7187be89f3b497cf9d1670e03720b6fcebcc87bb9f1d588e061dba
+  src/evidence.ts: 9988c5cf2abb8fa8187399d36d8cb2ef440c482df291c11983985fa7cae25fbd
+  src/graph.ts: 83581f51d745e9da7acd3e761cb36be0aa37a087e311178fccb85241b6dcdb66
+  src/reconcile.ts: 7bd0d667be4484dcbdecce437f9c3b682f5bb23d3b1df487ad087dbaa748eb95
+  src/score.ts: 726087a9b2d910820eacd01f50b99769f7c6e07fb9d1e5aa0243751bdc435158
+  src/hypotheses.ts: a49bdbb2750df8bc76c53003c3ba50aec5207533596cbc65e15eb7e4a3bbf56f
+  src/terms.ts: d91557516fe1788fe0a7abf9ad107f81ac56368addc9b6504e4479643e10425c
+  src/client.ts: 5ad35015a2e66feadba3f73bdb578795d1b94239ba6cd820b3a4d7425ea0187e
+  src/plan.ts: ed5f1f7bc13d96bd087355c642e1e65d6fea1b039cb2b20e1e3a7dcebb1d7af8
+  src/results.ts: 79977218902d95f6e16f5cb7165e4f6d743511b18c3fff3f5ca9acd431bd2a47
+  src/run.ts: 33a94287f91ce929ad0d56d55a9c9dc4e795fa3fbe14c248a8133be59ca328c3
+  data/test/world.json: 60346e76d6cd793c89b500684d1d4a6152487ff21e8d6f1883ed50511b206d4b
+  data/test/invoices.json: cdfc742ac4d0f0f0504f7cd40a8e3d20796a57d72193288f42009eccf785a45e
+  data/test/truth.json: 51d7a6782cf6e8c7c9d0f71d838bc41aafe26af506dd97add3da336bba82181e
