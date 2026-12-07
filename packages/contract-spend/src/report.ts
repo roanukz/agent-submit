@@ -15,6 +15,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { PipelineOutput } from './arms/pipeline.js'
 import { HARD_CAP_USD, MODELS, STOP_AT_USD, readLedger, type ModelKey } from './client.js'
+import { SCALE_HARD_CAP_USD, SCALE_STOP_AT_USD } from './scale/client.js'
+import { SCALE_BARS, judgeScale } from './scale/hypotheses.js'
+import { CHUNK_LINES, SCALE_JUDGED_MODEL, SCALE_LADDER, SCALE_MAX_TOKENS, SIZE_SET, judgedCells, type ScaleArm, type ScaleSize } from './scale/plan.js'
+import { loadScaleRun, scaleOutcome, type ScaleRunFile } from './scale/results.js'
+import { LADDER_DECISION_PATH } from './scale/run.js'
 import { PKG_ROOT, RESULTS_DIR, loadSet, type DataSet } from './data.js'
 import { GraphIndex, renegotiationCandidates } from './graph.js'
 import { BARS, judge } from './hypotheses.js'
@@ -39,6 +44,11 @@ function dataSummary(data: DataSet) {
     seed: data.world.seed,
     contracts: data.world.contracts.length,
     documents: data.documents.length,
+    /** Words in a contract together with its amendments: the middle contract, the shortest and the longest. */
+    wordsPerContract: (() => {
+      const words = data.inputs.map((i) => sum(i.documents.map((d) => d.text.split(/\s+/).filter(Boolean).length)))
+      return { median: Math.round(median(words)), min: Math.min(...words), max: Math.max(...words) }
+    })(),
     amendments: sum(data.world.contracts.map((c) => c.amendments.length)),
     invoices: data.invoices.length,
     lines: data.truth.length,
@@ -307,6 +317,183 @@ const money = (x: number) => `$${x.toLocaleString('en-US', { minimumFractionDigi
 const rateCell = (r: Rate) => (r.rate === null ? 'n/a' : `${pct(r.rate)} (${r.k}/${r.n}, ${pct(r.lo)} to ${pct(r.hi)})`)
 const table = (head: string[], rows: (string | number)[][]) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n')
 
+// ---------------------------------------------------------------------------
+// Experiment 2, the scale test. Chosen after seeing experiment 1's results,
+// declared in eval/prereg-scale.yaml, and reported under its own key.
+// ---------------------------------------------------------------------------
+
+/** One arm at one size: the score, what was cut off at the output limit, what it cost and how long it took. */
+function scaleCell(data: DataSet, run: ScaleRunFile) {
+  const outcome = scaleOutcome(data, run)
+  const score = scoreArm(data.truth, outcome.findings)
+  const lines = data.truth.length
+  const contracts = run.contracts
+  const costUsd = sum(contracts.map((c) => c.usage.costUsd))
+  const seconds = contracts.map((c) => c.wallMs / 1000)
+  const promptTokens = sum(contracts.map((c) => c.usage.inputTokens + c.usage.cacheReadTokens + c.usage.cacheWriteTokens))
+  const flags = flagsByLine(outcome.findings)
+  const perContract = contracts.map((c) => {
+    const planted = data.truth.filter((t) => t.contractId === c.contractId && t.label === 'overcharge')
+    const governed = data.truth.filter((t) => t.contractId === c.contractId && (t.label === 'clean' || t.label === 'decoy'))
+    return { contractId: c.contractId, planted: planted.length, caught: planted.filter((t) => flags.has(t.lineId)).length, falseFlags: governed.filter((t) => flags.has(t.lineId)).length, cutOff: c.cutOff, outputTokens: c.usage.outputTokens, thinkingTokens: c.usage.thinkingTokens, seconds: Math.round(c.wallMs / 100) / 10 }
+  })
+  return {
+    arm: run.arm,
+    model: run.model,
+    size: run.size,
+    contracts: contracts.length,
+    invoiceLines: lines,
+    score,
+    cutOff: {
+      /** Contracts whose answer, or part of it, stopped at the output limit. */
+      contracts: outcome.cutOffContracts.length,
+      /** Calls that stopped at the output limit, and calls in all. One call per contract except for the chunked reader. */
+      calls: outcome.cutOffCalls,
+      ofCalls: outcome.calls,
+      /** Invoice lines the arm gave no usable answer for. */
+      linesWithNoAnswer: outcome.linesWithNoAnswer,
+      shareOfLinesWithNoAnswer: lines ? outcome.linesWithNoAnswer / lines : 0
+    },
+    failedContracts: outcome.failedContracts.length,
+    ...(outcome.quotes ? { quotesFoundInDocuments: wilson(outcome.quotes.found, outcome.quotes.cited), unknownLineIds: outcome.unknownLineIds?.length ?? 0 } : {}),
+    ...(outcome.pipeline ? { extraction: extractionDetail(data, outcome.pipeline) } : {}),
+    cost: {
+      costUsd: Math.round(costUsd * 1e4) / 1e4,
+      perContractUsd: Math.round((costUsd / contracts.length) * 1e4) / 1e4,
+      per1000LinesUsd: Math.round((costUsd / lines) * 1000 * 1e4) / 1e4,
+      calls: sum(contracts.map((c) => c.usage.calls)),
+      promptTokens,
+      promptTokensPerCall: Math.round(promptTokens / sum(contracts.map((c) => c.usage.calls))),
+      cacheReadTokens: sum(contracts.map((c) => c.usage.cacheReadTokens)),
+      outputTokens: sum(contracts.map((c) => c.usage.outputTokens)),
+      thinkingTokens: sum(contracts.map((c) => c.usage.thinkingTokens))
+    },
+    secondsPerContract: { median: Math.round(median(seconds) * 10) / 10, mean: Math.round((sum(seconds) / seconds.length) * 10) / 10, max: Math.round(Math.max(...seconds) * 10) / 10 },
+    perContract,
+    /** The contract on which the arm caught the smallest share of what was planted. */
+    worstContract: [...perContract].sort((a, b) => a.caught / a.planted - b.caught / b.planted)[0] as (typeof perContract)[number],
+    contractsWithEveryOverchargeCaught: perContract.filter((c) => c.caught === c.planted).length,
+    /** Contracts the model answered without spending any thinking tokens, which at this setting is its own choice. */
+    contractsWithNoThinking: perContract.filter((c) => c.thinkingTokens === 0).length,
+    /** False flags that put no dollars on the line: an entry in the answer with nothing behind it. */
+    falseFlagsClaimingNothing: data.truth.filter((t) => (t.label === 'clean' || t.label === 'decoy') && flags.has(t.lineId) && (flags.get(t.lineId) as Finding).overchargeDollars === 0).length,
+    /** Planted overcharges the arm neither flagged nor listed as undetermined. */
+    missedWithoutMention: data.truth.filter((t) => t.label === 'overcharge' && !outcome.findings.some((f) => f.lineId === t.lineId)).length,
+    examples: examples(data, outcome, 3)
+  }
+}
+
+/** A model-free arm at a scale size, or an experiment 1 arm restated in the same shape for the S row. */
+function scaleRow(arm: string, model: string | null, size: string, data: DataSet, score: ArmScore, cost: { costUsd: number; seconds: number } | null) {
+  return {
+    arm,
+    model,
+    size,
+    contracts: data.inputs.length,
+    invoiceLines: data.truth.length,
+    score,
+    cutOff: { contracts: 0, calls: 0, ofCalls: cost ? data.inputs.length : 0, linesWithNoAnswer: 0, shareOfLinesWithNoAnswer: 0 },
+    cost: cost ? { costUsd: cost.costUsd, perContractUsd: Math.round((cost.costUsd / data.inputs.length) * 1e4) / 1e4, per1000LinesUsd: Math.round((cost.costUsd / data.truth.length) * 1000 * 1e4) / 1e4 } : null,
+    secondsPerContract: cost ? { median: cost.seconds } : null
+  }
+}
+
+function experimentTwo(test: DataSet, first: { floor: ArmNumbers; ceiling: ArmNumbers; singleshot: ArmNumbers; pipeline: ArmNumbers }) {
+  const judged = judgedCells().map((cell) => ({ cell, run: loadScaleRun(cell.size, cell.arm, cell.model) }))
+  if (judged.some((j) => !j.run || j.run.contracts.length === 0)) return null
+  const sets = { M: loadSet(SIZE_SET.M), L: loadSet(SIZE_SET.L) }
+  const cellOf = (size: ScaleSize, arm: ScaleArm, model: ModelKey) => {
+    const run = loadScaleRun(size, arm, model)
+    // A cell that has not reached every contract is not a result yet, so it is reported as absent.
+    return run && run.contracts.length === sets[size].inputs.length ? scaleCell(sets[size], run) : null
+  }
+  const findingsOf = (size: ScaleSize, arm: ScaleArm, model: ModelKey) => scaleOutcome(sets[size], loadScaleRun(size, arm, model) as ScaleRunFile).findings
+  const sizeArms = (size: ScaleSize) => ({
+    floor: scaleRow('floor', null, size, sets[size], scoreArm(sets[size].truth, floorOutcome(sets[size]).findings), null),
+    ceiling: scaleRow('ceiling', null, size, sets[size], scoreArm(sets[size].truth, ceilingOutcome(sets[size]).findings), null),
+    pipeline: cellOf(size, 'pipeline', SCALE_JUDGED_MODEL) as ReturnType<typeof scaleCell>,
+    whole: cellOf(size, 'whole', SCALE_JUDGED_MODEL) as ReturnType<typeof scaleCell>,
+    chunked: cellOf(size, 'chunked', SCALE_JUDGED_MODEL) as ReturnType<typeof scaleCell>
+  })
+  const M = sizeArms('M')
+  const L = sizeArms('L')
+  const pairs = (size: ScaleSize) => ({
+    pipelineAgainstWhole: paired(sets[size].truth, findingsOf(size, 'pipeline', SCALE_JUDGED_MODEL), findingsOf(size, 'whole', SCALE_JUDGED_MODEL)),
+    pipelineAgainstChunked: paired(sets[size].truth, findingsOf(size, 'pipeline', SCALE_JUDGED_MODEL), findingsOf(size, 'chunked', SCALE_JUDGED_MODEL)),
+    chunkedAgainstWhole: paired(sets[size].truth, findingsOf(size, 'chunked', SCALE_JUDGED_MODEL), findingsOf(size, 'whole', SCALE_JUDGED_MODEL))
+  })
+  const comparisons = { M: pairs('M'), L: pairs('L') }
+  const verdicts = judgeScale(M.pipeline.score, L.pipeline.score, comparisons.L.pipelineAgainstWhole, comparisons.L.pipelineAgainstChunked)
+  const s1 = (cell: ReturnType<typeof scaleCell>, met: { dollarRecallMet: boolean; falseFlagRateMet: boolean }) => ({ dollarRecall: { value: cell.score.overall.dollars.recall, lo: cell.score.overall.dollars.lo, hi: cell.score.overall.dollars.hi, credited: cell.score.overall.dollars.credited, planted: cell.score.overall.dollars.planted, met: met.dollarRecallMet }, countRecall: cell.score.overall.count, falseFlagRate: { ...cell.score.falseFlags.all, met: met.falseFlagRateMet } })
+  const versus = (p: ReturnType<typeof paired>, other: ReturnType<typeof scaleCell>, verdict: { pass: boolean; pipelineCatchesMore: boolean; significant: boolean }) => ({ pass: verdict.pass, pipelineCaught: L.pipeline.score.overall.count.k, otherCaught: other.score.overall.count.k, planted: other.score.overall.count.n, caughtByBoth: p.both, pipelineOnly: p.firstOnly, otherOnly: p.secondOnly, caughtByNeither: p.neither, p: p.p, alpha: SCALE_BARS.alpha, pipelineCatchesMore: verdict.pipelineCatchesMore, significant: verdict.significant })
+
+  const ladderModels: ModelKey[] = [SCALE_JUDGED_MODEL, ...new Set(SCALE_LADDER.map((c) => c.model))]
+  const ladder = Object.fromEntries(
+    ladderModels.map((model) => {
+      const pipeline = cellOf('L', 'pipeline', model)
+      const whole = cellOf('L', 'whole', model)
+      const both = pipeline && whole && pipeline.contracts === whole.contracts ? paired(sets.L.truth, findingsOf('L', 'pipeline', model), findingsOf('L', 'whole', model)) : null
+      const times = (a: number, b: number) => Math.round((a / b) * 10) / 10
+      /** Figures the page states that are one step of arithmetic from this model's cells and the judged pipeline's. */
+      const derived = {
+        shareOfOverchargesMissedByWholeReader: whole ? 1 - (whole.score.overall.count.rate ?? 0) : null,
+        wholeReaderCostOverJudgedPipelineCost: whole ? times(whole.cost.perContractUsd, L.pipeline.cost.perContractUsd) : null,
+        wholeReaderCostOverOwnPipelineCost: whole && pipeline ? times(whole.cost.perContractUsd, pipeline.cost.perContractUsd) : null,
+        pipelineCostOverJudgedPipelineCost: pipeline ? times(pipeline.cost.perContractUsd, L.pipeline.cost.perContractUsd) : null
+      }
+      return [model, { modelId: MODELS[model], pipeline, whole, pipelineAgainstWhole: both, derived }]
+    })
+  )
+  const decision = existsSync(LADDER_DECISION_PATH) ? (JSON.parse(readFileSync(LADDER_DECISION_PATH, 'utf8')) as { estimatedOpusPairUsd: number; limitUsd: number; dropOpusWholeContractReader: boolean; basis: string }) : null
+  const preregPath = join(PKG_ROOT, 'eval', 'prereg-scale.yaml')
+  const firstSeconds = (n: ArmNumbers) => (n.cost ? { costUsd: n.cost.costUsd, seconds: n.cost.secondsPerContract.median } : null)
+
+  return {
+    note: "Experiment 2, the scale test. It was chosen after seeing experiment 1's results and is declared in its own file. Experiment 1's verdicts stand as recorded.",
+    chosenAfterSeeingExperiment1: true,
+    preregistration: { file: 'eval/prereg-scale.yaml', sha256: createHash('sha256').update(readFileSync(preregPath)).digest('hex') },
+    judgedOn: { model: MODELS[SCALE_JUDGED_MODEL], replicates: 1 },
+    bars: SCALE_BARS,
+    settings: { maxTokens: SCALE_MAX_TOKENS, chunkLines: CHUNK_LINES, effort: 'medium', agentArm: 'not run at scale' },
+    sizes: {
+      S: { ...dataSummary(test), itemsPerContract: '3 to 8', linesPerContract: '15 to 30', source: 'experiment 1, test set, replicate 1, reused as recorded' },
+      M: { ...dataSummary(sets.M), itemsPerContract: 30, linesPerContract: 200 },
+      L: { ...dataSummary(sets.L), itemsPerContract: 100, linesPerContract: 1000 }
+    },
+    hypotheses: {
+      S1: { statement: 'The pipeline recovers at least 90 percent of planted overcharge dollars with at most 2 percent false flags on clean lines and decoys, at M and at L.', pass: verdicts.S1.pass, atM: s1(M.pipeline, verdicts.S1.atM), atL: s1(L.pipeline, verdicts.S1.atL) },
+      S2: { statement: 'At L, the pipeline catches more planted overcharges than the whole-contract reader. Paired exact McNemar, two-sided, 0.05.', ...versus(comparisons.L.pipelineAgainstWhole, L.whole, verdicts.S2) },
+      S3: { statement: 'At L, the pipeline catches more planted overcharges than the chunked reader. Paired exact McNemar, two-sided, 0.05.', ...versus(comparisons.L.pipelineAgainstChunked, L.chunked, verdicts.S3) }
+    },
+    arms: {
+      S: {
+        floor: scaleRow('floor', null, 'S', test, first.floor.score, null),
+        ceiling: scaleRow('ceiling', null, 'S', test, first.ceiling.score, null),
+        pipeline: scaleRow('pipeline', first.pipeline.model, 'S', test, first.pipeline.score, firstSeconds(first.pipeline)),
+        whole: scaleRow('whole', first.singleshot.model, 'S', test, first.singleshot.score, firstSeconds(first.singleshot)),
+        chunked: null
+      },
+      M,
+      L
+    },
+    comparisons,
+    /** Figures the page states that are one step of arithmetic from the cells above. */
+    derived: {
+      shareOfOverchargesMissedByWholeReaderAtL: 1 - (L.whole.score.overall.count.rate ?? 0),
+      shareOfOverchargesMissedByChunkedReaderAtL: 1 - (L.chunked.score.overall.count.rate ?? 0),
+      wholeReaderCostOverPipelineCostAtL: Math.round((L.whole.cost.perContractUsd / L.pipeline.cost.perContractUsd) * 10) / 10,
+      chunkedReaderCostOverPipelineCostAtL: Math.round((L.chunked.cost.perContractUsd / L.pipeline.cost.perContractUsd) * 10) / 10,
+      chunkedCallsPerContractAtL: Math.round((L.chunked.cutOff.ofCalls / L.chunked.contracts) * 10) / 10,
+      pipelineFalseFlagsAcrossAllSizes: (first.pipeline.score.falseFlags.all.k ?? 0) + M.pipeline.score.falseFlags.all.k + L.pipeline.score.falseFlags.all.k,
+      cleanAndDecoyLinesAcrossAllSizes: first.pipeline.score.falseFlags.all.n + M.pipeline.score.falseFlags.all.n + L.pipeline.score.falseFlags.all.n,
+      plantedAcrossAllSizes: first.pipeline.score.overall.count.n + M.pipeline.score.overall.count.n + L.pipeline.score.overall.count.n,
+      pipelineCaughtAcrossAllSizes: first.pipeline.score.overall.count.k + M.pipeline.score.overall.count.k + L.pipeline.score.overall.count.k
+    },
+    ladder,
+    opusDecision: decision
+  }
+}
+
 function build(set: SetName) {
   const data = loadSet(set)
   const run = (arm: ModelArm, model: ModelKey, replicate: number) => loadRun(set, arm, model, replicate)
@@ -409,6 +596,8 @@ function build(set: SetName) {
     }
   }
 
+  const second = set === 'test' ? experimentTwo(data, arms) : null
+
   const numbers = {
     synthetic: true,
     note: 'Generated by packages/contract-spend/src/report.ts from the recorded runs. Every figure a page quotes comes from this file. All data is synthetic.',
@@ -462,7 +651,8 @@ function build(set: SetName) {
     examplesInOtherCells,
     sensitivity: { contradictoryAboveBoth },
     renegotiation: renegotiationCandidates(new GraphIndex(pipelineOutput.graph), pipelineOutput.findings),
-    spend: { totalUsd: ledger.totalUsd, capUsd: HARD_CAP_USD, stopAtUsd: STOP_AT_USD, bySet: spendBy((e) => e.set), byModel: spendBy((e) => e.model), byArm: spendBy((e) => `${e.set}.${e.arm}`), calls: sum(ledger.entries.map((e) => e.calls)) }
+    ...(second ? { experiment2: second } : {}),
+    spend: { totalUsd: ledger.totalUsd, capUsd: second ? SCALE_HARD_CAP_USD : HARD_CAP_USD, stopAtUsd: second ? SCALE_STOP_AT_USD : STOP_AT_USD, bySet: spendBy((e) => e.set), byModel: spendBy((e) => e.model), byArm: spendBy((e) => `${e.set}.${e.arm}`), calls: sum(ledger.entries.map((e) => e.calls)) }
   }
 
   // One record per invoice line, with the truth and what each judged arm said, for the findings explorer.
@@ -582,6 +772,64 @@ function markdown(n: ReturnType<typeof build>['numbers']): string {
   const s = n.sensitivity.contradictoryAboveBoth
   out.push('## One thing the truth decides that a reader could argue with', '')
   out.push(`${s.lines} of the gap lines are billed above both of two conflicting contract prices. The truth calls them gap lines with nothing claimable, because no single term governs them, and the pipeline sends them to review. A reader could fairly claim the difference to the higher of the two prices, which would come to ${money(s.dollarsAboveTheHigherPrice)} in all. On the judged replicate the single-shot reader made that claim on ${s.claimedBy.singleshot} of them, the agent on ${s.claimedBy.agent} and the pipeline on ${s.claimedBy.pipeline}. Claims on gap lines that are not of this kind: single-shot ${s.gapClaimsThatAreNotOfThisKind.singleshot}, agent ${s.gapClaimsThatAreNotOfThisKind.agent}, pipeline ${s.gapClaimsThatAreNotOfThisKind.pipeline}. No verdict turns on this.`, '')
+
+  const e2 = n.experiment2
+  if (e2) {
+    const h2 = e2.hypotheses
+    const part = (size: string, x: typeof h2.S1.atM) => [
+      [`S1 dollars recovered at ${size}`, verdict(x.dollarRecall.met), `${pct(x.dollarRecall.value)} (${money(x.dollarRecall.credited)} of ${money(x.dollarRecall.planted)}; ${x.countRecall.k}/${x.countRecall.n} caught)`, `${pct(x.dollarRecall.lo)} to ${pct(x.dollarRecall.hi)}`, `at least ${pct(e2.bars.s1DollarRecall, 0)}`],
+      [`S1 false flags at ${size}`, verdict(x.falseFlagRate.met), `${pct(x.falseFlagRate.rate, 2)} (${x.falseFlagRate.k}/${x.falseFlagRate.n})`, `${pct(x.falseFlagRate.lo, 2)} to ${pct(x.falseFlagRate.hi, 2)}`, `at most ${pct(e2.bars.s1FalseFlagRate, 0)}`]
+    ]
+    const against = (label: string, x: typeof h2.S2, other: string) => [label, verdict(x.pass), `pipeline ${x.pipelineCaught}, ${other} ${x.otherCaught}, of ${x.planted}; pipeline only ${x.pipelineOnly}, ${other} only ${x.otherOnly}`, `exact McNemar p ${x.p < 0.0001 ? 'below 0.0001' : `= ${x.p.toFixed(4)}`}`, `more caught, p below ${x.alpha}`]
+    out.push('## Experiment 2: the scale test', '')
+    out.push(`This experiment was chosen after seeing experiment 1's results. At 15 to 30 invoice lines per contract every model arm sat at the ceiling, so the same question is asked at 200 lines (M) and 1,000 lines (L) per contract, 12 contracts each, with the prompts of experiment 1 unchanged and no tuning at scale. It is declared in \`eval/prereg-scale.yaml\`. Experiment 1's verdicts stand as recorded. Judged on one replicate on ${e2.judgedOn.model}. Every reply was streamed with an output limit of ${e2.settings.maxTokens.toLocaleString('en-US')} tokens; an answer cut off at that limit is the result and was not retried. No agent arm was run at scale.`, '')
+    out.push(table(['Hypothesis', 'Verdict', 'Number', 'Interval', 'Bar'], [...part('M', h2.S1.atM), ...part('L', h2.S1.atL), ['S1 overall', verdict(h2.S1.pass), 'both parts at both sizes', '', ''], against('S2 pipeline against whole-contract reader at L', h2.S2, 'reader'), against('S3 pipeline against chunked reader at L', h2.S3, 'chunked')]), '')
+    type Row = NonNullable<(typeof e2.arms.S)[keyof typeof e2.arms.S]> | (typeof e2.arms.L)[keyof typeof e2.arms.L]
+    const names: Record<string, string> = { floor: 'Floor', ceiling: 'Ceiling', pipeline: 'Pipeline', whole: 'Whole-contract reader', chunked: 'Chunked reader' }
+    const rows: (string | number)[][] = []
+    for (const size of ['S', 'M', 'L'] as const) {
+      for (const arm of ['floor', 'whole', 'chunked', 'pipeline', 'ceiling'] as const) {
+        const r = e2.arms[size][arm] as Row | null
+        if (!r) {
+          rows.push([size, names[arm] as string, 'not run: a contract of 15 to 30 lines fits in one call', '', '', '', '', '', '', '', '', ''])
+          continue
+        }
+        rows.push([size, names[arm] as string, `${r.score.overall.count.k}/${r.score.overall.count.n} (${pct(r.score.overall.count.rate)})`, pct(r.score.overall.dollars.recall), `${r.score.falseFlags.all.k}/${r.score.falseFlags.all.n} (${pct(r.score.falseFlags.all.rate, 2)})`, `${r.score.gaps.zeroClaimed.k}/${r.score.gaps.zeroClaimed.n}`, money(r.score.phantomDollars.total), r.cost ? `${r.cutOff.calls} of ${r.cutOff.ofCalls}` : 'none', r.cost ? r.cutOff.linesWithNoAnswer : 'none', r.cost ? `$${r.cost.perContractUsd.toFixed(4)}` : 'none', r.cost ? `$${r.cost.per1000LinesUsd.toFixed(4)}` : 'none', r.secondsPerContract ? `${r.secondsPerContract.median}s` : 'none'])
+      }
+    }
+    out.push('### Every arm at every size', '')
+    out.push(`S is experiment 1's test set, replicate 1, reused: ${e2.sizes.S.contracts} contracts, ${e2.sizes.S.lines} lines. M: ${e2.sizes.M.contracts} contracts, ${e2.sizes.M.lines.toLocaleString('en-US')} lines, ${e2.sizes.M.overcharges} planted overcharges worth ${money(e2.sizes.M.overchargeDollars)}. L: ${e2.sizes.L.contracts} contracts, ${e2.sizes.L.lines.toLocaleString('en-US')} lines, ${e2.sizes.L.overcharges.toLocaleString('en-US')} planted overcharges worth ${money(e2.sizes.L.overchargeDollars)}.`, '')
+    out.push(table(['Size', 'Arm', 'Caught', 'Dollar recall', 'False flags', 'Gap lines at zero', 'Phantom dollars', 'Calls cut off', 'Lines with no answer', 'Cost per contract', 'Cost per 1,000 lines', 'Median time per contract'], rows), '')
+    for (const size of ['M', 'L'] as const) {
+      const x = e2.arms[size].pipeline.extraction
+      if (x) out.push(`Extraction at ${size}: ${x.termsReported} terms reported, ${x.termsKept} kept, ${x.termsDropped} dropped${x.termsDropped ? ` (${Object.entries(x.droppedByReason).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}, ${x.documentFactsDropped} document dates failed their check, ${x.keptTermsThatMatchNoTrueTerm} kept terms match no true term. True terms reproduced: ${rateCell(x.trueTermRecall.all)}.`)
+      const c = e2.comparisons[size]
+      out.push(`Paired at ${size}: pipeline only ${c.pipelineAgainstWhole.firstOnly} against whole-contract reader only ${c.pipelineAgainstWhole.secondOnly} (p ${c.pipelineAgainstWhole.p < 0.0001 ? 'below 0.0001' : `= ${c.pipelineAgainstWhole.p.toFixed(4)}`}); pipeline only ${c.pipelineAgainstChunked.firstOnly} against chunked reader only ${c.pipelineAgainstChunked.secondOnly} (p ${c.pipelineAgainstChunked.p < 0.0001 ? 'below 0.0001' : `= ${c.pipelineAgainstChunked.p.toFixed(4)}`}); chunked only ${c.chunkedAgainstWhole.firstOnly} against whole-contract reader only ${c.chunkedAgainstWhole.secondOnly} (p ${c.chunkedAgainstWhole.p < 0.0001 ? 'below 0.0001' : `= ${c.chunkedAgainstWhole.p.toFixed(4)}`}).`, '')
+    }
+    out.push('### The ladder at L, one replicate each, no bar', '')
+    const ladderAtL: (string | number)[][] = []
+    for (const [model, cell] of Object.entries(e2.ladder)) {
+      for (const arm of ['whole', 'pipeline'] as const) {
+        const r = cell[arm]
+        if (!r) {
+          ladderAtL.push([model, names[arm] as string, 'not run', '', '', '', '', '', '', ''])
+          continue
+        }
+        ladderAtL.push([model, names[arm] as string, `${r.score.overall.count.k}/${r.score.overall.count.n} (${pct(r.score.overall.count.rate)})`, pct(r.score.overall.dollars.recall), `${r.score.falseFlags.all.k} (${pct(r.score.falseFlags.all.rate, 2)})`, `${r.score.gaps.zeroClaimed.k}/${r.score.gaps.zeroClaimed.n}`, money(r.score.phantomDollars.total), `${r.cutOff.calls} of ${r.cutOff.ofCalls}`, `$${r.cost.perContractUsd.toFixed(4)}`, `${r.secondsPerContract.median}s`])
+      }
+    }
+    out.push(table(['Model', 'Arm', 'Caught', 'Dollar recall', 'False flags', 'Gap lines at zero', 'Phantom dollars', 'Calls cut off', 'Cost per contract', 'Median time per contract'], ladderAtL), '')
+    if (e2.opusDecision) out.push(`The two Opus cells together were estimated at ${money(e2.opusDecision.estimatedOpusPairUsd)} against a limit of $${e2.opusDecision.limitUsd}. ${e2.opusDecision.dropOpusWholeContractReader ? 'The Opus whole-contract reader was dropped, as declared.' : 'Both ran.'}`, '')
+    out.push('### Largest misses and false flags at L', '')
+    for (const arm of ['pipeline', 'whole', 'chunked'] as const) {
+      const x = e2.arms.L[arm].examples
+      out.push(`**${names[arm]}**: ${x.missCount} missed, ${x.falseFlagCount} false flags, ${x.gapClaimCount} claims on gap lines.`, '')
+      if (x.misses[0]) out.push(`- ${example('Largest miss', x.misses[0])}`)
+      if (x.falseFlags[0]) out.push(`- ${example('Largest false flag', x.falseFlags[0])}`)
+      if (x.gapClaims[0]) out.push(`- ${example('Largest claim on a gap line', x.gapClaims[0])}`)
+      out.push('')
+    }
+  }
 
   out.push('## Spend', '')
   out.push(`${money(n.spend.totalUsd)} at list price across ${n.spend.calls} model calls, against a cap of $${n.spend.capUsd} and a stop line of $${n.spend.stopAtUsd}. By set: ${Object.entries(n.spend.bySet).map(([k, v]) => `${k} $${v.toFixed(2)}`).join(', ')}. By model: ${Object.entries(n.spend.byModel).map(([k, v]) => `${k} $${v.toFixed(2)}`).join(', ')}.`, '')

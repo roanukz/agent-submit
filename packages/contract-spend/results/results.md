@@ -174,7 +174,77 @@ The other replicates and the ladder, where a cell has anything to show:
 
 4 of the gap lines are billed above both of two conflicting contract prices. The truth calls them gap lines with nothing claimable, because no single term governs them, and the pipeline sends them to review. A reader could fairly claim the difference to the higher of the two prices, which would come to $442.03 in all. On the judged replicate the single-shot reader made that claim on 1 of them, the agent on 2 and the pipeline on 0. Claims on gap lines that are not of this kind: single-shot 0, agent 0, pipeline 0. No verdict turns on this.
 
+## Experiment 2: the scale test
+
+This experiment was chosen after seeing experiment 1's results. At 15 to 30 invoice lines per contract every model arm sat at the ceiling, so the same question is asked at 200 lines (M) and 1,000 lines (L) per contract, 12 contracts each, with the prompts of experiment 1 unchanged and no tuning at scale. It is declared in `eval/prereg-scale.yaml`. Experiment 1's verdicts stand as recorded. Judged on one replicate on claude-haiku-5-5. Every reply was streamed with an output limit of 128,000 tokens; an answer cut off at that limit is the result and was not retried. No agent arm was run at scale.
+
+| Hypothesis | Verdict | Number | Interval | Bar |
+|---|---|---|---|---|
+| S1 dollars recovered at M | PASS | 100.0% ($95,796.74 of $95,796.74; 360/360 caught) | 100.0% to 100.0% | at least 90% |
+| S1 false flags at M | PASS | 0.00% (0/2010) | 0.00% to 0.19% | at most 2% |
+| S1 dollars recovered at L | PASS | 100.0% ($432,114.58 of $432,114.58; 1800/1800 caught) | 100.0% to 100.0% | at least 90% |
+| S1 false flags at L | PASS | 0.00% (0/10050) | 0.00% to 0.04% | at most 2% |
+| S1 overall | PASS | both parts at both sizes |  |  |
+| S2 pipeline against whole-contract reader at L | PASS | pipeline 1800, reader 1512, of 1800; pipeline only 288, reader only 0 | exact McNemar p below 0.0001 | more caught, p below 0.05 |
+| S3 pipeline against chunked reader at L | PASS | pipeline 1800, chunked 1769, of 1800; pipeline only 31, chunked only 0 | exact McNemar p below 0.0001 | more caught, p below 0.05 |
+
+### Every arm at every size
+
+S is experiment 1's test set, replicate 1, reused: 40 contracts, 824 lines. M: 12 contracts, 2,400 lines, 360 planted overcharges worth $95,796.74. L: 12 contracts, 12,000 lines, 1,800 planted overcharges worth $432,114.58.
+
+| Size | Arm | Caught | Dollar recall | False flags | Gap lines at zero | Phantom dollars | Calls cut off | Lines with no answer | Cost per contract | Cost per 1,000 lines | Median time per contract |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| S | Floor | 22/123 (17.9%) | 11.4% | 27/651 (4.15%) | 40/50 | $10,767.81 | none | none | none | none | none |
+| S | Whole-contract reader | 123/123 (100.0%) | 100.0% | 0/651 (0.00%) | 49/50 | $18.88 | 0 of 40 | 0 | $0.0021 | $0.1010 | 12.7s |
+| S | Chunked reader | not run: a contract of 15 to 30 lines fits in one call |  |  |  |  |  |  |  |  |  |
+| S | Pipeline | 123/123 (100.0%) | 100.0% | 0/651 (0.00%) | 50/50 | $0.00 | 0 of 40 | 0 | $0.0020 | $0.0982 | 10.8s |
+| S | Ceiling | 123/123 (100.0%) | 100.0% | 0/651 (0.00%) | 50/50 | $0.00 | none | none | none | none | none |
+| M | Floor | 55/360 (15.3%) | 11.3% | 89/2010 (4.43%) | 30/30 | $31,612.52 | none | none | none | none | none |
+| M | Whole-contract reader | 356/360 (98.9%) | 98.8% | 0/2010 (0.00%) | 30/30 | $0.10 | 0 of 12 | 0 | $0.0113 | $0.0566 | 61.7s |
+| M | Chunked reader | 354/360 (98.3%) | 97.5% | 1/2010 (0.05%) | 30/30 | $0.02 | 0 of 57 | 0 | $0.0144 | $0.0721 | 44.1s |
+| M | Pipeline | 360/360 (100.0%) | 100.0% | 0/2010 (0.00%) | 30/30 | $0.00 | 0 of 12 | 0 | $0.0052 | $0.0262 | 28s |
+| M | Ceiling | 360/360 (100.0%) | 100.0% | 0/2010 (0.00%) | 30/30 | $0.00 | none | none | none | none | none |
+| L | Floor | 292/1800 (16.2%) | 8.7% | 425/10050 (4.23%) | 112/150 | $112,591.25 | none | none | none | none | none |
+| L | Whole-contract reader | 1512/1800 (84.0%) | 78.6% | 14/10050 (0.14%) | 150/150 | $525.36 | 0 of 12 | 0 | $0.2677 | $0.2677 | 269.9s |
+| L | Chunked reader | 1769/1800 (98.3%) | 97.8% | 10/10050 (0.10%) | 150/150 | $32.14 | 0 of 252 | 0 | $0.0768 | $0.0768 | 176s |
+| L | Pipeline | 1800/1800 (100.0%) | 100.0% | 0/10050 (0.00%) | 150/150 | $0.00 | 0 of 12 | 0 | $0.0157 | $0.0157 | 84.6s |
+| L | Ceiling | 1800/1800 (100.0%) | 100.0% | 0/10050 (0.00%) | 150/150 | $0.00 | none | none | none | none | none |
+
+Extraction at M: 401 terms reported, 401 kept, 0 dropped, 0 document dates failed their check, 0 kept terms match no true term. True terms reproduced: 100.0% (401/401, 99.1% to 100.0%).
+Paired at M: pipeline only 4 against whole-contract reader only 0 (p = 0.1250); pipeline only 6 against chunked reader only 0 (p = 0.0313); chunked only 4 against whole-contract reader only 6 (p = 0.7539).
+
+Extraction at L: 1299 terms reported, 1299 kept, 0 dropped, 0 document dates failed their check, 0 kept terms match no true term. True terms reproduced: 100.0% (1299/1299, 99.7% to 100.0%).
+Paired at L: pipeline only 288 against whole-contract reader only 0 (p below 0.0001); pipeline only 31 against chunked reader only 0 (p below 0.0001); chunked only 288 against whole-contract reader only 31 (p below 0.0001).
+
+### The ladder at L, one replicate each, no bar
+
+| Model | Arm | Caught | Dollar recall | False flags | Gap lines at zero | Phantom dollars | Calls cut off | Cost per contract | Median time per contract |
+|---|---|---|---|---|---|---|---|---|---|
+| haiku | Whole-contract reader | 1512/1800 (84.0%) | 78.6% | 14 (0.14%) | 150/150 | $525.36 | 0 of 12 | $0.2677 | 269.9s |
+| haiku | Pipeline | 1800/1800 (100.0%) | 100.0% | 0 (0.00%) | 150/150 | $0.00 | 0 of 12 | $0.0157 | 84.6s |
+| sonnet | Whole-contract reader | 1744/1800 (96.9%) | 97.9% | 2 (0.02%) | 150/150 | $414.29 | 0 of 12 | $0.6738 | 225s |
+| sonnet | Pipeline | 1800/1800 (100.0%) | 100.0% | 0 (0.00%) | 150/150 | $0.00 | 0 of 12 | $0.2457 | 100.6s |
+| opus | Whole-contract reader | not run |  |  |  |  |  |  |  |
+| opus | Pipeline | 1800/1800 (100.0%) | 100.0% | 0 (0.00%) | 150/150 | $0.00 | 0 of 12 | $0.4960 | 146.2s |
+
+The two Opus cells together were estimated at $18.35 against a limit of $15. The Opus whole-contract reader was dropped, as declared.
+
+### Largest misses and false flags at L
+
+**Pipeline**: 0 missed, 0 false flags, 0 claims on gap lines.
+
+
+**Whole-contract reader**: 288 missed, 14 false flags, 0 claims on gap lines.
+
+- Largest miss: line INV-L-1630-L2 (Sable Creek Furniture, 2026-03-31), 121 each of ITM-5367 Desk top, gray, type E at $594.75. Truth: overcharge, tier_not_applied, $8,346.58, contract price $525.77. The arm: no finding
+- Largest false flag: line INV-L-3137-L4 (Snowmelt Janitorial Supply, 2025-09-02), 19 case of ITM-5603 Air freshener can, large, type J at $14.88. Truth: decoy, case_price_per_case, contract price $14.88. The arm: flag, claimed $259.16. Its words: "Billed 19 single units at the case price of USD 14.88 each, but the price is per case of 12, so 19 units should cost 23.56."
+
+**Chunked reader**: 31 missed, 10 false flags, 0 claims on gap lines.
+
+- Largest miss: line INV-L-5656-L2 (Cloudberry Furniture, 2026-08-07), 34 each of ITM-6166 Footrest, gray, type A at $349.72. Truth: overcharge, discount_not_applied, $2,140.30, contract price $286.77. The arm: no finding
+- Largest false flag: line INV-L-1191-L1 (Ridgeway Computing, 2025-08-05), 8 each of ITM-5226 Laptop dock, black, type G at $372.00. Truth: decoy, higher_price_after_amendment, contract price $372.00. The arm: flag, claimed $8.00. Its words: "Billed at US$372.00 per unit, but Amendment No. 1 gave a 5 percent discount off the US$391.58 list price from 2025-06-30, which is US$371.00 per unit."
+
 ## Spend
 
-$7.35 at list price across 786 model calls, against a cap of $30 and a stop line of $25. By set: dev $0.61, test $6.74. By model: claude-haiku-5-5 $0.99, claude-sonnet-5-5 $1.99, claude-opus-5-5 $4.37.
+$29.03 at list price across 1183 model calls, against a cap of $60 and a stop line of $50. By set: dev $0.61, test $6.74, scale-m $0.37, scale-l $21.31. By model: claude-haiku-5-5 $5.69, claude-sonnet-5-5 $13.02, claude-opus-5-5 $10.32.
 
