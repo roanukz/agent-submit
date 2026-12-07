@@ -1,0 +1,6450 @@
+{
+ "arm": "pipeline",
+ "set": "test",
+ "model": "claude-haiku-5-5",
+ "modelKey": "haiku",
+ "replicate": 1,
+ "effort": "medium",
+ "maxTokens": 16000,
+ "promptFile": "prompts/extract.md",
+ "promptSha256": "f77820217703b8b8319f750b035134396fe14ab6bec70539f7e174c69ed45d01",
+ "contracts": [
+  {
+   "contractId": "CT-T-001",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4571,
+    "outputTokens": 2824,
+    "thinkingTokens": 1424,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0018690999999999998,
+    "ms": 9464
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-001",
+      "role": "contract",
+      "effectiveDate": "2025-08-21",
+      "effectiveDateQuote": "This Agreement takes effect on August 21, 2025 (the \"Effective Date\").",
+      "expiryDate": "2026-08-20",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on August 20, 2026."
+     },
+     {
+      "docId": "CT-T-001-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-05-03",
+      "effectiveDateQuote": "This Amendment takes effect on May 3, 2026.",
+      "expiryDate": "2027-08-20",
+      "expiryDateQuote": "The expiry date stated in clause 1.2 of the Agreement is changed to August 20, 2027."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-001",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2002",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 0.94
+       },
+       {
+        "minQty": 100,
+        "price": 0.87
+       },
+       {
+        "minQty": 500,
+        "price": 0.8
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2002 | Flat washer, M6 stainless | Unit: each | 1 to 99: $0.94 | 100 to 499: $0.87 | 500 or more: $0.80"
+     },
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2003",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.69,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.2 | ITM-2003 | Wood screw, M12 stainless | Unit: each | Net unit price: $4.69 | Annual increase cap: 5%"
+     },
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2004",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 0.89,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2004 | Flange nut, M6 stainless | Unit: each | List price: $0.89 | Discount: 10%"
+     },
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2001",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 26.3,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 The net unit price for ITM-2001 (Flat washer, M8 zinc) is $26.30 per case of 6."
+     },
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2005",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.83,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 Buyer will pay, and Supplier will accept, $5.83 for each single unit of ITM-2005 (Flat washer, M10 stainless) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-001",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2006",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 3.63
+       },
+       {
+        "minQty": 50,
+        "price": 3.39
+       },
+       {
+        "minQty": 200,
+        "price": 3.16
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 The net unit price for ITM-2006 (Hex bolt, M10 galvanized) depends on the quantity on the order: $3.63 per each for 1 to 49; $3.39 per each for 50 to 199; $3.16 per each for 200 or more."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-002",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5063,
+    "outputTokens": 4002,
+    "thinkingTokens": 1883,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0025073,
+    "ms": 13726
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-002",
+      "role": "contract",
+      "effectiveDate": "2025-04-12",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 12 April 2025.",
+      "expiryDate": "2026-10-11",
+      "expiryDateQuote": "This Agreement remains in force through 11 October 2026 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-002-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-07-22",
+      "effectiveDateQuote": "The changes in this Amendment apply from 22 July 2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-002-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-06-24",
+      "effectiveDateQuote": "The changes in this Amendment apply from 24 June 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-002",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2009",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.15,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.1 | ITM-2009 | Gel pen, red | Unit: each | Net unit price: USD 4.15 | Annual increase cap: 4%"
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2011",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 34.75,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2011 | Binder clip box, black | Unit: case of 12 | Net unit price: USD 34.75"
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2012",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.5,
+      "discountPct": 7.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2012 | Gel pen, black | Unit: each | List price: USD 1.50 | Discount: 7.5%"
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2013",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 13.1,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.4 | ITM-2013 | Packing tape roll, medium | Unit: each | Net unit price: USD 13.10 | Annual increase cap: 2.5%"
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2007",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 Buyer will pay, and Supplier will accept, USD 2.25 for each single unit of ITM-2007 (Sticky note pad, legal) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2008",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 56.17,
+      "discountPct": 12,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 ITM-2008 (Packing tape roll, recycled) is priced at a discount of 12% off its list price of USD 56.17 per each."
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2010",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 8.45
+       },
+       {
+        "minQty": 50,
+        "price": 7.89
+       },
+       {
+        "minQty": 200,
+        "price": 7.28
+       }
+      ],
+      "capPct": null,
+      "quote": "A.7 ITM-2010 (Copy paper ream, black) costs USD 8.45 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 7.89, and once it reaches 200 it drops to USD 7.28."
+     },
+     {
+      "docId": "CT-T-002",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2014",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 3.48
+       },
+       {
+        "minQty": 250,
+        "price": 3.23
+       },
+       {
+        "minQty": 1000,
+        "price": 2.99
+       }
+      ],
+      "capPct": null,
+      "quote": "A.8 The net unit price for ITM-2014 (Desk stapler, recycled) depends on the quantity on the order: USD 3.48 per each for 1 to 249; USD 3.23 per each for 250 to 999; USD 2.99 per each for 1,000 or more."
+     },
+     {
+      "docId": "CT-T-002-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2012",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.5,
+      "discountPct": 3.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-2012 (Gel pen, black), list price USD 1.50 per each, discount 3.5%."
+     },
+     {
+      "docId": "CT-T-002-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2011",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 32.99,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-2011 (Binder clip box, black) is changed to USD 32.99 per case of 12."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-003",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4714,
+    "outputTokens": 3329,
+    "thinkingTokens": 1597,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0021359,
+    "ms": 14214
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-003",
+      "role": "contract",
+      "effectiveDate": "2026-01-12",
+      "effectiveDateQuote": "This Agreement commences on 2026-01-12 (the \"Effective Date\").",
+      "expiryDate": "2027-07-11",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 2027-07-11."
+     },
+     {
+      "docId": "CT-T-003-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-04-18",
+      "effectiveDateQuote": "This Amendment is effective as of 2026-04-18.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-003",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2015",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 19.62
+       },
+       {
+        "minQty": 50,
+        "price": 18.67
+       },
+       {
+        "minQty": 200,
+        "price": 17.65
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2015 | Headset, pro | Unit: each | 1 to 49: US$19.62 | 50 to 199: US$18.67 | 200 or more: US$17.65"
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2020",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 305.24,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2020 | Monitor arm, pro | Unit: each | Net unit price: US$305.24"
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2016",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 13,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 Buyer will pay, and Supplier will accept, US$13.00 for each single unit of ITM-2016 (Network switch, office) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2017",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 303.44,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2017 (Laptop dock, pro), Supplier's published list price is US$303.44 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure."
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2018",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 332.72,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "ITM-2018 (USB-C cable, pro) is supplied at US$332.72 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before."
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2019",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 255.61
+       },
+       {
+        "minQty": 10,
+        "price": 240.37
+       },
+       {
+        "minQty": 50,
+        "price": 229.66
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2019 (HDMI cable, black) costs US$255.61 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$240.37, and once it reaches 50 it drops to US$229.66."
+     },
+     {
+      "docId": "CT-T-003",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2021",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 10.68,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2021 (Power adapter, silver) is priced at a discount of 22.5 percent off its list price of US$10.68 per each."
+     },
+     {
+      "docId": "CT-T-003-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2021",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 10.68,
+      "discountPct": 17.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2021 (Power adapter, silver). From the date this Amendment takes effect, Buyer is entitled to 17.5 percent off the published list price of US$10.68 for each single unit, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-004",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4648,
+    "outputTokens": 3168,
+    "thinkingTokens": 1726,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0020488000000000004,
+    "ms": 11527
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-004",
+      "role": "contract",
+      "effectiveDate": "2025-08-02",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 08/02/2025.",
+      "expiryDate": "2027-08-01",
+      "expiryDateQuote": "This Agreement remains in force through 08/01/2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-004-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-07-26",
+      "effectiveDateQuote": "The changes in this Amendment apply from 07/26/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-004",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2023",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 20,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2023 | Bookcase, mesh | Unit: each | Net unit price: $20.00"
+     },
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2027",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 57.99,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2027 | Chair mat, tall | Unit: each | Net unit price: $57.99"
+     },
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2022",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 141.24,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "The net unit price for ITM-2022 (Storage cabinet, tall) is $141.24 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent."
+     },
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2024",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 108.95,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2024 (Monitor riser, gray) is priced at a discount of 5 percent off its list price of $108.95 per each."
+     },
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2025",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 402.65
+       },
+       {
+        "minQty": 10,
+        "price": 373.79
+       },
+       {
+        "minQty": 50,
+        "price": 357.44
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2025 (Monitor riser, white) depends on the quantity on the order: $402.65 per each for 1 to 9; $373.79 per each for 10 to 49; $357.44 per each for 50 or more."
+     },
+     {
+      "docId": "CT-T-004",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2026",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 48.76,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "The net unit price for ITM-2026 (Task chair, walnut) is $48.76 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent."
+     },
+     {
+      "docId": "CT-T-004-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2024",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 108.95,
+      "discountPct": 8,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the discount for ITM-2024 (Monitor riser, gray) is changed to 8 percent off its list price of $108.95 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-005",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4051,
+    "outputTokens": 1768,
+    "thinkingTokens": 1097,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0012890999999999998,
+    "ms": 7525
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-005",
+      "role": "contract",
+      "effectiveDate": "2024-07-24",
+      "effectiveDateQuote": "This Agreement commences on July 24, 2024 (the \"Effective Date\").",
+      "expiryDate": "2026-01-23",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through January 23, 2026."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-005",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-005",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2028",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.96,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2028 | Safety goggles, blue | Unit: each | Net unit price: US$1.96"
+     },
+     {
+      "docId": "CT-T-005",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2030",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 84.6,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2030 | Wash bottle, clear | Unit: each | List price: US$84.60 | Discount: 20%"
+     },
+     {
+      "docId": "CT-T-005",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2029",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.38,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.3 ITM-2029 (Nitrile gloves box, sterile) is supplied at US$2.38 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2% over the price of the year before."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-006",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4767,
+    "outputTokens": 2500,
+    "thinkingTokens": 1206,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0017267,
+    "ms": 9232
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-006",
+      "role": "contract",
+      "effectiveDate": "2025-08-09",
+      "effectiveDateQuote": "This Agreement takes effect on 9 August 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-02-08",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 8 February 2027."
+     },
+     {
+      "docId": "CT-T-006-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-02-14",
+      "effectiveDateQuote": "This Amendment takes effect on 14 February 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-006-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-04-21",
+      "effectiveDateQuote": "This Amendment takes effect on 21 April 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-006",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-006",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2031",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.19,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, $5.19 for each single unit of ITM-2031 (Shipping label roll, clear) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-006",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2032",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.33,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2032 (Foam sheet pack, large), Supplier's published list price is $1.33 for each single unit, and Buyer is entitled to a reduction of 18% from that figure."
+     },
+     {
+      "docId": "CT-T-006",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2033",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 39.07
+       },
+       {
+        "minQty": 25,
+        "price": 37.22
+       },
+       {
+        "minQty": 100,
+        "price": 35.53
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2033 (Shipping label roll, small) depends on the quantity on the order: $39.07 per each for 1 to 24; $37.22 per each for 25 to 99; $35.53 per each for 100 or more."
+     },
+     {
+      "docId": "CT-T-006-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2032",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.33,
+      "discountPct": 14,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the discount for ITM-2032 (Foam sheet pack, large) is changed to 14% off its list price of $1.33 per each."
+     },
+     {
+      "docId": "CT-T-006-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2032",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.33,
+      "discountPct": 16.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2032 (Foam sheet pack, large). From the date this Amendment takes effect, Buyer is entitled to 16.5% off the published list price of $1.33 for each single unit, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-007",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4574,
+    "outputTokens": 2835,
+    "thinkingTokens": 1483,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0018749,
+    "ms": 10170
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-007",
+      "role": "contract",
+      "effectiveDate": "2025-05-11",
+      "effectiveDateQuote": "This Agreement commences on 2025-05-11 (the \"Effective Date\").",
+      "expiryDate": "2028-05-10",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 2028-05-10."
+     },
+     {
+      "docId": "CT-T-007-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-07-16",
+      "effectiveDateQuote": "This Amendment is effective as of 2025-07-16.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-007",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-007",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2034",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 46.02,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2034 | Microfiber cloth pack, unscented | Unit: case of 12 | Net unit price: USD 46.02"
+     },
+     {
+      "docId": "CT-T-007",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2036",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.41,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.2 | ITM-2036 | Disinfectant wipes tub, unscented | Unit: each | Net unit price: USD 4.41 | Annual increase cap: 3 percent"
+     },
+     {
+      "docId": "CT-T-007",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2037",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.92,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2037 | Paper towel roll, green | Unit: each | List price: USD 1.92 | Discount: 25 percent"
+     },
+     {
+      "docId": "CT-T-007",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2035",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 9.43
+       },
+       {
+        "minQty": 100,
+        "price": 8.76
+       },
+       {
+        "minQty": 500,
+        "price": 8.17
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 ITM-2035 (Paper towel roll, standard) costs USD 9.43 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 8.76, and once it reaches 500 it drops to USD 8.17."
+     },
+     {
+      "docId": "CT-T-007",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2038",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.83,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 The net unit price for ITM-2038 (Scrub pad pack, green) is USD 3.83 per each."
+     },
+     {
+      "docId": "CT-T-007-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2037",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.92,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2037 (Paper towel roll, green). From the date this Amendment takes effect, Buyer is entitled to 22.5 percent off the published list price of USD 1.92 for each single unit, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-008",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4362,
+    "outputTokens": 2657,
+    "thinkingTokens": 1217,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0017647000000000001,
+    "ms": 9830
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-008",
+      "role": "contract",
+      "effectiveDate": "2026-02-26",
+      "effectiveDateQuote": "1.1 This Agreement takes effect on 02/26/2026 (the \"Effective Date\").",
+      "expiryDate": "2029-02-25",
+      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 02/25/2029."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-008",
+     "clauseRef": "5.1",
+     "quote": "5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2040",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 21.98,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.1 | ITM-2040 | Conduit strap, standard | Unit: each | Net unit price: US$21.98 | Annual increase cap: 3 percent"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2041",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 55.78
+       },
+       {
+        "minQty": 50,
+        "price": 51.41
+       },
+       {
+        "minQty": 200,
+        "price": 49.22
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 | ITM-2041 | Terminal block, black | Unit: each | 1 to 49: US$55.78 | 50 to 199: US$51.41 | 200 or more: US$49.22"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2042",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 43.09,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2042 | Fuse pack, outdoor | Unit: each | Net unit price: US$43.09"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2043",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 48.15,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2043 | Circuit breaker, short | Unit: each | List price: US$48.15 | Discount: 5 percent"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2044",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 8.5,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.5 | ITM-2044 | LED tube, gray | Unit: each | Net unit price: US$8.50 | Annual increase cap: 2 percent"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2045",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 3.12
+       },
+       {
+        "minQty": 100,
+        "price": 2.88
+       },
+       {
+        "minQty": 500,
+        "price": 2.75
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 | ITM-2045 | Wire nut bag, long | Unit: each | 1 to 99: US$3.12 | 100 to 499: US$2.88 | 500 or more: US$2.75"
+     },
+     {
+      "docId": "CT-T-008",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2039",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 2.42,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.7 For ITM-2039 (Junction box, outdoor), Supplier's published list price is US$2.42 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-009",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5077,
+    "outputTokens": 4326,
+    "thinkingTokens": 2205,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0026707,
+    "ms": 13957
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-009",
+      "role": "contract",
+      "effectiveDate": "2025-05-21",
+      "effectiveDateQuote": "The Effective Date of this Agreement is May 21, 2025.",
+      "expiryDate": "2026-11-20",
+      "expiryDateQuote": "This Agreement remains in force through November 20, 2026 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-009-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-11-13",
+      "effectiveDateQuote": "The changes in this Amendment apply from November 13, 2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-009-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-05-20",
+      "effectiveDateQuote": "The changes in this Amendment apply from May 20, 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-009",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2047",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.2,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.1 | ITM-2047 | Lock washer, M12 stainless | Unit: each | Net unit price: USD 1.20 | Annual increase cap: 5%"
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2048",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 12,
+      "price": null,
+      "listPrice": 11.28,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2048 | Flat washer, M6 zinc | Unit: case of 12 | List price: USD 11.28 | Discount: 18%"
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2052",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 8.95,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2052 | Hex bolt, M12 stainless | Unit: each | List price: USD 8.95 | Discount: 10%"
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2053",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 6.73,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2053 | Carriage bolt, M16 zinc | Unit: each | Net unit price: USD 6.73"
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2046",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 1.21
+       },
+       {
+        "minQty": 100,
+        "price": 1.12
+       },
+       {
+        "minQty": 500,
+        "price": 1.05
+       }
+      ],
+      "capPct": null,
+      "quote": "A.5 ITM-2046 (Carriage bolt, M6 stainless) costs USD 1.21 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 1.12, and once it reaches 500 it drops to USD 1.05."
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2049",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.77,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 The net unit price for ITM-2049 (Wood screw, M16 zinc) is USD 5.77 per each."
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2050",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 6.4
+       },
+       {
+        "minQty": 250,
+        "price": 5.99
+       },
+       {
+        "minQty": 1000,
+        "price": 5.59
+       }
+      ],
+      "capPct": null,
+      "quote": "A.7 The net unit price for ITM-2050 (Wood screw, M6 stainless) depends on the quantity on the order: USD 6.40 per each for 1 to 249; USD 5.99 per each for 250 to 999; USD 5.59 per each for 1,000 or more."
+     },
+     {
+      "docId": "CT-T-009",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2051",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.05,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.8 The net unit price for ITM-2051 (Flange nut, M10 stainless) is USD 3.05 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%."
+     },
+     {
+      "docId": "CT-T-009-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2049",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.43,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2049 (Wood screw, M16 zinc) is changed to USD 5.43 per each."
+     },
+     {
+      "docId": "CT-T-009-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2053",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 6.36,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2053 (Carriage bolt, M16 zinc) is changed to USD 6.36 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-010",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4485,
+    "outputTokens": 2525,
+    "thinkingTokens": 1358,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.001711,
+    "ms": 9890
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-010",
+      "role": "contract",
+      "effectiveDate": "2025-07-21",
+      "effectiveDateQuote": "This Agreement takes effect on 21 July 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-01-20",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 20 January 2027."
+     },
+     {
+      "docId": "CT-T-010-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-10-16",
+      "effectiveDateQuote": "This Amendment takes effect on 16 October 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-010",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-010",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2054",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 8.05,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2054 | Binder clip box, legal | Unit: case of 6 | Net unit price: US$8.05"
+     },
+     {
+      "docId": "CT-T-010",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2057",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 16.73
+       },
+       {
+        "minQty": 50,
+        "price": 15.82
+       },
+       {
+        "minQty": 200,
+        "price": 14.57
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 | ITM-2057 | File folder pack, legal | Unit: each | 1 to 49: US$16.73 | 50 to 199: US$15.82 | 200 or more: US$14.57"
+     },
+     {
+      "docId": "CT-T-010",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2055",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 88.2,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 ITM-2055 (Whiteboard marker, black) is priced at a discount of 5% off its list price of US$88.20 per each."
+     },
+     {
+      "docId": "CT-T-010",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2056",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 16.42,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "The net unit price for ITM-2056 (File folder pack, red) is US$16.42 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%."
+     },
+     {
+      "docId": "CT-T-010-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2055",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 88.2,
+      "discountPct": 2.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-2055 (Whiteboard marker, black), list price US$88.20 per each, discount 2.5%."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-011",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4590,
+    "outputTokens": 3117,
+    "thinkingTokens": 1658,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0020175,
+    "ms": 10738
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-011",
+      "role": "contract",
+      "effectiveDate": "2025-12-18",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 2025-12-18.",
+      "expiryDate": "2027-06-17",
+      "expiryDateQuote": "This Agreement remains in force through 2027-06-17 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-011-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-08-28",
+      "effectiveDateQuote": "The changes in this Amendment apply from 2026-08-28.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-011",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2062",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 46.37,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.1 | ITM-2062 | Compact keyboard, standard | Unit: each | Net unit price: $46.37 | Annual increase cap: 2 percent"
+     },
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2064",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 22.8,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2064 | Laptop dock, slim | Unit: each | List price: $22.80 | Discount: 25 percent"
+     },
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2059",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 91.18,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 Buyer will pay, and Supplier will accept, $91.18 for each single unit of ITM-2059 (USB-C cable, slim) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2060",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 192.24,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 ITM-2060 (Monitor arm, office) is priced at a discount of 18 percent off its list price of $192.24 per each."
+     },
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2061",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 257.57
+       },
+       {
+        "minQty": 10,
+        "price": 246.14
+       },
+       {
+        "minQty": 50,
+        "price": 232.37
+       }
+      ],
+      "capPct": null,
+      "quote": "A.5 The net unit price for ITM-2061 (Patch cable, travel) depends on the quantity on the order: $257.57 per each for 1 to 9; $246.14 per each for 10 to 49; $232.37 per each for 50 or more."
+     },
+     {
+      "docId": "CT-T-011",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2063",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 63.12,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 Buyer will pay, and Supplier will accept, $63.12 for each single unit of ITM-2063 (Monitor arm, black) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-011-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2064",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 22.8,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the discount for ITM-2064 (Laptop dock, slim) is changed to 20 percent off its list price of $22.80 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-012",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4421,
+    "outputTokens": 3740,
+    "thinkingTokens": 2156,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0023121,
+    "ms": 13259
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-012",
+      "role": "contract",
+      "effectiveDate": "2025-11-14",
+      "effectiveDateQuote": "This Agreement commences on 11/14/2025 (the \"Effective Date\").",
+      "expiryDate": "2027-11-13",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 11/13/2027."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-012",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2066",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 25.52
+       },
+       {
+        "minQty": 50,
+        "price": 24.31
+       },
+       {
+        "minQty": 200,
+        "price": 22.95
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2066 | Task chair, low | Unit: each | 1 to 49: USD 25.52 | 50 to 199: USD 24.31 | 200 or more: USD 22.95"
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2067",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 94.33,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2067 | Footrest, oak | Unit: each | Net unit price: USD 94.33"
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2068",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 153.05,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.3 | ITM-2068 | Task chair, gray | Unit: each | Net unit price: USD 153.05 | Annual increase cap: 3.5 percent"
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2069",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 402.24,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2069 | Storage cabinet, walnut | Unit: each | List price: USD 402.24 | Discount: 25 percent"
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2070",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 29.34
+       },
+       {
+        "minQty": 50,
+        "price": 27.35
+       },
+       {
+        "minQty": 200,
+        "price": 25.43
+       }
+      ],
+      "capPct": null,
+      "quote": "A.5 | ITM-2070 | Desk frame, tall | Unit: each | 1 to 49: USD 29.34 | 50 to 199: USD 27.35 | 200 or more: USD 25.43"
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2065",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 134.05,
+      "discountPct": 12.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 For ITM-2065 (Guest chair, mesh), Supplier's published list price is USD 134.05 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure."
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2071",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 20.57,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, USD 20.57 for each single unit of ITM-2071 (Bookcase, walnut) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-012",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2072",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 424.28,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "The net unit price for ITM-2072 (Desk frame, low) is USD 424.28 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-013",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4342,
+    "outputTokens": 3115,
+    "thinkingTokens": 1718,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019917,
+    "ms": 11526
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-013",
+      "role": "contract",
+      "effectiveDate": "2025-08-17",
+      "effectiveDateQuote": "1.1 The Effective Date of this Agreement is August 17, 2025.",
+      "expiryDate": "2027-02-16",
+      "expiryDateQuote": "1.2 This Agreement remains in force through February 16, 2027 and then ends, unless the parties extend it by written amendment."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-013",
+     "clauseRef": "5.1",
+     "quote": "5.1 Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2076",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 3.98
+       },
+       {
+        "minQty": 250,
+        "price": 3.71
+       },
+       {
+        "minQty": 1000,
+        "price": 3.47
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2076 | Sample vial pack, clear | Unit: each | 1 to 249: $3.98 | 250 to 999: $3.71 | 1,000 or more: $3.47"
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2077",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 9.26,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2077 | Lab coat, medium | Unit: each | Net unit price: $9.26"
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2073",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 33.41,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2073 (Culture dish sleeve, sterile) is $33.41 per case of 12."
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2074",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 5.23,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 For ITM-2074 (Lab coat, amber), Supplier's published list price is $5.23 for each single unit, and Buyer is entitled to a reduction of 15% from that figure."
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2075",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 19.52,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.5 ITM-2075 (Filter paper box, small) is supplied at $19.52 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before."
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2078",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 25.17,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 For ITM-2078 (Culture dish sleeve, small), Supplier's published list price is $25.17 for each single unit, and Buyer is entitled to a reduction of 5% from that figure."
+     },
+     {
+      "docId": "CT-T-013",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2079",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 69.56,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.7 The net unit price for ITM-2079 (Wash bottle, small) is $69.56 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-014",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4850,
+    "outputTokens": 3493,
+    "thinkingTokens": 1823,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0022315,
+    "ms": 12136
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-014",
+      "role": "contract",
+      "effectiveDate": "2024-10-18",
+      "effectiveDateQuote": "This Agreement commences on 18 October 2024 (the \"Effective Date\").",
+      "expiryDate": "2027-10-17",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 17 October 2027."
+     },
+     {
+      "docId": "CT-T-014-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-07-11",
+      "effectiveDateQuote": "This Amendment is effective as of 11 July 2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-014-A2",
+      "role": "amendment",
+      "effectiveDate": "2025-09-17",
+      "effectiveDateQuote": "This Amendment is effective as of 17 September 2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-014",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2082",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 11.3,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.1 | ITM-2082 | Stretch wrap roll, heavy duty | Unit: each | Net unit price: USD 11.30 | Annual increase cap: 3.5%"
+     },
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2083",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 19.52
+       },
+       {
+        "minQty": 25,
+        "price": 18.74
+       },
+       {
+        "minQty": 100,
+        "price": 17.34
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 | ITM-2083 | Kraft paper roll, white | Unit: each | 1 to 24: USD 19.52 | 25 to 99: USD 18.74 | 100 or more: USD 17.34"
+     },
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2084",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.87,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2084 | Poly bag pack, clear | Unit: each | List price: USD 3.87 | Discount: 15%"
+     },
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2085",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 38.74,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2085 | Corner protector, small | Unit: each | Net unit price: USD 38.74"
+     },
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2080",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 24.95,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 ITM-2080 (Foam sheet pack, light duty) is priced at a discount of 18% off its list price of USD 24.95 per each."
+     },
+     {
+      "docId": "CT-T-014",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2081",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 0.69,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 The net unit price for ITM-2081 (Shipping label roll, white) is USD 0.69 per each."
+     },
+     {
+      "docId": "CT-T-014-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2084",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.87,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-2084 (Poly bag pack, clear), list price USD 3.87 per each, discount 18%."
+     },
+     {
+      "docId": "CT-T-014-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2081",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 0.75,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2081 (Shipping label roll, white) is changed to USD 0.75 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-015",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4485,
+    "outputTokens": 2634,
+    "thinkingTokens": 1580,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0017655,
+    "ms": 9810
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-015",
+      "role": "contract",
+      "effectiveDate": "2025-01-11",
+      "effectiveDateQuote": "This Agreement takes effect on 2025-01-11 (the \"Effective Date\").",
+      "expiryDate": "2026-07-10",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 2026-07-10."
+     },
+     {
+      "docId": "CT-T-015-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-04-18",
+      "effectiveDateQuote": "This Amendment takes effect on 2026-04-18.",
+      "expiryDate": "2027-07-10",
+      "expiryDateQuote": "The Agreement, which would otherwise have come to an end on 2026-07-10, will instead remain in force through 2027-07-10."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-015",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-015",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2087",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 11.48,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2087 | Microfiber cloth pack, standard | Unit: each | Net unit price: US$11.48"
+     },
+     {
+      "docId": "CT-T-015",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2088",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 16.7
+       },
+       {
+        "minQty": 50,
+        "price": 15.45
+       },
+       {
+        "minQty": 200,
+        "price": 14.76
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 | ITM-2088 | Disinfectant wipes tub, standard | Unit: each | 1 to 49: US$16.70 | 50 to 199: US$15.45 | 200 or more: US$14.76"
+     },
+     {
+      "docId": "CT-T-015",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2086",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 13.38,
+      "discountPct": 7.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2086 (Glass cleaner bottle, green), Supplier's published list price is US$13.38 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure."
+     },
+     {
+      "docId": "CT-T-015",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2089",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "The net unit price for ITM-2089 (Paper towel roll, lemon) is US$5.25 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-016",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5188,
+    "outputTokens": 4225,
+    "thinkingTokens": 1977,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0026313,
+    "ms": 14634
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-016",
+      "role": "contract",
+      "effectiveDate": "2025-12-08",
+      "effectiveDateQuote": "This Agreement commences on 12/08/2025 (the \"Effective Date\").",
+      "expiryDate": "2027-06-07",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 06/07/2027."
+     },
+     {
+      "docId": "CT-T-016-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-05-23",
+      "effectiveDateQuote": "This Amendment is effective as of 05/23/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-016-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-09-03",
+      "effectiveDateQuote": "This Amendment is effective as of 09/03/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-016",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2090",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 3.28
+       },
+       {
+        "minQty": 100,
+        "price": 3.11
+       },
+       {
+        "minQty": 500,
+        "price": 2.86
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2090 | LED tube, long | Unit: each | 1 to 99: $3.28 | 100 to 499: $3.11 | 500 or more: $2.86"
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2091",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.45,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2091 | Power strip, short | Unit: each | Net unit price: $2.45"
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "4.6",
+      "itemId": "ITM-2091",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.66,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Agreed price. ITM-2091 (Power strip, short) is supplied at $2.66 per each."
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2096",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 26.72,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.3 | ITM-2096 | Extension cord, indoor | Unit: each | Net unit price: $26.72 | Annual increase cap: 2 percent"
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2097",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 18.69,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2097 | Junction box, indoor | Unit: each | List price: $18.69 | Discount: 20 percent"
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2092",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.01,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "The net unit price for ITM-2092 (Power strip, indoor) is $2.01 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent."
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2093",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 25.2,
+      "discountPct": 7.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2093 (Heat shrink kit, outdoor), Supplier's published list price is $25.20 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure."
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2094",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 2.15
+       },
+       {
+        "minQty": 100,
+        "price": 2.04
+       },
+       {
+        "minQty": 500,
+        "price": 1.93
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2094 (Outlet cover, short) depends on the quantity on the order: $2.15 per each for 1 to 99; $2.04 per each for 100 to 499; $1.93 per each for 500 or more."
+     },
+     {
+      "docId": "CT-T-016",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2095",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 7.33,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2095 (Cable tie bag, white) is $7.33 per case of 6."
+     },
+     {
+      "docId": "CT-T-016-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2093",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 25.2,
+      "discountPct": 10.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2093 (Heat shrink kit, outdoor). From the date this Amendment takes effect, Buyer is entitled to 10.5 percent off the published list price of $25.20 for each single unit, and the earlier reduction no longer applies."
+     },
+     {
+      "docId": "CT-T-016-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2097",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 18.69,
+      "discountPct": 23,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2097 (Junction box, indoor). From the date this Amendment takes effect, Buyer is entitled to 23 percent off the published list price of $18.69 for each single unit, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-017",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4623,
+    "outputTokens": 2968,
+    "thinkingTokens": 1446,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019463,
+    "ms": 10738
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-017",
+      "role": "contract",
+      "effectiveDate": "2025-07-17",
+      "effectiveDateQuote": "1.1 This Agreement takes effect on July 17, 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-01-16",
+      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on January 16, 2027."
+     },
+     {
+      "docId": "CT-T-017-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-03-28",
+      "effectiveDateQuote": "1.1 This Amendment takes effect on March 28, 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-017",
+     "clauseRef": "5.1",
+     "quote": "5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2100",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 1.7
+       },
+       {
+        "minQty": 50,
+        "price": 1.63
+       },
+       {
+        "minQty": 200,
+        "price": 1.54
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2100 | Flange nut, M16 zinc | Unit: each | 1 to 49: US$1.70 | 50 to 199: US$1.63 | 200 or more: US$1.54"
+     },
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2101",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.58,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.2 | ITM-2101 | Lock washer, M10 stainless | Unit: each | Net unit price: US$2.58 | Annual increase cap: 4%"
+     },
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2098",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.51,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2098 (Carriage bolt, M8 zinc) is US$3.51 per each."
+     },
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2099",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.73,
+      "discountPct": 12,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 For ITM-2099 (Cotter pin, M12 stainless), Supplier's published list price is US$6.73 for each single unit, and Buyer is entitled to a reduction of 12% from that figure."
+     },
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2102",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 6.79,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 The net unit price for ITM-2102 (Anchor sleeve, M8 black oxide) is US$6.79 per each."
+     },
+     {
+      "docId": "CT-T-017",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2103",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.21,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 For ITM-2103 (Anchor sleeve, M10 stainless), Supplier's published list price is US$3.21 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure."
+     },
+     {
+      "docId": "CT-T-017-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2103",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.21,
+      "discountPct": 18.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 With effect from the effective date of this Amendment, the discount for ITM-2103 (Anchor sleeve, M10 stainless) is changed to 18.5% off its list price of US$3.21 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-018",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4747,
+    "outputTokens": 3267,
+    "thinkingTokens": 1418,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0021081999999999997,
+    "ms": 11186
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-018",
+      "role": "contract",
+      "effectiveDate": "2026-02-09",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 9 February 2026.",
+      "expiryDate": "2027-02-08",
+      "expiryDateQuote": "This Agreement remains in force through 8 February 2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-018-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-08-29",
+      "effectiveDateQuote": "The changes in this Amendment apply from 29 August 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-018",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2105",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 14.67,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2105 | File folder pack, letter | Unit: each | Net unit price: $14.67"
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2108",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.75,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.2 | ITM-2108 | Sticky note pad, medium | Unit: each | Net unit price: $3.75 | Annual increase cap: 3.5%"
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2111",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 58.77
+       },
+       {
+        "minQty": 10,
+        "price": 56.2
+       },
+       {
+        "minQty": 50,
+        "price": 52.8
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 | ITM-2111 | Desk stapler, blue | Unit: each | 1 to 9: $58.77 | 10 to 49: $56.20 | 50 or more: $52.80"
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2106",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.06,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 For ITM-2106 (Binder clip box, letter), Supplier's published list price is $6.06 for each single unit, and Buyer is entitled to a reduction of 18% from that figure."
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2107",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 2.38
+       },
+       {
+        "minQty": 250,
+        "price": 2.26
+       },
+       {
+        "minQty": 1000,
+        "price": 2.11
+       }
+      ],
+      "capPct": null,
+      "quote": "A.5 The net unit price for ITM-2107 (Sticky note pad, black) depends on the quantity on the order: $2.38 per each for 1 to 249; $2.26 per each for 250 to 999; $2.11 per each for 1,000 or more."
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2109",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.37,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, $3.37 for each single unit of ITM-2109 (Toner cartridge, red) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2110",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 2.26,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2110 (Sticky note pad, letter) is priced at a discount of 22.5% off its list price of $2.26 per each."
+     },
+     {
+      "docId": "CT-T-018",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2112",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 40.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "The net unit price for ITM-2112 (Binder clip box, red) is $40.25 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%."
+     },
+     {
+      "docId": "CT-T-018-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2105",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 15.9,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised rate for ITM-2105 (File folder pack, letter). From the date this Amendment takes effect, Buyer pays $15.90 for each single unit of that item, and the earlier rate no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-019",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4753,
+    "outputTokens": 3881,
+    "thinkingTokens": 2009,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0024158,
+    "ms": 13659
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-019",
+      "role": "contract",
+      "effectiveDate": "2025-12-08",
+      "effectiveDateQuote": "This Agreement takes effect on 2025-12-08 (the \"Effective Date\").",
+      "expiryDate": "2027-12-07",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 2027-12-07."
+     },
+     {
+      "docId": "CT-T-019-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-06-21",
+      "effectiveDateQuote": "This Amendment takes effect on 2026-06-21.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-019",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2113",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 28.3,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2113 | Webcam, travel | Unit: each | Net unit price: USD 28.30"
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2116",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 10.13,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.2 | ITM-2116 | Patch cable, black | Unit: each | Net unit price: USD 10.13 | Annual increase cap: 2 percent"
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2118",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 259.46
+       },
+       {
+        "minQty": 10,
+        "price": 241.98
+       },
+       {
+        "minQty": 50,
+        "price": 225.67
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 | ITM-2118 | Power adapter, slim | Unit: each | 1 to 9: USD 259.46 | 10 to 49: USD 241.98 | 50 or more: USD 225.67"
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2114",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 123.72
+       },
+       {
+        "minQty": 10,
+        "price": 117.9
+       },
+       {
+        "minQty": 50,
+        "price": 113.12
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 ITM-2114 (Compact keyboard, office) costs USD 123.72 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 117.90, and once it reaches 50 it drops to USD 113.12."
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2115",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 14.46,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 For ITM-2115 (Monitor arm, travel), Supplier's published list price is USD 14.46 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure."
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2117",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 28.4,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 The net unit price for ITM-2117 (USB-C cable, silver) is USD 28.40 per each."
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2119",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 32.48,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.7 For ITM-2119 (Wireless mouse, silver), Supplier's published list price is USD 32.48 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure."
+     },
+     {
+      "docId": "CT-T-019-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2119",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 32.48,
+      "discountPct": 22,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 Schedule A entry A.7 of the Agreement is deleted and replaced with the following: ITM-2119 (Wireless mouse, silver), list price USD 32.48 per each, discount 22 percent."
+     },
+     {
+      "docId": "CT-T-019",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2120",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 239.46,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.8 The net unit price for ITM-2120 (Headset, slim) is USD 239.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-020",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4732,
+    "outputTokens": 3150,
+    "thinkingTokens": 1615,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0020482,
+    "ms": 10364
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-020",
+      "role": "contract",
+      "effectiveDate": "2024-12-08",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 12/08/2024.",
+      "expiryDate": "2026-12-07",
+      "expiryDateQuote": "This Agreement remains in force through 12/07/2026 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-020-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-10-01",
+      "effectiveDateQuote": "The changes in this Amendment apply from 10/01/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-020",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2123",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 131.92,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2123 | Monitor riser, low | Unit: each | Net unit price: US$131.92"
+     },
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2126",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 257.13,
+      "discountPct": 12,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2126 | Storage cabinet, gray | Unit: each | List price: US$257.13 | Discount: 12 percent"
+     },
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2121",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 175.97,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "The net unit price for ITM-2121 (Footrest, white) is US$175.97 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent."
+     },
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2122",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 48.12,
+      "discountPct": 7.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2122 (Desk frame, mesh), Supplier's published list price is US$48.12 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure."
+     },
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2124",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 32.8
+       },
+       {
+        "minQty": 25,
+        "price": 30.72
+       },
+       {
+        "minQty": 100,
+        "price": 28.61
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2124 (Caster set, black) costs US$32.80 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$30.72, and once it reaches 100 it drops to US$28.61."
+     },
+     {
+      "docId": "CT-T-020",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2125",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 40.38,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "ITM-2125 (Chair mat, mesh) is supplied at US$40.38 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before."
+     },
+     {
+      "docId": "CT-T-020-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2122",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 48.12,
+      "discountPct": 2.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2122 (Desk frame, mesh). From the date this Amendment takes effect, Buyer is entitled to 2.5 percent off the published list price of US$48.12 for each single unit, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-021",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4429,
+    "outputTokens": 3006,
+    "thinkingTokens": 1379,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019459000000000002,
+    "ms": 9755
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-021",
+      "role": "contract",
+      "effectiveDate": "2025-11-21",
+      "effectiveDateQuote": "This Agreement commences on November 21, 2025 (the \"Effective Date\").",
+      "expiryDate": "2026-11-20",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through November 20, 2026."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-021",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2132",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 61.99
+       },
+       {
+        "minQty": 10,
+        "price": 57.43
+       },
+       {
+        "minQty": 50,
+        "price": 52.85
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2132 | Glass beaker, clear | Unit: each | 1 to 9: USD 61.99 | 10 to 49: USD 57.43 | 50 or more: USD 52.85"
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2127",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 76,
+      "discountPct": 12,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 ITM-2127 (Tube rack, sterile) is priced at a discount of 12% off its list price of USD 76.00 per each."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2128",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 31.16
+       },
+       {
+        "minQty": 25,
+        "price": 29.62
+       },
+       {
+        "minQty": 100,
+        "price": 27.31
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2128 (Pipette tips rack, clear) depends on the quantity on the order: USD 31.16 per each for 1 to 24; USD 29.62 per each for 25 to 99; USD 27.31 per each for 100 or more."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2129",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 27.91,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.4 The net unit price for ITM-2129 (Sample vial pack, sterile) is USD 27.91 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2130",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 6.8,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 The net unit price for ITM-2130 (Sample vial pack, blue) is USD 6.80 per each."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2131",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 49.83,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 For ITM-2131 (Weigh boat pack, amber), Supplier's published list price is USD 49.83 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2133",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.16,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.7 The net unit price for ITM-2133 (Tube rack, amber) is USD 2.16 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%."
+     },
+     {
+      "docId": "CT-T-021",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2134",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 10.28,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.8 Buyer will pay, and Supplier will accept, USD 10.28 for each single unit of ITM-2134 (Filter paper box, clear) delivered under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-022",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4780,
+    "outputTokens": 2511,
+    "thinkingTokens": 1283,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0017335,
+    "ms": 8997
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-022",
+      "role": "contract",
+      "effectiveDate": "2026-03-12",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 12 March 2026.",
+      "expiryDate": "2027-09-11",
+      "expiryDateQuote": "This Agreement remains in force through 11 September 2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-022-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-05-12",
+      "effectiveDateQuote": "The changes in this Amendment apply from 12 May 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-022-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-09-22",
+      "effectiveDateQuote": "The changes in this Amendment apply from 22 September 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-022",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-022",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2137",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.48,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2137 | Packing peanuts bag, large | Unit: each | Net unit price: US$3.48"
+     },
+     {
+      "docId": "CT-T-022",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2135",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 6,
+      "price": null,
+      "listPrice": 22.62,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2135 (Packing peanuts bag, light duty), Supplier's published list price is US$22.62 for each case of 6 units, and Buyer is entitled to a reduction of 15% from that figure."
+     },
+     {
+      "docId": "CT-T-022",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2136",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 25.62,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "The net unit price for ITM-2136 (Bubble mailer, small) is US$25.62 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%."
+     },
+     {
+      "docId": "CT-T-022-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2137",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.72,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2137 (Packing peanuts bag, large) is changed to US$3.72 per each."
+     },
+     {
+      "docId": "CT-T-022-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2135",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 6,
+      "price": null,
+      "listPrice": 22.62,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2135 (Packing peanuts bag, light duty). From the date this Amendment takes effect, Buyer is entitled to 20% off the published list price of US$22.62 for each case of 6 units, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-023",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4466,
+    "outputTokens": 2728,
+    "thinkingTokens": 1586,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0018105999999999999,
+    "ms": 10415
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-023",
+      "role": "contract",
+      "effectiveDate": "2025-07-07",
+      "effectiveDateQuote": "This Agreement commences on 2025-07-07 (the \"Effective Date\").",
+      "expiryDate": "2027-01-06",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 2027-01-06."
+     },
+     {
+      "docId": "CT-T-023-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-04-24",
+      "effectiveDateQuote": "This Amendment is effective as of 2026-04-24.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-023",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-023",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2138",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 11.35,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.1 | ITM-2138 | Mop head, unscented | Unit: each | Net unit price: $11.35 | Annual increase cap: 2.5 percent"
+     },
+     {
+      "docId": "CT-T-023",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2141",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 2.92,
+      "discountPct": 12,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2141 | Floor cleaner jug, blue | Unit: each | List price: $2.92 | Discount: 12 percent"
+     },
+     {
+      "docId": "CT-T-023",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2139",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.82,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, $1.82 for each single unit of ITM-2139 (Dust pan set, medium) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-023",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2140",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 13.46
+       },
+       {
+        "minQty": 50,
+        "price": 12.86
+       },
+       {
+        "minQty": 200,
+        "price": 12.25
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2140 (Glass cleaner bottle, medium) depends on the quantity on the order: $13.46 per each for 1 to 49; $12.86 per each for 50 to 199; $12.25 per each for 200 or more."
+     },
+     {
+      "docId": "CT-T-023-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2139",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.64,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2139 (Dust pan set, medium) is changed to $1.64 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-024",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4104,
+    "outputTokens": 1566,
+    "thinkingTokens": 880,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0011934,
+    "ms": 6366
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-024",
+      "role": "contract",
+      "effectiveDate": "2025-06-09",
+      "effectiveDateQuote": "This Agreement takes effect on 06/09/2025 (the \"Effective Date\").",
+      "expiryDate": "2027-06-08",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 06/08/2027."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-024",
+     "clauseRef": "5.1",
+     "quote": "Supplier bears every cost of carriage to the delivery point and will not pass any of it on to Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-024",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2142",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.18,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.1 | ITM-2142 | Conduit strap, short | Unit: each | Net unit price: USD 2.18 | Annual increase cap: 3 percent"
+     },
+     {
+      "docId": "CT-T-024",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2143",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 16.16,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 The net unit price for ITM-2143 (Conduit strap, indoor) is USD 16.16 per each."
+     },
+     {
+      "docId": "CT-T-024",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2144",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 7.23,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 For ITM-2144 (Power strip, outdoor), Supplier's published list price is USD 7.23 for each single unit, and Buyer is entitled to a reduction of 5 percent from that figure."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-025",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4727,
+    "outputTokens": 3272,
+    "thinkingTokens": 1423,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0021087,
+    "ms": 10370
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-025",
+      "role": "contract",
+      "effectiveDate": "2025-02-08",
+      "effectiveDateQuote": "This Agreement commences on February 8, 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-02-07",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through February 7, 2027."
+     },
+     {
+      "docId": "CT-T-025-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-03-31",
+      "effectiveDateQuote": "This Amendment is effective as of March 31, 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-025",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2145",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 4.03
+       },
+       {
+        "minQty": 250,
+        "price": 3.74
+       },
+       {
+        "minQty": 1000,
+        "price": 3.57
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2145 | Cotter pin, M10 galvanized | Unit: each | 1 to 249: $4.03 | 250 to 999: $3.74 | 1,000 or more: $3.57"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2147",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 12.76,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2147 | Eye bolt, M16 zinc | Unit: case of 12 | Net unit price: $12.76"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2148",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 2.17,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2148 | Cotter pin, M6 stainless | Unit: each | List price: $2.17 | Discount: 22.5%"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2149",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 2.16
+       },
+       {
+        "minQty": 50,
+        "price": 1.99
+       },
+       {
+        "minQty": 200,
+        "price": 1.88
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 | ITM-2149 | Hex bolt, M16 zinc | Unit: each | 1 to 49: $2.16 | 50 to 199: $1.99 | 200 or more: $1.88"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2150",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.55,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.5 | ITM-2150 | Carriage bolt, M10 galvanized | Unit: each | Net unit price: $1.55 | Annual increase cap: 4%"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2152",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 8.14,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 | ITM-2152 | Hex bolt, M10 stainless | Unit: each | List price: $8.14 | Discount: 18%"
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2146",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.35,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "The net unit price for ITM-2146 (Wing nut, M16 zinc) is $1.35 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%."
+     },
+     {
+      "docId": "CT-T-025",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2151",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.33,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, $2.33 for each single unit of ITM-2151 (Wood screw, M10 stainless) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-025-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2152",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 8.14,
+      "discountPct": 16,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.6 of the Agreement is deleted and replaced with the following: ITM-2152 (Hex bolt, M10 stainless), list price $8.14 per each, discount 16%."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-026",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4739,
+    "outputTokens": 4026,
+    "thinkingTokens": 2265,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0024869000000000002,
+    "ms": 14753
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-026",
+      "role": "contract",
+      "effectiveDate": "2025-05-04",
+      "effectiveDateQuote": "This Agreement takes effect on 4 May 2025 (the \"Effective Date\").",
+      "expiryDate": "2026-05-03",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 3 May 2026."
+     },
+     {
+      "docId": "CT-T-026-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-03-28",
+      "effectiveDateQuote": "This Amendment takes effect on 28 March 2026.",
+      "expiryDate": "2027-05-03",
+      "expiryDateQuote": "The term of the Agreement is extended, and the Agreement now expires on 3 May 2027."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-026",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2154",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.33,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.1 | ITM-2154 | Copy paper ream, letter | Unit: each | Net unit price: USD 1.33 | Annual increase cap: 2%"
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2158",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 10.5,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.2 | ITM-2158 | Legal pad, large | Unit: each | Net unit price: USD 10.50 | Annual increase cap: 5%"
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2153",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 2.97
+       },
+       {
+        "minQty": 50,
+        "price": 2.73
+       },
+       {
+        "minQty": 200,
+        "price": 2.62
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2153 (Whiteboard marker, legal) depends on the quantity on the order: USD 2.97 per each for 1 to 49; USD 2.73 per each for 50 to 199; USD 2.62 per each for 200 or more."
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2155",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 9.82,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 For ITM-2155 (File folder pack, large), Supplier's published list price is USD 9.82 for each single unit, and Buyer is entitled to a reduction of 25% from that figure."
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2156",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 20.35,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 Buyer will pay, and Supplier will accept, USD 20.35 for each single unit of ITM-2156 (Packing tape roll, letter) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2157",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 2.41
+       },
+       {
+        "minQty": 100,
+        "price": 2.24
+       },
+       {
+        "minQty": 500,
+        "price": 2.1
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 ITM-2157 (Toner cartridge, medium) costs USD 2.41 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 2.24, and once it reaches 500 it drops to USD 2.10."
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2159",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 7.88,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.7 ITM-2159 (Desk stapler, large) is priced at a discount of 22.5% off its list price of USD 7.88 per each."
+     },
+     {
+      "docId": "CT-T-026",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2160",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 14.09,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.8 Buyer will pay, and Supplier will accept, USD 14.09 for each single unit of ITM-2160 (Copy paper ream, red) delivered under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-027",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4452,
+    "outputTokens": 2241,
+    "thinkingTokens": 1112,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0015657,
+    "ms": 7524
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-027",
+      "role": "contract",
+      "effectiveDate": "2024-12-19",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 2024-12-19.",
+      "expiryDate": "2026-12-18",
+      "expiryDateQuote": "This Agreement remains in force through 2026-12-18 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-027-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-01-24",
+      "effectiveDateQuote": "The changes in this Amendment apply from 2026-01-24.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-027",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-027",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2162",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 106.7,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.1 | ITM-2162 | Monitor arm, standard | Unit: each | Net unit price: US$106.70 | Annual increase cap: 4 percent"
+     },
+     {
+      "docId": "CT-T-027",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2165",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.09,
+      "discountPct": 12.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2165 | Headset, compact | Unit: each | List price: US$6.09 | Discount: 12.5 percent"
+     },
+     {
+      "docId": "CT-T-027",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2163",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 73.42,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2163 (Compact keyboard, black) is US$73.42 per each."
+     },
+     {
+      "docId": "CT-T-027",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2164",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 236.36
+       },
+       {
+        "minQty": 10,
+        "price": 222.66
+       },
+       {
+        "minQty": 50,
+        "price": 207.72
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 The net unit price for ITM-2164 (Monitor arm, compact) depends on the quantity on the order: US$236.36 per each for 1 to 9; US$222.66 per each for 10 to 49; US$207.72 per each for 50 or more."
+     },
+     {
+      "docId": "CT-T-027-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2163",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 67.48,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2163 (Compact keyboard, black) is changed to US$67.48 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-028",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4768,
+    "outputTokens": 3711,
+    "thinkingTokens": 1908,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0023323000000000003,
+    "ms": 12227
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-028",
+      "role": "contract",
+      "effectiveDate": "2026-03-11",
+      "effectiveDateQuote": "This Agreement takes effect on 03/11/2026",
+      "expiryDate": "2027-09-10",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 09/10/2027."
+     },
+     {
+      "docId": "CT-T-028-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-05-29",
+      "effectiveDateQuote": "This Amendment takes effect on 05/29/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-028",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2167",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 37.41,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2167 | Monitor riser, oak | Unit: each | List price: $37.41 | Discount: 15 percent"
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2172",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 88.75,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.2 | ITM-2172 | Coat rack, mesh | Unit: each | Net unit price: $88.75 | Annual increase cap: 5 percent"
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2166",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 23.24
+       },
+       {
+        "minQty": 50,
+        "price": 22
+       },
+       {
+        "minQty": 200,
+        "price": 20.92
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 ITM-2166 (Desk top, mesh) costs $23.24 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $22.00, and once it reaches 200 it drops to $20.92."
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2168",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 171.32,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "The net unit price for ITM-2168 (Coat rack, walnut) is $171.32 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent."
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2169",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 90.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2169 (Bookcase, gray) is $90.25 per each."
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2170",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 353.28
+       },
+       {
+        "minQty": 10,
+        "price": 327.03
+       },
+       {
+        "minQty": 50,
+        "price": 307.34
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2170 (Desk frame, gray) depends on the quantity on the order: $353.28 per each for 1 to 9; $327.03 per each for 10 to 49; $307.34 per each for 50 or more."
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2171",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 147.44,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2171 (Task chair, mesh) is priced at a discount of 20 percent off its list price of $147.44 per each."
+     },
+     {
+      "docId": "CT-T-028",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2173",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 51.11,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, $51.11 for each single unit of ITM-2173 (Storage cabinet, black) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-028-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2169",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 94.76,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.5 of the Agreement is deleted and replaced with the following: ITM-2169 (Bookcase, gray), net unit price $94.76 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-029",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4176,
+    "outputTokens": 1793,
+    "thinkingTokens": 870,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0013141,
+    "ms": 7011
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-029",
+      "role": "contract",
+      "effectiveDate": "2025-09-29",
+      "effectiveDateQuote": "The Effective Date of this Agreement is September 29, 2025.",
+      "expiryDate": "2027-09-28",
+      "expiryDateQuote": "This Agreement remains in force through September 28, 2027 and then ends, unless the parties extend it by written amendment."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-029",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-029",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2176",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 16.05,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2176 | Sharps container, large | Unit: each | Net unit price: US$16.05"
+     },
+     {
+      "docId": "CT-T-029",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2177",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 33.88,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.2 | ITM-2177 | Safety goggles, small | Unit: each | Net unit price: US$33.88 | Annual increase cap: 5%"
+     },
+     {
+      "docId": "CT-T-029",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2174",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 45.1,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 For ITM-2174 (Nitrile gloves box, clear), Supplier's published list price is US$45.10 for each single unit, and Buyer is entitled to a reduction of 20% from that figure."
+     },
+     {
+      "docId": "CT-T-029",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2175",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 21.7
+       },
+       {
+        "minQty": 50,
+        "price": 20.59
+       },
+       {
+        "minQty": 200,
+        "price": 19.5
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 The net unit price for ITM-2175 (Wash bottle, blue) depends on the quantity on the order: US$21.70 per each for 1 to 49; US$20.59 per each for 50 to 199; US$19.50 per each for 200 or more."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-030",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5014,
+    "outputTokens": 3914,
+    "thinkingTokens": 2001,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0024584,
+    "ms": 13602
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-030",
+      "role": "contract",
+      "effectiveDate": "2025-10-23",
+      "effectiveDateQuote": "This Agreement commences on 23 October 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-04-22",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 22 April 2027."
+     },
+     {
+      "docId": "CT-T-030-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-06-18",
+      "effectiveDateQuote": "This Amendment is effective as of 18 June 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-030-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-08-24",
+      "effectiveDateQuote": "This Amendment is effective as of 24 August 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-030",
+     "clauseRef": "5.1",
+     "quote": "Freight is not included in the prices."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2182",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.07,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.1 | ITM-2182 | Foam sheet pack, clear | Unit: each | Net unit price: $3.07 | Annual increase cap: 3%"
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2183",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 15.31,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2183 | Poly bag pack, small | Unit: each | Net unit price: $15.31"
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2178",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.21,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.3 The net unit price for ITM-2178 (Bubble mailer, kraft) is $4.21 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%."
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2179",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 12,
+      "price": 29.64,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 Buyer will pay, and Supplier will accept, $29.64 for each case of 12 units of ITM-2179 (Stretch wrap roll, kraft) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2180",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.03,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 ITM-2180 (Kraft paper roll, heavy duty) is priced at a discount of 10% off its list price of $6.03 per each."
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2181",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 31.36
+       },
+       {
+        "minQty": 25,
+        "price": 29.52
+       },
+       {
+        "minQty": 100,
+        "price": 27.4
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 ITM-2181 (Carton tape roll, medium) costs $31.36 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to $29.52, and once it reaches 100 it drops to $27.40."
+     },
+     {
+      "docId": "CT-T-030",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2184",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.42,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.7 For ITM-2184 (Stretch wrap roll, light duty), Supplier's published list price is $3.42 for each single unit, and Buyer is entitled to a reduction of 10% from that figure."
+     },
+     {
+      "docId": "CT-T-030-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2180",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.03,
+      "discountPct": 14,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2180 (Kraft paper roll, heavy duty). From the date this Amendment takes effect, Buyer is entitled to 14% off the published list price of $6.03 for each single unit, and the earlier reduction no longer applies."
+     },
+     {
+      "docId": "CT-T-030-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2180",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.03,
+      "discountPct": 11,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.5 of the Agreement is deleted and replaced with the following: ITM-2180 (Kraft paper roll, heavy duty), list price $6.03 per each, discount 11%."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-031",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4193,
+    "outputTokens": 2166,
+    "thinkingTokens": 1233,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0015023,
+    "ms": 8408
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-031",
+      "role": "contract",
+      "effectiveDate": "2025-04-22",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 2025-04-22.",
+      "expiryDate": "2026-10-21",
+      "expiryDateQuote": "This Agreement remains in force through 2026-10-21 and then ends, unless the parties extend it by written amendment."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-031",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-031",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2187",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 51.16,
+      "discountPct": 18,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2187 | Air freshener can, heavy duty | Unit: each | List price: USD 51.16 | Discount: 18 percent"
+     },
+     {
+      "docId": "CT-T-031",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2185",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 19.46
+       },
+       {
+        "minQty": 50,
+        "price": 18.38
+       },
+       {
+        "minQty": 200,
+        "price": 17.58
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 ITM-2185 (Toilet tissue roll, heavy duty) costs USD 19.46 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 18.38, and once it reaches 200 it drops to USD 17.58."
+     },
+     {
+      "docId": "CT-T-031",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2186",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 10,
+      "price": 26.9,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-2186 (Disinfectant wipes tub, green) is USD 26.90 per case of 10."
+     },
+     {
+      "docId": "CT-T-031",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2188",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 17.59,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.4 The net unit price for ITM-2188 (Glass cleaner bottle, standard) is USD 17.59 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-032",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5029,
+    "outputTokens": 3521,
+    "thinkingTokens": 1654,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0022634,
+    "ms": 12078
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-032",
+      "role": "contract",
+      "effectiveDate": "2024-09-23",
+      "effectiveDateQuote": "This Agreement commences on 09/23/2024 (the \"Effective Date\").",
+      "expiryDate": "2026-09-22",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 09/22/2026."
+     },
+     {
+      "docId": "CT-T-032-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-10-24",
+      "effectiveDateQuote": "This Amendment is effective as of 10/24/2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-032-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-05-31",
+      "effectiveDateQuote": "This Amendment is effective as of 05/31/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-032",
+     "clauseRef": "5.1",
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2189",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.64,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "A.1 | ITM-2189 | Extension cord, short | Unit: each | Net unit price: US$2.64 | Annual increase cap: 2.5 percent"
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2190",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.79,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2190 | Extension cord, standard | Unit: each | List price: US$1.79 | Discount: 22.5 percent"
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2193",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.47,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.3 | ITM-2193 | Power strip, black | Unit: each | Net unit price: US$1.47 | Annual increase cap: 3.5 percent"
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2194",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 12,
+      "price": null,
+      "listPrice": 45.12,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2194 | LED tube, standard | Unit: case of 12 | List price: US$45.12 | Discount: 15 percent"
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2191",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.2,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.5 Buyer will pay, and Supplier will accept, US$4.20 for each single unit of ITM-2191 (LED tube, indoor) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2192",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 18.77
+       },
+       {
+        "minQty": 25,
+        "price": 17.83
+       },
+       {
+        "minQty": 100,
+        "price": 16.98
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2192 (Extension cord, outdoor) costs US$18.77 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$17.83, and once it reaches 100 it drops to US$16.98."
+     },
+     {
+      "docId": "CT-T-032",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2195",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 55.47,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2195 (LED tube, white) is US$55.47 per each."
+     },
+     {
+      "docId": "CT-T-032-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2190",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 1.79,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.2 of the Agreement is deleted and replaced with the following: ITM-2190 (Extension cord, standard), list price US$1.79 per each, discount 25 percent."
+     },
+     {
+      "docId": "CT-T-032-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2191",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.43,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.5 of the Agreement is deleted and replaced with the following: ITM-2191 (LED tube, indoor), net unit price US$4.43 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-033",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4449,
+    "outputTokens": 3232,
+    "thinkingTokens": 1727,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0020609,
+    "ms": 11453
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-033",
+      "role": "contract",
+      "effectiveDate": "2024-08-03",
+      "effectiveDateQuote": "This Agreement takes effect on August 3, 2024",
+      "expiryDate": "2026-02-02",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on February 2, 2026."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-033",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2196",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 0.93
+       },
+       {
+        "minQty": 50,
+        "price": 0.87
+       },
+       {
+        "minQty": 200,
+        "price": 0.82
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2196 | Anchor sleeve, M8 zinc | Unit: each | 1 to 49: USD 0.93 | 50 to 199: USD 0.87 | 200 or more: USD 0.82"
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2197",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 3.81,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, USD 3.81 for each single unit of ITM-2197 (Flat washer, M10 galvanized) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2198",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.46,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "The net unit price for ITM-2198 (Threaded rod, M8 black oxide) is USD 1.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%."
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2199",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.61,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2199 (Cotter pin, M10 stainless), Supplier's published list price is USD 6.61 for each single unit, and Buyer is entitled to a reduction of 15% from that figure."
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2200",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 0.9
+       },
+       {
+        "minQty": 100,
+        "price": 0.85
+       },
+       {
+        "minQty": 500,
+        "price": 0.8
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2200 (Anchor sleeve, M10 galvanized) costs USD 0.90 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 0.85, and once it reaches 500 it drops to USD 0.80."
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2201",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 0.67,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Buyer will pay, and Supplier will accept, USD 0.67 for each single unit of ITM-2201 (Hex bolt, M8 zinc) delivered under this Agreement."
+     },
+     {
+      "docId": "CT-T-033",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2202",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.2,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "ITM-2202 (Eye bolt, M6 zinc) is supplied at USD 1.20 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5% over the price of the year before."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-034",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4644,
+    "outputTokens": 2985,
+    "thinkingTokens": 1309,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019569,
+    "ms": 10276
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-034",
+      "role": "contract",
+      "effectiveDate": "2024-09-24",
+      "effectiveDateQuote": "This Agreement commences on 24 September 2024 (the \"Effective Date\").",
+      "expiryDate": "2026-03-23",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 23 March 2026."
+     },
+     {
+      "docId": "CT-T-034-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-12-06",
+      "effectiveDateQuote": "This Amendment is effective as of 6 December 2025.",
+      "expiryDate": "2027-03-23",
+      "expiryDateQuote": "The expiry date stated in clause 1.2 of the Agreement is changed to 23 March 2027."
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-034",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2203",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 1.74
+       },
+       {
+        "minQty": 250,
+        "price": 1.64
+       },
+       {
+        "minQty": 1000,
+        "price": 1.57
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2203 | File folder pack, medium | Unit: each | 1 to 249: US$1.74 | 250 to 999: US$1.64 | 1,000 or more: US$1.57"
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2205",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 10,
+      "price": 36.92,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2205 | Copy paper ream, blue | Unit: case of 10 | Net unit price: US$36.92"
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2207",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 7.09
+       },
+       {
+        "minQty": 100,
+        "price": 6.64
+       },
+       {
+        "minQty": 500,
+        "price": 6.16
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 | ITM-2207 | Whiteboard marker, red | Unit: each | 1 to 99: US$7.09 | 100 to 499: US$6.64 | 500 or more: US$6.16"
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2210",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 12.92,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 | ITM-2210 | Desk stapler, black | Unit: each | List price: US$12.92 | Discount: 10%"
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2204",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 17.22,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2,
+      "quote": "A.5 The net unit price for ITM-2204 (Legal pad, red) is US$17.22 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%."
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2206",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 45.76,
+      "discountPct": 8,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.6 ITM-2206 (Hanging folder box, blue) is priced at a discount of 8% off its list price of US$45.76 per each."
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2208",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 46.93,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.7 The net unit price for ITM-2208 (Sticky note pad, blue) is US$46.93 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%."
+     },
+     {
+      "docId": "CT-T-034",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2209",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 14.56,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.8 The net unit price for ITM-2209 (Packing tape roll, legal) is US$14.56 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-035",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4693,
+    "outputTokens": 4000,
+    "thinkingTokens": 2209,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0024693000000000002,
+    "ms": 14880
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-035",
+      "role": "contract",
+      "effectiveDate": "2026-01-05",
+      "effectiveDateQuote": "This Agreement takes effect on 2026-01-05 (the \"Effective Date\").",
+      "expiryDate": "2029-01-04",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 2029-01-04."
+     },
+     {
+      "docId": "CT-T-035-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-05-29",
+      "effectiveDateQuote": "This Amendment takes effect on 2026-05-29.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-035",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2211",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 17.76
+       },
+       {
+        "minQty": 50,
+        "price": 16.88
+       },
+       {
+        "minQty": 200,
+        "price": 15.64
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2211 | Laptop dock, compact | Unit: each | 1 to 49: $17.76 | 50 to 199: $16.88 | 200 or more: $15.64"
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2216",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 18.89,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.2 | ITM-2216 | Headset, office | Unit: each | Net unit price: $18.89 | Annual increase cap: 4 percent"
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2212",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 9.94,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 2.5,
+      "quote": "The net unit price for ITM-2212 (Privacy screen, standard) is $9.94 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent."
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2213",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 275.51,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2213 (Power adapter, pro) is $275.51 per each."
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "4.6",
+      "itemId": "ITM-2213",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 256.3,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Agreed price. ITM-2213 (Power adapter, pro) is supplied at $256.30 per each."
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2214",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.75,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2214 (USB-C cable, black) is priced at a discount of 15 percent off its list price of $6.75 per each."
+     },
+     {
+      "docId": "CT-T-035-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2214",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 6.75,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2214 (USB-C cable, black). From the date this Amendment takes effect, Buyer is entitled to 20 percent off the published list price of $6.75 for each single unit, and the earlier reduction no longer applies."
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2215",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 21.08
+       },
+       {
+        "minQty": 25,
+        "price": 19.5
+       },
+       {
+        "minQty": 100,
+        "price": 18.5
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2215 (Network switch, standard) costs $21.08 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to $19.50, and once it reaches 100 it drops to $18.50."
+     },
+     {
+      "docId": "CT-T-035",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2217",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 17.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2217 (Compact keyboard, slim) is $17.25 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-036",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5143,
+    "outputTokens": 3954,
+    "thinkingTokens": 1883,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0024913,
+    "ms": 12616
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-036",
+      "role": "contract",
+      "effectiveDate": "2025-01-13",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 01/13/2025.",
+      "expiryDate": "2028-01-12",
+      "expiryDateQuote": "This Agreement remains in force through 01/12/2028 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-036-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-07-11",
+      "effectiveDateQuote": "The changes in this Amendment apply from 07/11/2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-036-A2",
+      "role": "amendment",
+      "effectiveDate": "2025-12-30",
+      "effectiveDateQuote": "The changes in this Amendment apply from 12/30/2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-036",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2223",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 331.05
+       },
+       {
+        "minQty": 10,
+        "price": 309.93
+       },
+       {
+        "minQty": 50,
+        "price": 294.69
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-2223 | Footrest, low | Unit: each | 1 to 9: USD 331.05 | 10 to 49: USD 309.93 | 50 or more: USD 294.69"
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2225",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 267.89,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2225 | Chair mat, black | Unit: each | List price: USD 267.89 | Discount: 15 percent"
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2218",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 58.46,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "The net unit price for ITM-2218 (Coat rack, oak) is USD 58.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent."
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2219",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 20.18
+       },
+       {
+        "minQty": 25,
+        "price": 19.2
+       },
+       {
+        "minQty": 100,
+        "price": 17.79
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2219 (Coat rack, black) costs USD 20.18 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to USD 19.20, and once it reaches 100 it drops to USD 17.79."
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2220",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 459.51,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2220 (Filing pedestal, gray) is USD 459.51 per each."
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2221",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 87.72,
+      "discountPct": 22.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2221 (Guest chair, gray) is priced at a discount of 22.5 percent off its list price of USD 87.72 per each."
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2222",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 69.89,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "The net unit price for ITM-2222 (Guest chair, black) is USD 69.89 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent."
+     },
+     {
+      "docId": "CT-T-036",
+      "clauseRef": "A.8",
+      "itemId": "ITM-2224",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 157.71,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2224 (Desk top, low) is USD 157.71 per each."
+     },
+     {
+      "docId": "CT-T-036-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2221",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 87.72,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.6 of the Agreement is deleted and replaced with the following: ITM-2221 (Guest chair, gray), list price USD 87.72 per each, discount 25 percent."
+     },
+     {
+      "docId": "CT-T-036-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2225",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 267.89,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.2 of the Agreement is deleted and replaced with the following: ITM-2225 (Chair mat, black), list price USD 267.89 per each, discount 10 percent."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-037",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4410,
+    "outputTokens": 3117,
+    "thinkingTokens": 1500,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019995,
+    "ms": 11187
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-037",
+      "role": "contract",
+      "effectiveDate": "2025-10-14",
+      "effectiveDateQuote": "1.1 This Agreement takes effect on October 14, 2025 (the \"Effective Date\").",
+      "expiryDate": "2027-10-13",
+      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on October 13, 2027."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-037",
+     "clauseRef": "5.1",
+     "quote": "5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2226",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 12,
+      "price": null,
+      "listPrice": 30.84,
+      "discountPct": 7.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2226 | Filter paper box, large | Unit: case of 12 | List price: $30.84 | Discount: 7.5%"
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2229",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 91.95,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2229 | Wash bottle, standard | Unit: each | Net unit price: $91.95"
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2230",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 2.85,
+      "discountPct": 8,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.3 | ITM-2230 | Pipette tips rack, sterile | Unit: each | List price: $2.85 | Discount: 8%"
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2232",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 32.63
+       },
+       {
+        "minQty": 50,
+        "price": 30.37
+       },
+       {
+        "minQty": 200,
+        "price": 28
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 | ITM-2232 | Sharps container, small | Unit: each | 1 to 49: $32.63 | 50 to 199: $30.37 | 200 or more: $28.00"
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "4.6",
+      "itemId": "ITM-2229",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 101.07,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "4.6 Agreed price. ITM-2229 (Wash bottle, standard) is supplied at $101.07 per each."
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2227",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 4.75,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "A.5 ITM-2227 (Culture dish sleeve, clear) is supplied at $4.75 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5% over the price of the year before."
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2228",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 49.24
+       },
+       {
+        "minQty": 50,
+        "price": 45.88
+       },
+       {
+        "minQty": 200,
+        "price": 42.81
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 ITM-2228 (Weigh boat pack, blue) costs $49.24 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $45.88, and once it reaches 200 it drops to $42.81."
+     },
+     {
+      "docId": "CT-T-037",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2231",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 26.06,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.7 ITM-2231 (Culture dish sleeve, standard) is supplied at $26.06 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3% over the price of the year before."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-038",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4740,
+    "outputTokens": 3419,
+    "thinkingTokens": 1701,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0021835,
+    "ms": 10548
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-038",
+      "role": "contract",
+      "effectiveDate": "2025-07-20",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 20 July 2025.",
+      "expiryDate": "2027-01-19",
+      "expiryDateQuote": "This Agreement remains in force through 19 January 2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-038-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-04-07",
+      "effectiveDateQuote": "The changes in this Amendment apply from 7 April 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-038",
+     "clauseRef": "5.1",
+     "quote": "Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2233",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 44.6,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.1 | ITM-2233 | Foam sheet pack, heavy duty | Unit: each | Net unit price: USD 44.60 | Annual increase cap: 4%"
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2234",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3.93,
+      "discountPct": 15,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2234 (Poly bag pack, kraft), Supplier's published list price is USD 3.93 for each single unit, and Buyer is entitled to a reduction of 15% from that figure."
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2235",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 51.24
+       },
+       {
+        "minQty": 50,
+        "price": 48.46
+       },
+       {
+        "minQty": 200,
+        "price": 46.12
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2235 (Foam sheet pack, white) costs USD 51.24 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 48.46, and once it reaches 200 it drops to USD 46.12."
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2236",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.25,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The net unit price for ITM-2236 (Carton tape roll, large) is USD 5.25 per each."
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2237",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 6.99,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "The net unit price for ITM-2237 (Shipping label roll, large) is USD 6.99 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%."
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2238",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 4.08,
+      "discountPct": 5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "For ITM-2238 (Corner protector, large), Supplier's published list price is USD 4.08 for each single unit, and Buyer is entitled to a reduction of 5% from that figure."
+     },
+     {
+      "docId": "CT-T-038-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2238",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 4.08,
+      "discountPct": 8,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.6 of the Agreement is deleted and replaced with the following: ITM-2238 (Corner protector, large), list price USD 4.08 per each, discount 8%."
+     },
+     {
+      "docId": "CT-T-038",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2239",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 5.45
+       },
+       {
+        "minQty": 100,
+        "price": 5.07
+       },
+       {
+        "minQty": 500,
+        "price": 4.67
+       }
+      ],
+      "capPct": null,
+      "quote": "ITM-2239 (Bubble mailer, clear) costs USD 5.45 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 5.07, and once it reaches 500 it drops to USD 4.67."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-039",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4649,
+    "outputTokens": 2974,
+    "thinkingTokens": 1401,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0019519000000000001,
+    "ms": 10951
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-039",
+      "role": "contract",
+      "effectiveDate": "2024-12-07",
+      "effectiveDateQuote": "This Agreement commences on 2024-12-07 (the \"Effective Date\").",
+      "expiryDate": "2025-12-06",
+      "expiryDateQuote": "The term of this Agreement runs from the Effective Date through 2025-12-06."
+     },
+     {
+      "docId": "CT-T-039-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-09-17",
+      "effectiveDateQuote": "This Amendment is effective as of 2025-09-17.",
+      "expiryDate": "2026-12-06",
+      "expiryDateQuote": "The expiry date stated in clause 1.2 of the Agreement is changed to 2026-12-06."
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-T-039",
+     "clauseRef": "5.1",
+     "quote": "Freight is included in the prices. No separate freight or delivery charge is payable by Buyer."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2241",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 35.05,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-2241 | Air freshener can, medium | Unit: each | List price: US$35.05 | Discount: 10 percent"
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2243",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 49.83,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-2243 | Air freshener can, large | Unit: each | Net unit price: US$49.83"
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2246",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 1.87,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "A.3 | ITM-2246 | Hand soap refill, lemon | Unit: each | Net unit price: US$1.87 | Annual increase cap: 4 percent"
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.4",
+      "itemId": "ITM-2240",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 6.01
+       },
+       {
+        "minQty": 100,
+        "price": 5.76
+       },
+       {
+        "minQty": 500,
+        "price": 5.49
+       }
+      ],
+      "capPct": null,
+      "quote": "A.4 ITM-2240 (Trash liner roll, medium) costs US$6.01 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to US$5.76, and once it reaches 500 it drops to US$5.49."
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.5",
+      "itemId": "ITM-2242",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 22.1,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.5 ITM-2242 (Trash liner roll, green) is supplied at US$22.10 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before."
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.6",
+      "itemId": "ITM-2244",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 13.91
+       },
+       {
+        "minQty": 25,
+        "price": 12.92
+       },
+       {
+        "minQty": 100,
+        "price": 12.05
+       }
+      ],
+      "capPct": null,
+      "quote": "A.6 The net unit price for ITM-2244 (Floor cleaner jug, medium) depends on the quantity on the order: US$13.91 per each for 1 to 24; US$12.92 per each for 25 to 99; US$12.05 per each for 100 or more."
+     },
+     {
+      "docId": "CT-T-039",
+      "clauseRef": "A.7",
+      "itemId": "ITM-2245",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 3,
+      "discountPct": 12.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.7 ITM-2245 (Hand soap refill, unscented) is priced at a discount of 12.5 percent off its list price of US$3.00 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-040",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4872,
+    "outputTokens": 3036,
+    "thinkingTokens": 1742,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.0020052,
+    "ms": 10763
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-T-040",
+      "role": "contract",
+      "effectiveDate": "2024-10-27",
+      "effectiveDateQuote": "The Effective Date of this Agreement is 10/27/2024.",
+      "expiryDate": "2027-10-26",
+      "expiryDateQuote": "This Agreement remains in force through 10/26/2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-T-040-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-12-21",
+      "effectiveDateQuote": "The changes in this Amendment apply from 12/21/2025.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-T-040-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-09-30",
+      "effectiveDateQuote": "The changes in this Amendment apply from 09/30/2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-T-040",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-T-040",
+      "clauseRef": "A.1",
+      "itemId": "ITM-2247",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 6,
+      "price": null,
+      "listPrice": 5.52,
+      "discountPct": 25,
+      "tiers": null,
+      "capPct": null,
+      "quote": "ITM-2247 (Fuse pack, standard) is priced at a discount of 25 percent off its list price of $5.52 per case of 6."
+     },
+     {
+      "docId": "CT-T-040",
+      "clauseRef": "A.2",
+      "itemId": "ITM-2248",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 0.94
+       },
+       {
+        "minQty": 100,
+        "price": 0.89
+       },
+       {
+        "minQty": 500,
+        "price": 0.82
+       }
+      ],
+      "capPct": null,
+      "quote": "The net unit price for ITM-2248 (Terminal block, standard) depends on the quantity on the order: $0.94 per each for 1 to 99; $0.89 per each for 100 to 499; $0.82 per each for 500 or more."
+     },
+     {
+      "docId": "CT-T-040",
+      "clauseRef": "A.3",
+      "itemId": "ITM-2249",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 5.21,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 5,
+      "quote": "The net unit price for ITM-2249 (Outlet cover, long) is $5.21 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent."
+     },
+     {
+      "docId": "CT-T-040-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2247",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 6,
+      "price": null,
+      "listPrice": 5.52,
+      "discountPct": 22,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.1 of the Agreement is deleted and replaced with the following: ITM-2247 (Fuse pack, standard), list price $5.52 per case of 6, discount 22 percent."
+     },
+     {
+      "docId": "CT-T-040-A2",
+      "clauseRef": "2.1",
+      "itemId": "ITM-2247",
+      "kind": "discount",
+      "uom": "case",
+      "caseSize": 6,
+      "price": null,
+      "listPrice": 5.52,
+      "discountPct": 20,
+      "tiers": null,
+      "capPct": null,
+      "quote": "The parties have agreed a revised reduction for ITM-2247 (Fuse pack, standard). From the date this Amendment takes effect, Buyer is entitled to 20 percent off the published list price of $5.52 for each case of 6 units, and the earlier reduction no longer applies."
+     }
+    ]
+   }
+  }
+ ]
+}

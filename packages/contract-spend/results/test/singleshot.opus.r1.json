@@ -1,0 +1,2005 @@
+{
+ "arm": "singleshot",
+ "set": "test",
+ "model": "claude-opus-5-5",
+ "modelKey": "opus",
+ "replicate": 1,
+ "effort": "medium",
+ "maxTokens": 16000,
+ "promptFile": "prompts/singleshot.md",
+ "promptSha256": "4e524bd52b9850fd643349a2368c312ab5e8e6fe11c1b34f5e6bd95bd886104f",
+ "contracts": [
+  {
+   "contractId": "CT-T-001",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5691,
+    "outputTokens": 1302,
+    "thinkingTokens": 703,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.048804,
+    "ms": 11189
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0005-L2",
+      "claimedDollars": 58.3,
+      "reason": "This line repeats line INV-T-0005-L1 on the same invoice (same item, quantity and price), so it is billed twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0005-L1"
+     },
+     {
+      "lineId": "INV-T-0005-L4",
+      "claimedDollars": 111.51,
+      "reason": "Flange nut was billed at the $0.89 list price instead of the net price of $0.80 after the 10% discount.",
+      "docId": "CT-T-001",
+      "quote": "A.3 | ITM-2004 | Flange nut, M6 stainless | Unit: each | List price: $0.89 | Discount: 10%",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0006-L2",
+      "claimedDollars": 304.75,
+      "reason": "Wood screw was billed at a raised price of $4.92 before the first anniversary of August 21, 2026, when the contract price was still $4.69.",
+      "docId": "CT-T-001",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0007-L3",
+      "claimedDollars": 198.34,
+      "reason": "An order of 422 hex bolts qualifies for the $3.16 price for 200 or more, but it was billed at the $3.63 price for small orders.",
+      "docId": "CT-T-001",
+      "quote": "A.6 The net unit price for ITM-2006 (Hex bolt, M10 galvanized) depends on the quantity on the order: $3.63 per each for 1 to 49; $3.39 per each for 50 to 199; $3.16 per each for 200 or more.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-002",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5184,
+    "outputTokens": 1173,
+    "thinkingTokens": 776,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.044196,
+    "ms": 10458
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0019-L2",
+      "claimedDollars": 56.16,
+      "reason": "An order of 144 desk staplers falls in the 1 to 249 tier at USD 3.48 each, but it was billed at USD 3.87.",
+      "docId": "CT-T-002",
+      "quote": "The net unit price for ITM-2014 (Desk stapler, recycled) depends on the quantity on the order: USD 3.48 per each for 1 to 249; USD 3.23 per each for 250 to 999; USD 2.99 per each for 1,000 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0020-L2",
+      "claimedDollars": 21.12,
+      "reason": "Amendment No. 2 cut the binder clip box price to USD 32.99 per case from 24 June 2026, but this October 2026 invoice billed the old USD 34.75.",
+      "docId": "CT-T-002-A2",
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2011 (Binder clip box, black) is changed to USD 32.99 per case of 12.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-003",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5019,
+    "outputTokens": 720,
+    "thinkingTokens": 363,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.034476,
+    "ms": 6771
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0025-L2",
+      "claimedDollars": 481,
+      "reason": "This line repeats INV-T-0025-L1 on the same invoice (same item, quantity and price), so it is a duplicate billing.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0025-L1"
+     },
+     {
+      "lineId": "INV-T-0025-L3",
+      "claimedDollars": 40.15,
+      "reason": "Contract prices include delivery, so freight may not be billed as a separate charge.",
+      "docId": "CT-T-003",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0031-L2",
+      "claimedDollars": 308.36,
+      "reason": "Contract prices include delivery, so freight may not be billed as a separate charge.",
+      "docId": "CT-T-003",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-004",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5269,
+    "outputTokens": 1221,
+    "thinkingTokens": 685,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.045496,
+    "ms": 10444
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0035-L2",
+      "claimedDollars": 27.25,
+      "reason": "ITM-2024 was billed at the full list price of $108.95 instead of the 5 percent discounted net price of $103.50.",
+      "docId": "CT-T-004",
+      "quote": "A.4 ITM-2024 (Monitor riser, gray) is priced at a discount of 5 percent off its list price of $108.95 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0039-L2",
+      "claimedDollars": 221.97,
+      "reason": "ITM-2026 was billed at $51.69, above the most the first-anniversary 3 percent increase allows ($48.76 x 1.03 = $50.22), and the second step is not due until 08/02/2027.",
+      "docId": "CT-T-004",
+      "quote": "On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0039-L3",
+      "claimedDollars": 65.4,
+      "reason": "ITM-2024 was billed at the old 5 percent discount price of $103.50 after Amendment No. 1 took effect on 07/26/2026, which sets an 8 percent discount and a net price of $100.23.",
+      "docId": "CT-T-004-A1",
+      "quote": "2.1 With effect from the effective date of this Amendment, the discount for ITM-2024 (Monitor riser, gray) is changed to 8 percent off its list price of $108.95 per each.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-005",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4624,
+    "outputTokens": 1334,
+    "thinkingTokens": 588,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.045176,
+    "ms": 10963
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0043-L2",
+      "claimedDollars": 256.08,
+      "reason": "Safety goggles were billed at US$2.18 each against the contract net unit price of US$1.96.",
+      "docId": "CT-T-005",
+      "quote": "A.1 | ITM-2028 | Safety goggles, blue | Unit: each | Net unit price: US$1.96",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0044-L2",
+      "claimedDollars": 13.55,
+      "reason": "Nitrile gloves were billed at the stepped-up price of US$2.43 before the first anniversary (July 24, 2025), when the first-year price of US$2.38 still applied.",
+      "docId": "CT-T-005",
+      "quote": "A.3 ITM-2029 (Nitrile gloves box, sterile) is supplied at US$2.38 for each single unit during the first contract year.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0051-L2",
+      "claimedDollars": 43.5,
+      "reason": "Nitrile gloves were billed at US$2.53 in the second contract year, but the 2% cap allows at most US$2.43 (US$2.38 x 1.02, rounded).",
+      "docId": "CT-T-005",
+      "quote": "In each later contract year the price may go up, but never by more than 2% over the price of the year before.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0053-L1",
+      "reason": "The invoice date of 2026-03-13 is after the contract term ended on January 23, 2026."
+     },
+     {
+      "lineId": "INV-T-0054-L1",
+      "reason": "The invoice date of 2026-03-20 is after the contract term ended on January 23, 2026."
+     },
+     {
+      "lineId": "INV-T-0055-L1",
+      "reason": "The invoice date of 2026-05-31 is after the contract term ended on January 23, 2026."
+     },
+     {
+      "lineId": "INV-T-0056-L1",
+      "reason": "The invoice date of 2026-06-04 is after the contract term ended on January 23, 2026."
+     },
+     {
+      "lineId": "INV-T-0057-L1",
+      "reason": "The invoice date of 2026-06-09 is after the contract term ended on January 23, 2026."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-006",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 6130,
+    "outputTokens": 1233,
+    "thinkingTokens": 562,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.04918,
+    "ms": 9953
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0060-L2",
+      "claimedDollars": 487.23,
+      "reason": "This line repeats INV-T-0060-L1 on the same invoice with the same item, quantity and price, so it bills the same order twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0060-L1"
+     },
+     {
+      "lineId": "INV-T-0061-L3",
+      "claimedDollars": 387.01,
+      "reason": "An order of 229 units qualifies for the 100-or-more tier at $35.53, but it was billed at $37.22.",
+      "docId": "CT-T-006",
+      "quote": "The net unit price for ITM-2033 (Shipping label roll, small) depends on the quantity on the order: $39.07 per each for 1 to 24; $37.22 per each for 25 to 99; $35.53 per each for 100 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0065-L2",
+      "claimedDollars": 234.84,
+      "reason": "An order of 206 units qualifies for the 100-or-more tier at $35.53, but it was billed at $36.67.",
+      "docId": "CT-T-006",
+      "quote": "The net unit price for ITM-2033 (Shipping label roll, small) depends on the quantity on the order: $39.07 per each for 1 to 24; $37.22 per each for 25 to 99; $35.53 per each for 100 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0072-L1",
+      "claimedDollars": 481.65,
+      "reason": "An order of 285 units qualifies for the 100-or-more tier at $35.53, but it was billed at $37.22.",
+      "docId": "CT-T-006",
+      "quote": "The net unit price for ITM-2033 (Shipping label roll, small) depends on the quantity on the order: $39.07 per each for 1 to 24; $37.22 per each for 25 to 99; $35.53 per each for 100 or more.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-007",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5476,
+    "outputTokens": 1159,
+    "thinkingTokens": 632,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.045084,
+    "ms": 9956
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0085-L2",
+      "claimedDollars": 506.22,
+      "reason": "Twelve single units of ITM-2034 were billed at the full case price of USD 46.02 each, but a single unit should be priced at one twelfth of the case price, USD 3.835.",
+      "docId": "CT-T-007",
+      "quote": "Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0086-L1",
+      "claimedDollars": 199.35,
+      "reason": "ITM-2036 was billed at USD 4.69, above the most the 3 percent annual cap allows after the first anniversary (USD 4.41 x 1.03 = USD 4.54).",
+      "docId": "CT-T-007",
+      "quote": "Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0087-L1",
+      "claimedDollars": 506.22,
+      "reason": "Twelve single units of ITM-2034 were billed at the full case price of USD 46.02 each, but a single unit should be priced at one twelfth of the case price, USD 3.835.",
+      "docId": "CT-T-007",
+      "quote": "Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-008",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5293,
+    "outputTokens": 1368,
+    "thinkingTokens": 745,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.048532,
+    "ms": 11711
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0094-L2",
+      "claimedDollars": 598.69,
+      "reason": "An order of 137 units falls in the 50 to 199 tier at US$51.41, but it was billed at the 1 to 49 tier price of US$55.78.",
+      "docId": "CT-T-008",
+      "quote": "A.2 | ITM-2041 | Terminal block, black | Unit: each | 1 to 49: US$55.78 | 50 to 199: US$51.41 | 200 or more: US$49.22",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0096-L1",
+      "claimedDollars": 522.6,
+      "reason": "The junction box was billed at the full list price of US$2.42 instead of the net price of US$1.82 after the 25 percent reduction.",
+      "docId": "CT-T-008",
+      "quote": "A.7 For ITM-2039 (Junction box, outdoor), Supplier's published list price is US$2.42 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0099-L5",
+      "claimedDollars": 317.21,
+      "reason": "Freight was billed as a separate charge, but contract prices include delivery and separate freight charges are prohibited.",
+      "docId": "CT-T-008",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0101-L2",
+      "claimedDollars": 31.11,
+      "reason": "The LED tube was billed at an increased price of US$8.67 before the first anniversary (02/26/2027), when only US$8.50 is allowed.",
+      "docId": "CT-T-008",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-009",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5575,
+    "outputTokens": 1169,
+    "thinkingTokens": 680,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.04568,
+    "ms": 9452
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0106-L2",
+      "claimedDollars": 279.6,
+      "reason": "This line repeats line INV-T-0106-L1 on the same invoice (same item, quantity and price), so it is a duplicate billing.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0106-L1"
+     },
+     {
+      "lineId": "INV-T-0110-L1",
+      "claimedDollars": 8.14,
+      "reason": "ITM-2053 was billed at USD 6.73, but Amendment No. 2 cut the price to USD 6.36 from May 20, 2026, before this August 30, 2026 invoice.",
+      "docId": "CT-T-009-A2",
+      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-2053 (Carriage bolt, M16 zinc) is changed to USD 6.36 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0111-L1",
+      "claimedDollars": 101.76,
+      "reason": "Twelve single units of ITM-2048 were each billed at the case price of USD 9.25, when a single unit should cost the case price divided by 12, about USD 0.77.",
+      "docId": "CT-T-009",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-010",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4997,
+    "outputTokens": 1437,
+    "thinkingTokens": 629,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.048728,
+    "ms": 11832
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0112-L3",
+      "claimedDollars": 230.74,
+      "reason": "The contract prices include delivery and forbid freight being billed as a separate charge.",
+      "docId": "CT-T-010",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0119-L2",
+      "claimedDollars": 41,
+      "reason": "ITM-2056 was billed at the stepped-up price of 16.83 before the first anniversary on 21 July 2026, when 16.42 still applied.",
+      "docId": "CT-T-010",
+      "quote": "The net unit price for ITM-2056 (File folder pack, red) is US$16.42 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0120-L1",
+      "claimedDollars": 27.55,
+      "reason": "ITM-2056 was billed at 17.12, above the maximum first-year increase of 2.5% (16.42 to 16.83).",
+      "docId": "CT-T-010",
+      "quote": "On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0112-L2",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0113-L2",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0114-L1",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0116-L3",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0117-L2",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0118-L1",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0119-L3",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     },
+     {
+      "lineId": "INV-T-0120-L2",
+      "reason": "ITM-2058 (Desk stapler, red) is not priced in the contract."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-011",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4811,
+    "outputTokens": 1118,
+    "thinkingTokens": 603,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.041604,
+    "ms": 9960
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0125-L3",
+      "claimedDollars": 10.34,
+      "reason": "ITM-2063 was billed at $68.29 per each, but the contract price is $63.12 per each.",
+      "docId": "CT-T-011",
+      "quote": "A.6 Buyer will pay, and Supplier will accept, $63.12 for each single unit of ITM-2063 (Monitor arm, black) delivered under this Agreement.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0127-L1",
+      "claimedDollars": 346,
+      "reason": "ITM-2060 was billed at the $192.24 list price instead of the net price of $157.64 after the 18 percent discount.",
+      "docId": "CT-T-011",
+      "quote": "A.4 ITM-2060 (Monitor arm, office) is priced at a discount of 18 percent off its list price of $192.24 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0129-L1",
+      "claimedDollars": 708.18,
+      "reason": "An order of 58 units of ITM-2061 falls in the 50-or-more tier at $232.37, but it was billed at $244.58.",
+      "docId": "CT-T-011",
+      "quote": "A.5 The net unit price for ITM-2061 (Patch cable, travel) depends on the quantity on the order: $257.57 per each for 1 to 9; $246.14 per each for 10 to 49; $232.37 per each for 50 or more.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-012",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5145,
+    "outputTokens": 968,
+    "thinkingTokens": 518,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.03994,
+    "ms": 8524
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0136-L2",
+      "claimedDollars": 440.1,
+      "reason": "This line repeats line INV-T-0136-L1 on the same invoice (same item, quantity and price), so it bills the same order twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0136-L1"
+     },
+     {
+      "lineId": "INV-T-0138-L2",
+      "claimedDollars": 3117.36,
+      "reason": "ITM-2069 was billed at the list price of 402.24 instead of the net price of 301.68 after the 25 percent discount.",
+      "docId": "CT-T-012",
+      "quote": "A.4 | ITM-2069 | Storage cabinet, walnut | Unit: each | List price: USD 402.24 | Discount: 25 percent",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0144-L1",
+      "claimedDollars": 128.25,
+      "reason": "ITM-2068 was billed at 165.16, but after the first anniversary the 3.5 percent cap allows at most 158.41.",
+      "docId": "CT-T-012",
+      "quote": "A.3 | ITM-2068 | Task chair, gray | Unit: each | Net unit price: USD 153.05 | Annual increase cap: 3.5 percent",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-013",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4704,
+    "outputTokens": 1052,
+    "thinkingTokens": 540,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.039856,
+    "ms": 9691
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0146-L3",
+      "claimedDollars": 367.56,
+      "reason": "Twelve single units were billed at the full case price of $33.41 each, but single units are priced at the case price divided by 12, which is $2.78.",
+      "docId": "CT-T-013",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0147-L2",
+      "claimedDollars": 367.56,
+      "reason": "Twelve single units were billed at the full case price of $33.41 each, but single units are priced at the case price divided by 12, which is $2.78.",
+      "docId": "CT-T-013",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0153-L2",
+      "claimedDollars": 224.37,
+      "reason": "An order of 831 units falls in the 250 to 999 tier at $3.71, but it was billed at the 1 to 249 tier price of $3.98.",
+      "docId": "CT-T-013",
+      "quote": "A.1 | ITM-2076 | Sample vial pack, clear | Unit: each | 1 to 249: $3.98 | 250 to 999: $3.71 | 1,000 or more: $3.47",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-014",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5524,
+    "outputTokens": 1195,
+    "thinkingTokens": 655,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.045996,
+    "ms": 10350
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0161-L1",
+      "claimedDollars": 42,
+      "reason": "The 3.5% annual increase to USD 11.70 was billed on 7 Aug 2025, before the first anniversary on 18 Oct 2025, so the price in force was still USD 11.30.",
+      "docId": "CT-T-014",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0162-L2",
+      "claimedDollars": 88.2,
+      "reason": "From 11 Jul 2025 the discount rose to 18%, giving a net price of USD 3.17 (3.87 less 18%), but the line was billed at USD 3.29.",
+      "docId": "CT-T-014-A1",
+      "quote": "Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-2084 (Poly bag pack, clear), list price USD 3.87 per each, discount 18%.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0164-L2",
+      "claimedDollars": 173.04,
+      "reason": "From 11 Jul 2025 the discount rose to 18%, giving a net price of USD 3.17 (3.87 less 18%), but the line was billed at USD 3.29.",
+      "docId": "CT-T-014-A1",
+      "quote": "Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-2084 (Poly bag pack, clear), list price USD 3.87 per each, discount 18%.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-015",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4858,
+    "outputTokens": 862,
+    "thinkingTokens": 471,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.036672,
+    "ms": 8058
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0168-L3",
+      "claimedDollars": 140.65,
+      "reason": "Freight is billed separately even though the contract includes freight in the prices.",
+      "docId": "CT-T-015",
+      "quote": "Freight is included in the prices.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0170-L2",
+      "claimedDollars": 89,
+      "reason": "Glass cleaner is billed at the US$13.38 list price instead of the US$12.38 net price after the 7.5 percent discount.",
+      "docId": "CT-T-015",
+      "quote": "A.3 For ITM-2086 (Glass cleaner bottle, green), Supplier's published list price is US$13.38 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0174-L3",
+      "claimedDollars": 299,
+      "reason": "Freight is billed separately even though the contract includes freight in the prices.",
+      "docId": "CT-T-015",
+      "quote": "Freight is included in the prices.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-016",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5293,
+    "outputTokens": 1481,
+    "thinkingTokens": 725,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.050792,
+    "ms": 12443
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0177-L3",
+      "claimedDollars": 270.25,
+      "reason": "An order of 1,081 units falls in the 500-or-more tier at $2.86 each, but it was billed at the $3.11 tier price.",
+      "docId": "CT-T-016",
+      "quote": "A.1 | ITM-2090 | LED tube, long | Unit: each | 1 to 99: $3.28 | 100 to 499: $3.11 | 500 or more: $2.86",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0179-L3",
+      "claimedDollars": 36.65,
+      "reason": "Six single units were billed at the $7.33 case price instead of the per-unit price of $7.33/6 (about $1.22 each).",
+      "docId": "CT-T-016",
+      "quote": "A.8 The net unit price for ITM-2095 (Cable tie bag, white) is $7.33 per case of 6.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0177-L4",
+      "reason": "The contract prices ITM-2091 two ways, at $2.66 in clause 4.6 and at $2.45 in Schedule A.2, and gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0178-L3",
+      "reason": "The contract prices ITM-2091 two ways, at $2.66 in clause 4.6 and at $2.45 in Schedule A.2, and gives no rule to choose between them. The billed $2.82 exceeds both prices."
+     },
+     {
+      "lineId": "INV-T-0179-L4",
+      "reason": "The contract prices ITM-2091 two ways, at $2.66 in clause 4.6 and at $2.45 in Schedule A.2, and gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0180-L1",
+      "reason": "The contract prices ITM-2091 two ways, at $2.66 in clause 4.6 and at $2.45 in Schedule A.2, and gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0181-L2",
+      "reason": "The contract prices ITM-2091 two ways, at $2.66 in clause 4.6 and at $2.45 in Schedule A.2, and gives no rule to choose between them."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-017",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4735,
+    "outputTokens": 1197,
+    "thinkingTokens": 438,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.04288,
+    "ms": 9878
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0182-L2",
+      "claimedDollars": 149.38,
+      "reason": "This line repeats line INV-T-0182-L1 on the same invoice, with the same item, quantity and price, so it is billed twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0182-L1"
+     },
+     {
+      "lineId": "INV-T-0182-L3",
+      "claimedDollars": 4.86,
+      "reason": "An order of 27 units falls in the 1 to 49 tier at US$1.70 each, but the line was billed at US$1.88 each.",
+      "docId": "CT-T-017",
+      "quote": "A.1 | ITM-2100 | Flange nut, M16 zinc | Unit: each | 1 to 49: US$1.70 | 50 to 199: US$1.63 | 200 or more: US$1.54",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0182-L4",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     },
+     {
+      "lineId": "INV-T-0183-L1",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     },
+     {
+      "lineId": "INV-T-0184-L1",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     },
+     {
+      "lineId": "INV-T-0185-L2",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     },
+     {
+      "lineId": "INV-T-0186-L3",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     },
+     {
+      "lineId": "INV-T-0188-L2",
+      "reason": "ITM-2104 (Threaded rod, M6 stainless) is not listed in Schedule A, and the Agreement sets prices only for Schedule A items."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-018",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5593,
+    "outputTokens": 1128,
+    "thinkingTokens": 650,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.044932,
+    "ms": 9294
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0192-L3",
+      "claimedDollars": 1085.58,
+      "reason": "This line repeats line INV-T-0192-L2 on the same invoice, with the same item, quantity and price, so it bills the same order twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0192-L2"
+     },
+     {
+      "lineId": "INV-T-0192-L5",
+      "claimedDollars": 81.81,
+      "reason": "An order of 909 units falls in the 250 to 999 tier at $2.26, but the line was billed at $2.35.",
+      "docId": "CT-T-018",
+      "quote": "The net unit price for ITM-2107 (Sticky note pad, black) depends on the quantity on the order: $2.38 per each for 1 to 249; $2.26 per each for 250 to 999; $2.11 per each for 1,000 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0195-L3",
+      "claimedDollars": 175.89,
+      "reason": "The line was billed at an increased price of $3.88 before the first anniversary on 9 February 2027, when the price in force was still $3.75.",
+      "docId": "CT-T-018",
+      "quote": "A.2 | ITM-2108 | Sticky note pad, medium | Unit: each | Net unit price: $3.75 | Annual increase cap: 3.5%",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-019",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4977,
+    "outputTokens": 1503,
+    "thinkingTokens": 962,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.049968,
+    "ms": 12374
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0210-L1",
+      "claimedDollars": 110.5,
+      "reason": "From Amendment No. 1's effective date of 2026-06-21 the wireless mouse is list USD 32.48 less 22 percent, or USD 25.33, but it was billed at USD 25.98.",
+      "docId": "CT-T-019-A1",
+      "quote": "Schedule A entry A.7 of the Agreement is deleted and replaced with the following: ITM-2119 (Wireless mouse, silver), list price USD 32.48 per each, discount 22 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0210-L2",
+      "claimedDollars": 259.92,
+      "reason": "The monitor arm was billed at the full list price of USD 14.46 instead of the net price of USD 10.85 after the 25 percent discount.",
+      "docId": "CT-T-019",
+      "quote": "For ITM-2115 (Monitor arm, travel), Supplier's published list price is USD 14.46 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0211-L1",
+      "claimedDollars": 335.3,
+      "reason": "The headset was billed with a 4 percent increase (USD 249.04) before the first anniversary of 2026-12-08, when the price was still USD 239.46.",
+      "docId": "CT-T-019",
+      "quote": "The net unit price for ITM-2120 (Headset, slim) is USD 239.46 per each.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-020",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 6061,
+    "outputTokens": 1356,
+    "thinkingTokens": 760,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.051364,
+    "ms": 11461
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0216-L2",
+      "claimedDollars": 196.71,
+      "reason": "Freight is billed as a separate charge, but contract prices include delivery and separate freight charges are not allowed.",
+      "docId": "CT-T-020",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0221-L2",
+      "claimedDollars": 1013.98,
+      "reason": "The order quantity is 242, which reaches the 100-unit tier of US$28.61, but the line was billed at the single-unit price of US$32.80.",
+      "docId": "CT-T-020",
+      "quote": "Once the quantity on an order reaches 25, the price for every unit on that order drops to US$30.72, and once it reaches 100 it drops to US$28.61.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0226-L2",
+      "claimedDollars": 110.6,
+      "reason": "The footrest was billed at US$189.15, above the maximum second-year price of US$181.25 allowed by the 3 percent annual cap.",
+      "docId": "CT-T-020",
+      "quote": "On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0228-L2",
+      "claimedDollars": 335.12,
+      "reason": "The chair mat was billed at US$42.61 in contract year two, before the 12/08/2026 anniversary; the 2 percent cap allows at most US$41.19.",
+      "docId": "CT-T-020",
+      "quote": "In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-021",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5177,
+    "outputTokens": 1187,
+    "thinkingTokens": 713,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.044448,
+    "ms": 10105
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0230-L2",
+      "claimedDollars": 1244.31,
+      "reason": "ITM-2131 was billed at the full list price of USD 49.83 instead of the net price of USD 38.62 after the contracted 22.5% reduction.",
+      "docId": "CT-T-021",
+      "quote": "A.6 For ITM-2131 (Weigh boat pack, amber), Supplier's published list price is USD 49.83 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0234-L2",
+      "claimedDollars": 781.48,
+      "reason": "This line repeats line INV-T-0234-L1 on the same invoice with the same item, quantity and price, so it is a duplicate billing.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0234-L1"
+     },
+     {
+      "lineId": "INV-T-0234-L4",
+      "claimedDollars": 51.48,
+      "reason": "ITM-2133 was billed at USD 2.27, an annual increase taken before the first anniversary (November 21, 2026); the price in force was USD 2.16.",
+      "docId": "CT-T-021",
+      "quote": "A.7 The net unit price for ITM-2133 (Tube rack, amber) is USD 2.16 per each.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-022",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5049,
+    "outputTokens": 1302,
+    "thinkingTokens": 777,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.046236,
+    "ms": 10825
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0243-L3",
+      "claimedDollars": 332.4,
+      "reason": "ITM-2137 was billed at US$4.02 each, but from 12 May 2026 the contract price is US$3.72 each.",
+      "docId": "CT-T-022-A1",
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2137 (Packing peanuts bag, large) is changed to US$3.72 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0244-L2",
+      "claimedDollars": 96.15,
+      "reason": "ITM-2135 was invoiced in single units at the case price of US$19.23, but the contract prices a single unit at one sixth of the case price (US$3.205).",
+      "docId": "CT-T-022",
+      "quote": "Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0245-L2",
+      "claimedDollars": 19.21,
+      "reason": "ITM-2135 was billed at US$19.23 per case, but from 22 September 2026 the price is the US$22.62 list price less 20%, which is US$18.10 per case.",
+      "docId": "CT-T-022-A2",
+      "quote": "From the date this Amendment takes effect, Buyer is entitled to 20% off the published list price of US$22.62 for each case of 6 units, and the earlier reduction no longer applies.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-023",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5444,
+    "outputTokens": 1647,
+    "thinkingTokens": 940,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.054716,
+    "ms": 13671
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0248-L1",
+      "claimedDollars": 276.94,
+      "reason": "An order of 454 units falls in the 200-or-more tier at $12.25, but it was billed at the 50–199 tier price of $12.86.",
+      "docId": "CT-T-023",
+      "quote": "The net unit price for ITM-2140 (Glass cleaner bottle, medium) depends on the quantity on the order: $13.46 per each for 1 to 49; $12.86 per each for 50 to 199; $12.25 per each for 200 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0258-L2",
+      "claimedDollars": 191.88,
+      "reason": "Amendment No. 1 cut the dust pan set price to $1.64 from 2026-04-24, but this 2026-08-29 line was billed at the old $1.82.",
+      "docId": "CT-T-023-A1",
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-2139 (Dust pan set, medium) is changed to $1.64 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0260-L2",
+      "claimedDollars": 73.92,
+      "reason": "The mop head price may rise at most 2.5 percent at the 2026-07-07 anniversary, to $11.63, but it was billed at $12.07.",
+      "docId": "CT-T-023",
+      "quote": "A.1 | ITM-2138 | Mop head, unscented | Unit: each | Net unit price: $11.35 | Annual increase cap: 2.5 percent",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0260-L3",
+      "claimedDollars": 330.05,
+      "reason": "The floor cleaner jug was billed at the $2.92 list price instead of the net price of $2.57 after the 12 percent discount.",
+      "docId": "CT-T-023",
+      "quote": "A.2 | ITM-2141 | Floor cleaner jug, blue | Unit: each | List price: $2.92 | Discount: 12 percent",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-024",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4544,
+    "outputTokens": 806,
+    "thinkingTokens": 394,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.034296,
+    "ms": 7567
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0263-L4",
+      "claimedDollars": 279.98,
+      "reason": "Freight was billed separately, but the contract makes the Supplier bear all carriage costs.",
+      "docId": "CT-T-024",
+      "quote": "5.1 Supplier bears every cost of carriage to the delivery point and will not pass any of it on to Buyer.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0264-L3",
+      "claimedDollars": 542.82,
+      "reason": "This line repeats line INV-T-0264-L2 on the same invoice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0264-L2"
+     },
+     {
+      "lineId": "INV-T-0270-L2",
+      "claimedDollars": 102.4,
+      "reason": "ITM-2142 was billed at 2.35, but the most it may cost after the first anniversary is 2.25 (2.18 plus the 3 percent cap).",
+      "docId": "CT-T-024",
+      "quote": "A.1 | ITM-2142 | Conduit strap, short | Unit: each | Net unit price: USD 2.18 | Annual increase cap: 3 percent",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-025",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5558,
+    "outputTokens": 1155,
+    "thinkingTokens": 685,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.045332,
+    "ms": 10479
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0272-L3",
+      "claimedDollars": 415.03,
+      "reason": "An order of 847 units falls in the 250 to 999 tier at $3.74 each, but the line was billed at $4.23.",
+      "docId": "CT-T-025",
+      "quote": "A.1 | ITM-2145 | Cotter pin, M10 galvanized | Unit: each | 1 to 249: $4.03 | 250 to 999: $3.74 | 1,000 or more: $3.57",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0276-L4",
+      "claimedDollars": 53.64,
+      "reason": "The line was billed at $1.61, an annual increase taken before the first anniversary of February 8, 2026, while the contract price was still $1.55.",
+      "docId": "CT-T-025",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0277-L3",
+      "claimedDollars": 140.4,
+      "reason": "Single units were billed at the case-of-12 price of $12.76 instead of $1.06 each ($12.76 divided by 12).",
+      "docId": "CT-T-025",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-026",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5466,
+    "outputTokens": 1800,
+    "thinkingTokens": 844,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.057864,
+    "ms": 13392
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0286-L2",
+      "claimedDollars": 194.06,
+      "reason": "An order of 626 toner cartridges reaches the 500-unit tier at USD 2.10 each, but it was billed at USD 2.41.",
+      "docId": "CT-T-026",
+      "quote": "Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 2.24, and once it reaches 500 it drops to USD 2.10.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0288-L3",
+      "claimedDollars": 73.5,
+      "reason": "After the first anniversary the copy paper price may rise by at most 2%, from USD 1.33 to USD 1.36, but it was billed at USD 1.42.",
+      "docId": "CT-T-026",
+      "quote": "A.1 | ITM-2154 | Copy paper ream, letter | Unit: each | Net unit price: USD 1.33 | Annual increase cap: 2%",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0289-L1",
+      "claimedDollars": 12.48,
+      "reason": "An order of 52 whiteboard markers falls in the 50-199 tier at USD 2.73 each, but it was billed at the 1-49 tier price of USD 2.97.",
+      "docId": "CT-T-026",
+      "quote": "A.3 The net unit price for ITM-2153 (Whiteboard marker, legal) depends on the quantity on the order: USD 2.97 per each for 1 to 49; USD 2.73 per each for 50 to 199; USD 2.62 per each for 200 or more.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0282-L3",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0283-L4",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0284-L1",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0286-L3",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0287-L1",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0288-L4",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0289-L2",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     },
+     {
+      "lineId": "INV-T-0290-L1",
+      "reason": "ITM-2161 (Binder clip box) is not priced in Schedule A."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-027",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4879,
+    "outputTokens": 912,
+    "thinkingTokens": 422,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.037756,
+    "ms": 8368
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0295-L3",
+      "claimedDollars": 2358.48,
+      "reason": "An order of 93 units falls in the 50-or-more tier at US$207.72 each, but it was billed at US$233.08.",
+      "docId": "CT-T-027",
+      "quote": "A.4 The net unit price for ITM-2164 (Monitor arm, compact) depends on the quantity on the order: US$236.36 per each for 1 to 9; US$222.66 per each for 10 to 49; US$207.72 per each for 50 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0298-L2",
+      "claimedDollars": 184.14,
+      "reason": "From 2026-01-24 Amendment No. 1 sets ITM-2163 at US$67.48, but this line was billed at the superseded US$73.42.",
+      "docId": "CT-T-027-A1",
+      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-2163 (Compact keyboard, black) is changed to US$67.48 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0299-L2",
+      "claimedDollars": 269.04,
+      "reason": "Freight is included in the prices, so a separate freight charge may not be billed.",
+      "docId": "CT-T-027",
+      "quote": "No separate freight or delivery charge is payable by Buyer.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-028",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5291,
+    "outputTokens": 923,
+    "thinkingTokens": 539,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.039624,
+    "ms": 7789
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0307-L2",
+      "claimedDollars": 1413.12,
+      "reason": "This line repeats line INV-T-0307-L1 on the same invoice (same item, quantity and price), so it is billed twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0307-L1"
+     },
+     {
+      "lineId": "INV-T-0307-L3",
+      "claimedDollars": 255.4,
+      "reason": "Freight is included in the contract prices, so a separate freight charge may not be billed.",
+      "docId": "CT-T-028",
+      "quote": "No separate freight or delivery charge is payable by Buyer.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0314-L1",
+      "claimedDollars": 192,
+      "reason": "ITM-2168 was billed at $177.32 instead of $171.32; the annual increase cannot be billed before the first anniversary on 03/11/2027.",
+      "docId": "CT-T-028",
+      "quote": "The net unit price for ITM-2168 (Coat rack, walnut) is $171.32 per each.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-029",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4308,
+    "outputTokens": 802,
+    "thinkingTokens": 442,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.033272,
+    "ms": 9772
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0320-L3",
+      "claimedDollars": 1280.84,
+      "reason": "Nitrile gloves were billed at the full list price of $45.10 instead of the net price of $36.08 after the 20% discount.",
+      "docId": "CT-T-029",
+      "quote": "For ITM-2174 (Nitrile gloves box, clear), Supplier's published list price is US$45.10 for each single unit, and Buyer is entitled to a reduction of 20% from that figure.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0326-L2",
+      "claimedDollars": 58.9,
+      "reason": "Safety goggles were billed at $37.12, above the $35.57 maximum allowed after the first 5% annual increase on the September 29, 2026 anniversary.",
+      "docId": "CT-T-029",
+      "quote": "A.2 | ITM-2177 | Safety goggles, small | Unit: each | Net unit price: US$33.88 | Annual increase cap: 5%",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-030",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5810,
+    "outputTokens": 1097,
+    "thinkingTokens": 539,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.04518,
+    "ms": 9179
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0337-L1",
+      "claimedDollars": 43.92,
+      "reason": "ITM-2180 was billed at the old 10% discount price of $5.43, but from 18 June 2026 Amendment No. 1 set a 14% discount, so the net price is $5.19.",
+      "docId": "CT-T-030-A1",
+      "quote": "From the date this Amendment takes effect, Buyer is entitled to 14% off the published list price of $6.03 for each single unit, and the earlier reduction no longer applies.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0331-L1",
+      "claimedDollars": 326.04,
+      "reason": "ITM-2179 was billed in single units at the case price of $29.64, but a single unit is priced at $29.64 / 12 = $2.47.",
+      "docId": "CT-T-030",
+      "quote": "A.4 Buyer will pay, and Supplier will accept, $29.64 for each case of 12 units of ITM-2179 (Stretch wrap roll, kraft) delivered under this Agreement.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0338-L1",
+      "claimedDollars": 326.04,
+      "reason": "ITM-2179 was billed in single units at the case price of $29.64, but a single unit is priced at $29.64 / 12 = $2.47.",
+      "docId": "CT-T-030",
+      "quote": "A.4 Buyer will pay, and Supplier will accept, $29.64 for each case of 12 units of ITM-2179 (Stretch wrap roll, kraft) delivered under this Agreement.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-031",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4792,
+    "outputTokens": 1090,
+    "thinkingTokens": 607,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.040968,
+    "ms": 10154
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0345-L2",
+      "claimedDollars": 61.6,
+      "reason": "The glass cleaner price was raised to USD 18.03 before the first anniversary of the Effective Date (2026-04-22), so the contract price of USD 17.59 still applied.",
+      "docId": "CT-T-031",
+      "quote": "On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0351-L1",
+      "claimedDollars": 242.1,
+      "reason": "Wipes tubs were invoiced in single units at the full case price of USD 26.90 instead of USD 2.69 per unit (the case price divided by 10).",
+      "docId": "CT-T-031",
+      "quote": "Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0351-L2",
+      "claimedDollars": 18.36,
+      "reason": "An order of 12 toilet tissue rolls falls in the base tier at USD 19.46 per unit, but it was billed at USD 20.99.",
+      "docId": "CT-T-031",
+      "quote": "ITM-2185 (Toilet tissue roll, heavy duty) costs USD 19.46 for each single unit.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-032",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5350,
+    "outputTokens": 888,
+    "thinkingTokens": 475,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.03916,
+    "ms": 7465
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0352-L3",
+      "claimedDollars": 1398.6,
+      "reason": "This line repeats line INV-T-0352-L2 on the same invoice, with the same item, quantity and price.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0352-L2"
+     },
+     {
+      "lineId": "INV-T-0355-L3",
+      "claimedDollars": 54,
+      "reason": "ITM-2190 was billed at the US$1.79 list price, but before Amendment 1 the contract allowed list price less 22.5 percent, which is US$1.39.",
+      "docId": "CT-T-032",
+      "quote": "A.2 | ITM-2190 | Extension cord, standard | Unit: each | List price: US$1.79 | Discount: 22.5 percent",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0360-L2",
+      "claimedDollars": 233.33,
+      "reason": "Freight was billed as a separate charge, but contract prices include delivery and freight may not be invoiced.",
+      "docId": "CT-T-032",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-033",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4764,
+    "outputTokens": 1600,
+    "thinkingTokens": 672,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.051056,
+    "ms": 12771
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0363-L1",
+      "claimedDollars": 34.32,
+      "reason": "Hex bolt ITM-2201 was billed at USD 0.70 per unit, but the contract price is USD 0.67.",
+      "docId": "CT-T-033",
+      "quote": "Buyer will pay, and Supplier will accept, USD 0.67 for each single unit of ITM-2201 (Hex bolt, M8 zinc) delivered under this Agreement.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0367-L1",
+      "claimedDollars": 37.86,
+      "reason": "Eye bolt ITM-2202 was billed at an increased USD 1.23 during the first contract year, before the first anniversary on August 3, 2025, when the price was fixed at USD 1.20.",
+      "docId": "CT-T-033",
+      "quote": "ITM-2202 (Eye bolt, M6 zinc) is supplied at USD 1.20 for each single unit during the first contract year.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0369-L2",
+      "claimedDollars": 28.55,
+      "reason": "An order of 571 anchor sleeves (ITM-2200) reaches the 500-unit tier priced at USD 0.80, but it was billed at USD 0.85.",
+      "docId": "CT-T-033",
+      "quote": "Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 0.85, and once it reaches 500 it drops to USD 0.80.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0370-L1",
+      "reason": "The invoice is dated 2026-02-21, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     },
+     {
+      "lineId": "INV-T-0371-L1",
+      "reason": "The invoice is dated 2026-02-26, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     },
+     {
+      "lineId": "INV-T-0371-L2",
+      "reason": "The invoice is dated 2026-02-26, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     },
+     {
+      "lineId": "INV-T-0372-L1",
+      "reason": "The invoice is dated 2026-05-19, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     },
+     {
+      "lineId": "INV-T-0372-L2",
+      "reason": "The invoice is dated 2026-05-19, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     },
+     {
+      "lineId": "INV-T-0372-L3",
+      "reason": "The invoice is dated 2026-05-19, after the Agreement expired on February 2, 2026, and no extension amendment was provided."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-034",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5377,
+    "outputTokens": 1114,
+    "thinkingTokens": 663,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.043788,
+    "ms": 9955
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0376-L3",
+      "claimedDollars": 130.29,
+      "reason": "The desk stapler was billed at the list price of US$12.92 instead of the net price of US$11.63 after the 10% discount.",
+      "docId": "CT-T-034",
+      "quote": "A.4 | ITM-2210 | Desk stapler, black | Unit: each | List price: US$12.92 | Discount: 10%",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0379-L1",
+      "claimedDollars": 730.98,
+      "reason": "An order of 786 whiteboard markers qualifies for the 500-or-more tier price of US$6.16, but it was billed at the 1-to-99 tier price of US$7.09.",
+      "docId": "CT-T-034",
+      "quote": "A.3 | ITM-2207 | Whiteboard marker, red | Unit: each | 1 to 99: US$7.09 | 100 to 499: US$6.64 | 500 or more: US$6.16",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0380-L2",
+      "claimedDollars": 148.89,
+      "reason": "This line repeats line L1 on the same invoice and bills it a second time.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0380-L1"
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-035",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5020,
+    "outputTokens": 1680,
+    "thinkingTokens": 607,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.05368,
+    "ms": 13596
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0388-L3",
+      "claimedDollars": 39.1,
+      "reason": "From 2026-05-29 the USB-C cable is priced at 20 percent off $6.75, which is $5.40, but $5.74 was billed.",
+      "docId": "CT-T-035-A1",
+      "quote": "From the date this Amendment takes effect, Buyer is entitled to 20 percent off the published list price of $6.75 for each single unit, and the earlier reduction no longer applies.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0389-L2",
+      "claimedDollars": 4.42,
+      "reason": "From 2026-05-29 the USB-C cable is priced at 20 percent off $6.75, which is $5.40, but $5.74 was billed.",
+      "docId": "CT-T-035-A1",
+      "quote": "From the date this Amendment takes effect, Buyer is entitled to 20 percent off the published list price of $6.75 for each single unit, and the earlier reduction no longer applies.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0390-L3",
+      "claimedDollars": 265.75,
+      "reason": "Freight is included in the contract prices and may not be billed separately.",
+      "docId": "CT-T-035",
+      "quote": "No separate freight or delivery charge is payable by Buyer.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0384-L2",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0385-L2",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0386-L1",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0387-L3",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them. The $292.04 billed is above both prices, but the size of any overcharge cannot be determined."
+     },
+     {
+      "lineId": "INV-T-0388-L4",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them. The $292.04 billed is above both prices, but the size of any overcharge cannot be determined."
+     },
+     {
+      "lineId": "INV-T-0390-L2",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0391-L1",
+      "reason": "ITM-2213 is priced at $256.30 in clause 4.6 and at $275.51 in Schedule A.4, and the contract gives no rule to choose between them."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-036",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5154,
+    "outputTokens": 1043,
+    "thinkingTokens": 660,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.041476,
+    "ms": 9128
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0397-L1",
+      "claimedDollars": 18.76,
+      "reason": "ITM-2222 was billed at USD 75.37, but after the first anniversary (01/13/2026) the price may rise by at most 4 percent from USD 69.89, to USD 72.69.",
+      "docId": "CT-T-036",
+      "quote": "On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0397-L2",
+      "claimedDollars": 13.14,
+      "reason": "ITM-2221 was billed at the old 22.5 percent discount price of USD 67.98, but from 07/11/2025 the discount is 25 percent off USD 87.72, which gives USD 65.79.",
+      "docId": "CT-T-036-A1",
+      "quote": "2.1 Schedule A entry A.6 of the Agreement is deleted and replaced with the following: ITM-2221 (Guest chair, gray), list price USD 87.72 per each, discount 25 percent.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-037",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5844,
+    "outputTokens": 1804,
+    "thinkingTokens": 827,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.059456,
+    "ms": 14283
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0400-L1",
+      "claimedDollars": 313.83,
+      "reason": "Billed 12 single units at the case price of $28.53 when single units are priced at the case price divided by 12 ($2.3775 each).",
+      "docId": "CT-T-037",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0409-L2",
+      "claimedDollars": 313.83,
+      "reason": "Billed 12 single units at the case price of $28.53 when single units are priced at the case price divided by 12 ($2.3775 each).",
+      "docId": "CT-T-037",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0414-L1",
+      "claimedDollars": 157.68,
+      "reason": "Billed $37.01 per unit for a 36-unit order when the 1 to 49 tier price is $32.63.",
+      "docId": "CT-T-037",
+      "quote": "A.4 | ITM-2232 | Sharps container, small | Unit: each | 1 to 49: $32.63 | 50 to 199: $30.37 | 200 or more: $28.00",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0417-L1",
+      "claimedDollars": 138.43,
+      "reason": "Billed $27.93 in the second contract year when the maximum allowed 3% increase over $26.06 gives $26.84.",
+      "docId": "CT-T-037",
+      "quote": "In each later contract year the price may go up, but never by more than 3% over the price of the year before.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": [
+     {
+      "lineId": "INV-T-0400-L2",
+      "reason": "ITM-2229 is priced at $101.07 in clause 4.6 and at $91.95 in Schedule A, with no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0406-L3",
+      "reason": "ITM-2229 is priced at $101.07 in clause 4.6 and at $91.95 in Schedule A, with no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0407-L2",
+      "reason": "ITM-2229 is priced at $101.07 in clause 4.6 and at $91.95 in Schedule A, with no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0412-L1",
+      "reason": "ITM-2229 is priced at $101.07 in clause 4.6 and at $91.95 in Schedule A, with no rule to choose between them."
+     },
+     {
+      "lineId": "INV-T-0415-L1",
+      "reason": "ITM-2229 is priced at $101.07 in clause 4.6 and at $91.95 in Schedule A, with no rule to choose between them."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-T-038",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5797,
+    "outputTokens": 1513,
+    "thinkingTokens": 927,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.053448,
+    "ms": 12775
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0422-L3",
+      "claimedDollars": 159.6,
+      "reason": "An order of 420 units qualifies for the 100-unit tier price of USD 5.07, but the line was billed at the single-unit price of USD 5.45.",
+      "docId": "CT-T-038",
+      "quote": "Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 5.07, and once it reaches 500 it drops to USD 4.67.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0423-L2",
+      "claimedDollars": 136.5,
+      "reason": "This line repeats INV-T-0423-L1 on the same invoice and is a duplicate charge.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0423-L1"
+     },
+     {
+      "lineId": "INV-T-0426-L1",
+      "claimedDollars": 37.59,
+      "reason": "The 3% increase to USD 7.20 was billed on 6 July 2026, before the first anniversary on 20 July 2026, so the price of USD 6.99 still applied.",
+      "docId": "CT-T-038",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0430-L1",
+      "claimedDollars": 577.02,
+      "reason": "The line was billed at the USD 3.93 list price instead of the 15%-discounted net price of USD 3.34.",
+      "docId": "CT-T-038",
+      "quote": "For ITM-2234 (Poly bag pack, kraft), Supplier's published list price is USD 3.93 for each single unit, and Buyer is entitled to a reduction of 15% from that figure.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-039",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 6116,
+    "outputTokens": 1565,
+    "thinkingTokens": 1002,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.055764,
+    "ms": 13446
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0436-L2",
+      "claimedDollars": 1195.92,
+      "reason": "This line repeats INV-T-0436-L1 on the same invoice (same item, quantity and price), so it bills the same order twice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-T-0436-L1"
+     },
+     {
+      "lineId": "INV-T-0437-L3",
+      "claimedDollars": 83.62,
+      "reason": "ITM-2245 was billed at the full list price of US$3.00 instead of the net price of US$2.63 after the 12.5 percent discount.",
+      "docId": "CT-T-039",
+      "quote": "A.7 ITM-2245 (Hand soap refill, unscented) is priced at a discount of 12.5 percent off its list price of US$3.00 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0440-L2",
+      "claimedDollars": 232.27,
+      "reason": "Freight was billed separately although the contract includes freight in the prices.",
+      "docId": "CT-T-039",
+      "quote": "Freight is included in the prices.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0441-L2",
+      "claimedDollars": 39.84,
+      "reason": "ITM-2246 was billed at US$1.98, but in the second contract year the 4 percent cap allows at most US$1.94 (US$1.87 x 1.04).",
+      "docId": "CT-T-039",
+      "quote": "A.3 | ITM-2246 | Hand soap refill, lemon | Unit: each | Net unit price: US$1.87 | Annual increase cap: 4 percent",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-T-040",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 5285,
+    "outputTokens": 993,
+    "thinkingTokens": 485,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.041,
+    "ms": 8907
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-T-0447-L3",
+      "claimedDollars": 28.42,
+      "reason": "An order of 406 units falls in the 100 to 499 tier at $0.89 each, but the line was billed at $0.96.",
+      "docId": "CT-T-040",
+      "quote": "A.2 The net unit price for ITM-2248 (Terminal block, standard) depends on the quantity on the order: $0.94 per each for 1 to 99; $0.89 per each for 100 to 499; $0.82 per each for 500 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0454-L1",
+      "claimedDollars": 60.84,
+      "reason": "The line applied an annual increase to $5.47 before the first anniversary (10/27/2025), so the price in force was still $5.21.",
+      "docId": "CT-T-040",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-T-0457-L1",
+      "claimedDollars": 90.65,
+      "reason": "An order of 1295 units falls in the 500-or-more tier at $0.82 each, but the line was billed at $0.89.",
+      "docId": "CT-T-040",
+      "quote": "A.2 The net unit price for ITM-2248 (Terminal block, standard) depends on the quantity on the order: $0.94 per each for 1 to 99; $0.89 per each for 100 to 499; $0.82 per each for 500 or more.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  }
+ ]
+}
