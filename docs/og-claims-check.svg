@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Share card for the claims-check teardown.
+  Coordinate space 1200x627; og-claims-check.png is rendered from this file at
+  2x, 2400x1254, because a 1x asset softens on high DPI screens. Edit here, not
+  there. The render command is in the README.
+
+  LAYOUT IS CENTERED ON PURPOSE. LinkedIn's profile Featured section ignores
+  the 1.91:1 ratio and center crops to roughly a square. Every element lives
+  inside a 540px wide center column (x 330 to 870) so it survives that crop and
+  still reads as a deliberate centered card at full width. Same rule as the
+  sibling cards in this folder.
+
+  The illustration is the project's problem in one picture: the assistant's
+  reply opens with one word, and the receipt that code wrote from the record
+  says something else. The reply carries the warning color and the receipt
+  carries the calm one, because the receipt is the part that is true.
+
+  Colors are literal values from tokens.css. An SVG cannot read a stylesheet,
+  and this file must not fetch anything. Fonts are a plain system stack.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+
+  <rect width="1200" height="627" fill="#10141a"/>
+
+  <!-- ============ the assistant's reply ============ -->
+
+  <rect x="380" y="40" width="440" height="98" rx="14" fill="#1b2028" stroke="#3f4653" stroke-width="2"/>
+  <text x="402" y="68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9aa3b0">THE ASSISTANT'S REPLY</text>
+  <rect x="402" y="82" width="170" height="40" rx="8" fill="#551d16" stroke="#c04430" stroke-width="2"/>
+  <text x="487" y="109" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f5bcb2">Submitted.</text>
+  <!-- the rest of the reply, as two bars -->
+  <rect x="596" y="89" width="200" height="9" rx="4.5" fill="#c8ced7"/>
+  <rect x="596" y="107" width="136" height="9" rx="4.5" fill="#6f7887"/>
+
+  <!-- ============ the two do not agree ============ -->
+
+  <line x1="487" y1="124" x2="487" y2="154" stroke="#d96450" stroke-width="3" stroke-linecap="round"/>
+  <line x1="487" y1="186" x2="487" y2="216" stroke="#d96450" stroke-width="3" stroke-linecap="round"/>
+  <!-- a not-equal mark, drawn so no glyph is needed -->
+  <line x1="475" y1="165" x2="499" y2="165" stroke="#d96450" stroke-width="3" stroke-linecap="round"/>
+  <line x1="475" y1="175" x2="499" y2="175" stroke="#d96450" stroke-width="3" stroke-linecap="round"/>
+  <line x1="480" y1="182" x2="494" y2="158" stroke="#d96450" stroke-width="3" stroke-linecap="round"/>
+  <text x="516" y="175" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8" fill="#d96450">NOT WHAT THE RECORD SHOWS</text>
+
+  <!-- ============ the receipt ============ -->
+
+  <rect x="380" y="218" width="440" height="86" rx="14" fill="#1b2028" stroke="#3f4653" stroke-width="2"/>
+  <text x="402" y="246" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#7fbdcd">RECEIPT, WRITTEN BY CODE</text>
+  <rect x="402" y="258" width="170" height="34" rx="8" fill="#163f4c" stroke="#2b7d94" stroke-width="2"/>
+  <text x="487" y="281" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#b0d8e2">status: draft</text>
+  <text x="596" y="281" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#c8ced7">Nothing was submitted.</text>
+
+  <!-- ============ type ============ -->
+
+  <text x="600" y="350" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3.4" fill="#4c9bb0">PRODUCT TEARDOWN</text>
+
+  <text x="600" y="418" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f7f8f9">Did My Agent Say</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f7f8f9">What It Did?</text>
+
+  <rect x="545" y="496" width="110" height="5" rx="2.5" fill="#4c9bb0"/>
+
+  <text x="600" y="545" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#c8ced7">The model says what it did.</text>
+  <text x="600" y="580" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#c8ced7">The record says what happened.</text>
+
+</svg>

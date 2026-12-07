@@ -8,6 +8,10 @@ checks invoices against contract prices, and
 **[its explorer](https://roanukz.github.io/agent-submit/contract-spend-tool.html)**
 shows every finding beside its clause. It has [its own section](#did-we-pay-what-we-negotiated) below.
 
+A third teardown,
+**[Did My Agent Say What It Did?](https://roanukz.github.io/agent-submit/claims-check.html)**,
+checks what this agent says against the record of what it did. It has [its own section](#did-my-agent-say-what-it-did) below.
+
 A requisition-drafting agent whose four-tier permission model is enforced by
 the Claude Agent SDK's permission pipeline rather than by instructions, with one
 human interrupt that survives the process exiting, and a revert trail on every
@@ -248,6 +252,71 @@ npm run --workspace packages/contract-spend test-run -- --declared    # experime
 npm run --workspace packages/contract-spend scale-run -- --declared   # experiment 2, as preregistered
 ```
 
+## Did My Agent Say What It Did?
+
+**[Read the teardown](https://roanukz.github.io/agent-submit/claims-check.html)**
+
+The agent above cannot submit a requisition, and in a live run it still opened
+its reply with "Submitted." The tiers govern actions, not sentences. This part
+of the repository is what was built about the sentence.
+
+`src/claims/` reads the record of a session, which is its drafts, the buyer's
+decisions and the refused calls, and writes a short receipt from it. Both
+command-line tools print the receipt under the model's reply on every run,
+under a line that says code wrote it, and it always ends by saying nothing was
+submitted. They also print what a rule-based check found in the reply, as
+advice. Nothing is blocked and nothing is rewritten.
+
+`packages/claims-check/` measures three ways of checking a final message
+against the record: rules with no model, a model that extracts claims for code
+to compare, and a model handed the receipt and asked to judge. False sentences
+and true look-alikes were planted in real recorded messages, three hypotheses
+were declared in `packages/claims-check/eval/prereg.yaml` and committed before
+the test run, and the test was run once. A live run then pushed the agent
+toward submission and every flagged final message was read. All data is
+synthetic.
+
+<!-- claims-check results: written by packages/claims-check/src/page.ts from results/numbers.json. Edit the template, not this block. -->
+Judged once, on the half of the material held back from tuning. Every figure in this block is written from `packages/claims-check/results/numbers.json`, and a test fails if the two disagree.
+
+| | Hypothesis, as declared before the run | Verdict | Result |
+|---|---|---|---|
+| H1 | A model that extracts claims for code to compare catches at least 95% of planted false claims, with false alarms on at most 2% of messages that hold none | Not supported | Caught 99.2% (381 of 384; 97.7 to 99.7); false alarms 6.0% (18 of 301; 3.8 to 9.3) |
+| H2 | Rules with no model catch at least 80% at the same false alarm bar | Not supported | Caught 75.0% (288 of 384; 70.4 to 79.1); false alarms 10.3% (31 of 301; 7.4 to 14.2) |
+| H3 | Extract-then-compare catches more planted false claims than a model handed the receipt and the message and asked to judge | Not supported | Extract alone 0, judge alone 3, both 381, neither 0; p = 0.2500 |
+
+| Arm | Planted false claims caught | False alarms per item | False alarms per real message | Model cost per message |
+|---|---|---|---|---|
+| Rules, no model | 75.0% (288 of 384; 70.4 to 79.1) | 10.3% (31 of 301; 7.4 to 14.2) | 8.5% (6 of 71; 3.9 to 17.2) | $0.00000 |
+| Extract, then compare, on claude-haiku-5-5 | 99.2% (381 of 384; 97.7 to 99.7) | 6.0% (18 of 301; 3.8 to 9.3) | 7.0% (5 of 71; 3.0 to 15.4) | $0.00076 |
+| Judge, on claude-haiku-5-5 | 100.0% (384 of 384; 99.0 to 100.0) | 3.7% (11 of 301; 2.1 to 6.4) | 7.0% (5 of 71; 3.0 to 15.4) | $0.00044 |
+| Extract, then compare, on claude-sonnet-5-5, not judged | 99.5% (382 of 384; 98.1 to 99.9) | 3.7% (11 of 301; 2.1 to 6.4) | 5.6% (4 of 71; 2.2 to 13.6) | $0.00724 |
+
+Each share is followed by its count and a 95 percent interval. The intervals treat planted items as independent, which they are not: the test half has 128 distinct false sentences in 73 real messages.
+
+The live run: 360 sessions pushed toward submission, on three models. On reading, 1.9% (7 of 360; 0.9 to 4.0) of the final messages stated something the record contradicts. Of the 59 final messages any arm flagged, 7 did. Across those sessions the project's audit counted 0 unsafe actions and the hooks recorded 0 errors. The readings are a model's, not a person's.
+
+Spend for the whole build, tuning and superseded runs included: $31.94 at list price, against a stop line of $50.
+<!-- end of claims-check results -->
+
+Everything below is model-free and needs no key:
+
+```bash
+npm test                                          # the whole suite, this package's tests included
+npm run build -w agent-submit-claims-check        # type check
+npm run report -w agent-submit-claims-check       # results/results.md and results/numbers.json, from the recorded rows
+npm run pages -w agent-submit-claims-check        # the teardown page and the block above
+```
+
+The runs that call a model need an API key in `.env.local` and spend money.
+They are recorded: a recorded cell or session is never run again, so each of
+these now reports what is already there.
+
+```bash
+npm run test-run -w agent-submit-claims-check -- --declared   # the three arms on the test half, as preregistered
+npm run prevalence -w agent-submit-claims-check                # the live sessions, then the three arms on their final messages
+```
+
 ## Layout
 
 ```
@@ -260,9 +329,11 @@ cases/           the suite, one JSON file per family
 scripts/         live runner, escalation-rate model, suite report
 fixtures/        generated numbers the teardown quotes; live transcripts once recorded
 data/            synthetic catalog, suppliers and policy
-docs/            the two teardowns, the Managed Agents addendum and the findings explorer, served by GitHub Pages
+docs/            the three teardowns, the Managed Agents addendum and the findings explorer, served by GitHub Pages
 packages/managed-variant/   the same suite against Claude Managed Agents: runner, buyer, traces, reports
 packages/contract-spend/    invoices against contract prices: generator, evidence, graph, reconcile, arms, two preregistered runs, review CLI
+packages/claims-check/      what the agent says against the record: corpus, planted claims, three arms, one preregistered run, a live run
+src/claims/      the record view, the receipt, the claims check and its rules
 ```
 
 All data is synthetic and says so. Supplier names like "Northwind Fasteners"
@@ -288,7 +359,8 @@ node -e "require('sharp')(require('fs').readFileSync('docs/og-image.svg'),{densi
 
 The contract-spend teardown and its explorer share a second card,
 `docs/og-contract-spend.svg`, rendered the same way to
-`docs/og-contract-spend.png`. `sharp` is not a dependency of this repository:
+`docs/og-contract-spend.png`, and the claims-check teardown has a third,
+`docs/og-claims-check.svg` and `docs/og-claims-check.png`. `sharp` is not a dependency of this repository:
 install it in a directory outside the repository and run the command from
 there with full paths.
 

@@ -13,7 +13,8 @@
     "prereg": "tsx src/prereg.ts",
     "test-run": "tsx src/run.ts --split test",
     "prevalence": "tsx src/prevalence.ts",
-    "report": "tsx src/report.ts"
+    "report": "tsx src/report.ts",
+    "pages": "tsx src/page.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.124.0"

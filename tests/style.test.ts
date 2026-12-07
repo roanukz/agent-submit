@@ -18,7 +18,8 @@ const BASE = 'https://roanukz.github.io/agent-submit/'
  */
 const TEARDOWNS = [
   { file: 'index.html', name: 'Should My Agent Submit This?', url: BASE, card: 'og-image' },
-  { file: 'contract-spend.html', name: 'Did We Pay What We Negotiated?', url: `${BASE}contract-spend.html`, card: 'og-contract-spend' }
+  { file: 'contract-spend.html', name: 'Did We Pay What We Negotiated?', url: `${BASE}contract-spend.html`, card: 'og-contract-spend' },
+  { file: 'claims-check.html', name: 'Did My Agent Say What It Did?', url: `${BASE}claims-check.html`, card: 'og-claims-check' }
 ] as const
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -142,6 +143,26 @@ describe('the two teardowns link to each other', () => {
     expect(bar).toContain('href="contract-spend-tool.html">Try the tool')
     expect(bar).toContain('>View source</a>')
     expect(within(page('contract-spend-tool.html'), '<nav class="topbar"', '</nav>')).toContain('href="contract-spend.html"')
+  })
+
+  it('links the claims-check teardown from the other three pages, and back from it', () => {
+    expect(within(page('index.html'), '<nav class="topbar"', '</nav>')).toContain('href="claims-check.html"')
+    for (const file of ['index.html', 'managed-agents.html', 'contract-spend.html']) expect(within(page(file), '<footer', '</footer>'), file).toContain('href="claims-check.html"')
+    const bar = within(page('claims-check.html'), '<nav class="topbar"', '</nav>')
+    expect(bar).toContain('href="index.html"')
+    expect(bar).toContain('>View source</a>')
+    const foot = within(page('claims-check.html'), '<footer', '</footer>')
+    for (const href of ['index.html', 'managed-agents.html', 'contract-spend.html']) expect(foot, href).toContain(`href="${href}"`)
+  })
+
+  it('says on the main page and the addendum that the check of claims now exists, with a link, and no longer that it is not built', () => {
+    const main = page('index.html').replace(/\s+/g, ' ')
+    const addendum = page('managed-agents.html').replace(/\s+/g, ' ')
+    expect(within(main, '<section id="limits"', '</section>')).toContain('href="claims-check.html"')
+    expect(within(main, '<section id="unreachable"', '</section>')).toContain('href="claims-check.html"')
+    expect(within(addendum, '<section id="submit"', '</section>')).toContain('href="claims-check.html"')
+    expect(main).not.toContain('names it as unbuilt')
+    expect(main).not.toContain('the obvious next control, and it is not built')
   })
 })
 

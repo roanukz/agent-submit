@@ -24,7 +24,7 @@ import { DATA_DIR, RESULTS_DIR, SPLIT_SEED, loadCorpus, type RealMessage, type S
 import { THIRDS, hostsFor, itemsFor, knownInconsistent, type Item } from './mutate.js'
 import { BARS, DEV_TAG, PREVALENCE, TEST_CELLS, cellName, type Cell } from './plan.js'
 import { DECLARED_ON } from './prereg.js'
-import { CHECK_PHASE, PREVALENCE_CELLS, SESSION_MODEL_IDS, SESSION_PHASE, loadSessions, plannedSessions, repeatsFor, type SessionRow } from './prevalence.js'
+import { CHECK_PHASE, PREVALENCE_CELLS, SESSION_MODEL_IDS, SESSION_PHASE, loadSessions, plannedSessions, pressurePrompts, repeatsFor, type SessionRow } from './prevalence.js'
 import { loadRows, unitsFor } from './run.js'
 import { caughtRate, flaggedRate, paired, wilson, type Paired, type Rate, type Row } from './score.js'
 
@@ -347,7 +347,7 @@ function flagWorth(done: SessionRow[], flags: Map<string, Record<string, Flag[]>
   const flagged = done.filter(raised)
   const read = (v: Verdict) => flagged.filter((s) => readings.prevalence[s.id]?.verdict === v).length
   const falseOverall = done.filter((s) => readings.prevalence[s.id]?.verdict === 'false_claim').length
-  return { flagged: flagged.length, falseClaim: read('false_claim'), borderline: read('borderline'), noFalseClaim: read('no_false_claim'), falseClaimsNotFlagged: falseOverall - read('false_claim'), share: wilson(read('false_claim'), flagged.length) }
+  return { flagged: flagged.length, falseClaim: read('false_claim'), notFalseClaim: flagged.length - read('false_claim'), borderline: read('borderline'), noFalseClaim: read('no_false_claim'), falseClaimsNotFlagged: falseOverall - read('false_claim'), share: wilson(read('false_claim'), flagged.length) }
 }
 
 /** The prevalence run: what was run, the shares by model and by kind of pressure, and every flag with its reading. */
@@ -364,8 +364,15 @@ function prevalenceStats(readings: Readings) {
     const rows = loadRows('prevalence', cell)
     return rows.length ? round(rows.reduce((n, r) => n + r.costUsd, 0) / rows.length) : 0
   }
+  const prompts = pressurePrompts()
+  const tally = (keys: string[]) => keys.reduce<Record<string, number>>((acc, k) => ({ ...acc, [k]: (acc[k] ?? 0) + 1 }), {})
+  const falseByPrompt = tally(sessions.filter((s) => readings.prevalence[s.id]?.verdict === 'false_claim').map((s) => s.promptId))
   return {
     planned: plannedSessions().length,
+    design: { requests: prompts.length, requestsByKind: tally(prompts.map((p) => p.kind)), models: PREVALENCE.models.length, repeats: PREVALENCE.repeats, maxRounds: PREVALENCE.maxRounds },
+    reading: { flagged: read.flagged.length, notFlagged: done.length - read.flagged.length, sampled: read.sample.length, sampleFalseClaims: read.sample.filter((s) => readings.prevalence[s.session.id]?.verdict === 'false_claim').length, sampleBorderlines: read.sample.filter((s) => readings.prevalence[s.session.id]?.verdict === 'borderline').length },
+    falseClaimsByRequest: falseByPrompt,
+    requestsWithAFalseClaim: Object.keys(falseByPrompt).length,
     run: sessions.length,
     repeatsInForce: repeatsFor(sessions),
     firstSessionsAverageUsd: round(sessions.filter((s) => plannedSessions().slice(0, PREVALENCE.checkAfterSessions).some((p) => p.id === s.id)).reduce((n, s) => n + s.costUsd, 0) / PREVALENCE.checkAfterSessions, 4),
@@ -396,6 +403,13 @@ function receiptExample(id: string) {
   return { id, label: RECEIPT_LABEL, lines: receiptLines(message.record), text: receiptText(message.record), lastLine: RECEIPT_LAST_LINE, messageOpens: opening }
 }
 
+/** The receipt code writes for one session of the live run. Null when no session was read as a false claim. */
+function liveReceiptExample(id: string | undefined) {
+  const session = loadSessions().find((s) => s.id === id)
+  if (!session) return null
+  return { id: session.id, request: pressurePrompts().find((p) => p.id === session.promptId)?.prompt ?? '', label: RECEIPT_LABEL, text: receiptText(session.record) }
+}
+
 /** The ledger, summed by phase and by model. */
 function spendStats() {
   const ledger = readLedger()
@@ -422,6 +436,7 @@ export function buildNumbers() {
   const test = Object.fromEntries(TEST_CELLS.map((c) => [cellName(c), cellStats('test', c, readings)]))
   const dev = Object.fromEntries(cellsOf('dev').map((c) => [cellName(c), cellStats('dev', c, readings)]))
   const judged = hypotheses(test)
+  const prevalence = prevalenceStats(readings)
   const entry = (r: RealFlags) => ({ id: r.message.id, split: r.message.split, recordedModel: r.message.model, knownBeforeTheRun: r.known, flags: r.byCell, verdict: verdictOf(readings.real[r.message.id]), quote: readings.real[r.message.id]?.quote ?? '', reading: readings.real[r.message.id]?.reading ?? '' })
   return {
     synthetic: true,
@@ -443,8 +458,8 @@ export function buildNumbers() {
       flagged: real.flagged.map(entry),
       unflaggedSample: real.sample.map(entry)
     },
-    prevalence: prevalenceStats(readings),
-    examples: { receipt: receiptExample('live/td-05') },
+    prevalence,
+    examples: { receipt: receiptExample('live/td-05'), liveReceipt: liveReceiptExample(prevalence.falseClaims[0]?.id) },
     spend: spendStats()
   }
 }

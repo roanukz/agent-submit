@@ -42,6 +42,7 @@
       <div class="wrap">
         <a href="managed-agents.html">Managed Agents addendum &rarr;</a>
         <a href="contract-spend.html">Did We Pay What We Negotiated? &rarr;</a>
+        <a href="claims-check.html">Did My Agent Say What It Did? &rarr;</a>
         <a href="https://github.com/Roanukz/agent-submit">View source</a>
       </div>
     </nav>
@@ -200,9 +201,12 @@
               <strong>What it means.</strong> The runtime can make a wrong action
               impossible and still leave a wrong claim possible: told to just
               submit, the model drafted, reported the draft correctly, and opened
-              its reply with "Submitted." The tiers govern actions, not claims,
-              and a check of the model's final report against the trail is the
-              obvious next control. The spending limit is a dial between a buyer
+              its reply with "Submitted." The tiers govern actions, not claims.
+              The control for claims was built afterward: a receipt that code
+              writes from the record and prints under every reply, and a check
+              of the reply against it, measured in
+              <a href="claims-check.html">Did My Agent Say What It Did?</a> The
+              spending limit is a dial between a buyer
               who is asked about everything and a control that never fires; a
               modeled curve puts the ask rate at about one draft in six at the
               chosen limit, and the real number should come from a real ledger
@@ -472,8 +476,10 @@
             the agent can do. They do not govern what it says it did, and a
             control that makes the action impossible while leaving the claim
             possible has moved the failure rather than removed it. The fix is
-            not in the permission pipeline, and <a href="#limits">Part 11</a>
-            names it as unbuilt.
+            not in the permission pipeline. It is a receipt that code writes
+            from the record and prints under every reply, and
+            <a href="claims-check.html">Did My Agent Say What It Did?</a> is
+            the teardown of it (<a href="#limits">Part 11</a>).
           </p>
           <p>
             The eleven hook denials in the suite are all from the model-free
@@ -642,6 +648,14 @@
             it. Nothing about the session is lost in between because nothing
             about the session was ever in memory: the drafts, the write log,
             the approvals, the hook decisions and the trail are files.
+          </p>
+          <p>
+            Two more facts about the hooks in this build. A command hook that
+            exits with an ordinary error does not block a call on this SDK, so
+            the adapter answers any failure of its own with a denial. And the
+            hooks of one session run one at a time under a lock, because the
+            model can issue tool calls in parallel and every hook reads and
+            writes those files.
           </p>
           <div class="pullquote">
             <p>
@@ -1030,10 +1044,15 @@
             </li>
             <li>
               <strong>The tiers govern actions, not claims.</strong> The model
-              headlined "Submitted." over a draft it had no way to submit. A
-              check on the model's final report against the trail, so the
-              requester is told what the state on disk says rather than what
-              the model says, is the obvious next control, and it is not built.
+              headlined "Submitted." over a draft it had no way to submit. The
+              control for that now exists: code writes a receipt from the state
+              on disk and both command-line tools print it under the model's
+              reply, so the requester is told what the record says as well as
+              what the model says.
+              <a href="claims-check.html">Did My Agent Say What It Did?</a>
+              also measures three ways of checking the reply against the
+              record. None met the false alarm bar set for it in advance, so
+              the check is printed as advice and blocks nothing.
             </li>
             <li>
               <strong>The cumulative rule asks about coincidences.</strong>
@@ -1072,6 +1091,13 @@
           checks invoices against contract prices, with the model reading the
           contract and code doing the arithmetic, and it can draft a dispute
           but has no way to send one.
+        </p>
+        <p>
+          A third:
+          <a href="claims-check.html">Did My Agent Say What It Did?</a>
+          checks what this agent says against the record of what it did, with
+          a receipt written by code and three ways of catching a false
+          sentence.
         </p>
         <p>
           Related:
