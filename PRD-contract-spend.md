@@ -36,7 +36,8 @@ Claude Haiku 5.5.
 Comparators on the same scale: a floor (a rule that knows list prices and no contracts)
 and a ceiling (the same code given the true terms). Secondary, reported without a bar: an
 agent with tools against the pipeline on recall, false flags, cost and latency per
-contract; Claude Sonnet 5.5 against Claude Haiku 5.5 as the extractor. If a hypothesis
+contract; the pipeline and the single-shot reader on Claude Sonnet 5.5 and Claude Opus
+5.5; run-to-run spread over three replicates. If a hypothesis
 fails, the page says so in the first sentence of the part that reports it.
 
 **Scope in.** A seeded generator for a synthetic world (suppliers, items, contracts,
@@ -61,8 +62,10 @@ cite a leakage rate from the literature, since none is measured here. MIT. US sp
 No em or en dashes in copy, comments, data or generated contract text. "Cut" for dropped
 scope. The root `npm test` stays green with no credentials.
 
-**Budget.** Hard cap 5 USD of API spend for this build, tracked in a ledger file; stop at
-4 USD and report. Print the estimated cost of the test run before starting it.
+**Budget.** Raised by Roanuk on 2026-12-07: hard cap 30 USD of API spend for this build,
+tracked in a ledger file; stop at 25 USD and report. Print the estimated cost of the test
+run before starting it. The extra money buys repeat runs and a model ladder, described
+under "Replicates and the model ladder", not a bigger prompt-tuning loop.
 
 ## Build brief
 
@@ -203,6 +206,18 @@ All five write findings in one schema so one scorer reads them.
 - Per contract: tokens, cost at list price, wall-clock.
 - Break results down by overcharge type and by seen against test-only phrasing.
 
+### Replicates and the model ladder
+Models are not deterministic, so one run is one draw. Declare all of this in the
+preregistration before any test run:
+- Each model arm (single-shot reader, agent with tools, pipeline) runs three times on the
+  test set on Claude Haiku 5.5. The four hypotheses are judged on replicate 1 alone.
+  Replicates 2 and 3 are reported beside it as the run-to-run spread (lowest and highest)
+  and never replace it.
+- The model ladder, one replicate each, reported without a bar: the pipeline and the
+  single-shot reader on Claude Sonnet 5.5 and on Claude Opus 5.5. The question it
+  answers: does a stronger model reading everything close the gap to the pipeline, and at
+  what cost per contract.
+
 ### Order of work and the integrity rules
 1. Types, generator, prose, truth, reconcile, ceiling test. Commit.
 2. Evidence, graph, scoring, floor arm, unit tests. Commit both data sets.
@@ -212,8 +227,8 @@ All five write findings in one schema so one scorer reads them.
 4. Write `eval/prereg.yaml`: the four hypotheses and bars as written above, the arms,
    model ids, prompt file hashes, seeds, the scorer's definitions. Commit it alone, with
    a message that declares the run. The bars in this PRD are fixed; do not move them.
-5. Run the test set once: all arms on Claude Haiku 5.5, then the pipeline's extraction
-   on Claude Sonnet 5.5. Commit results.
+5. Run the test set as declared: all arms on Claude Haiku 5.5, three replicates; then
+   the model ladder. Commit results.
 6. `report.ts` writes `results/results.md` and `results/numbers.json`. Every number that
    later appears on a page comes from `numbers.json`.
 7. If a code defect (not a prompt choice) is found after the test run, fix it, rerun the

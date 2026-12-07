@@ -51,7 +51,8 @@ the paired offline comparison stands in for it, and the page says what that cann
 obviously so. Root `npm test` green with no credentials. The 96-case suite's decisions and
 its results file do not change, whatever happens to search.
 
-**Budget.** Hard cap 5 USD of API spend, ledger file, stop at 4 USD and report.
+**Budget.** Raised by Roanuk on 2026-12-07: hard cap 40 USD of API spend, ledger file,
+stop at 32 USD and report. The extra buys repeat task runs and a second model.
 
 ## Build brief
 
@@ -133,8 +134,12 @@ A plain Messages API tool loop, at most 12 turns, with the six declared tools, t
 handlers and the root tier decision, a scripted buyer that approves, and the managed
 variant's system prompt including its line that the requester cannot answer questions.
 The loop routes `catalog_lookup` to the arm under test and everything else to the root
-handlers. 40 test requests with small quantities, each run once with A0 and once with A3
-on Claude Haiku 5.5, each in its own state directory. A session succeeds when it ends with
+handlers. 40 test requests with small quantities, each run with A0 and with A3 on Claude
+Haiku 5.5, three replicates of each, every session in its own state directory. H4 is
+judged on replicate 1 alone; replicates 2 and 3 are reported beside it as run-to-run
+spread. Then one replicate of both arms on Claude Sonnet 5.5, and the A4 rewrite arm
+offline on Claude Sonnet 5.5, all reported without a bar. Declare every run in the
+preregistration first. A session succeeds when it ends with
 a draft that contains an item graded 2 on relevance for the request from an approved
 supplier. Also record tool calls and seconds per session, and how each failure ended:
 asked a question, drafted the wrong item, drafted an unapproved one, drafted nothing.
