@@ -253,3 +253,118 @@ cap, anything cut, and anything in this brief that turned out to be wrong.
 
 The pages (`docs/contract-spend.html`, the findings explorer, the share card, the README
 and index links) are the second half and are built from `numbers.json` after review.
+
+## Experiment 2: the scale test
+
+Added by the reviewer on 2026-12-07, after the first test run and because of it. In
+experiment 1 every model arm on Claude Haiku 5.5 was at or near the ceiling, so H2 failed:
+at 15 to 30 invoice lines per contract a model that reads everything is as good as the
+pipeline. That says nothing about a contract with a long price schedule and a thousand
+invoice lines, which is the case the design is for. This experiment was chosen after
+seeing experiment 1's results, and the page must say so in those words.
+
+**Budget.** The cap for this build rises to 60 USD, stop at 50.
+
+**Sizes.** S is the test set as already run: reuse replicate 1, do not rerun it. M is 30
+priced items and 200 invoice lines per contract. L is 100 priced items and 1,000 invoice
+lines per contract. Two new seeded sets, 12 contracts each (`data/scale-m` seed 3,
+`data/scale-l` seed 4), with the same planting rates, the same phrasing families
+including the test-only ones, and planted gaps in 3 of the 12. The ceiling gate must hold
+on both before any model call.
+
+**Arms at scale.** Floor and ceiling. The pipeline. The single-shot reader handed the
+whole contract and every line. And a chunked reader, the obvious fix for a long invoice
+list: the contract with 50 invoice lines per call, the contract cached between calls. No
+agent arm at scale; say so on the page.
+
+**Frozen.** Prompts are the experiment 1 prompts, by hash. No tuning at scale. Set the
+output limit as high as the model allows and stream. If a reader's answer is cut off at
+the limit, that is the result for that contract: count it and report it, do not retry
+with a different shape.
+
+**Hypotheses, declared in `eval/prereg-scale.yaml` and committed alone before the run.**
+1. S1: the pipeline recovers at least 90 percent of planted dollars with at most 2
+   percent false flags at M and at L.
+2. S2: at L, the pipeline catches more planted overcharges than the whole-contract
+   reader. Paired exact McNemar, two-sided, 0.05.
+3. S3: at L, the pipeline catches more planted overcharges than the chunked reader. Same
+   test.
+
+Reported without a bar: cost per contract and per 1,000 invoice lines by arm and size;
+wall-clock; phantom dollars; gap lines; answers cut off at the output limit. One
+replicate of every arm at M and L on Claude Haiku 5.5, which is what the hypotheses are
+judged on. Then, at L only and without a bar, the pipeline and the whole-contract reader
+on Claude Sonnet 5.5 and Claude Opus 5.5. Print the estimate first; if the two Opus cells
+together would cost more than 15 USD, drop the Opus whole-contract reader and say so.
+Results go into `numbers.json` under their own key, labeled as experiment 2.
+
+## The pages
+
+Built after both experiments, from `results/numbers.json` only. Read the memory notes
+named under "Read first" in full before writing a word, and open `docs/index.html` and
+`docs/style.css` as the pattern to copy.
+
+**`docs/contract-spend.html`, the teardown.**
+- Head: `<title>Did We Pay What We Negotiated? A Product Teardown</title>`, a meta
+  description, both author tags, the full Open Graph and Twitter block with
+  `og:url` `https://roanukz.github.io/agent-submit/contract-spend.html` and its own share
+  card.
+- Top bar: a link back to the main teardown, "Try the tool" to the explorer, "View
+  source" to the package on GitHub.
+- Hero in the house order: eyebrow "Product teardown"; `h1` the product name only; a
+  lede of at most three sentences that states the problem and nothing else; the byline
+  exactly as on `index.html`; two calls to action; a facts strip of four numbers, one
+  clause each.
+- Front matter in the four layers, copied structurally from `index.html`: the TL;DR
+  block (`#tldr`, kicker "Thirty seconds", at most five sentences and 100 words, no
+  links, at most one number) and the Summary (`#summary`, kicker "Three minutes", the six
+  bold leads in their fixed order). Both in the contents rail, unnumbered.
+- Numbered parts with "Part N" kickers and a rail that repeats them. Suggested order:
+  the problem nobody owns; the design, with one diagram (contract, terms with quotes,
+  validator, graph, reconcile, findings); the synthetic world and why the truth never
+  touches the engine; the evidence rule and what it drops, including the contract lost to
+  one bad date quote; the graph and the renegotiation list; experiment 1 with the four
+  verdicts, H2's failure in the first sentence of its part; experiment 2, introduced as
+  chosen after experiment 1; the model ladder, with the caution that the Sonnet reader row
+  is one replicate and reflects skipped thinking; cost and time per contract; the action
+  end (review, a dispute draft, nothing that sends or pays); what was cut and the failure
+  each cut item would introduce; limits.
+- For the action end, one fact from Roanuk's own published work may be cited as the
+  reason evidence sits beside every finding: in "What Should My Tax Agent Ask?"
+  (`https://roanukz.github.io/tax-agent-ask/`), a blind check of a review screen found
+  that 24 drafts were reviewed at a median of 10.5 seconds each and none of the 17
+  problems in them was caught. Say that the review design here answers that finding and
+  has not itself been tested with a person.
+- Limits must include: synthetic contracts about a thousand words long; the same author
+  wrote the prompts and the test-only phrasing; ids match exactly across systems; four
+  gap lines are billed above both conflicting prices and a reader could fairly claim
+  against the higher one; the ladder is one replicate.
+- Every number on the page comes from `numbers.json`. Add a test that fails if the
+  headline numbers on the page and in the README disagree with it.
+- No industry statistics. No claim of novelty. Plain words; gloss a technical term the
+  first time it appears. Role tokens only in CSS, so dark mode works.
+
+**`docs/contract-spend-tool.html`, the explorer.** A recorded findings explorer with no
+network call and no build step, working from a file URL. A script in the package writes
+`docs/contract-spend-data.js` from the judged pipeline run. Filters by supplier, type and
+status. Each finding shows the invoice line, expected against charged with the
+arithmetic, the verbatim quote with its document id and clause, and its status. A
+separate list for lines where the contract does not say, with the reason. The
+renegotiation candidates. Same head block, with its own `og:url`.
+
+**Share card.** `docs/og-contract-spend.svg` and a PNG rendered from it at 2400 by 1254,
+by the rules in the share card memory note: coordinate space 1200 by 627, every element
+inside x 330 to 870, literal hex from `tokens.css`, system fonts, nothing fetched. The
+picture is the argument: a contract clause tied to an invoice line that does not match
+it. The explorer may reuse this card.
+
+**Tests.** Extend the front matter, teardown page and share card checks in
+`tests/style.test.ts` to cover the new teardown page and card without weakening them for
+`index.html`.
+
+**Links and records.** Link the new page from `docs/index.html` (top bar and footer) and
+from `docs/managed-agents.html`'s footer. Add a README section with the results table and
+the commands. Add a short section to `CLAUDE.md`. Record every deviation in
+`DECISIONS.md`.
+
+Do not push. Stop and report when the root build and tests are green.
