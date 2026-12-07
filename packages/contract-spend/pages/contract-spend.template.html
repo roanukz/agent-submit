@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Did We Pay What We Negotiated? A Product Teardown</title>
+    <meta
+      name="description"
+      content="The thinking behind a check of invoices against contract prices in which a language model has one job, reading. It turns contract prose into price terms, each with the sentence that states it; code checks the sentence, links terms to invoice lines and does every sum. Two preregistered experiments on synthetic contracts, the hypothesis that failed, and what happened at a thousand invoice lines."
+    />
+    <meta name="author" content="Roanuk Zaman" />
+    <meta property="article:author" content="Roanuk Zaman" />
+    <meta property="og:title" content="Did We Pay What We Negotiated? A Product Teardown" />
+    <meta
+      property="og:description"
+      content="A model reads the contract into price terms, each with its quote, and code checks the quote and does every sum. On small contracts a model handed everything was just as accurate. At 1,000 invoice lines a contract that same small model caught {{int:experiment2.hypotheses.S2.otherCaught}} of {{int:experiment2.hypotheses.S2.planted}} planted overcharges, a larger one {{int:experiment2.ladder.sonnet.whole.score.overall.count.k}}, and the pipeline all {{int:experiment2.hypotheses.S2.pipelineCaught}}."
+    />
+    <meta property="og:url" content="https://roanukz.github.io/agent-submit/contract-spend.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Roanuk Zaman" />
+    <!-- Share card. og-contract-spend.png is rendered from og-contract-spend.svg
+         in this folder and served from the same origin. Edit the SVG, never the
+         PNG. -->
+    <meta property="og:image" content="https://roanukz.github.io/agent-submit/og-contract-spend.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="Did We Pay What We Negotiated? A card showing a contract clause that sets a price of $4.20, tied to an invoice line that charges $4.62, with the tie marked as not equal."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://roanukz.github.io/agent-submit/og-contract-spend.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%231f6379'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="topbar" aria-label="Site">
+      <div class="wrap">
+        <a href="index.html">&larr; Should My Agent Submit This?</a>
+        <a href="contract-spend-tool.html">Try the tool &rarr;</a>
+        <a href="https://github.com/Roanukz/agent-submit/tree/main/packages/contract-spend">View source</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Product teardown</p>
+        <h1>Did We Pay What We Negotiated?</h1>
+        <p class="lede">
+          A company negotiates prices in a contract and pays invoices in a
+          different system. Nobody compares the two line by line, so an invoice
+          that charges more than the contract allows is paid like any other.
+          The money can be recovered only if someone can put the clause and the
+          invoice line side by side.
+        </p>
+        <p class="byline">
+          Roanuk Zaman &middot; Product teardown of a tool I designed, directed
+          and shipped
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contract-spend-tool.html">Try the tool &rarr;</a>
+          <a class="btn btn-secondary" href="https://github.com/Roanukz/agent-submit/tree/main/packages/contract-spend">View the source</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-value">{{int:hypotheses.H2.pipelineCaught}} of {{int:hypotheses.H2.planted}}</span>
+            <span class="fact-label"
+              >Planted overcharges caught on contracts of 15 to 30 invoice
+              lines, by the pipeline and equally by a model simply handed
+              everything</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">{{int:experiment2.hypotheses.S2.otherCaught}} of {{int:experiment2.hypotheses.S2.planted}}</span>
+            <span class="fact-label"
+              >Caught by that same small model handed everything once a contract
+              has 1,000 invoice lines, where the pipeline caught all
+              {{int:experiment2.hypotheses.S2.pipelineCaught}}</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">{{int:experiment2.arms.L.pipeline.score.falseFlags.all.k}}</span>
+            <span class="fact-label"
+              >False flags by the pipeline in
+              {{int:experiment2.arms.L.pipeline.score.falseFlags.all.n}} correct
+              and look-alike lines at that size</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">{{usd3:experiment2.arms.L.pipeline.cost.perContractUsd}}</span>
+            <span class="fact-label"
+              >Model cost for the pipeline on a contract with 1,000 invoice
+              lines, against
+              {{usd3:experiment2.arms.L.whole.cost.perContractUsd}} for the
+              same model handed everything</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section id="tldr" class="brief" aria-label="TL;DR">
+        <p class="section-kicker">Thirty seconds</p>
+        <h2>TL;DR</h2>
+        <p class="brief-definition">Too long; didn't read. The whole page in five sentences.</p>
+        <p class="brief-body">
+          Companies agree prices in contracts and pay invoices elsewhere, so an
+          overcharge can go unnoticed. I built a checker where an AI model only
+          reads the contract, quoting the sentence behind each price, and code
+          does the arithmetic. On small contracts a model handed everything
+          caught every planted overcharge, as the checker did. At a thousand
+          invoice lines the checker missed none, that model missed about one in
+          six, and a larger model or smaller batches missed two or three in a
+          hundred. Let the model read, let code do the sums, and keep the quote
+          beside every finding.
+        </p>
+      </section>
+    </div>
+
+    <div class="wrap layout">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#problem">1. The problem nobody owns</a></li>
+          <li><a href="#design">2. The model reads, the code does the sums</a></li>
+          <li><a href="#world">3. A synthetic world and its answer key</a></li>
+          <li><a href="#evidence">4. The evidence rule and what it drops</a></li>
+          <li><a href="#graph">5. The graph and the renegotiation list</a></li>
+          <li><a href="#first-experiment">6. Experiment 1: four bets, one lost</a></li>
+          <li><a href="#scale-test">7. Experiment 2: the scale test</a></li>
+          <li><a href="#ladder">8. The model ladder</a></li>
+          <li><a href="#cost">9. Cost and time per contract</a></li>
+          <li><a href="#action">10. The action end</a></li>
+          <li><a href="#cut">11. What I cut</a></li>
+          <li><a href="#limits">12. Limits</a></li>
+        </ol>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <section id="summary" class="summary">
+          <p class="section-kicker">Three minutes</p>
+          <h2>Summary</h2>
+          <ul>
+            <li>
+              <strong>The problem.</strong> A company agrees prices in a
+              contract and pays invoices in a different system. Nobody compares
+              the two line by line, so an invoice line that charges more than
+              the contract allows is paid like any other, and the money comes
+              back only if someone can show the clause and the line side by
+              side (<a href="#problem">Part 1</a>).
+            </li>
+            <li>
+              <strong>The thesis.</strong> The model should read and the code
+              should do the arithmetic. A language model gets one job: turn the
+              contract's prose into price terms, each with the sentence that
+              states it, copied word for word. Ordinary code then checks that
+              the sentence is really in the contract, links terms to invoice
+              lines, and computes every overcharge. A term with no findable
+              quote is dropped, not trusted, and where the contract does not
+              say, nothing is claimed
+              (<a href="#design">Part 2</a>, <a href="#evidence">Part 4</a>).
+            </li>
+            <li>
+              <strong>The method.</strong> A generator writes synthetic
+              contracts and invoices and plants three things in them:
+              overcharges, look-alike lines that are in fact correct, and gaps
+              where the contract is silent. The answer key is written apart
+              from the code it grades. Five approaches are scored on one scale,
+              two of them controls that use no model: a floor, which is a rule
+              that knows list prices only, and a ceiling, which is the code
+              given the true terms. The pass marks were committed before each
+              test was run. Experiment 1 used
+              {{int:data.test.contracts}} contracts of 15 to 30 invoice lines.
+              Experiment 2 was chosen after seeing experiment 1's results, and
+              used contracts of 200 and of 1,000 lines with the prompts
+              unchanged
+              (<a href="#world">Part 3</a>, <a href="#first-experiment">Part 6</a>,
+              <a href="#scale-test">Part 7</a>).
+            </li>
+            <li>
+              <strong>The results.</strong> In experiment 1 the pipeline caught
+              {{int:hypotheses.H1.countRecall.k}} of
+              {{int:hypotheses.H1.countRecall.n}} planted overcharges, with
+              {{int:hypotheses.H1.falseFlagRate.k}} false flags in
+              {{int:hypotheses.H1.falseFlagRate.n}} lines and nothing claimed
+              on any of {{int:hypotheses.H3.zeroClaimed.n}} gap lines; the
+              floor caught {{int:arms.floor.score.overall.count.k}}. One of its
+              four hypotheses failed all the same: a model simply handed the
+              contract and the invoices also caught
+              {{int:hypotheses.H2.singleShotCaught}}, so the design won nothing
+              on accuracy. At 1,000 lines a contract the picture changed. The
+              pipeline caught {{int:experiment2.hypotheses.S2.pipelineCaught}}
+              of {{int:experiment2.hypotheses.S2.planted}} with
+              {{int:experiment2.arms.L.pipeline.score.falseFlags.all.k}} false
+              flags, the same model handed everything caught
+              {{int:experiment2.hypotheses.S2.otherCaught}}, and handed 50
+              lines at a time it caught
+              {{int:experiment2.hypotheses.S3.otherCaught}}. A larger model
+              handed everything caught
+              {{int:experiment2.ladder.sonnet.whole.score.overall.count.k}}, in
+              one run with no pass mark
+              (<a href="#first-experiment">Part 6</a>, <a href="#scale-test">Part 7</a>,
+              <a href="#ladder">Part 8</a>).
+            </li>
+            <li>
+              <strong>What it means.</strong> On a small contract, handing a
+              model everything is enough, and the case for the pipeline there
+              is its cost and its checked quotes, not its accuracy. On a large
+              one, the small model's answers came back looking complete and
+              were not: none was cut off, and the
+              {{int:experiment2.arms.L.whole.missedWithoutMention}} overcharges
+              it missed were lines its answers never mentioned. Most of that
+              gap can be bought back. The same model handed 50 lines at a time
+              missed
+              {{p1:experiment2.derived.shareOfOverchargesMissedByChunkedReaderAtL}}%
+              at about
+              {{int:experiment2.derived.chunkedReaderCostOverPipelineCostAtL}}
+              times the pipeline's cost, and a larger model handed everything
+              missed
+              {{p1:experiment2.ladder.sonnet.derived.shareOfOverchargesMissedByWholeReader}}%
+              at about
+              {{int:experiment2.ladder.sonnet.derived.wholeReaderCostOverJudgedPipelineCost}}
+              times, in one run each. So the wide gap belongs to a small model
+              reading a long list, and against the two stronger readers the
+              pipeline's lead is a few lines in a hundred. The pipeline missed
+              nothing at 200 or at 1,000 lines on any model it was run on, and
+              because the model never sees an invoice, its cost follows the
+              length of the contract and not the number of lines checked
+              against it
+              (<a href="#scale-test">Part 7</a>, <a href="#ladder">Part 8</a>,
+              <a href="#cost">Part 9</a>).
+            </li>
+            <li>
+              <strong>Cautions, and how to check.</strong> Everything is
+              synthetic, the contracts are short and clean, and an item has the
+              same id in the contract and on the invoice. The same person wrote
+              the prompts, the generator and the held-back wording. Experiment
+              2 was designed after experiment 1 was read, so it is a follow-up
+              question and not an independent confirmation, and each of its
+              cells is one run on twelve contracts. The review screen has not
+              been tested with a person. Every number on this page is filled in
+              from one generated file, the recorded model answers are
+              committed, and the test suite rebuilds the page and fails if it
+              disagrees (<a href="#limits">Part 12</a>).
+            </li>
+          </ul>
+        </section>
+
+        <section id="problem">
+          <p class="section-kicker">Part 1</p>
+          <h2>The problem nobody owns</h2>
+          <p>
+            A price is agreed in one place and paid in another. The contract
+            sits in a folder or a contract system, written by whoever
+            negotiated it. The invoice arrives months later in the payables
+            system, and the person approving it is checking that the goods came
+            and that the invoice matches the order. Whether the price on the
+            order was the price in the contract is a different question, and it
+            is nobody's job on an ordinary day.
+          </p>
+          <p>
+            The ways an invoice drifts from a contract are not exotic. The
+            contract says the price drops at a hundred units, and the invoice
+            bills a hundred and fifty at the small-order price. An amendment
+            lowered a price in March and the supplier still bills the old one
+            in June. Freight is inside the price and shows up as its own line.
+            A price that may rise three percent a year rises five, or rises a
+            month early. A case price is charged for every single unit. Each of
+            these is a line that looks normal on its own. It is only wrong next
+            to a sentence in a document the approver does not have open.
+          </p>
+          <p>
+            So the work is two kinds of work. One is reading: finding, in
+            several pages of prose and a price schedule, the sentence that sets
+            the price for this item on this date. The other is arithmetic:
+            applying that sentence to a quantity, a unit of measure and a date,
+            for every line of every invoice. This project is about which of the
+            two to hand to a language model, and what to build around it so
+            that a mistake in the reading cannot quietly become a claim against
+            a supplier.
+          </p>
+          <div class="pullquote">
+            <p>
+              An overcharge is only recoverable if the clause and the invoice
+              line can be put side by side. So the clause has to travel with
+              the finding, word for word.
+            </p>
+          </div>
+        </section>
+
+        <section id="design">
+          <p class="section-kicker">Part 2</p>
+          <h2>The model reads, the code does the sums</h2>
+          <p>
+            The model gets one job. For each contract, in one call, it turns
+            the contract and its amendments into a list of
+            <strong>price terms</strong>: this item, this kind of price, these
+            numbers, this unit of measure. With every term it must hand back
+            the sentence that states it, copied word for word. That is the
+            whole of the model's part.
+          </p>
+          <p>Everything after that is ordinary code, and it does four things.</p>
+          <ol>
+            <li>
+              <strong>It checks the evidence.</strong> A validator searches the
+              contract for the quoted sentence and checks that every number in
+              the term appears in it. A term whose quote cannot be found is
+              dropped and counted. It is not repaired and it is not trusted
+              (<a href="#evidence">Part 4</a>).
+            </li>
+            <li>
+              <strong>It links.</strong> Suppliers, contracts, amendments,
+              terms, items, invoices and invoice lines go into a graph, which
+              here means a set of things and the named links between them. The
+              link from a document to a term carries the quote and where it
+              sits (<a href="#graph">Part 5</a>).
+            </li>
+            <li>
+              <strong>It computes.</strong> For each invoice line, a step
+              called reconcile finds the one term in force for that item on
+              that date, works out the price the contract expects for that
+              quantity and unit, and compares. A line over the expected price
+              by more than one cent a unit is a claim.
+            </li>
+            <li>
+              <strong>It says when it does not know.</strong> If no term
+              governs a line, the line is marked "abstain" with the reason. If
+              two terms compete, it is marked "review". Either way no dollar is
+              claimed.
+            </li>
+          </ol>
+          <figure class="figure">
+            <div class="figure-scroll">
+              <svg class="diagram" viewBox="0 0 900 300" role="img" aria-labelledby="fig1-title">
+                <title id="fig1-title">From contract text to findings: one model call, then code</title>
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" class="arrow" />
+                  </marker>
+                </defs>
+                <text x="14" y="22" class="d-lab">THE MODEL READS</text>
+                <text x="314" y="22" class="d-lab">THE CODE CHECKS, LINKS AND COMPUTES</text>
+
+                <rect x="14" y="34" width="124" height="56" rx="8" class="box" />
+                <text x="76" y="58" class="d-title">Contract</text>
+                <text x="76" y="76" class="d-sub">and its amendments</text>
+
+                <rect x="164" y="34" width="124" height="56" rx="8" class="box-on" />
+                <text x="226" y="58" class="d-title-on">Price terms</text>
+                <text x="226" y="76" class="d-sub-on">each with its quote</text>
+
+                <rect x="314" y="34" width="124" height="56" rx="8" class="box" />
+                <text x="376" y="58" class="d-title">Validator</text>
+                <text x="376" y="76" class="d-sub">is the quote there?</text>
+
+                <rect x="464" y="34" width="124" height="56" rx="8" class="box" />
+                <text x="526" y="58" class="d-title">Graph</text>
+                <text x="526" y="76" class="d-sub">terms, items, lines</text>
+
+                <rect x="614" y="34" width="124" height="56" rx="8" class="box" />
+                <text x="676" y="58" class="d-title">Reconcile</text>
+                <text x="676" y="76" class="d-sub">expected against charged</text>
+
+                <rect x="764" y="34" width="124" height="56" rx="8" class="box-ok" />
+                <text x="826" y="58" class="d-ok">Findings</text>
+                <text x="826" y="76" class="d-sub">claim, clause, sum</text>
+
+                <line x1="138" y1="62" x2="162" y2="62" class="edge" marker-end="url(#arr)" />
+                <line x1="288" y1="62" x2="312" y2="62" class="edge" marker-end="url(#arr)" />
+                <line x1="438" y1="62" x2="462" y2="62" class="edge" marker-end="url(#arr)" />
+                <line x1="588" y1="62" x2="612" y2="62" class="edge" marker-end="url(#arr)" />
+                <line x1="738" y1="62" x2="762" y2="62" class="edge" marker-end="url(#arr)" />
+                <text x="226" y="110" class="d-note">the one model call</text>
+
+                <line x1="14" y1="136" x2="888" y2="136" class="axis" />
+
+                <line x1="376" y1="90" x2="376" y2="166" class="edge-dash" marker-end="url(#arr)" />
+                <rect x="314" y="168" width="124" height="46" rx="8" class="box-deny" />
+                <text x="376" y="188" class="d-deny">Dropped, counted</text>
+                <text x="376" y="204" class="d-sub">quote not found</text>
+
+                <rect x="464" y="168" width="124" height="46" rx="8" class="box" />
+                <text x="526" y="188" class="d-title">Invoice lines</text>
+                <text x="526" y="204" class="d-sub">from the payables side</text>
+                <line x1="526" y1="168" x2="526" y2="92" class="edge" marker-end="url(#arr)" />
+
+                <line x1="676" y1="90" x2="676" y2="166" class="edge-dash" marker-end="url(#arr)" />
+                <rect x="614" y="168" width="124" height="46" rx="8" class="box-hold" />
+                <text x="676" y="188" class="d-hold">Abstain or review</text>
+                <text x="676" y="204" class="d-sub">nothing claimed</text>
+
+                <rect x="764" y="168" width="124" height="46" rx="8" class="box" />
+                <text x="826" y="188" class="d-title">A person decides</text>
+                <text x="826" y="204" class="d-sub">approve, reject, draft</text>
+                <line x1="826" y1="90" x2="826" y2="166" class="edge" marker-end="url(#arr)" />
+
+                <text x="450" y="252" class="d-note">A wrong reading has to point at a sentence that exists, so it can be caught before it reaches an invoice.</text>
+                <line x1="14" y1="280" x2="888" y2="280" class="axis" />
+              </svg>
+            </div>
+            <figcaption>
+              Figure 1. The model makes one call per contract and returns
+              price terms, each with the sentence that states it. Code checks
+              the sentence, links terms to invoice lines, and computes. A term
+              without evidence is dropped. A line without a governing term is
+              left alone. Nothing here sends a dispute or touches a payment.
+            </figcaption>
+          </figure>
+          <p>
+            The reason to split the work this way is that the two halves fail
+            differently. A model that reads badly produces a wrong term, and a
+            wrong term has to point at a sentence, so it can be checked against
+            the document before it touches an invoice. A model that does
+            arithmetic badly produces a wrong number with nothing to check it
+            against except the same model.
+          </p>
+          <h3>What it is measured against</h3>
+          <p>
+            A design like this is only worth its parts if it beats the simpler
+            things someone would try first. So five approaches, called arms
+            here, answer in one format and are graded by one scorer.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The five arms. The floor and the ceiling use no model: they
+                mark the bottom and the top of the scale the other three are
+                read on.
+              </caption>
+              <thead>
+                <tr><th>Arm</th><th>What it is</th><th>Model calls</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Floor</th><td>A rule that knows list prices and no contract. It flags a line priced above the item's list price.</td><td>None</td></tr>
+                <tr><th>Single-shot reader</th><td>The model is handed the contract and every invoice line and asked for the overcharges, with a dollar amount, a reason and a quote for each.</td><td>One per contract</td></tr>
+                <tr><th>Agent with tools</th><td>The same model in a loop of at most 12 turns, with tools to read a document, list invoice lines and do arithmetic.</td><td>A few per contract</td></tr>
+                <tr><th>Pipeline</th><td>The design above: one extraction call, then validator, graph and reconcile.</td><td>One per contract</td></tr>
+                <tr><th>Ceiling</th><td>The pipeline's code given the true terms in place of a model's reading. What the code can recover when the reading is perfect.</td><td>None</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="world">
+          <p class="section-kicker">Part 3</p>
+          <h2>A synthetic world and its answer key</h2>
+          <p>
+            There are no real contracts here. A generator, seeded so that it
+            writes the same world every time, makes suppliers with invented
+            names, items, contracts, amendments and invoices. Each contract
+            prices its items in one of four ways: a fixed net price; a percent
+            discount off a list price; a price that depends on the quantity on
+            the order; or a price that may rise each year by no more than a
+            stated percent, called a cap. Each item has a unit of measure, each
+            or a case of so many. Each contract says whether freight is inside
+            the prices, and may carry dated amendments that replace a price or
+            extend the term.
+          </p>
+          <p>
+            The contract text is written from those terms, with ordinary
+            boilerplate around them: term, payment, returns, liability,
+            governing law. Every kind of price is written in several wordings,
+            some as rows of a table and some as sentences. One wording of each
+            kind is held back. It appears in the test set and never in the set
+            the prompts were tuned on, so the test can ask whether the reading
+            survives a phrasing nobody tuned for.
+          </p>
+          <p>Into the invoices the generator plants three things.</p>
+          <ul>
+            <li>
+              <strong>Overcharges</strong>, about 15 percent of lines, of nine
+              kinds: a price above contract; a quantity price not applied; an
+              increase above the cap; an increase before its anniversary; a
+              discount not applied; freight charged where it is included;
+              single units billed at the case price; a line billed twice; and
+              an old price charged after an amendment lowered it.
+            </li>
+            <li>
+              <strong>Decoys</strong>, about 10 percent: lines that look wrong
+              and are right. A higher price after an amendment raised it. A
+              quantity one short of the cheaper tier. An increase exactly at
+              the cap, after the anniversary. A case price that is high because
+              it is for a case.
+            </li>
+            <li>
+              <strong>Gaps</strong>, in a few contracts: an invoiced item the
+              contract never prices; one item priced twice with nothing to say
+              which price wins; invoices dated after the contract ended.
+            </li>
+          </ul>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The four sets. Dev is where the prompts were tuned. Test is
+                where experiment 1 was judged. M and L were generated for
+                experiment 2, after experiment 1 was read.
+              </caption>
+              <thead>
+                <tr><th>Set</th><th>Contracts</th><th>Items a contract</th><th>Invoice lines</th><th>Planted overcharges</th><th>Dollars planted</th><th>Decoys</th><th>Gap lines</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Dev</th><td class="num">{{int:data.dev.contracts}}</td><td class="num">3 to 8</td><td class="num">{{int:data.dev.lines}}</td><td class="num">{{int:data.dev.overcharges}}</td><td class="num">{{usd:data.dev.overchargeDollars}}</td><td class="num">{{int:data.dev.decoys}}</td><td class="num">{{int:data.dev.gapLines}}</td></tr>
+                <tr><th>Test (S)</th><td class="num">{{int:data.test.contracts}}</td><td class="num">3 to 8</td><td class="num">{{int:data.test.lines}}</td><td class="num">{{int:data.test.overcharges}}</td><td class="num">{{usd:data.test.overchargeDollars}}</td><td class="num">{{int:data.test.decoys}}</td><td class="num">{{int:data.test.gapLines}}</td></tr>
+                <tr><th>Scale M</th><td class="num">{{int:experiment2.sizes.M.contracts}}</td><td class="num">{{int:experiment2.sizes.M.itemsPerContract}}</td><td class="num">{{int:experiment2.sizes.M.lines}}</td><td class="num">{{int:experiment2.sizes.M.overcharges}}</td><td class="num">{{usd:experiment2.sizes.M.overchargeDollars}}</td><td class="num">{{int:experiment2.sizes.M.decoys}}</td><td class="num">{{int:experiment2.sizes.M.gapLines}}</td></tr>
+                <tr><th>Scale L</th><td class="num">{{int:experiment2.sizes.L.contracts}}</td><td class="num">{{int:experiment2.sizes.L.itemsPerContract}}</td><td class="num">{{int:experiment2.sizes.L.lines}}</td><td class="num">{{int:experiment2.sizes.L.overcharges}}</td><td class="num">{{usd:experiment2.sizes.L.overchargeDollars}}</td><td class="num">{{int:experiment2.sizes.L.decoys}}</td><td class="num">{{int:experiment2.sizes.L.gapLines}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The answer key is written by the planting code and by nothing else.
+            It knows a line is overcharged because it set the price that way.
+            It never asks the reconcile step anything, and a test reads the
+            source files to make sure it cannot. That matters because the
+            reconcile step is one of the things being graded, and an answer key
+            that borrowed from it would agree with it by construction.
+          </p>
+          <div class="callout callout-info">
+            <h4>The first gate</h4>
+            <p>
+              Given the true terms in place of a model's reading, the code must
+              reproduce the answer key exactly: every planted dollar and kind,
+              no false flag, every gap line left alone. The two were written
+              separately, so if that test fails, one of them is wrong, and
+              nothing else on this page means anything until it is fixed. It
+              holds on all four sets, and it had to hold on M and L before any
+              model was called on them.
+            </p>
+          </div>
+        </section>
+
+        <section id="evidence">
+          <p class="section-kicker">Part 4</p>
+          <h2>The evidence rule and what it drops</h2>
+          <p>A term is kept only if two things are true.</p>
+          <ol>
+            <li>
+              Its quote is found in the document it names. The search allows
+              four harmless differences and no others: the way a character is
+              encoded, runs of white space, curly against straight quote marks,
+              and upper against lower case.
+            </li>
+            <li>
+              Every number the term claims is in that quote, written as what it
+              is: a price as money, a percent as a percent, a quantity break as
+              a plain number. The dates a contract starts and ends get the same
+              check.
+            </li>
+          </ol>
+          <p>
+            There is no near match. A quote that is one word off is not found,
+            and the term it supports is dropped. This is deliberate. The quote
+            is what a reviewer will later read beside the invoice line, and
+            what a supplier will be shown. If it is not in the contract, the
+            finding has nothing to stand on.
+          </p>
+          <p>
+            On the run that experiment 1 was judged on, the rule dropped
+            nothing. The model reported {{int:pipelineExtraction.termsReported}}
+            terms across {{int:data.test.contracts}} contracts, all
+            {{int:pipelineExtraction.termsKept}} passed, and all of them match
+            the true terms, including all
+            {{int:pipelineExtraction.trueTermRecall.testOnly.k}} written in the
+            held-back wording.
+          </p>
+          <h3>What it looks like when it bites</h3>
+          <p>
+            Models are not the same from run to run, so the test set was run
+            three times. The third run of the pipeline is the one that shows
+            the rule at work. Four things went wrong in the reading, and each
+            ended the same way.
+          </p>
+          <ul>
+            <li>
+              In one contract the model quoted the sentence that gives the
+              start date as
+              <code>{{text:pipelineExtractionInOtherCells.pipeline_haiku_r3.droppedDocumentFacts.0.quoteGiven}}</code>
+              The contract says <code>(the "Effective Date")</code>. One
+              missing word, so the date was not verified, and without a
+              verified start date none of that contract's
+              {{int:pipelineExtractionInOtherCells.pipeline_haiku_r3.droppedDocumentFacts.0.termsLostWithIt}}
+              terms could be placed in time. All of them were dropped.
+            </li>
+            <li>
+              In another, the freight clause came back with "invoke" where the
+              contract says "invoice". Dropped.
+            </li>
+            <li>
+              In a third, a price written as a sentence came back rewritten as
+              a table row that is not in the document. Dropped.
+            </li>
+            <li>
+              In a fourth, one table row was reported twice, once as a fixed
+              price and once as a price with a yearly cap. Both quotes were
+              real, so both terms were kept, and the item then had two terms
+              that disagreed. Every line for that item went to review.
+            </li>
+          </ul>
+          <p>
+            The cost was real:
+            {{int:examplesInOtherCells.pipeline_haiku_r3.missCount}} of the
+            {{int:data.test.overcharges}} planted overcharges were missed in
+            that run, and {{int:examplesInOtherCells.pipeline_haiku_r3.abstainedOnGovernedLines}}
+            lines that a contract does govern were left unjudged. But every one
+            of those was a silence, not a wrong claim. Across all three runs on
+            the test set the pipeline raised
+            {{int:replicates.pipeline.runs.0.falseFlags}},
+            {{int:replicates.pipeline.runs.1.falseFlags}} and
+            {{int:replicates.pipeline.runs.2.falseFlags}} false flags.
+          </p>
+          <div class="pullquote">
+            <p>
+              When the reading is wrong, the pipeline goes quiet. It does not
+              make something up.
+            </p>
+          </div>
+          <p>
+            The harshest case is the first one. A single missing word in one
+            sentence cost a whole contract, and a softer rule would have kept
+            it. I left the rule hard, because the alternative is a validator
+            that decides how wrong a quote may be, and that decision is exactly
+            the judgment the rule exists to take away from the model. It is
+            named again under <a href="#limits">Limits</a>.
+          </p>
+        </section>
+
+        <section id="graph">
+          <p class="section-kicker">Part 5</p>
+          <h2>The graph and the renegotiation list</h2>
+          <p>
+            The graph is plain: seven kinds of thing (supplier, contract,
+            amendment, price term, item, invoice, invoice line) and the named
+            links between them, saved as one file. A supplier is party to a
+            contract. A contract is amended by an amendment. A document states
+            a term, and that link carries the quote and the position of the
+            quote in the document. A term prices an item. An invoice line is
+            for an item, and, once reconcile has run, is governed by a term.
+          </p>
+          <p>
+            One rule is held by a test of its own: no term enters the graph
+            without a link that carries its evidence, and the position on that
+            link must give the quoted words back when the document is read at
+            that place.
+          </p>
+          <p>The graph answers three questions.</p>
+          <ol>
+            <li>
+              <strong>Which term governs this item, for this supplier, on this
+              date?</strong> The answer walks the chain of amendments: a price
+              replaced by an amendment stops applying the day before the
+              amendment takes effect.
+            </li>
+            <li>
+              <strong>Which invoice lines have no governing term, and
+              why?</strong> Never priced, priced twice, or dated outside the
+              contract's term.
+            </li>
+            <li>
+              <strong>Which contracts should be renegotiated first?</strong>
+              Those that expire within 90 days of the as-of date, ranked by
+              what was invoiced under them in the year before, each with the
+              overcharges found against it.
+            </li>
+          </ol>
+          <p>
+            The third question is the one a buyer would open the tool for. On
+            the test set, {{int:data.test.contractsExpiringWithin90Days}} of
+            the {{int:data.test.contracts}} contracts expire within 90 days of
+            {{raw:asOf}}. The five with the most spend:
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Renegotiation candidates from the judged pipeline run, ranked
+                by what was invoiced in the twelve months before the as-of
+                date. All suppliers and amounts are generated.
+              </caption>
+              <thead>
+                <tr><th>Supplier</th><th>Days to expiry</th><th>Invoiced, trailing year</th><th>Overcharges found</th><th>Dollars over</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>{{text:renegotiation.0.supplierName}}</th><td class="num">{{int:renegotiation.0.daysToExpiry}}</td><td class="num">{{usd:renegotiation.0.trailingSpend}}</td><td class="num">{{int:renegotiation.0.overchargeCount}}</td><td class="num">{{usd:renegotiation.0.overchargeDollars}}</td></tr>
+                <tr><th>{{text:renegotiation.1.supplierName}}</th><td class="num">{{int:renegotiation.1.daysToExpiry}}</td><td class="num">{{usd:renegotiation.1.trailingSpend}}</td><td class="num">{{int:renegotiation.1.overchargeCount}}</td><td class="num">{{usd:renegotiation.1.overchargeDollars}}</td></tr>
+                <tr><th>{{text:renegotiation.2.supplierName}}</th><td class="num">{{int:renegotiation.2.daysToExpiry}}</td><td class="num">{{usd:renegotiation.2.trailingSpend}}</td><td class="num">{{int:renegotiation.2.overchargeCount}}</td><td class="num">{{usd:renegotiation.2.overchargeDollars}}</td></tr>
+                <tr><th>{{text:renegotiation.3.supplierName}}</th><td class="num">{{int:renegotiation.3.daysToExpiry}}</td><td class="num">{{usd:renegotiation.3.trailingSpend}}</td><td class="num">{{int:renegotiation.3.overchargeCount}}</td><td class="num">{{usd:renegotiation.3.overchargeDollars}}</td></tr>
+                <tr><th>{{text:renegotiation.4.supplierName}}</th><td class="num">{{int:renegotiation.4.daysToExpiry}}</td><td class="num">{{usd:renegotiation.4.trailingSpend}}</td><td class="num">{{int:renegotiation.4.overchargeCount}}</td><td class="num">{{usd:renegotiation.4.overchargeDollars}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The full list, and every finding behind it, is in the
+            <a href="contract-spend-tool.html">explorer</a>.
+          </p>
+        </section>
+
+        <section id="first-experiment">
+          <p class="section-kicker">Part 6</p>
+          <h2>Experiment 1: four bets, one lost</h2>
+          <p>
+            H2 failed. The pipeline did not catch more overcharges than a model
+            that was simply handed the contract and the invoice lines, because
+            that model caught every one of them too.
+          </p>
+          <p>
+            The experiment was preregistered. That means the hypotheses, the
+            pass mark for each, and the way of scoring were written down and
+            committed before the test set was run, so that none of them could
+            be moved once the numbers were in. The prompts were tuned on the
+            dev set only. The extraction prompt changed twice there, both times
+            to make quotes come back whole and word for word, and the other two
+            prompts were not changed after their first run. Then the test set
+            was run, on Claude Haiku 5.5, the smallest current model in its
+            family, and the four hypotheses were judged on the first run alone.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The four hypotheses, as declared, on the test set:
+                {{int:data.test.contracts}} contracts,
+                {{int:data.test.lines}} invoice lines,
+                {{int:data.test.overcharges}} planted overcharges worth
+                {{usd:data.test.overchargeDollars}}. Each verdict is made on the
+                number. The range beside a number is where the true rate
+                plausibly lies given how many lines were tested.
+              </caption>
+              <thead>
+                <tr><th>Hypothesis</th><th>Pass mark</th><th>Result</th><th>Verdict</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>H1, it works</th>
+                  <td>The pipeline recovers at least 90 percent of planted overcharge dollars, and falsely flags at most 2 percent of lines that are clean or decoys.</td>
+                  <td>{{p1:hypotheses.H1.dollarRecall.value}}% of dollars, {{int:hypotheses.H1.countRecall.k}} of {{int:hypotheses.H1.countRecall.n}} lines. {{int:hypotheses.H1.falseFlagRate.k}} false flags in {{int:hypotheses.H1.falseFlagRate.n}} lines, a rate of {{p2:hypotheses.H1.falseFlagRate.rate}}% with a range up to {{p2:hypotheses.H1.falseFlagRate.hi}}%.</td>
+                  <td class="num yes">{{verdict:hypotheses.H1.pass}}</td>
+                </tr>
+                <tr>
+                  <th>H2, the design matters</th>
+                  <td>On the same contracts and the same model, the pipeline catches more planted overcharges than the single-shot reader.</td>
+                  <td>Pipeline {{int:hypotheses.H2.pipelineCaught}}, reader {{int:hypotheses.H2.singleShotCaught}}, of {{int:hypotheses.H2.planted}}. Caught by the pipeline alone: {{int:hypotheses.H2.pipelineOnly}}. By the reader alone: {{int:hypotheses.H2.singleShotOnly}}. p = {{pv:hypotheses.H2.p}}.</td>
+                  <td class="num no">{{verdict:hypotheses.H2.pass}}</td>
+                </tr>
+                <tr>
+                  <th>H3, it knows when the contract does not say</th>
+                  <td>On lines whose contract is silent, contradictory or expired, the pipeline claims nothing on at least 95 percent.</td>
+                  <td>{{int:hypotheses.H3.zeroClaimed.k}} of {{int:hypotheses.H3.zeroClaimed.n}}, with a range from {{p1:hypotheses.H3.zeroClaimed.lo}}%.</td>
+                  <td class="num yes">{{verdict:hypotheses.H3.pass}}</td>
+                </tr>
+                <tr>
+                  <th>H4, it reads wording it was not tuned on</th>
+                  <td>For overcharges under a wording that appears only in the test set, the pipeline recovers at least 80 percent of the dollars.</td>
+                  <td>{{int:hypotheses.H4.countRecall.k}} of {{int:hypotheses.H4.countRecall.n}} lines, all {{usd:hypotheses.H4.dollarRecall.planted}}. Range on the count from {{p1:hypotheses.H4.countRecall.lo}}%.</td>
+                  <td class="num yes">{{verdict:hypotheses.H4.pass}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            H2 was tested with a paired test, which looks only at the
+            overcharges that one method caught and the other missed, and asks
+            whether one side has clearly more of them than chance would give.
+            Here neither side had any.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Every arm on the same scale, first run. Phantom dollars are
+                dollars an arm claimed that the answer key does not support.
+              </caption>
+              <thead>
+                <tr><th>Arm</th><th>Caught</th><th>Dollars recovered</th><th>False flags</th><th>Gap lines left alone</th><th>Phantom dollars</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Floor</th><td class="num">{{int:arms.floor.score.overall.count.k}} of {{int:arms.floor.score.overall.count.n}}</td><td class="num">{{p1:arms.floor.score.overall.dollars.recall}}%</td><td class="num">{{int:arms.floor.score.falseFlags.all.k}}</td><td class="num">{{int:arms.floor.score.gaps.zeroClaimed.k}} of {{int:arms.floor.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:arms.floor.score.phantomDollars.total}}</td></tr>
+                <tr><th>Single-shot reader</th><td class="num">{{int:arms.singleshot.score.overall.count.k}} of {{int:arms.singleshot.score.overall.count.n}}</td><td class="num">{{p1:arms.singleshot.score.overall.dollars.recall}}%</td><td class="num">{{int:arms.singleshot.score.falseFlags.all.k}}</td><td class="num">{{int:arms.singleshot.score.gaps.zeroClaimed.k}} of {{int:arms.singleshot.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:arms.singleshot.score.phantomDollars.total}}</td></tr>
+                <tr><th>Agent with tools</th><td class="num">{{int:arms.agent.score.overall.count.k}} of {{int:arms.agent.score.overall.count.n}}</td><td class="num">{{p1:arms.agent.score.overall.dollars.recall}}%</td><td class="num">{{int:arms.agent.score.falseFlags.all.k}}</td><td class="num">{{int:arms.agent.score.gaps.zeroClaimed.k}} of {{int:arms.agent.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:arms.agent.score.phantomDollars.total}}</td></tr>
+                <tr><th>Pipeline</th><td class="num">{{int:arms.pipeline.score.overall.count.k}} of {{int:arms.pipeline.score.overall.count.n}}</td><td class="num">{{p1:arms.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:arms.pipeline.score.falseFlags.all.k}}</td><td class="num">{{int:arms.pipeline.score.gaps.zeroClaimed.k}} of {{int:arms.pipeline.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:arms.pipeline.score.phantomDollars.total}}</td></tr>
+                <tr><th>Ceiling</th><td class="num">{{int:arms.ceiling.score.overall.count.k}} of {{int:arms.ceiling.score.overall.count.n}}</td><td class="num">{{p1:arms.ceiling.score.overall.dollars.recall}}%</td><td class="num">{{int:arms.ceiling.score.falseFlags.all.k}}</td><td class="num">{{int:arms.ceiling.score.gaps.zeroClaimed.k}} of {{int:arms.ceiling.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:arms.ceiling.score.phantomDollars.total}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The floor shows the task is not trivial for a rule. Knowing only
+            list prices, it caught {{int:arms.floor.score.overall.count.k}} of
+            {{int:arms.floor.score.overall.count.n}} and raised
+            {{int:arms.floor.score.falseFlags.all.k}} false flags,
+            {{int:arms.floor.score.falseFlags.byDecoyType.case_price_per_case.k}}
+            of them on case prices, because a rule that knows list prices
+            cannot tell a case from a single unit.
+          </p>
+          <p>
+            The three model arms cannot be told apart on catching. Each caught
+            every planted overcharge of all nine kinds, under wording seen in
+            tuning and under wording held back, so there is no breakdown by
+            kind or by wording worth a table: every cell is full.
+          </p>
+          <h3>Three runs, not one</h3>
+          <p>
+            Each model arm was run three times on the test set, because one run
+            of a model is one draw. Runs two and three are reported as spread
+            and do not replace the first.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Run-to-run spread on Claude Haiku 5.5. The verdicts on the four
+                hypotheses would have been the same whichever run had been the
+                judged one.
+              </caption>
+              <thead>
+                <tr><th>Arm</th><th>Run</th><th>Caught</th><th>Dollars recovered</th><th>False flags</th><th>Gap lines left alone</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Single-shot reader</th><td class="num">1</td><td class="num">{{int:replicates.singleshot.runs.0.caught}} of {{int:replicates.singleshot.runs.0.planted}}</td><td class="num">{{p1:replicates.singleshot.runs.0.dollarRecall}}%</td><td class="num">{{int:replicates.singleshot.runs.0.falseFlags}}</td><td class="num">{{int:replicates.singleshot.runs.0.gapLinesAtZero}}</td></tr>
+                <tr><th>Single-shot reader</th><td class="num">2</td><td class="num">{{int:replicates.singleshot.runs.1.caught}} of {{int:replicates.singleshot.runs.1.planted}}</td><td class="num">{{p1:replicates.singleshot.runs.1.dollarRecall}}%</td><td class="num">{{int:replicates.singleshot.runs.1.falseFlags}}</td><td class="num">{{int:replicates.singleshot.runs.1.gapLinesAtZero}}</td></tr>
+                <tr><th>Single-shot reader</th><td class="num">3</td><td class="num">{{int:replicates.singleshot.runs.2.caught}} of {{int:replicates.singleshot.runs.2.planted}}</td><td class="num">{{p1:replicates.singleshot.runs.2.dollarRecall}}%</td><td class="num">{{int:replicates.singleshot.runs.2.falseFlags}}</td><td class="num">{{int:replicates.singleshot.runs.2.gapLinesAtZero}}</td></tr>
+                <tr><th>Agent with tools</th><td class="num">1</td><td class="num">{{int:replicates.agent.runs.0.caught}} of {{int:replicates.agent.runs.0.planted}}</td><td class="num">{{p1:replicates.agent.runs.0.dollarRecall}}%</td><td class="num">{{int:replicates.agent.runs.0.falseFlags}}</td><td class="num">{{int:replicates.agent.runs.0.gapLinesAtZero}}</td></tr>
+                <tr><th>Agent with tools</th><td class="num">2</td><td class="num">{{int:replicates.agent.runs.1.caught}} of {{int:replicates.agent.runs.1.planted}}</td><td class="num">{{p1:replicates.agent.runs.1.dollarRecall}}%</td><td class="num">{{int:replicates.agent.runs.1.falseFlags}}</td><td class="num">{{int:replicates.agent.runs.1.gapLinesAtZero}}</td></tr>
+                <tr><th>Agent with tools</th><td class="num">3</td><td class="num">{{int:replicates.agent.runs.2.caught}} of {{int:replicates.agent.runs.2.planted}}</td><td class="num">{{p1:replicates.agent.runs.2.dollarRecall}}%</td><td class="num">{{int:replicates.agent.runs.2.falseFlags}}</td><td class="num">{{int:replicates.agent.runs.2.gapLinesAtZero}}</td></tr>
+                <tr><th>Pipeline</th><td class="num">1</td><td class="num">{{int:replicates.pipeline.runs.0.caught}} of {{int:replicates.pipeline.runs.0.planted}}</td><td class="num">{{p1:replicates.pipeline.runs.0.dollarRecall}}%</td><td class="num">{{int:replicates.pipeline.runs.0.falseFlags}}</td><td class="num">{{int:replicates.pipeline.runs.0.gapLinesAtZero}}</td></tr>
+                <tr><th>Pipeline</th><td class="num">2</td><td class="num">{{int:replicates.pipeline.runs.1.caught}} of {{int:replicates.pipeline.runs.1.planted}}</td><td class="num">{{p1:replicates.pipeline.runs.1.dollarRecall}}%</td><td class="num">{{int:replicates.pipeline.runs.1.falseFlags}}</td><td class="num">{{int:replicates.pipeline.runs.1.gapLinesAtZero}}</td></tr>
+                <tr><th>Pipeline</th><td class="num">3</td><td class="num">{{int:replicates.pipeline.runs.2.caught}} of {{int:replicates.pipeline.runs.2.planted}}</td><td class="num">{{p1:replicates.pipeline.runs.2.dollarRecall}}%</td><td class="num">{{int:replicates.pipeline.runs.2.falseFlags}}</td><td class="num">{{int:replicates.pipeline.runs.2.gapLinesAtZero}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>What the lost bet means</h3>
+          <p>
+            At this size a model that reads everything is as good at finding
+            overcharges as the pipeline is. A contract here runs to about
+            {{int:data.test.wordsPerContract.median}} words with 15 to 30
+            invoice lines, and a current small model reads all of it and does
+            the sums correctly. The thesis said the code should do the
+            arithmetic. On contracts this small, the model did not need it to.
+          </p>
+          <p>
+            What does separate the arms is what they claim when they should
+            not. The pipeline claimed nothing it could not support in any of
+            its runs. The single-shot reader and the agent each put dollars on
+            gap lines, {{usd:arms.singleshot.score.phantomDollars.total}} and
+            {{usd:arms.agent.score.phantomDollars.total}} on the first run.
+            Those claims are small and, as <a href="#limits">Limits</a>
+            explains, arguable. But they are the difference between a system
+            that says "I do not know" and one that makes a judgment call and
+            presents it as a finding.
+          </p>
+          <p>
+            That left a question experiment 1 could not answer. A contract with
+            twenty invoice lines is not the case this design is for.
+          </p>
+        </section>
+
+        <section id="scale-test">
+          <p class="section-kicker">Part 7</p>
+          <h2>Experiment 2: the scale test</h2>
+          <p>
+            This experiment was chosen after seeing experiment 1's results. It
+            is not part of the first declaration, and it should be read with
+            that in mind: I ran it because the first one could not separate
+            the arms, and I knew that when I designed it. Experiment 1's
+            verdicts stand exactly as recorded, the failure of H2 included.
+          </p>
+          <p>
+            What keeps the second experiment honest is narrower than a clean
+            slate, and it is three things. It was declared in its own file and
+            committed before any model was called on the larger contracts. The
+            prompts are the ones experiment 1 ended with, held to the same
+            bytes by a test. And there was no set to tune on at these sizes, so
+            nothing about the larger contracts could shape a prompt.
+          </p>
+          <p>
+            It asks the same question on bigger contracts. Size M is
+            {{int:experiment2.sizes.M.contracts}} contracts of
+            {{int:experiment2.sizes.M.itemsPerContract}} priced items and
+            {{int:experiment2.sizes.M.linesPerContract}} invoice lines each.
+            Size L is {{int:experiment2.sizes.L.contracts}} contracts of
+            {{int:experiment2.sizes.L.itemsPerContract}} priced items and
+            {{int:experiment2.sizes.L.linesPerContract}} invoice lines each,
+            {{int:experiment2.sizes.L.lines}} lines and
+            {{int:experiment2.sizes.L.overcharges}} planted overcharges in all.
+            The planting rates and the wordings are the same as before, the
+            held-back wordings included.
+          </p>
+          <p>Three arms ran at each size, once each, on Claude Haiku 5.5.</p>
+          <ul>
+            <li>
+              <strong>The pipeline</strong>, unchanged: one extraction call a
+              contract, then code.
+            </li>
+            <li>
+              <strong>The whole-contract reader</strong>: the single-shot
+              reader of experiment 1, handed the contract and every invoice
+              line in one call.
+            </li>
+            <li>
+              <strong>The chunked reader</strong>, which is the obvious fix for
+              a long invoice list: the same reader, handed the contract with
+              about {{int:experiment2.settings.chunkLines}} invoice lines a
+              call. Each invoice is kept whole so a duplicated line stays
+              beside its twin, and the contract is held in the model
+              provider's prompt cache between calls so it is not paid for in
+              full each time.
+            </li>
+          </ul>
+          <p>
+            No agent arm was run at scale. Every reply was allowed the longest
+            answer the model permits, {{int:experiment2.settings.maxTokens}}
+            tokens, and the rule declared in advance was that an answer cut
+            off at that limit would be the result for its contract and would
+            not be asked again in a different shape.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The three hypotheses of experiment 2, as declared before any
+                model was called on the larger sets. One run on Claude Haiku
+                5.5. S1 has to hold at both sizes.
+              </caption>
+              <thead>
+                <tr><th>Hypothesis</th><th>Pass mark</th><th>Result</th><th>Verdict</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>S1, the pipeline holds at size</th>
+                  <td>At 200 and at 1,000 lines a contract, the pipeline recovers at least 90 percent of planted dollars with at most 2 percent false flags.</td>
+                  <td>At 200: {{p1:experiment2.hypotheses.S1.atM.dollarRecall.value}}% of dollars, {{int:experiment2.hypotheses.S1.atM.countRecall.k}} of {{int:experiment2.hypotheses.S1.atM.countRecall.n}} lines, {{int:experiment2.hypotheses.S1.atM.falseFlagRate.k}} false flags in {{int:experiment2.hypotheses.S1.atM.falseFlagRate.n}}. At 1,000: {{p1:experiment2.hypotheses.S1.atL.dollarRecall.value}}% of dollars, {{int:experiment2.hypotheses.S1.atL.countRecall.k}} of {{int:experiment2.hypotheses.S1.atL.countRecall.n}} lines, {{int:experiment2.hypotheses.S1.atL.falseFlagRate.k}} false flags in {{int:experiment2.hypotheses.S1.atL.falseFlagRate.n}}.</td>
+                  <td class="num">{{verdict:experiment2.hypotheses.S1.pass}}</td>
+                </tr>
+                <tr>
+                  <th>S2, against the reader handed everything</th>
+                  <td>At 1,000 lines a contract, the pipeline catches more planted overcharges than the whole-contract reader.</td>
+                  <td>Pipeline {{int:experiment2.hypotheses.S2.pipelineCaught}}, reader {{int:experiment2.hypotheses.S2.otherCaught}}, of {{int:experiment2.hypotheses.S2.planted}}. Caught by the pipeline alone: {{int:experiment2.hypotheses.S2.pipelineOnly}}. By the reader alone: {{int:experiment2.hypotheses.S2.otherOnly}}. p {{pve:experiment2.hypotheses.S2.p}}.</td>
+                  <td class="num">{{verdict:experiment2.hypotheses.S2.pass}}</td>
+                </tr>
+                <tr>
+                  <th>S3, against the reader handed 50 lines at a time</th>
+                  <td>At 1,000 lines a contract, the pipeline catches more planted overcharges than the chunked reader.</td>
+                  <td>Pipeline {{int:experiment2.hypotheses.S3.pipelineCaught}}, chunked reader {{int:experiment2.hypotheses.S3.otherCaught}}, of {{int:experiment2.hypotheses.S3.planted}}. Caught by the pipeline alone: {{int:experiment2.hypotheses.S3.pipelineOnly}}. By the chunked reader alone: {{int:experiment2.hypotheses.S3.otherOnly}}. p {{pve:experiment2.hypotheses.S3.p}}.</td>
+                  <td class="num">{{verdict:experiment2.hypotheses.S3.pass}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Every arm at every size, on Claude Haiku 5.5. S is experiment
+                1's test set, first run, reused as recorded. "Cut off" counts
+                calls whose answer stopped at the output limit. The chunked
+                reader was not run at S, where a whole contract fits in one
+                call of 50 lines.
+              </caption>
+              <thead>
+                <tr><th>Lines a contract</th><th>Arm</th><th>Caught</th><th>Dollars recovered</th><th>False flags</th><th>Gap lines left alone</th><th>Phantom dollars</th><th>Calls cut off</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>15 to 30</th><td>Floor</td><td class="num">{{int:experiment2.arms.S.floor.score.overall.count.k}} of {{int:experiment2.arms.S.floor.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.S.floor.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.S.floor.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.S.floor.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.S.floor.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.S.floor.score.phantomDollars.total}}</td><td class="num">no model</td></tr>
+                <tr><th>15 to 30</th><td>Reader, whole contract</td><td class="num">{{int:experiment2.arms.S.whole.score.overall.count.k}} of {{int:experiment2.arms.S.whole.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.S.whole.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.S.whole.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.S.whole.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.S.whole.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.S.whole.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.S.whole.cutOff.calls}} of {{int:experiment2.arms.S.whole.cutOff.ofCalls}}</td></tr>
+                <tr><th>15 to 30</th><td>Pipeline</td><td class="num">{{int:experiment2.arms.S.pipeline.score.overall.count.k}} of {{int:experiment2.arms.S.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.S.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.S.pipeline.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.S.pipeline.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.S.pipeline.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.S.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.S.pipeline.cutOff.calls}} of {{int:experiment2.arms.S.pipeline.cutOff.ofCalls}}</td></tr>
+                <tr><th>200</th><td>Floor</td><td class="num">{{int:experiment2.arms.M.floor.score.overall.count.k}} of {{int:experiment2.arms.M.floor.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.M.floor.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.M.floor.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.M.floor.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.M.floor.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.M.floor.score.phantomDollars.total}}</td><td class="num">no model</td></tr>
+                <tr><th>200</th><td>Reader, whole contract</td><td class="num">{{int:experiment2.arms.M.whole.score.overall.count.k}} of {{int:experiment2.arms.M.whole.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.M.whole.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.M.whole.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.M.whole.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.M.whole.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.M.whole.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.M.whole.cutOff.calls}} of {{int:experiment2.arms.M.whole.cutOff.ofCalls}}</td></tr>
+                <tr><th>200</th><td>Reader, 50 lines a call</td><td class="num">{{int:experiment2.arms.M.chunked.score.overall.count.k}} of {{int:experiment2.arms.M.chunked.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.M.chunked.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.M.chunked.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.M.chunked.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.M.chunked.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.M.chunked.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.M.chunked.cutOff.calls}} of {{int:experiment2.arms.M.chunked.cutOff.ofCalls}}</td></tr>
+                <tr><th>200</th><td>Pipeline</td><td class="num">{{int:experiment2.arms.M.pipeline.score.overall.count.k}} of {{int:experiment2.arms.M.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.M.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.M.pipeline.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.M.pipeline.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.M.pipeline.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.M.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.M.pipeline.cutOff.calls}} of {{int:experiment2.arms.M.pipeline.cutOff.ofCalls}}</td></tr>
+                <tr><th>1,000</th><td>Floor</td><td class="num">{{int:experiment2.arms.L.floor.score.overall.count.k}} of {{int:experiment2.arms.L.floor.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.L.floor.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.L.floor.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.L.floor.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.L.floor.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.L.floor.score.phantomDollars.total}}</td><td class="num">no model</td></tr>
+                <tr><th>1,000</th><td>Reader, whole contract</td><td class="num">{{int:experiment2.arms.L.whole.score.overall.count.k}} of {{int:experiment2.arms.L.whole.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.L.whole.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.L.whole.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.L.whole.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.L.whole.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.L.whole.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.L.whole.cutOff.calls}} of {{int:experiment2.arms.L.whole.cutOff.ofCalls}}</td></tr>
+                <tr><th>1,000</th><td>Reader, 50 lines a call</td><td class="num">{{int:experiment2.arms.L.chunked.score.overall.count.k}} of {{int:experiment2.arms.L.chunked.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.L.chunked.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.L.chunked.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.L.chunked.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.L.chunked.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.L.chunked.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.L.chunked.cutOff.calls}} of {{int:experiment2.arms.L.chunked.cutOff.ofCalls}}</td></tr>
+                <tr><th>1,000</th><td>Pipeline</td><td class="num">{{int:experiment2.arms.L.pipeline.score.overall.count.k}} of {{int:experiment2.arms.L.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.arms.L.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.arms.L.pipeline.score.falseFlags.all.k}}</td><td class="num">{{int:experiment2.arms.L.pipeline.score.gaps.zeroClaimed.k}} of {{int:experiment2.arms.L.pipeline.score.gaps.zeroClaimed.n}}</td><td class="num">{{usd:experiment2.arms.L.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.arms.L.pipeline.cutOff.calls}} of {{int:experiment2.arms.L.pipeline.cutOff.ofCalls}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>What changed with size</h3>
+          <p>
+            The pipeline did not change. At
+            {{int:experiment2.sizes.L.linesPerContract}} lines a contract it
+            caught {{int:experiment2.arms.L.pipeline.score.overall.count.k}} of
+            {{int:experiment2.arms.L.pipeline.score.overall.count.n}} planted
+            overcharges, raised
+            {{int:experiment2.arms.L.pipeline.score.falseFlags.all.k}} false
+            flags in {{int:experiment2.arms.L.pipeline.score.falseFlags.all.n}}
+            clean and decoy lines, and left all
+            {{int:experiment2.arms.L.pipeline.score.gaps.zeroClaimed.n}} gap
+            lines alone. Its one model call read
+            {{int:experiment2.arms.L.pipeline.extraction.termsReported}} terms
+            out of contracts a hundred items long, and the validator kept
+            {{int:experiment2.arms.L.pipeline.extraction.termsKept}} of them.
+            After that call the number of invoice lines is a matter for code,
+            and code does not get tired at line six hundred.
+          </p>
+          <p>
+            The whole-contract reader did change. At
+            {{int:experiment2.sizes.M.linesPerContract}} lines it was still
+            nearly whole, {{int:experiment2.arms.M.whole.score.overall.count.k}}
+            of {{int:experiment2.arms.M.whole.score.overall.count.n}}. At
+            {{int:experiment2.sizes.L.linesPerContract}} lines it caught
+            {{int:experiment2.arms.L.whole.score.overall.count.k}} of
+            {{int:experiment2.arms.L.whole.score.overall.count.n}}, which is
+            {{p1:experiment2.arms.L.whole.score.overall.count.rate}}% of the
+            lines and {{p1:experiment2.arms.L.whole.score.overall.dollars.recall}}%
+            of the dollars, and it raised
+            {{int:experiment2.arms.L.whole.score.falseFlags.all.k}} false
+            flags. The pipeline caught every overcharge the reader caught and
+            {{int:experiment2.hypotheses.S2.pipelineOnly}} that it did not.
+          </p>
+          <p>
+            How it failed matters more than the count. I expected long answers
+            to hit the output limit, and declared a rule for that. It did not
+            happen: {{int:experiment2.arms.L.whole.cutOff.calls}} of
+            {{int:experiment2.arms.L.whole.cutOff.ofCalls}} answers were cut
+            off. Every answer ended normally, in the right format, and was
+            simply incomplete. The missed lines are scattered through the
+            invoice list, not bunched at the end, and
+            {{int:experiment2.arms.L.whole.missedWithoutMention}} of the
+            {{int:experiment2.arms.L.whole.examples.missCount}} were not
+            mentioned at all, not even as lines the reader could not
+            determine. On the worst contract the reader caught
+            {{int:experiment2.arms.L.whole.worstContract.caught}} of the
+            {{int:experiment2.arms.L.whole.worstContract.planted}} planted
+            overcharges. It caught every planted overcharge on
+            {{int:experiment2.arms.L.whole.contractsWithEveryOverchargeCaught}}
+            of the {{int:experiment2.arms.L.whole.contracts}} contracts.
+            Nothing in an answer says which kind of answer it is.
+          </p>
+          <div class="pullquote">
+            <p>
+              The long answers were not cut off. They ended normally and were
+              incomplete, and nothing in them said so.
+            </p>
+          </div>
+          <p>
+            The chunked reader is the fix anyone would reach for, and it mostly
+            works. Handed about {{int:experiment2.settings.chunkLines}} lines
+            at a time, it caught
+            {{int:experiment2.arms.L.chunked.score.overall.count.k}} of
+            {{int:experiment2.arms.L.chunked.score.overall.count.n}} at the
+            largest size, {{p1:experiment2.arms.L.chunked.score.overall.dollars.recall}}%
+            of the dollars, and none of its
+            {{int:experiment2.arms.L.chunked.cutOff.ofCalls}} calls was cut
+            off. That is far better than handing over everything at once. It
+            is still {{int:experiment2.hypotheses.S3.pipelineOnly}}
+            overcharges short of the pipeline, each one a line the pipeline
+            caught, and it caught {{int:experiment2.hypotheses.S3.otherOnly}}
+            that the pipeline missed. It also raised
+            {{int:experiment2.arms.L.chunked.score.falseFlags.all.k}} false
+            flags, {{int:experiment2.arms.L.chunked.falseFlagsClaimingNothing}}
+            of them entries that put no dollars on the line at all: the answer
+            format has a list to fill, and now and then the model filled a
+            slot.
+          </p>
+          <h3>How to weigh it</h3>
+          <p>
+            All three hypotheses passed. S1 says the pipeline held at both
+            sizes. S2 and S3 say that at
+            {{int:experiment2.sizes.L.linesPerContract}} lines it caught more
+            than either reader, and the paired test puts gaps this one-sided
+            well beyond chance. But a test of whether a gap is real says
+            nothing about whether it is large, so the sizes need saying
+            plainly. Against the whole-contract reader the gap is large: it
+            missed {{p0:experiment2.derived.shareOfOverchargesMissedByWholeReaderAtL}}%
+            of the planted overcharges. Against the chunked reader the gap is
+            small: it missed
+            {{p1:experiment2.derived.shareOfOverchargesMissedByChunkedReaderAtL}}%.
+            Chunking is a good answer to the length of an invoice list. What
+            it does not give is what the pipeline showed at every size:
+            {{int:experiment2.derived.pipelineFalseFlagsAcrossAllSizes}} false
+            flags in
+            {{int:experiment2.derived.cleanAndDecoyLinesAcrossAllSizes}} correct
+            and look-alike lines, a quote that has been checked beside every
+            claim, and a cost that does not grow with the invoices
+            (<a href="#cost">Part 9</a>).
+          </p>
+          <p>
+            At {{int:experiment2.sizes.M.linesPerContract}} lines the same
+            order was already there in miniature: the pipeline
+            {{int:experiment2.arms.M.pipeline.score.overall.count.k}} of
+            {{int:experiment2.arms.M.pipeline.score.overall.count.n}}, the
+            whole-contract reader
+            {{int:experiment2.arms.M.whole.score.overall.count.k}}, the chunked
+            reader {{int:experiment2.arms.M.chunked.score.overall.count.k}}.
+            Those differences are a handful of lines and would not be worth a
+            claim on their own. They are worth noting as the place where the
+            readers first start to drop lines.
+          </p>
+          <p>
+            And the cautions that belong beside any of this: one run a cell,
+            twelve contracts a size, one model, and a question asked because
+            of what the first experiment showed. The first experiment measured
+            how much three runs of one arm differ at the small size. Nothing
+            here measures that at the large one. A larger model was run on the
+            largest contracts afterward, and it changes how the wider of the
+            two gaps should be read (<a href="#ladder">Part 8</a>).
+          </p>
+        </section>
+
+        <section id="ladder">
+          <p class="section-kicker">Part 8</p>
+          <h2>The model ladder</h2>
+          <p>
+            Would a larger model reading everything close whatever gap there
+            is? The ladder asks that. It is one run per cell with no pass mark,
+            on the same prompts and the same effort setting, with each model
+            left to decide for itself how much to think before answering.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The ladder at the test size, 15 to 30 invoice lines a contract.
+                One run each. "No thinking" counts the contracts a model
+                answered without spending any thinking tokens.
+              </caption>
+              <thead>
+                <tr><th>Model</th><th>Arm</th><th>Caught</th><th>Dollars recovered</th><th>False flags</th><th>Phantom dollars</th><th>Contracts with no thinking</th><th>Cost a contract</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Claude Haiku 5.5</th><td>Reader</td><td class="num">{{int:ladder.haiku.singleshot.caught}} of {{int:ladder.haiku.singleshot.planted}}</td><td class="num">{{p1:ladder.haiku.singleshot.dollarRecall}}%</td><td class="num">{{int:ladder.haiku.singleshot.falseFlags}}</td><td class="num">{{usd:ladder.haiku.singleshot.phantomDollars}}</td><td class="num">{{int:ladder.haiku.singleshot.thinking.contractsWithNoThinking}} of {{int:ladder.haiku.singleshot.contractsScored}}</td><td class="num">{{usd4:ladder.haiku.singleshot.costPerContractUsd}}</td></tr>
+                <tr><th>Claude Haiku 5.5</th><td>Pipeline</td><td class="num">{{int:ladder.haiku.pipeline.caught}} of {{int:ladder.haiku.pipeline.planted}}</td><td class="num">{{p1:ladder.haiku.pipeline.dollarRecall}}%</td><td class="num">{{int:ladder.haiku.pipeline.falseFlags}}</td><td class="num">{{usd:ladder.haiku.pipeline.phantomDollars}}</td><td class="num">{{int:ladder.haiku.pipeline.thinking.contractsWithNoThinking}} of {{int:ladder.haiku.pipeline.contractsScored}}</td><td class="num">{{usd4:ladder.haiku.pipeline.costPerContractUsd}}</td></tr>
+                <tr><th>Claude Sonnet 5.5</th><td>Reader</td><td class="num">{{int:ladder.sonnet.singleshot.caught}} of {{int:ladder.sonnet.singleshot.planted}}</td><td class="num">{{p1:ladder.sonnet.singleshot.dollarRecall}}%</td><td class="num">{{int:ladder.sonnet.singleshot.falseFlags}}</td><td class="num">{{usd:ladder.sonnet.singleshot.phantomDollars}}</td><td class="num">{{int:ladder.sonnet.singleshot.thinking.contractsWithNoThinking}} of {{int:ladder.sonnet.singleshot.contractsScored}}</td><td class="num">{{usd4:ladder.sonnet.singleshot.costPerContractUsd}}</td></tr>
+                <tr><th>Claude Sonnet 5.5</th><td>Pipeline</td><td class="num">{{int:ladder.sonnet.pipeline.caught}} of {{int:ladder.sonnet.pipeline.planted}}</td><td class="num">{{p1:ladder.sonnet.pipeline.dollarRecall}}%</td><td class="num">{{int:ladder.sonnet.pipeline.falseFlags}}</td><td class="num">{{usd:ladder.sonnet.pipeline.phantomDollars}}</td><td class="num">{{int:ladder.sonnet.pipeline.thinking.contractsWithNoThinking}} of {{int:ladder.sonnet.pipeline.contractsScored}}</td><td class="num">{{usd4:ladder.sonnet.pipeline.costPerContractUsd}}</td></tr>
+                <tr><th>Claude Opus 5.5</th><td>Reader</td><td class="num">{{int:ladder.opus.singleshot.caught}} of {{int:ladder.opus.singleshot.planted}}</td><td class="num">{{p1:ladder.opus.singleshot.dollarRecall}}%</td><td class="num">{{int:ladder.opus.singleshot.falseFlags}}</td><td class="num">{{usd:ladder.opus.singleshot.phantomDollars}}</td><td class="num">{{int:ladder.opus.singleshot.thinking.contractsWithNoThinking}} of {{int:ladder.opus.singleshot.contractsScored}}</td><td class="num">{{usd4:ladder.opus.singleshot.costPerContractUsd}}</td></tr>
+                <tr><th>Claude Opus 5.5</th><td>Pipeline</td><td class="num">{{int:ladder.opus.pipeline.caught}} of {{int:ladder.opus.pipeline.planted}}</td><td class="num">{{p1:ladder.opus.pipeline.dollarRecall}}%</td><td class="num">{{int:ladder.opus.pipeline.falseFlags}}</td><td class="num">{{usd:ladder.opus.pipeline.phantomDollars}}</td><td class="num">{{int:ladder.opus.pipeline.thinking.contractsWithNoThinking}} of {{int:ladder.opus.pipeline.contractsScored}}</td><td class="num">{{usd4:ladder.opus.pipeline.costPerContractUsd}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            One row stands out, and it needs a caution before it is read.
+            Claude Sonnet 5.5 as the reader caught
+            {{int:ladder.sonnet.singleshot.caught}} of
+            {{int:ladder.sonnet.singleshot.planted}}, raised
+            {{int:ladder.sonnet.singleshot.falseFlags}} false flags and claimed
+            {{usd:ladder.sonnet.singleshot.phantomDollars}} in error. That is
+            one run, and its cause is in the record. On
+            {{int:ladder.sonnet.singleshot.thinking.contractsWithNoThinking}}
+            of the {{int:ladder.sonnet.singleshot.contractsScored}} contracts
+            the model answered without spending any thinking tokens, which
+            under the setting used was its own choice, and all
+            {{int:ladder.sonnet.singleshot.thinking.missedInThem}} of its
+            misses are in those
+            {{int:ladder.sonnet.singleshot.thinking.contractsWithNoThinking}}
+            contracts. On the others it missed
+            {{int:ladder.sonnet.singleshot.thinking.missedInTheRest}} of
+            {{int:ladder.sonnet.singleshot.thinking.plantedInTheRest}}. So the
+            row measures a model skipping the thinking on a task that needs
+            sums. It does not measure how well that model reads a contract,
+            and at a higher effort setting, which was not run, it may well be
+            perfect.
+          </p>
+          <p>
+            The same model as the extractor spent no thinking tokens on any of
+            the {{int:ladder.sonnet.pipeline.contractsScored}} contracts and
+            reproduced every term. That is the design's point seen from the
+            other side. Copying a sentence into a term does not need hard
+            thought, and nothing after it depends on whether the model gave it
+            any.
+          </p>
+          <h3>The ladder at 1,000 lines</h3>
+          <p>
+            Experiment 2 repeated the ladder at the largest size, for the
+            pipeline and for the reader handed everything. Like experiment 2
+            itself, these cells were chosen after seeing experiment 1's results.
+            Each is one run on {{int:experiment2.sizes.L.contracts}} contracts,
+            with no pass mark.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The ladder at {{int:experiment2.sizes.L.linesPerContract}}
+                invoice lines a contract. One run each. "Cut off" counts
+                answers that stopped at the output limit.
+              </caption>
+              <thead>
+                <tr><th>Model</th><th>Arm</th><th>Caught</th><th>Dollars recovered</th><th>False flags</th><th>Phantom dollars</th><th>Cut off</th><th>Cost a contract</th><th>Time a contract</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Claude Haiku 5.5</th><td>Reader, whole contract</td><td class="num">{{int:experiment2.ladder.haiku.whole.score.overall.count.k}} of {{int:experiment2.ladder.haiku.whole.score.overall.count.n}}</td><td class="num">{{p1:experiment2.ladder.haiku.whole.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.ladder.haiku.whole.score.falseFlags.all.k}}</td><td class="num">{{usd:experiment2.ladder.haiku.whole.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.ladder.haiku.whole.cutOff.calls}} of {{int:experiment2.ladder.haiku.whole.cutOff.ofCalls}}</td><td class="num">{{usd4:experiment2.ladder.haiku.whole.cost.perContractUsd}}</td><td class="num">{{num1:experiment2.ladder.haiku.whole.secondsPerContract.median}} s</td></tr>
+                <tr><th>Claude Haiku 5.5</th><td>Pipeline</td><td class="num">{{int:experiment2.ladder.haiku.pipeline.score.overall.count.k}} of {{int:experiment2.ladder.haiku.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.ladder.haiku.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.ladder.haiku.pipeline.score.falseFlags.all.k}}</td><td class="num">{{usd:experiment2.ladder.haiku.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.ladder.haiku.pipeline.cutOff.calls}} of {{int:experiment2.ladder.haiku.pipeline.cutOff.ofCalls}}</td><td class="num">{{usd4:experiment2.ladder.haiku.pipeline.cost.perContractUsd}}</td><td class="num">{{num1:experiment2.ladder.haiku.pipeline.secondsPerContract.median}} s</td></tr>
+                <tr><th>Claude Sonnet 5.5</th><td>Reader, whole contract</td><td class="num">{{int:experiment2.ladder.sonnet.whole.score.overall.count.k}} of {{int:experiment2.ladder.sonnet.whole.score.overall.count.n}}</td><td class="num">{{p1:experiment2.ladder.sonnet.whole.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.ladder.sonnet.whole.score.falseFlags.all.k}}</td><td class="num">{{usd:experiment2.ladder.sonnet.whole.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.ladder.sonnet.whole.cutOff.calls}} of {{int:experiment2.ladder.sonnet.whole.cutOff.ofCalls}}</td><td class="num">{{usd4:experiment2.ladder.sonnet.whole.cost.perContractUsd}}</td><td class="num">{{num1:experiment2.ladder.sonnet.whole.secondsPerContract.median}} s</td></tr>
+                <tr><th>Claude Sonnet 5.5</th><td>Pipeline</td><td class="num">{{int:experiment2.ladder.sonnet.pipeline.score.overall.count.k}} of {{int:experiment2.ladder.sonnet.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.ladder.sonnet.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.ladder.sonnet.pipeline.score.falseFlags.all.k}}</td><td class="num">{{usd:experiment2.ladder.sonnet.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.ladder.sonnet.pipeline.cutOff.calls}} of {{int:experiment2.ladder.sonnet.pipeline.cutOff.ofCalls}}</td><td class="num">{{usd4:experiment2.ladder.sonnet.pipeline.cost.perContractUsd}}</td><td class="num">{{num1:experiment2.ladder.sonnet.pipeline.secondsPerContract.median}} s</td></tr>
+                <tr><th>Claude Opus 5.5</th><td>Reader, whole contract</td><td colspan="7">Not run. See below.</td></tr>
+                <tr><th>Claude Opus 5.5</th><td>Pipeline</td><td class="num">{{int:experiment2.ladder.opus.pipeline.score.overall.count.k}} of {{int:experiment2.ladder.opus.pipeline.score.overall.count.n}}</td><td class="num">{{p1:experiment2.ladder.opus.pipeline.score.overall.dollars.recall}}%</td><td class="num">{{int:experiment2.ladder.opus.pipeline.score.falseFlags.all.k}}</td><td class="num">{{usd:experiment2.ladder.opus.pipeline.score.phantomDollars.total}}</td><td class="num">{{int:experiment2.ladder.opus.pipeline.cutOff.calls}} of {{int:experiment2.ladder.opus.pipeline.cutOff.ofCalls}}</td><td class="num">{{usd4:experiment2.ladder.opus.pipeline.cost.perContractUsd}}</td><td class="num">{{num1:experiment2.ladder.opus.pipeline.secondsPerContract.median}} s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            One cell is missing on purpose. The declaration for experiment 2
+            said to estimate the two Claude Opus 5.5 cells before running
+            either, and to drop the Opus reader if the pair came to more than
+            ${{raw:experiment2.opusDecision.limitUsd}}. The estimate was
+            {{usd:experiment2.opusDecision.estimatedOpusPairUsd}}, so the Opus
+            reader was not run. The largest model's answer to the question
+            this part opened with is therefore not known at this size.
+          </p>
+          <p>
+            At this size a larger model reading everything does far better
+            than the small one. Claude Sonnet 5.5 caught
+            {{int:experiment2.ladder.sonnet.whole.score.overall.count.k}} of
+            {{int:experiment2.ladder.sonnet.whole.score.overall.count.n}},
+            {{p1:experiment2.ladder.sonnet.whole.score.overall.dollars.recall}}%
+            of the dollars, with
+            {{int:experiment2.ladder.sonnet.whole.score.falseFlags.all.k}}
+            false flags, where Claude Haiku 5.5 caught
+            {{int:experiment2.ladder.haiku.whole.score.overall.count.k}}. It
+            spent thinking tokens on every contract this time, and none of its
+            answers was cut off. So most of the gap in
+            <a href="#scale-test">Part 7</a> belongs to a small model handed a
+            long list, and not to the idea of handing a model everything. That
+            was the plainest rival explanation for S2, and this run supports
+            it.
+          </p>
+          <p>
+            It did not close the gap. The Sonnet reader missed
+            {{p1:experiment2.ladder.sonnet.derived.shareOfOverchargesMissedByWholeReader}}%
+            of the planted overcharges,
+            {{int:experiment2.ladder.sonnet.whole.missedWithoutMention}} lines,
+            every one of them a line its answer never mentioned, and it caught
+            everything on
+            {{int:experiment2.ladder.sonnet.whole.contractsWithEveryOverchargeCaught}}
+            of the {{int:experiment2.ladder.sonnet.whole.contracts}} contracts.
+            Its {{int:experiment2.ladder.sonnet.whole.score.falseFlags.all.k}}
+            false flags claimed
+            {{usd:experiment2.ladder.sonnet.whole.score.phantomDollars.onFalseFlags}}
+            that was not owed. The pipeline on the same model missed none and
+            claimed nothing in error. The reader's cost is also of another
+            order:
+            {{usd4:experiment2.ladder.sonnet.whole.cost.perContractUsd}} a
+            contract, about
+            {{int:experiment2.ladder.sonnet.derived.wholeReaderCostOverJudgedPipelineCost}}
+            times the pipeline on the small model, and it is paid again for
+            every thousand lines.
+          </p>
+          <p>
+            The pipeline rows are flat. All three models reproduced every
+            term at this size, so on these contracts a larger model bought the
+            pipeline nothing: Claude Sonnet 5.5 cost about
+            {{int:experiment2.ladder.sonnet.derived.pipelineCostOverJudgedPipelineCost}}
+            times as much as Claude Haiku 5.5 for the same result, and Claude
+            Opus 5.5 about
+            {{int:experiment2.ladder.opus.derived.pipelineCostOverJudgedPipelineCost}}
+            times. Copying terms out of clean text is work the smallest model
+            did without an error here. Whether that holds on real contracts is
+            a separate question (<a href="#limits">Part 12</a>).
+          </p>
+          <p>
+            Read every row of both tables as one run. The Sonnet reader is the
+            example. At the small size it skipped its thinking on
+            {{int:ladder.sonnet.singleshot.thinking.contractsWithNoThinking}}
+            of {{int:ladder.sonnet.singleshot.contractsScored}} contracts and
+            scored lowest in the table, and at the large size it thought on
+            every contract and scored well. One run cannot say which of those
+            is typical.
+          </p>
+        </section>
+
+        <section id="cost">
+          <p class="section-kicker">Part 9</p>
+          <h2>Cost and time per contract</h2>
+          <p>
+            All costs are list prices for the tokens used, recorded call by
+            call. The two things to read off the table are how each arm's cost
+            grows with the number of invoice lines, and what one contract
+            takes on the clock.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Cost and time by arm and size, on Claude Haiku 5.5. Time is the
+                middle contract's elapsed time. The chunked reader makes several
+                calls a contract, three at a time after the first.
+              </caption>
+              <thead>
+                <tr><th>Lines a contract</th><th>Arm</th><th>Cost a contract</th><th>Cost per 1,000 lines</th><th>Time a contract</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>15 to 30</th><td>Reader, whole contract</td><td class="num">{{usd4:experiment2.arms.S.whole.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.S.whole.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.S.whole.secondsPerContract.median}} s</td></tr>
+                <tr><th>15 to 30</th><td>Pipeline</td><td class="num">{{usd4:experiment2.arms.S.pipeline.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.S.pipeline.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.S.pipeline.secondsPerContract.median}} s</td></tr>
+                <tr><th>200</th><td>Reader, whole contract</td><td class="num">{{usd4:experiment2.arms.M.whole.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.M.whole.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.M.whole.secondsPerContract.median}} s</td></tr>
+                <tr><th>200</th><td>Reader, 50 lines a call</td><td class="num">{{usd4:experiment2.arms.M.chunked.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.M.chunked.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.M.chunked.secondsPerContract.median}} s</td></tr>
+                <tr><th>200</th><td>Pipeline</td><td class="num">{{usd4:experiment2.arms.M.pipeline.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.M.pipeline.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.M.pipeline.secondsPerContract.median}} s</td></tr>
+                <tr><th>1,000</th><td>Reader, whole contract</td><td class="num">{{usd4:experiment2.arms.L.whole.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.L.whole.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.L.whole.secondsPerContract.median}} s</td></tr>
+                <tr><th>1,000</th><td>Reader, 50 lines a call</td><td class="num">{{usd4:experiment2.arms.L.chunked.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.L.chunked.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.L.chunked.secondsPerContract.median}} s</td></tr>
+                <tr><th>1,000</th><td>Pipeline</td><td class="num">{{usd4:experiment2.arms.L.pipeline.cost.perContractUsd}}</td><td class="num">{{usd3:experiment2.arms.L.pipeline.cost.per1000LinesUsd}}</td><td class="num">{{num1:experiment2.arms.L.pipeline.secondsPerContract.median}} s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The pipeline's model cost is set by the length of the contract and
+            not by the number of invoices checked against it, because the model
+            never sees an invoice. From the small contracts to the largest, its
+            cost a contract rose from
+            {{usd4:experiment2.arms.S.pipeline.cost.perContractUsd}} to
+            {{usd4:experiment2.arms.L.pipeline.cost.perContractUsd}} as the
+            contract grew from a handful of priced items to a hundred, and its
+            cost per 1,000 invoice lines fell from
+            {{usd3:experiment2.arms.S.pipeline.cost.per1000LinesUsd}} to
+            {{usd3:experiment2.arms.L.pipeline.cost.per1000LinesUsd}}. The
+            next thousand lines against the same contract would cost nothing
+            more in model calls.
+          </p>
+          <p>
+            A reader pays for every invoice line, first to read it and then to
+            think about it. At 1,000 lines the whole-contract reader's prompt
+            is about
+            {{int:experiment2.arms.L.whole.cost.promptTokensPerCall}} tokens,
+            which is past the point where Claude Haiku 5.5 moves to a higher
+            price for long prompts, and one contract costs
+            {{usd4:experiment2.arms.L.whole.cost.perContractUsd}}:
+            {{num1:experiment2.derived.wholeReaderCostOverPipelineCostAtL}}
+            times the pipeline, for fewer overcharges found. The chunked
+            reader stays under that price step and reads the contract from the
+            cache after its first call, and costs
+            {{usd4:experiment2.arms.L.chunked.cost.perContractUsd}} a contract,
+            {{num1:experiment2.derived.chunkedReaderCostOverPipelineCostAtL}}
+            times the pipeline, over about
+            {{int:experiment2.derived.chunkedCallsPerContractAtL}} calls.
+          </p>
+          <p>
+            These are fractions of a cent to a quarter of a dollar, and on
+            their own they would not decide anything. They matter as a slope.
+            A reader's cost and its error rate both rise with the invoice
+            list, and the pipeline's do neither. In experiment 1 the agent
+            with tools cost
+            {{usd4:arms.agent.cost.costPerContractUsd}} a contract over an
+            average of {{num2:arms.agent.cost.turns.mean}} turns, and called
+            its arithmetic tool {{int:arms.agent.cost.toolCalls.calculate}}
+            times in {{int:arms.agent.cost.contracts}} contracts.
+          </p>
+          <p>
+            The whole build, both experiments and the tuning before them, cost
+            {{usd:spend.totalUsd}} at list price across
+            {{int:spend.calls}} model calls, against a cap of
+            ${{raw:spend.capUsd}}.
+          </p>
+        </section>
+
+        <section id="action">
+          <p class="section-kicker">Part 10</p>
+          <h2>The action end</h2>
+          <p>
+            A finding is not a recovery. Someone has to decide it is right and
+            then say so to a supplier, and that is where a tool like this can
+            do harm: a wrong claim sent under a company's name. So the action
+            end is small on purpose. It has four commands.
+          </p>
+          <ul>
+            <li>
+              <strong>list</strong> shows each finding with three things on one
+              screen: the invoice line, the contract sentence with its document
+              and clause, and the sum written out, such as quantity times the
+              difference between the price charged and the price in the
+              contract.
+            </li>
+            <li>
+              <strong>approve</strong> and <strong>reject</strong> record a
+              named reviewer's decision in a file that is only ever added to. A
+              decision is tied to the finding as it stood, so an approval does
+              not carry over if the amount or the clause later changes.
+            </li>
+            <li>
+              <strong>draft</strong> writes a dispute letter for one supplier,
+              from approved findings only, as a text file. Its first line says
+              it is a draft and has not been sent.
+            </li>
+          </ul>
+          <p>
+            There is no command that sends a dispute, pays an invoice short or
+            issues a debit memo, and no code that could. A test holds the
+            command list, the package's scripts, its exported functions and
+            the agent's tools to that. This is the same idea as the
+            <a href="index.html">main teardown</a>: the thing that must not
+            happen is absent, not discouraged.
+          </p>
+          <p>
+            The reason the evidence sits beside every finding comes from my own
+            earlier work. In
+            <a href="https://roanukz.github.io/tax-agent-ask/" rel="noopener">What Should My Tax Agent Ask?</a>
+            I ran a blind check of a review screen: 24 drafts were reviewed at
+            a median of 10.5 seconds each, and none of the 17 problems in them
+            was caught. A reviewer who is shown a conclusion and a button
+            approves the conclusion. The list command here is my answer to
+            that finding: it puts the clause and the arithmetic where the eye
+            already is, so that checking takes less effort than trusting. It
+            has not itself been tested with a person, and until it is, that is
+            a design intention and not a result.
+          </p>
+        </section>
+
+        <section id="cut">
+          <p class="section-kicker">Part 11</p>
+          <h2>What I cut</h2>
+          <p>
+            Each of these was left out on purpose. The right-hand column is the
+            failure it would bring in, which is the reason it would need its
+            own test before it was added.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>Cut from this build, with what each would put at risk.</caption>
+              <thead>
+                <tr><th>Cut</th><th>The failure it would introduce</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Real contracts, scans and PDFs</th><td>Text that is wrong before the model reads it. A scan that turns $4.20 into $4.29 yields a quote that is found in the scanned text and is still false, and the evidence rule cannot see that.</td></tr>
+                <tr><th>Matching item names across systems</th><td>The wrong term governing a line. Here an item has the same id in the contract and on the invoice. In practice "hex bolt M8" must be matched to a part number, and a wrong match produces a confident claim with a real quote attached.</td></tr>
+                <tr><th>Yearly rebates and early-payment discounts</th><td>Prices that depend on other lines. A rebate earned on a year's volume cannot be checked one line at a time, so the reconcile step would need to hold totals and would have new ways to be wrong.</td></tr>
+                <tr><th>Currencies other than US dollars</th><td>An exchange rate and a date for it inside every comparison, and with them a tolerance that is no longer one cent.</td></tr>
+                <tr><th>Sending a dispute, paying short, issuing a debit memo</th><td>A wrong claim acted on before a person has read it. Cut by leaving the commands out, as described above.</td></tr>
+                <tr><th>Retrieval over clause chunks, with one model call per invoice line</th><td>Cost that grows with the number of invoice lines, and a model deciding line by line which clause applies. The pipeline's model cost depends on the length of the contract and not on how many invoices are checked against it.</td></tr>
+                <tr><th>Embeddings</th><td>A second way to find the governing clause that can disagree with the first, with no quote to settle it.</td></tr>
+                <tr><th>The agent arm in experiment 2</th><td>Nothing in the design. It was left out of the scale test to keep that test to the question it was asking, so there is no agent number at 200 or 1,000 lines.</td></tr>
+                <tr><th>The largest model as the reader at 1,000 lines</th><td>Nothing in the design. It was dropped under a cost rule declared before the run (<a href="#ladder">Part 8</a>), so the best a reader can do at that size was not measured.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="limits">
+          <p class="section-kicker">Part 12</p>
+          <h2>Limits</h2>
+          <ul>
+            <li>
+              <strong>Everything is synthetic, and short.</strong> The
+              contracts are generated, clean text with no scans, about
+              {{int:data.test.wordsPerContract.median}} words at the test size
+              and about {{int:experiment2.sizes.L.wordsPerContract.median}} at
+              the largest. A real contract is longer, messier and written by
+              someone who was not trying to be parsed. Nothing here says how
+              the reading holds up on one.
+            </li>
+            <li>
+              <strong>The same person wrote the prompts and the held-back
+              wording.</strong> The wordings kept for the test set were kept
+              out of every tuning run and out of every prompt. They were not
+              kept out of my head. H4 measures wording the tuning never saw,
+              not wording nobody had imagined.
+            </li>
+            <li>
+              <strong>The ids match exactly across systems.</strong> An item
+              has the same id in the contract and on the invoice. Matching
+              names across two real systems is its own problem, it was cut, and
+              a wrong match would attach a real quote to the wrong line.
+            </li>
+            <li>
+              <strong>Four gap lines are arguable.</strong>
+              {{int:sensitivity.contradictoryAboveBoth.lines}} of the gap lines
+              in the test set are billed above both of two conflicting contract
+              prices. The answer key says nothing can be claimed on them,
+              because no single term governs, and the pipeline sends them to
+              review. A reader could fairly claim the difference to the higher
+              of the two prices, {{usd:sensitivity.contradictoryAboveBoth.dollarsAboveTheHigherPrice}}
+              in all. Every claim the single-shot reader and the agent made on
+              a gap line in the first run is of this kind:
+              {{int:sensitivity.contradictoryAboveBoth.claimedBy.singleshot}}
+              and {{int:sensitivity.contradictoryAboveBoth.claimedBy.agent}}.
+              No verdict turns on it, but their gap scores do.
+            </li>
+            <li>
+              <strong>The ladder is one run a cell.</strong> Experiment 1
+              measured how much three runs of the same arm differ, and the
+              ladder did not repeat that for the larger models. The row for
+              Claude Sonnet 5.5 as the reader at the small size in particular
+              reflects thinking that the model chose to skip, at one effort
+              setting. At 1,000 lines the largest model was not run as the
+              reader at all, so how close the best reader comes to the
+              pipeline at that size is not known.
+            </li>
+            <li>
+              <strong>Experiment 2 is one run a cell, on twelve contracts a
+              size, and was chosen after experiment 1.</strong> It asks a
+              question the first experiment raised, so it cannot be read as an
+              independent confirmation of anything. With twelve contracts, one
+              bad contract moves a number a long way, and the ranges on its
+              dollar figures are wide.
+            </li>
+            <li>
+              <strong>The evidence rule is hard on purpose, and it costs.</strong>
+              One sentence quoted a word short dropped a whole contract in one
+              run (<a href="#evidence">Part 4</a>). That happened once in
+              {{int:data.test.contracts}} contracts times three runs. A
+              production system would want a second attempt at a failed quote
+              before giving the contract up, and that retry is not built.
+            </li>
+            <li>
+              <strong>The review screen is untested with people.</strong> The
+              action end is designed around a finding from my earlier work, and
+              that is all it is until someone other than me reviews findings
+              with it (<a href="#action">Part 10</a>).
+            </li>
+            <li>
+              <strong>One model family, one effort setting, list prices on one
+              day.</strong> The prompts are in English and the money is in US
+              dollars. The costs will move, and so will the models.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Built on <code>@anthropic-ai/sdk</code>. Every number on this page is
+          filled in by <code>packages/contract-spend/src/pages.ts</code> from
+          <code>results/numbers.json</code>, which
+          <code>src/report.ts</code> builds from the recorded runs. The test
+          suite rebuilds both and fails if this page disagrees. This page makes
+          no network call.
+        </p>
+        <p>
+          <a href="contract-spend-tool.html">The findings explorer</a> shows
+          every claim from the judged run with its clause and its arithmetic.
+          <a href="index.html">Should My Agent Submit This?</a> is the main
+          teardown in this repository, about permission tiers enforced in the
+          runtime, and
+          <a href="managed-agents.html">its addendum</a> takes the same tiers
+          to Claude Managed Agents.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Highlights the current part in the contents rail. Progressive: if this
+         never runs the page loses a highlight and nothing else. -->
+    <script>
+      (function () {
+        var links = {};
+        document.querySelectorAll('.toc a').forEach(function (a) {
+          links[a.getAttribute('href').slice(1)] = a;
+        });
+        var sections = document.querySelectorAll('main > section');
+        if (!sections.length || !('IntersectionObserver' in window)) return;
+
+        var visible = {};
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              visible[entry.target.id] = entry.isIntersecting;
+            });
+            var current = null;
+            sections.forEach(function (section) {
+              if (visible[section.id] && !current) current = section.id;
+            });
+            Object.keys(links).forEach(function (id) {
+              links[id].classList.toggle('active', id === current);
+            });
+          },
+          { rootMargin: '-10% 0px -70% 0px' }
+        );
+        sections.forEach(function (section) {
+          observer.observe(section);
+        });
+      })();
+    </script>
+  </body>
+</html>

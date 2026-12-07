@@ -2,6 +2,12 @@
 
 **[Read the teardown](https://roanukz.github.io/agent-submit/)**
 
+Also in this repository, with its own teardown:
+**[Did We Pay What We Negotiated?](https://roanukz.github.io/agent-submit/contract-spend.html)**
+checks invoices against contract prices, and
+**[its explorer](https://roanukz.github.io/agent-submit/contract-spend-tool.html)**
+shows every finding beside its clause. It has [its own section](#did-we-pay-what-we-negotiated) below.
+
 A requisition-drafting agent whose four-tier permission model is enforced by
 the Claude Agent SDK's permission pipeline rather than by instructions, with one
 human interrupt that survives the process exiting, and a revert trail on every
@@ -163,6 +169,85 @@ npm run --workspace packages/managed-variant compare       # results/comparison.
 npm run --workspace packages/managed-variant escalation    # results/escalation.md
 ```
 
+## Did We Pay What We Negotiated?
+
+**[Read the teardown](https://roanukz.github.io/agent-submit/contract-spend.html)**
+and
+**[explore the recorded findings](https://roanukz.github.io/agent-submit/contract-spend-tool.html)**.
+
+A second tool, in `packages/contract-spend/`. A company negotiates prices in a
+contract and pays invoices in a different system, and nobody compares the two
+line by line. Here a model has one job, reading: it turns contract prose into
+price terms, each with the sentence that states it, copied word for word. Code
+does the rest. It checks that the sentence is really in the contract, links
+terms, items and invoice lines in a graph, and computes every overcharge. A
+term with no findable quote is dropped, not trusted. Where the contract does
+not say, nothing is claimed. It can draft a dispute and has no way to send one.
+
+It is measured against four other approaches on the same scale: a rule that
+knows list prices only, a model handed the contract and every invoice line, the
+same model in a loop with tools, and the code given the true terms. All data is
+synthetic. Two experiments, each declared in `packages/contract-spend/eval/`
+and committed before its run.
+
+<!-- contract-spend results: written by packages/contract-spend/src/pages.ts from results/numbers.json. Edit the template, not this block. -->
+Judged on one run on claude-haiku-5-5. Every figure in this block is written from `packages/contract-spend/results/numbers.json`, and a test fails if the two disagree.
+
+| | Hypothesis, as declared before the run | Verdict | Result |
+|---|---|---|---|
+| H1 | The pipeline recovers at least 90 percent of planted overcharge dollars with at most 2 percent false flags | Pass | 100.0% of $36,822.51; 0 false flags in 651 lines |
+| H2 | The pipeline catches more planted overcharges than a model handed the contract and the invoice lines | Fail | 123 against 123, of 123; p = 1.0000 |
+| H3 | Nothing claimed on at least 95 percent of lines where the contract does not say | Pass | 50 of 50 |
+| H4 | At least 80 percent of dollars recovered under wording seen only in the test set | Pass | 26 of 26 lines, 100.0% of the dollars |
+| S1 | At 200 and at 1,000 invoice lines a contract, the pipeline still recovers at least 90 percent of dollars with at most 2 percent false flags | Pass | At 200: 100.0%, 0 false flags in 2,010. At 1,000: 100.0%, 0 false flags in 10,050 |
+| S2 | At 1,000 lines a contract, the pipeline catches more than the reader handed everything at once | Pass | 1,800 against 1,512, of 1,800; p below 0.0001 |
+| S3 | At 1,000 lines a contract, the pipeline catches more than the reader handed 50 lines at a time | Pass | 1,800 against 1,769, of 1,800; p below 0.0001 |
+
+H1 to H4 are experiment 1, on 40 contracts of 15 to 30 invoice lines. S1 to S3 are experiment 2, which was chosen after seeing experiment 1's results: 12 contracts of 200 lines and 12 of 1,000, with the prompts unchanged.
+
+| Invoice lines a contract | Arm | Caught | Dollars recovered | False flags | Calls cut off at the output limit | Cost a contract | Cost per 1,000 lines |
+|---|---|---|---|---|---|---|---|
+| 15 to 30 | Reader, whole contract | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0021 | $0.101 |
+| 15 to 30 | Pipeline | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0020 | $0.098 |
+| 200 | Reader, whole contract | 356 of 360 | 98.8% | 0 | 0 of 12 | $0.0113 | $0.057 |
+| 200 | Reader, 50 lines a call | 354 of 360 | 97.5% | 1 | 0 of 57 | $0.0144 | $0.072 |
+| 200 | Pipeline | 360 of 360 | 100.0% | 0 | 0 of 12 | $0.0052 | $0.026 |
+| 1,000 | Reader, whole contract | 1,512 of 1,800 | 78.6% | 14 | 0 of 12 | $0.2677 | $0.268 |
+| 1,000 | Reader, 50 lines a call | 1,769 of 1,800 | 97.8% | 10 | 0 of 252 | $0.0768 | $0.077 |
+| 1,000 | Pipeline | 1,800 of 1,800 | 100.0% | 0 | 0 of 12 | $0.0157 | $0.016 |
+
+Not judged, one run each: at 1,000 lines a contract a larger model handed everything, Claude Sonnet 5.5, caught 1,744 of 1,800 at $0.6738 a contract, and the pipeline caught 1,800 on Claude Sonnet 5.5 and 1,800 on Claude Opus 5.5. The Claude Opus 5.5 reader was not run: the two Opus cells were estimated at $18.35 against a declared limit of $15.
+
+Spend for the whole build, both experiments and tuning: $29.03 at list price, against a cap of $60.
+<!-- end of contract-spend results -->
+
+Everything below is model-free and needs no key:
+
+```bash
+npm test                                                  # the whole suite, this package's tests included
+npm run --workspace packages/contract-spend build         # type check
+npm run --workspace packages/contract-spend generate      # the four data sets, from their seeds
+npm run --workspace packages/contract-spend report        # results/results.md and results/numbers.json, from the recorded runs
+npm run --workspace packages/contract-spend pages         # the teardown page, the explorer data and the block above
+npm run --workspace packages/contract-spend review -- list --supplier SUP-001
+npm run --workspace packages/contract-spend review -- approve <lineId> --reviewer "Your Name"
+npm run --workspace packages/contract-spend review -- draft SUP-001
+```
+
+The review commands are list, approve, reject and draft. Decisions go to an
+append-only file and the draft is a text file under
+`packages/contract-spend/state/`, which the repository ignores. There is no
+command that sends, pays or issues anything.
+
+The model runs need an API key in `.env.local` and spend money. Both
+experiments were run once and are recorded, so each of these now reports its
+cells as already recorded and calls nothing:
+
+```bash
+npm run --workspace packages/contract-spend test-run -- --declared    # experiment 1, as preregistered
+npm run --workspace packages/contract-spend scale-run -- --declared   # experiment 2, as preregistered
+```
+
 ## Layout
 
 ```
@@ -175,8 +260,9 @@ cases/           the suite, one JSON file per family
 scripts/         live runner, escalation-rate model, suite report
 fixtures/        generated numbers the teardown quotes; live transcripts once recorded
 data/            synthetic catalog, suppliers and policy
-docs/            the teardown and the Managed Agents addendum, served by GitHub Pages
+docs/            the two teardowns, the Managed Agents addendum and the findings explorer, served by GitHub Pages
 packages/managed-variant/   the same suite against Claude Managed Agents: runner, buyer, traces, reports
+packages/contract-spend/    invoices against contract prices: generator, evidence, graph, reconcile, arms, two preregistered runs, review CLI
 ```
 
 All data is synthetic and says so. Supplier names like "Northwind Fasteners"
@@ -199,6 +285,12 @@ at. Edit the SVG, then render at 2x:
 ```bash
 node -e "require('sharp')(require('fs').readFileSync('docs/og-image.svg'),{density:288}).resize(2400,1254).png().toFile('docs/og-image.png')"
 ```
+
+The contract-spend teardown and its explorer share a second card,
+`docs/og-contract-spend.svg`, rendered the same way to
+`docs/og-contract-spend.png`. `sharp` is not a dependency of this repository:
+install it in a directory outside the repository and run the command from
+there with full paths.
 
 ## Related
 
