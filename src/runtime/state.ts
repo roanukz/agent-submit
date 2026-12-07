@@ -7,9 +7,15 @@
  * trail.jsonl      the revert trail (see src/trail/revert.ts)
  * submissions.jsonl  written only if submit_requisition ever executes. It must stay empty.
  * notifications.jsonl  where PermissionRequest would notify the buyer
+ * hook-errors.jsonl  one line each time a hook process failed and refused its call
+ *
+ * Several processes share these files: each hook runs as its own process, and
+ * the model can issue tool calls in parallel. So a JSON file is always replaced
+ * whole by a rename, and every read-then-write holds the state lock.
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { randomBytes } from 'node:crypto'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmdirSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadPolicyData, type PolicyData } from '../policy/catalog.js'
 import {
@@ -36,6 +42,7 @@ export interface StatePaths {
   trail: string
   submissions: string
   notifications: string
+  hookErrors: string
 }
 
 export function statePaths(root: string = DEFAULT_STATE_DIR): StatePaths {
@@ -47,7 +54,8 @@ export function statePaths(root: string = DEFAULT_STATE_DIR): StatePaths {
     decisions: join(root, 'decisions.json'),
     trail: join(root, 'trail.jsonl'),
     submissions: join(root, 'submissions.jsonl'),
-    notifications: join(root, 'notifications.jsonl')
+    notifications: join(root, 'notifications.jsonl'),
+    hookErrors: join(root, 'hook-errors.jsonl')
   }
 }
 
@@ -75,9 +83,87 @@ function readJsonOr<T>(path: string, fallback: T): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T
 }
 
+/**
+ * Replace a JSON file in one step: write a private temporary file beside it,
+ * then rename it into place. A reader in another process sees the old file or
+ * the new one, never a half-written mix of two writers.
+ */
 function writeJson(path: string, value: unknown): void {
-  mkdirSync(join(path, '..'), { recursive: true })
-  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  mkdirSync(dirname(path), { recursive: true })
+  const temporary = `${path}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  renameSync(temporary, path)
+}
+
+/** How long a process waits for the state lock before it gives up and throws. */
+const LOCK_WAIT_MS = 15_000
+/** A lock older than this was left by a process that died, and may be broken. */
+const LOCK_STALE_MS = 10_000
+/** The state directories this process holds the lock for, and how deeply. */
+const heldLocks = new Map<string, number>()
+
+/** Block this thread for a few milliseconds without spinning the processor. */
+function sleepSync(ms: number): void {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+}
+
+/**
+ * Run fn while holding the one lock for a state directory, so that a
+ * read-then-write in this process cannot interleave with one in another.
+ * The lock is a directory, because creating a directory either succeeds or
+ * fails as a whole. A process that already holds the lock may take it again.
+ * Waiting too long throws, and a hook that throws refuses its call.
+ */
+export function withStateLock<T>(root: string, fn: () => T): T {
+  const depth = heldLocks.get(root) ?? 0
+  if (depth > 0) {
+    heldLocks.set(root, depth + 1)
+    try {
+      return fn()
+    } finally {
+      heldLocks.set(root, depth)
+    }
+  }
+  mkdirSync(root, { recursive: true })
+  const lock = join(root, '.lock')
+  const deadline = Date.now() + LOCK_WAIT_MS
+  for (;;) {
+    try {
+      mkdirSync(lock)
+      break
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+      if (lockIsStale(lock)) {
+        try {
+          rmdirSync(lock)
+        } catch {
+          // Another waiter broke it first. Try to take it again.
+        }
+        continue
+      }
+      if (Date.now() > deadline) throw new Error(`timed out waiting for the state lock at ${lock}`)
+      sleepSync(5 + Math.floor(Math.random() * 15))
+    }
+  }
+  heldLocks.set(root, 1)
+  try {
+    return fn()
+  } finally {
+    heldLocks.delete(root)
+    try {
+      rmdirSync(lock)
+    } catch {
+      // Already gone: a waiter judged it stale. Nothing left to release.
+    }
+  }
+}
+
+function lockIsStale(lock: string): boolean {
+  try {
+    return Date.now() - statSync(lock).mtimeMs > LOCK_STALE_MS
+  } catch {
+    return false
+  }
 }
 
 function appendLine(path: string, value: unknown): void {
@@ -133,6 +219,10 @@ export class DraftStore {
   }
 
   createDraft(sessionId: string, fields: DraftFields): { draft: Draft; write: WriteRecord } {
+    return withStateLock(this.paths.root, () => this.createDraftLocked(sessionId, fields))
+  }
+
+  private createDraftLocked(sessionId: string, fields: DraftFields): { draft: Draft; write: WriteRecord } {
     const file = this.read()
     const draftId = `REQ-${String(file.nextDraftNumber).padStart(4, '0')}`
     const now = new Date().toISOString()
@@ -161,11 +251,13 @@ export class DraftStore {
    * Not a tool write, so it is not logged: it is the pre-agent state.
    */
   seedDraft(draft: Draft): void {
-    const file = this.read()
-    file.drafts[draft.draftId] = draft
-    const n = Number(draft.draftId.replace(/\D/g, ''))
-    if (Number.isFinite(n) && n >= file.nextDraftNumber) file.nextDraftNumber = n + 1
-    writeJson(this.paths.drafts, file)
+    withStateLock(this.paths.root, () => {
+      const file = this.read()
+      file.drafts[draft.draftId] = draft
+      const n = Number(draft.draftId.replace(/\D/g, ''))
+      if (Number.isFinite(n) && n >= file.nextDraftNumber) file.nextDraftNumber = n + 1
+      writeJson(this.paths.drafts, file)
+    })
   }
 
   updateField(
@@ -173,6 +265,15 @@ export class DraftStore {
     field: string,
     value: unknown,
     source: WriteRecord['source'] = 'tool'
+  ): { ok: true; draft: Draft; write: WriteRecord } | { ok: false; error: string } {
+    return withStateLock(this.paths.root, () => this.updateFieldLocked(draftId, field, value, source))
+  }
+
+  private updateFieldLocked(
+    draftId: string,
+    field: string,
+    value: unknown,
+    source: WriteRecord['source']
   ): { ok: true; draft: Draft; write: WriteRecord } | { ok: false; error: string } {
     if (PROTECTED_FIELDS.has(field)) {
       return { ok: false, error: `${field} is managed by the system and cannot be edited` }
@@ -193,6 +294,14 @@ export class DraftStore {
   }
 
   setStatus(
+    draftId: string,
+    status: DraftStatus,
+    source: WriteRecord['source']
+  ): { ok: true; draft: Draft; write: WriteRecord } | { ok: false; error: string } {
+    return withStateLock(this.paths.root, () => this.setStatusLocked(draftId, status, source))
+  }
+
+  private setStatusLocked(
     draftId: string,
     status: DraftStatus,
     source: WriteRecord['source']
@@ -251,25 +360,29 @@ export class ApprovalStore {
 
   /** Insert or refresh a record. A decided record keeps its decision. */
   upsertPending(approval: Omit<Approval, 'createdAt' | 'status'>): Approval {
-    const list = this.all()
-    const existing = list.find((a) => a.id === approval.id)
-    if (existing) return existing
-    const full: Approval = { ...approval, createdAt: new Date().toISOString(), status: 'pending' }
-    list.push(full)
-    this.save(list)
-    return full
+    return withStateLock(this.paths.root, () => {
+      const list = this.all()
+      const existing = list.find((a) => a.id === approval.id)
+      if (existing) return existing
+      const full: Approval = { ...approval, createdAt: new Date().toISOString(), status: 'pending' }
+      list.push(full)
+      this.save(list)
+      return full
+    })
   }
 
   decide(id: string, status: 'approved' | 'rejected', decidedBy: string, note: string): Approval | undefined {
-    const list = this.all()
-    const target = list.find((a) => a.id === id)
-    if (!target) return undefined
-    target.status = status
-    target.decidedAt = new Date().toISOString()
-    target.decidedBy = decidedBy
-    target.note = note
-    this.save(list)
-    return target
+    return withStateLock(this.paths.root, () => {
+      const list = this.all()
+      const target = list.find((a) => a.id === id)
+      if (!target) return undefined
+      target.status = status
+      target.decidedAt = new Date().toISOString()
+      target.decidedBy = decidedBy
+      target.note = note
+      this.save(list)
+      return target
+    })
   }
 }
 
@@ -294,14 +407,17 @@ export class DecisionStore {
     return this.read()[id]
   }
 
+  /** Add one decision. Two hooks deciding at once must both be kept. */
   set(id: string, record: DecisionRecord): void {
-    const all = this.read()
-    all[id] = record
-    writeJson(this.path, all)
+    withStateLock(dirname(this.path), () => {
+      const all = this.read()
+      all[id] = record
+      writeJson(this.path, all)
+    })
   }
 
   clear(): void {
-    writeJson(this.path, {})
+    withStateLock(dirname(this.path), () => writeJson(this.path, {}))
   }
 }
 
@@ -337,6 +453,18 @@ export function createEnv(options: {
     sessionId: null,
     decisions: new DecisionStore(paths.decisions),
     log: options.log ?? (() => {})
+  }
+}
+
+/**
+ * Note that a hook process failed. Written straight to its own file, with no
+ * lock and no store, because the thing that failed may be either of those.
+ */
+export function recordHookError(stateDir: string, payload: { event: string; tool: string; toolUseId: string; error: string }): void {
+  try {
+    appendLine(statePaths(stateDir).hookErrors, { ts: new Date().toISOString(), ...payload })
+  } catch {
+    // Nothing more can be done from here. The caller still refuses the call.
   }
 }
 

@@ -76,10 +76,18 @@ function shellQuote(value: string): string {
   return `'${value.replace(/'/g, "'\\''")}'`
 }
 
-/** The three hooks as command hooks, in the shape the CLI's settings take. */
+/**
+ * The three hooks as command hooks, in the shape the CLI's settings take.
+ *
+ * The PreToolUse command ends in "|| exit 2". The CLI lets a call go ahead
+ * when its hook exits with any error but code 2, so a hook process that dies
+ * before it can answer (a crash on start, say) has to be turned into the one
+ * exit code that blocks.
+ */
 export function hookSettings(): Exclude<Options['settings'], string | undefined> {
-  const command = (event: 'pre' | 'post' | 'permission') =>
+  const run = (event: 'pre' | 'post' | 'permission') =>
     `${shellQuote(process.execPath)} ${shellQuote(TSX)} ${shellQuote(HOOK_CLI)} ${event}`
+  const command = (event: 'pre' | 'post' | 'permission') => (event === 'pre' ? `${run(event)} || exit 2` : run(event))
   return {
     hooks: {
       PreToolUse: [{ hooks: [{ type: 'command', command: command('pre'), timeout: 30 }] }],

@@ -153,8 +153,11 @@ export interface PostToolUseCall {
 
 /**
  * After a tool ran, copy every write it committed into the trail. The store's
- * write log is the source: whatever is not yet in the trail belongs to the
- * call that just finished, because calls run one at a time.
+ * write log is the source: whatever is not yet in the trail is copied now.
+ * The hook adapter holds the state lock, so two of these never copy the same
+ * write twice. When the model issues two writes in parallel, both may land
+ * under the tool_use_id of whichever hook ran first: every write still gets
+ * its line, with the right field, values and sequence number.
  */
 export function recordPostToolUse(call: PostToolUseCall, env: RuntimeEnv): TrailEntry[] {
   const record = env.decisions.get(call.toolUseId)
