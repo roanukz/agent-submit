@@ -518,6 +518,28 @@ td.num {
   font-variant-numeric: tabular-nums;
 }
 
+/* A table with many columns: headers may wrap and the gutters tighten,
+   so it fits the column without scrolling sideways on a desktop. */
+table.dense thead th {
+  white-space: normal;
+}
+
+table.dense th,
+table.dense td {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+
+table.dense th:first-child,
+table.dense td:first-child {
+  padding-left: var(--space-16);
+}
+
+table.dense th:last-child,
+table.dense td:last-child {
+  padding-right: var(--space-16);
+}
+
 caption {
   caption-side: bottom;
   text-align: left;
