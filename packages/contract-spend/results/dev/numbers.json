@@ -8,7 +8,13 @@
   "replicate": 1,
   "set": "dev"
  },
- "preregistration": null,
+ "preregistration": {
+  "file": "eval/prereg.yaml",
+  "sha256": "ff037b5dc0c6bec93f9e8a50260f4801a50c6ef1018453f4e809b68ae4f14e00",
+  "commits": [
+   "026285c Preregister the contract-spend test run"
+  ]
+ },
  "data": {
   "dev": {
    "seed": 1,
@@ -1182,6 +1188,7 @@
     "inputTokens": 83056,
     "outputTokens": 48756,
     "thinkingTokens": 38123,
+    "contractsWithNoThinking": 0,
     "costUsd": 0.0327,
     "costPerContractUsd": 0.00204,
     "secondsPerContract": {
@@ -1189,6 +1196,13 @@
      "median": 12.8,
      "max": 18.7
     }
+   },
+   "thinking": {
+    "contractsWithNoThinking": 0,
+    "plantedInThem": 0,
+    "missedInThem": 0,
+    "plantedInTheRest": 52,
+    "missedInTheRest": 0
    }
   },
   "agent": {
@@ -1524,6 +1538,7 @@
     "inputTokens": 136997,
     "outputTokens": 47940,
     "thinkingTokens": 34825,
+    "contractsWithNoThinking": 0,
     "costUsd": 0.0377,
     "costPerContractUsd": 0.00235,
     "secondsPerContract": {
@@ -1539,6 +1554,13 @@
      "read_document": 30,
      "list_invoice_lines": 16
     }
+   },
+   "thinking": {
+    "contractsWithNoThinking": 0,
+    "plantedInThem": 0,
+    "missedInThem": 0,
+    "plantedInTheRest": 52,
+    "missedInTheRest": 0
    }
   },
   "pipeline": {
@@ -1866,6 +1888,7 @@
     "inputTokens": 71884,
     "outputTokens": 42471,
     "thinkingTokens": 21839,
+    "contractsWithNoThinking": 0,
     "costUsd": 0.0284,
     "costPerContractUsd": 0.00178,
     "secondsPerContract": {
@@ -1873,6 +1896,13 @@
      "median": 9.9,
      "max": 12.6
     }
+   },
+   "thinking": {
+    "contractsWithNoThinking": 0,
+    "plantedInThem": 0,
+    "missedInThem": 0,
+    "plantedInTheRest": 52,
+    "missedInTheRest": 0
    }
   }
  },
@@ -1911,7 +1941,16 @@
      "phantomDollars": 0,
      "costUsd": 0.0327,
      "costPerContractUsd": 0.00204,
-     "medianSecondsPerContract": 12.8
+     "medianSecondsPerContract": 12.8,
+     "outputTokens": 48756,
+     "thinkingTokens": 38123,
+     "thinking": {
+      "contractsWithNoThinking": 0,
+      "plantedInThem": 0,
+      "missedInThem": 0,
+      "plantedInTheRest": 52,
+      "missedInTheRest": 0
+     }
     }
    ],
    "spread": {
@@ -1952,7 +1991,16 @@
      "phantomDollars": 223.47,
      "costUsd": 0.0377,
      "costPerContractUsd": 0.00235,
-     "medianSecondsPerContract": 14.3
+     "medianSecondsPerContract": 14.3,
+     "outputTokens": 47940,
+     "thinkingTokens": 34825,
+     "thinking": {
+      "contractsWithNoThinking": 0,
+      "plantedInThem": 0,
+      "missedInThem": 0,
+      "plantedInTheRest": 52,
+      "missedInTheRest": 0
+     }
     }
    ],
    "spread": {
@@ -1993,7 +2041,16 @@
      "phantomDollars": 0,
      "costUsd": 0.0284,
      "costPerContractUsd": 0.00178,
-     "medianSecondsPerContract": 9.9
+     "medianSecondsPerContract": 9.9,
+     "outputTokens": 42471,
+     "thinkingTokens": 21839,
+     "thinking": {
+      "contractsWithNoThinking": 0,
+      "plantedInThem": 0,
+      "missedInThem": 0,
+      "plantedInTheRest": 52,
+      "missedInTheRest": 0
+     }
     },
     {
      "replicate": 2,
@@ -2011,7 +2068,16 @@
      "phantomDollars": 0,
      "costUsd": 0.0284,
      "costPerContractUsd": 0.00178,
-     "medianSecondsPerContract": 9.9
+     "medianSecondsPerContract": 9.9,
+     "outputTokens": 42446,
+     "thinkingTokens": 21722,
+     "thinking": {
+      "contractsWithNoThinking": 0,
+      "plantedInThem": 0,
+      "missedInThem": 0,
+      "plantedInTheRest": 52,
+      "missedInTheRest": 0
+     }
     }
    ],
    "spread": {
@@ -2063,7 +2129,16 @@
     "phantomDollars": 0,
     "costUsd": 0.0284,
     "costPerContractUsd": 0.00178,
-    "medianSecondsPerContract": 9.9
+    "medianSecondsPerContract": 9.9,
+    "outputTokens": 42471,
+    "thinkingTokens": 21839,
+    "thinking": {
+     "contractsWithNoThinking": 0,
+     "plantedInThem": 0,
+     "missedInThem": 0,
+     "plantedInTheRest": 52,
+     "missedInTheRest": 0
+    }
    },
    "singleshot": {
     "replicate": 1,
@@ -2081,7 +2156,16 @@
     "phantomDollars": 0,
     "costUsd": 0.0327,
     "costPerContractUsd": 0.00204,
-    "medianSecondsPerContract": 12.8
+    "medianSecondsPerContract": 12.8,
+    "outputTokens": 48756,
+    "thinkingTokens": 38123,
+    "thinking": {
+     "contractsWithNoThinking": 0,
+     "plantedInThem": 0,
+     "missedInThem": 0,
+     "plantedInTheRest": 52,
+     "missedInTheRest": 0
+    }
    },
    "pipelineAgainstSingleShot": {
     "both": 52,
@@ -2109,7 +2193,16 @@
     "phantomDollars": 0,
     "costUsd": 0.0615,
     "costPerContractUsd": 0.02051,
-    "medianSecondsPerContract": 6.7
+    "medianSecondsPerContract": 6.7,
+    "outputTokens": 3425,
+    "thinkingTokens": 0,
+    "thinking": {
+     "contractsWithNoThinking": 3,
+     "plantedInThem": 9,
+     "missedInThem": 0,
+     "plantedInTheRest": 0,
+     "missedInTheRest": 0
+    }
    },
    "singleshot": {
     "replicate": 1,
@@ -2127,7 +2220,16 @@
     "phantomDollars": 0,
     "costUsd": 0.0632,
     "costPerContractUsd": 0.02107,
-    "medianSecondsPerContract": 7.4
+    "medianSecondsPerContract": 7.4,
+    "outputTokens": 3258,
+    "thinkingTokens": 1851,
+    "thinking": {
+     "contractsWithNoThinking": 1,
+     "plantedInThem": 2,
+     "missedInThem": 0,
+     "plantedInTheRest": 7,
+     "missedInTheRest": 0
+    }
    },
    "pipelineAgainstSingleShot": {
     "both": 9,
@@ -2155,7 +2257,16 @@
     "phantomDollars": 0,
     "costUsd": 0.1377,
     "costPerContractUsd": 0.04588,
-    "medianSecondsPerContract": 10.7
+    "medianSecondsPerContract": 10.7,
+    "outputTokens": 4156,
+    "thinkingTokens": 687,
+    "thinking": {
+     "contractsWithNoThinking": 2,
+     "plantedInThem": 7,
+     "missedInThem": 0,
+     "plantedInTheRest": 2,
+     "missedInTheRest": 0
+    }
    },
    "singleshot": {
     "replicate": 1,
@@ -2173,7 +2284,16 @@
     "phantomDollars": 0,
     "costUsd": 0.1331,
     "costPerContractUsd": 0.04436,
-    "medianSecondsPerContract": 10.2
+    "medianSecondsPerContract": 10.2,
+    "outputTokens": 3592,
+    "thinkingTokens": 2093,
+    "thinking": {
+     "contractsWithNoThinking": 0,
+     "plantedInThem": 0,
+     "missedInThem": 0,
+     "plantedInTheRest": 9,
+     "missedInTheRest": 0
+    }
    },
    "pipelineAgainstSingleShot": {
     "both": 9,
@@ -2251,8 +2371,234 @@
     }
    }
   },
+  "droppedDocumentFacts": [],
   "droppedExamples": [],
   "wrongKeptExamples": []
+ },
+ "pipelineExtractionInOtherCells": {
+  "pipeline.haiku.r2": {
+   "termsReported": 111,
+   "termsKept": 111,
+   "termsDropped": 0,
+   "droppedByReason": {},
+   "documentFactsDropped": 0,
+   "keptTermsThatMatchNoTrueTerm": 1,
+   "trueTermRecall": {
+    "all": {
+     "k": 110,
+     "n": 110,
+     "rate": 1,
+     "lo": 0.9662560647018358,
+     "hi": 0.9999999999999999
+    },
+    "seen": {
+     "k": 110,
+     "n": 110,
+     "rate": 1,
+     "lo": 0.9662560647018358,
+     "hi": 0.9999999999999999
+    },
+    "testOnly": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "lo": null,
+     "hi": null
+    },
+    "byKind": {
+     "freight": {
+      "k": 16,
+      "n": 16,
+      "rate": 1,
+      "lo": 0.8063923194655637,
+      "hi": 1
+     },
+     "tiered": {
+      "k": 21,
+      "n": 21,
+      "rate": 1,
+      "lo": 0.8453609810751531,
+      "hi": 1
+     },
+     "fixed": {
+      "k": 27,
+      "n": 27,
+      "rate": 1,
+      "lo": 0.8754449702581328,
+      "hi": 0.9999999999999998
+     },
+     "capped": {
+      "k": 21,
+      "n": 21,
+      "rate": 1,
+      "lo": 0.8453609810751531,
+      "hi": 1
+     },
+     "discount": {
+      "k": 25,
+      "n": 25,
+      "rate": 1,
+      "lo": 0.8668077490609515,
+      "hi": 0.9999999999999999
+     }
+    }
+   },
+   "droppedDocumentFacts": [],
+   "droppedExamples": [],
+   "wrongKeptExamples": [
+    {
+     "contractId": "CT-D-013",
+     "itemId": "ITM-1061",
+     "kind": "fixed",
+     "values": {
+      "price": 21.72
+     },
+     "quote": "A.2 | ITM-1061 | Weigh boat pack, small | Unit: each | Net unit price: $21.72 | Annual increase cap: 3%"
+    }
+   ]
+  },
+  "pipeline.sonnet.r1": {
+   "termsReported": 17,
+   "termsKept": 17,
+   "termsDropped": 0,
+   "droppedByReason": {},
+   "documentFactsDropped": 0,
+   "keptTermsThatMatchNoTrueTerm": 0,
+   "trueTermRecall": {
+    "all": {
+     "k": 17,
+     "n": 17,
+     "rate": 1,
+     "lo": 0.8156818649911483,
+     "hi": 1
+    },
+    "seen": {
+     "k": 17,
+     "n": 17,
+     "rate": 1,
+     "lo": 0.8156818649911483,
+     "hi": 1
+    },
+    "testOnly": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "lo": null,
+     "hi": null
+    },
+    "byKind": {
+     "freight": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "tiered": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "fixed": {
+      "k": 5,
+      "n": 5,
+      "rate": 1,
+      "lo": 0.5655175352168251,
+      "hi": 1
+     },
+     "capped": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "discount": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     }
+    }
+   },
+   "droppedDocumentFacts": [],
+   "droppedExamples": [],
+   "wrongKeptExamples": []
+  },
+  "pipeline.opus.r1": {
+   "termsReported": 17,
+   "termsKept": 17,
+   "termsDropped": 0,
+   "droppedByReason": {},
+   "documentFactsDropped": 0,
+   "keptTermsThatMatchNoTrueTerm": 0,
+   "trueTermRecall": {
+    "all": {
+     "k": 17,
+     "n": 17,
+     "rate": 1,
+     "lo": 0.8156818649911483,
+     "hi": 1
+    },
+    "seen": {
+     "k": 17,
+     "n": 17,
+     "rate": 1,
+     "lo": 0.8156818649911483,
+     "hi": 1
+    },
+    "testOnly": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "lo": null,
+     "hi": null
+    },
+    "byKind": {
+     "freight": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "tiered": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "fixed": {
+      "k": 5,
+      "n": 5,
+      "rate": 1,
+      "lo": 0.5655175352168251,
+      "hi": 1
+     },
+     "capped": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     },
+     "discount": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "lo": 0.4385029682449546,
+      "hi": 1
+     }
+    }
+   },
+   "droppedDocumentFacts": [],
+   "droppedExamples": [],
+   "wrongKeptExamples": []
+  }
  },
  "pipelineUndercharges": {
   "count": 7,
@@ -2265,6 +2611,7 @@
    "falseFlagCount": 0,
    "gapClaimCount": 0,
    "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
    "misses": [],
    "falseFlags": [],
    "gapClaims": []
@@ -2274,6 +2621,7 @@
    "falseFlagCount": 0,
    "gapClaimCount": 0,
    "abstainedOnGovernedLines": 10,
+   "abstainedOnGovernedFreightLines": 10,
    "misses": [],
    "falseFlags": [],
    "gapClaims": []
@@ -2283,6 +2631,7 @@
    "falseFlagCount": 0,
    "gapClaimCount": 1,
    "abstainedOnGovernedLines": 8,
+   "abstainedOnGovernedFreightLines": 8,
    "misses": [],
    "falseFlags": [],
    "gapClaims": [
@@ -2319,6 +2668,7 @@
    "falseFlagCount": 10,
    "gapClaimCount": 3,
    "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
    "misses": [
     {
      "lineId": "INV-D-0008-L2",
@@ -2613,6 +2963,75 @@
    ]
   }
  },
+ "examplesInOtherCells": {
+  "pipeline.haiku.r2": {
+   "missCount": 0,
+   "falseFlagCount": 0,
+   "gapClaimCount": 0,
+   "abstainedOnGovernedLines": 10,
+   "abstainedOnGovernedFreightLines": 0,
+   "misses": [],
+   "falseFlags": [],
+   "gapClaims": []
+  },
+  "pipeline.sonnet.r1": {
+   "missCount": 0,
+   "falseFlagCount": 0,
+   "gapClaimCount": 0,
+   "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
+   "misses": [],
+   "falseFlags": [],
+   "gapClaims": []
+  },
+  "singleshot.sonnet.r1": {
+   "missCount": 0,
+   "falseFlagCount": 0,
+   "gapClaimCount": 0,
+   "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
+   "misses": [],
+   "falseFlags": [],
+   "gapClaims": []
+  },
+  "pipeline.opus.r1": {
+   "missCount": 0,
+   "falseFlagCount": 0,
+   "gapClaimCount": 0,
+   "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
+   "misses": [],
+   "falseFlags": [],
+   "gapClaims": []
+  },
+  "singleshot.opus.r1": {
+   "missCount": 0,
+   "falseFlagCount": 0,
+   "gapClaimCount": 0,
+   "abstainedOnGovernedLines": 0,
+   "abstainedOnGovernedFreightLines": 0,
+   "misses": [],
+   "falseFlags": [],
+   "gapClaims": []
+  }
+ },
+ "sensitivity": {
+  "contradictoryAboveBoth": {
+   "note": "Lines billed above both of two conflicting contract prices. The truth labels them gap lines with nothing claimable. The dollars here are what a claim against the higher price would come to.",
+   "lines": 1,
+   "dollarsAboveTheHigherPrice": 223.47,
+   "claimedBy": {
+    "singleshot": 0,
+    "agent": 1,
+    "pipeline": 0
+   },
+   "gapClaimsThatAreNotOfThisKind": {
+    "singleshot": 0,
+    "agent": 0,
+    "pipeline": 0
+   }
+  }
+ },
  "renegotiation": [
   {
    "contractId": "CT-D-003",
@@ -2691,22 +3110,26 @@
   }
  ],
  "spend": {
-  "totalUsd": 0.607959,
+  "totalUsd": 7.351673,
   "capUsd": 30,
   "stopAtUsd": 25,
   "bySet": {
-   "dev": 0.6075
+   "dev": 0.6075,
+   "test": 6.7436
   },
   "byModel": {
-   "claude-haiku-5-5": 0.2123,
-   "claude-sonnet-5-5": 0.1246,
-   "claude-opus-5-5": 0.2706
+   "claude-haiku-5-5": 0.9904,
+   "claude-sonnet-5-5": 1.9885,
+   "claude-opus-5-5": 4.3721
   },
   "byArm": {
    "dev.pipeline": 0.3411,
    "dev.singleshot": 0.2288,
-   "dev.agent": 0.0376
+   "dev.agent": 0.0376,
+   "test.singleshot": 2.9413,
+   "test.agent": 0.2874,
+   "test.pipeline": 3.5149
   },
-  "calls": 142
+  "calls": 786
  }
 }

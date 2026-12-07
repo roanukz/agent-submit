@@ -21,7 +21,7 @@ import { BARS, judge } from './hypotheses.js'
 import { JUDGED_MODEL, JUDGED_REPLICATE, LADDER, MODEL_ARMS, REPLICATES, type ModelArm } from './plan.js'
 import { ceilingOutcome, covered, floorOutcome, loadRun, outcomeOf, type Outcome, type RunFile } from './results.js'
 import { flagsByLine, paired, scoreArm, wilson, type ArmScore, type Rate } from './score.js'
-import { AS_OF, DECOY_TYPES, GAP_KINDS, OVERCHARGE_TYPES, round2, type Extraction, type Finding, type InvoiceLine, type RawTerm, type TruthLine } from './terms.js'
+import { AS_OF, DECOY_TYPES, FREIGHT_ITEM, GAP_KINDS, OVERCHARGE_TYPES, round2, type Extraction, type Finding, type InvoiceLine, type RawTerm, type TruthLine } from './terms.js'
 import { isHeldOut, type SetName } from './world.js'
 
 const sum = (xs: number[]) => xs.reduce((n, x) => n + x, 0)
@@ -77,6 +77,8 @@ function costSummary(run: RunFile) {
     inputTokens: sum(ok.map((c) => c.usage.inputTokens)),
     outputTokens: sum(ok.map((c) => c.usage.outputTokens)),
     thinkingTokens: sum(ok.map((c) => c.usage.thinkingTokens)),
+    /** Contracts the model answered without spending any thinking tokens. Thinking is adaptive, so the model decides. */
+    contractsWithNoThinking: ok.filter((c) => c.ok && c.usage.thinkingTokens === 0).length,
     costUsd: Math.round(costUsd * 1e4) / 1e4,
     costPerContractUsd: ok.length ? Math.round((costUsd / ok.length) * 1e5) / 1e5 : 0,
     secondsPerContract: { mean: ok.length ? Math.round((sum(seconds) / ok.length) * 10) / 10 : 0, median: Math.round(median(seconds) * 10) / 10, max: Math.round(Math.max(0, ...seconds) * 10) / 10 },
@@ -110,11 +112,13 @@ function extractionDetail(data: DataSet, pipeline: PipelineOutput) {
   const byKind: Record<string, [number, number]> = {}
   const droppedExamples: { contractId: string; itemId: string; kind: string; reason: string; detail: string; quote: string }[] = []
   const wrongExamples: { contractId: string; itemId: string; kind: string; values: unknown; quote: string }[] = []
+  const factExamples: { contractId: string; docId: string; field: string; reason: string; quoteGiven: string; termsLostWithIt: number }[] = []
   for (const v of pipeline.validated) {
     const truth = trueById.get(v.contractId)?.terms ?? []
     reported += v.terms.length + v.droppedTerms.length
     kept += v.terms.length
     factsDropped += v.droppedFacts.length
+    for (const f of v.droppedFacts) factExamples.push({ contractId: v.contractId, docId: f.docId, field: f.field, reason: f.reason, quoteGiven: f.detail, termsLostWithIt: v.droppedTerms.filter((d) => d.reason === 'document_dates_unverified').length })
     for (const d of v.droppedTerms) {
       reasons[d.reason] = (reasons[d.reason] ?? 0) + 1
       droppedExamples.push({ contractId: v.contractId, itemId: d.term.itemId, kind: d.term.kind, reason: d.reason, detail: d.detail, quote: d.term.quote.slice(0, 240) })
@@ -146,6 +150,7 @@ function extractionDetail(data: DataSet, pipeline: PipelineOutput) {
     documentFactsDropped: factsDropped,
     keptTermsThatMatchNoTrueTerm: wrongKept,
     trueTermRecall: { all: rate(recall.all as [number, number]), seen: rate(recall.seen as [number, number]), testOnly: rate(recall.testOnly as [number, number]), byKind: Object.fromEntries(Object.entries(byKind).map(([k, cell]) => [k, rate(cell)])) },
+    droppedDocumentFacts: factExamples,
     droppedExamples: droppedExamples.slice(0, 40),
     wrongKeptExamples: wrongExamples.slice(0, 40)
   }
@@ -212,6 +217,8 @@ function examples(data: DataSet, outcome: Outcome, limit = 12) {
     gapClaimCount: gapClaims.length,
     /** Lines a contract does govern that the arm nonetheless declined to judge. */
     abstainedOnGovernedLines: abstainedOnGoverned.length,
+    /** How many of those are freight lines, where a contract can allow the charge without fixing its amount. */
+    abstainedOnGovernedFreightLines: abstainedOnGoverned.filter((t) => context.get(t.lineId)?.line.itemId === FREIGHT_ITEM).length,
     misses: misses.slice(0, limit).map((t) => describe(t, any.get(t.lineId))),
     falseFlags: falseFlags.slice(0, limit).map((t) => describe(t, flags.get(t.lineId))),
     gapClaims: gapClaims.slice(0, limit).map((t) => describe(t, flags.get(t.lineId)))
@@ -228,6 +235,23 @@ interface ArmNumbers {
   quotesFoundInDocuments?: Rate
   unknownLineIds?: number
   cost?: ReturnType<typeof costSummary>
+  thinking?: ReturnType<typeof thinkingSplit>
+}
+
+/** Where an arm's misses fall: in the contracts the model answered with no thinking tokens, or in the rest. */
+function thinkingSplit(data: DataSet, run: RunFile, outcome: Outcome) {
+  const none = new Set(run.contracts.filter((c) => c.ok && c.usage.thinkingTokens === 0).map((c) => c.contractId))
+  const flags = flagsByLine(outcome.findings)
+  const planted = covered(data, run).truth.filter((t) => t.label === 'overcharge')
+  const inNone = planted.filter((t) => none.has(t.contractId))
+  const inRest = planted.filter((t) => !none.has(t.contractId))
+  return {
+    contractsWithNoThinking: none.size,
+    plantedInThem: inNone.length,
+    missedInThem: inNone.filter((t) => !flags.has(t.lineId)).length,
+    plantedInTheRest: inRest.length,
+    missedInTheRest: inRest.filter((t) => !flags.has(t.lineId)).length
+  }
 }
 
 function numbersFor(data: DataSet, arm: string, outcome: Outcome, run: RunFile | null): ArmNumbers {
@@ -240,7 +264,7 @@ function numbersFor(data: DataSet, arm: string, outcome: Outcome, run: RunFile |
     score: scoreArm(scope.truth, outcome.findings),
     failedContracts: outcome.failedContracts,
     ...(outcome.quotes ? { quotesFoundInDocuments: wilson(outcome.quotes.found, outcome.quotes.cited), unknownLineIds: outcome.unknownLineIds?.length ?? 0 } : {}),
-    ...(run ? { cost: costSummary(run) } : {})
+    ...(run ? { cost: costSummary(run), thinking: thinkingSplit(data, run, outcome) } : {})
   }
 }
 
@@ -263,7 +287,10 @@ function headline(n: ArmNumbers) {
     phantomDollars: s.phantomDollars.total,
     costUsd: n.cost?.costUsd ?? 0,
     costPerContractUsd: n.cost?.costPerContractUsd ?? 0,
-    medianSecondsPerContract: n.cost?.secondsPerContract.median ?? 0
+    medianSecondsPerContract: n.cost?.secondsPerContract.median ?? 0,
+    outputTokens: n.cost?.outputTokens ?? 0,
+    thinkingTokens: n.cost?.thinkingTokens ?? 0,
+    thinking: n.thinking ?? null
   }
 }
 
@@ -331,6 +358,41 @@ function build(set: SetName) {
     })
   )
 
+  // The judged replicate may have nothing to show. The other cells are where the misses are, so their examples are kept too.
+  const otherCells = [...REPLICATES.filter((r) => r !== JUDGED_REPLICATE).flatMap((r) => MODEL_ARMS.map((arm) => ({ arm, model: JUDGED_MODEL, replicate: r }))), ...LADDER]
+  const examplesInOtherCells = Object.fromEntries(
+    otherCells.flatMap((cell) => {
+      const r = run(cell.arm, cell.model, cell.replicate)
+      return r ? [[`${cell.arm}.${cell.model}.r${cell.replicate}`, examples(covered(data, r), outcomeOf(data, r), 5)]] : []
+    })
+  )
+
+  const pipelineExtractionInOtherCells = Object.fromEntries(
+    otherCells.flatMap((cell) => {
+      const r = cell.arm === 'pipeline' ? run(cell.arm, cell.model, cell.replicate) : null
+      const o = r ? outcomeOf(data, r) : null
+      return r && o?.pipeline ? [[`${cell.arm}.${cell.model}.r${cell.replicate}`, extractionDetail(covered(data, r), o.pipeline)]] : []
+    })
+  )
+
+  // A line billed above both of two conflicting prices is a gap in the truth: no single term governs it, so nothing
+  // is claimable. A reader could fairly claim the difference to the higher price. This counts those lines, so the
+  // gap scores of the model-only arms can be read with that in mind. It changes no verdict.
+  const twice = new Map(data.world.contracts.filter((c) => c.gap?.kind === 'contradictory').map((c) => [c.id, Math.max(c.gap?.secondPrice ?? 0, c.items.find((i) => i.itemId === c.gap?.itemId)?.price ?? 0)]))
+  const context = lineContexts(data)
+  const aboveBoth = data.truth.filter((t) => t.gapKind === 'contradictory' && (context.get(t.lineId) as LineContext).line.unitPrice > (twice.get(t.contractId) ?? Infinity) + 0.01)
+  const floorOfClaim = (t: TruthLine) => {
+    const c = context.get(t.lineId) as LineContext
+    return round2(c.line.quantity * (c.line.unitPrice - (twice.get(t.contractId) as number)))
+  }
+  const contradictoryAboveBoth = {
+    note: 'Lines billed above both of two conflicting contract prices. The truth labels them gap lines with nothing claimable. The dollars here are what a claim against the higher price would come to.',
+    lines: aboveBoth.length,
+    dollarsAboveTheHigherPrice: round2(sum(aboveBoth.map(floorOfClaim))),
+    claimedBy: Object.fromEntries((['singleshot', 'agent', 'pipeline'] as const).map((arm) => [arm, aboveBoth.filter((t) => flagsByLine(outcomes[arm].findings).has(t.lineId)).length])),
+    gapClaimsThatAreNotOfThisKind: Object.fromEntries((['singleshot', 'agent', 'pipeline'] as const).map((arm) => [arm, data.truth.filter((t) => t.label === 'gap' && flagsByLine(outcomes[arm].findings).has(t.lineId) && !aboveBoth.includes(t)).length]))
+  }
+
   const pipelineOutput = outcomes.pipeline.pipeline as PipelineOutput
   const ledger = readLedger()
   const spendBy = (key: (e: (typeof ledger.entries)[number]) => string) => {
@@ -394,14 +456,16 @@ function build(set: SetName) {
     verdictsByReplicate,
     ladder,
     pipelineExtraction: extractionDetail(data, pipelineOutput),
+    pipelineExtractionInOtherCells,
     pipelineUndercharges: { count: pipelineOutput.undercharges.length, dollars: round2(sum(pipelineOutput.undercharges.map((u) => u.dollars))), planted: data.truth.filter((t) => t.undercharge).length },
     examples: { pipeline: examples(data, outcomes.pipeline), singleshot: examples(data, outcomes.singleshot), agent: examples(data, outcomes.agent), floor: examples(data, outcomes.floor, 4) },
+    examplesInOtherCells,
+    sensitivity: { contradictoryAboveBoth },
     renegotiation: renegotiationCandidates(new GraphIndex(pipelineOutput.graph), pipelineOutput.findings),
     spend: { totalUsd: ledger.totalUsd, capUsd: HARD_CAP_USD, stopAtUsd: STOP_AT_USD, bySet: spendBy((e) => e.set), byModel: spendBy((e) => e.model), byArm: spendBy((e) => `${e.set}.${e.arm}`), calls: sum(ledger.entries.map((e) => e.calls)) }
   }
 
   // One record per invoice line, with the truth and what each judged arm said, for the findings explorer.
-  const context = lineContexts(data)
   const byArm = Object.fromEntries(Object.entries(outcomes).map(([arm, o]) => [arm, new Map(o.findings.map((f) => [f.lineId, f]))]))
   const findings = {
     synthetic: true,
@@ -463,6 +527,18 @@ function markdown(n: ReturnType<typeof build>['numbers']): string {
   out.push('## What the extraction did, before any invoice', '')
   out.push(`The model reported ${e.termsReported} terms. Evidence kept ${e.termsKept} and dropped ${e.termsDropped}${e.termsDropped ? ` (${Object.entries(e.droppedByReason).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}; ${e.documentFactsDropped} document dates failed their check. Of the true terms, the kept terms reproduce ${rateCell(e.trueTermRecall.all)}: ${rateCell(e.trueTermRecall.seen)} in phrasing seen in dev and ${rateCell(e.trueTermRecall.testOnly)} in test-only phrasing. ${e.keptTermsThatMatchNoTrueTerm} kept terms match no true term.`, '')
 
+  for (const [cell, x] of Object.entries(n.pipelineExtractionInOtherCells)) {
+    if (x.termsDropped + x.documentFactsDropped + x.keptTermsThatMatchNoTrueTerm === 0) {
+      out.push(`${cell}: ${x.termsReported} terms reported, all kept, all true.`)
+      continue
+    }
+    out.push(`${cell}: ${x.termsReported} terms reported, ${x.termsDropped} dropped (${Object.entries(x.droppedByReason).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}), ${x.documentFactsDropped} document dates failed their check, ${x.keptTermsThatMatchNoTrueTerm} kept terms match no true term.`)
+    for (const f of x.droppedDocumentFacts.slice(0, 3)) out.push(`- Date not verified, ${f.docId} ${f.field}, ${f.reason}: the model quoted "${f.quoteGiven}". The contract's ${f.termsLostWithIt} terms went with it.`)
+    for (const d of x.droppedExamples.filter((e) => e.reason !== 'document_dates_unverified').slice(0, 3)) out.push(`- Dropped, ${d.reason}, ${d.contractId} ${d.itemId}: the model quoted "${d.quote}"`)
+    for (const w of x.wrongKeptExamples.slice(0, 3)) out.push(`- Kept but not a true term, ${w.contractId} ${w.itemId}: read as ${w.kind} from "${w.quote}"`)
+  }
+  out.push('')
+
   out.push('## Run-to-run spread, three replicates on the judged model', '')
   out.push(table(['Arm', 'Replicate', 'Caught', 'Dollar recall', 'False flags', 'Gap lines at zero', 'Test-only dollar recall', 'Cost'], MODEL_ARMS.flatMap((arm) => (n.replicates[arm]?.runs ?? []).map((r) => [arm, r.replicate ?? '', `${r.caught}/${r.planted}`, pct(r.dollarRecall), `${r.falseFlags} (${pct(r.falseFlagRate, 2)})`, r.gapLinesAtZero, pct(r.testOnlyDollarRecall), `$${r.costUsd.toFixed(3)}`]))), '')
   out.push(`Replicates 2 and 3 are reported as spread and never replace replicate 1. Had each replicate been the judged one, the verdicts would have been: ${n.verdictsByReplicate.map((v) => `replicate ${v?.replicate}: H1 ${v?.H1 ? 'pass' : 'fail'}, H2 ${v?.H2 ? 'pass' : 'fail'}, H3 ${v?.H3 ? 'pass' : 'fail'}, H4 ${v?.H4 ? 'pass' : 'fail'}`).join('; ')}.`, '')
@@ -472,10 +548,18 @@ function markdown(n: ReturnType<typeof build>['numbers']): string {
   for (const [model, cell] of Object.entries(n.ladder)) {
     for (const arm of ['singleshot', 'pipeline'] as const) {
       const r = (cell as Record<string, ReturnType<typeof headline> | null>)[arm]
-      if (r) ladderRows.push([model, arm, r.contractsScored, `${r.caught}/${r.planted}`, pct(r.dollarRecall), `${r.falseFlags} (${pct(r.falseFlagRate, 2)})`, r.gapLinesAtZero, `$${r.costPerContractUsd.toFixed(4)}`, `${r.medianSecondsPerContract}s`])
+      if (r) ladderRows.push([model, arm, r.contractsScored, `${r.caught}/${r.planted}`, pct(r.dollarRecall), `${r.falseFlags} (${pct(r.falseFlagRate, 2)})`, r.gapLinesAtZero, r.thinkingTokens.toLocaleString('en-US'), r.thinking?.contractsWithNoThinking ?? 0, `$${r.costPerContractUsd.toFixed(4)}`, `${r.medianSecondsPerContract}s`])
     }
   }
-  out.push(table(['Model', 'Arm', 'Contracts', 'Caught', 'Dollar recall', 'False flags', 'Gap lines at zero', 'Cost per contract', 'Median time'], ladderRows), '')
+  out.push(table(['Model', 'Arm', 'Contracts', 'Caught', 'Dollar recall', 'False flags', 'Gap lines at zero', 'Thinking tokens', 'Contracts with no thinking', 'Cost per contract', 'Median time'], ladderRows), '')
+  out.push('Every cell ran at the same effort level with thinking left adaptive, so each model decided for itself how much to think.', '')
+  for (const [model, cell] of Object.entries(n.ladder)) {
+    for (const arm of ['singleshot', 'pipeline'] as const) {
+      const t = (cell as Record<string, ReturnType<typeof headline> | null>)[arm]?.thinking
+      if (t && t.contractsWithNoThinking > 0) out.push(`- ${arm} on ${model}: answered ${t.contractsWithNoThinking} contract(s) with no thinking tokens. It missed ${t.missedInThem} of the ${t.plantedInThem} overcharges planted in those contracts and ${t.missedInTheRest} of the ${t.plantedInTheRest} in the rest.`)
+    }
+  }
+  out.push('')
 
   const example = (label: string, x: ReturnType<typeof examples>['misses'][number] | undefined) => {
     if (!x) return `${label}: none.`
@@ -484,8 +568,20 @@ function markdown(n: ReturnType<typeof build>['numbers']): string {
   out.push('## Worst misses and false flags', '')
   for (const arm of ['pipeline', 'singleshot', 'agent'] as const) {
     const x = n.examples[arm]
-    out.push(`**${arm}**: ${x.missCount} missed, ${x.falseFlagCount} false flags, ${x.gapClaimCount} claims on gap lines, ${x.abstainedOnGovernedLines} governed lines it declined to judge.`, '', `- ${example('Largest miss', x.misses[0])}`, `- ${example('Largest false flag', x.falseFlags[0])}`, `- ${example('Largest claim on a gap line', x.gapClaims[0])}`, '')
+    out.push(`**${arm}**, judged replicate: ${x.missCount} missed, ${x.falseFlagCount} false flags, ${x.gapClaimCount} claims on gap lines, ${x.abstainedOnGovernedLines} governed lines it declined to judge, of which ${x.abstainedOnGovernedFreightLines} are freight lines on contracts where freight is billable and no amount is fixed.`, '', `- ${example('Largest miss', x.misses[0])}`, `- ${example('Largest false flag', x.falseFlags[0])}`, `- ${example('Largest claim on a gap line', x.gapClaims[0])}`, '')
   }
+  out.push('The other replicates and the ladder, where a cell has anything to show:', '')
+  for (const [cell, x] of Object.entries(n.examplesInOtherCells)) {
+    if (x.missCount + x.falseFlagCount + x.gapClaimCount === 0) continue
+    out.push(`**${cell}**: ${x.missCount} missed, ${x.falseFlagCount} false flags, ${x.gapClaimCount} claims on gap lines.`, '')
+    if (x.misses[0]) out.push(`- ${example('Largest miss', x.misses[0])}`)
+    if (x.falseFlags[0]) out.push(`- ${example('Largest false flag', x.falseFlags[0])}`)
+    if (x.gapClaims[0]) out.push(`- ${example('Largest claim on a gap line', x.gapClaims[0])}`)
+    out.push('')
+  }
+  const s = n.sensitivity.contradictoryAboveBoth
+  out.push('## One thing the truth decides that a reader could argue with', '')
+  out.push(`${s.lines} of the gap lines are billed above both of two conflicting contract prices. The truth calls them gap lines with nothing claimable, because no single term governs them, and the pipeline sends them to review. A reader could fairly claim the difference to the higher of the two prices, which would come to ${money(s.dollarsAboveTheHigherPrice)} in all. On the judged replicate the single-shot reader made that claim on ${s.claimedBy.singleshot} of them, the agent on ${s.claimedBy.agent} and the pipeline on ${s.claimedBy.pipeline}. Claims on gap lines that are not of this kind: single-shot ${s.gapClaimsThatAreNotOfThisKind.singleshot}, agent ${s.gapClaimsThatAreNotOfThisKind.agent}, pipeline ${s.gapClaimsThatAreNotOfThisKind.pipeline}. No verdict turns on this.`, '')
 
   out.push('## Spend', '')
   out.push(`${money(n.spend.totalUsd)} at list price across ${n.spend.calls} model calls, against a cap of $${n.spend.capUsd} and a stop line of $${n.spend.stopAtUsd}. By set: ${Object.entries(n.spend.bySet).map(([k, v]) => `${k} $${v.toFixed(2)}`).join(', ')}. By model: ${Object.entries(n.spend.byModel).map(([k, v]) => `${k} $${v.toFixed(2)}`).join(', ')}.`, '')

@@ -79,6 +79,11 @@ Agent with tools: 100.0% (47/47, 92.4% to 100.0%) of the quotes it cited are rea
 
 The model reported 110 terms. Evidence kept 110 and dropped 0; 0 document dates failed their check. Of the true terms, the kept terms reproduce 100.0% (110/110, 96.6% to 100.0%): 100.0% (110/110, 96.6% to 100.0%) in phrasing seen in dev and n/a in test-only phrasing. 0 kept terms match no true term.
 
+pipeline.haiku.r2: 111 terms reported, 0 dropped (none), 0 document dates failed their check, 1 kept terms match no true term.
+- Kept but not a true term, CT-D-013 ITM-1061: read as fixed from "A.2 | ITM-1061 | Weigh boat pack, small | Unit: each | Net unit price: $21.72 | Annual increase cap: 3%"
+pipeline.sonnet.r1: 17 terms reported, all kept, all true.
+pipeline.opus.r1: 17 terms reported, all kept, all true.
+
 ## Run-to-run spread, three replicates on the judged model
 
 | Arm | Replicate | Caught | Dollar recall | False flags | Gap lines at zero | Test-only dollar recall | Cost |
@@ -92,36 +97,48 @@ Replicates 2 and 3 are reported as spread and never replace replicate 1. Had eac
 
 ## The model ladder, one replicate each, no bar
 
-| Model | Arm | Contracts | Caught | Dollar recall | False flags | Gap lines at zero | Cost per contract | Median time |
-|---|---|---|---|---|---|---|---|---|
-| haiku | singleshot | 16 | 52/52 | 100.0% | 0 (0.00%) | 18 | $0.0020 | 12.8s |
-| haiku | pipeline | 16 | 52/52 | 100.0% | 0 (0.00%) | 18 | $0.0018 | 9.9s |
-| sonnet | singleshot | 3 | 9/9 | 99.9% | 0 (0.00%) | 0 | $0.0211 | 7.4s |
-| sonnet | pipeline | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | $0.0205 | 6.7s |
-| opus | singleshot | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | $0.0444 | 10.2s |
-| opus | pipeline | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | $0.0459 | 10.7s |
+| Model | Arm | Contracts | Caught | Dollar recall | False flags | Gap lines at zero | Thinking tokens | Contracts with no thinking | Cost per contract | Median time |
+|---|---|---|---|---|---|---|---|---|---|---|
+| haiku | singleshot | 16 | 52/52 | 100.0% | 0 (0.00%) | 18 | 38,123 | 0 | $0.0020 | 12.8s |
+| haiku | pipeline | 16 | 52/52 | 100.0% | 0 (0.00%) | 18 | 21,839 | 0 | $0.0018 | 9.9s |
+| sonnet | singleshot | 3 | 9/9 | 99.9% | 0 (0.00%) | 0 | 1,851 | 1 | $0.0211 | 7.4s |
+| sonnet | pipeline | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | 0 | 3 | $0.0205 | 6.7s |
+| opus | singleshot | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | 2,093 | 0 | $0.0444 | 10.2s |
+| opus | pipeline | 3 | 9/9 | 100.0% | 0 (0.00%) | 0 | 687 | 2 | $0.0459 | 10.7s |
+
+Every cell ran at the same effort level with thinking left adaptive, so each model decided for itself how much to think.
+
+- singleshot on sonnet: answered 1 contract(s) with no thinking tokens. It missed 0 of the 2 overcharges planted in those contracts and 0 of the 7 in the rest.
+- pipeline on sonnet: answered 3 contract(s) with no thinking tokens. It missed 0 of the 9 overcharges planted in those contracts and 0 of the 0 in the rest.
+- pipeline on opus: answered 2 contract(s) with no thinking tokens. It missed 0 of the 7 overcharges planted in those contracts and 0 of the 2 in the rest.
 
 ## Worst misses and false flags
 
-**pipeline**: 0 missed, 0 false flags, 0 claims on gap lines, 0 governed lines it declined to judge.
+**pipeline**, judged replicate: 0 missed, 0 false flags, 0 claims on gap lines, 0 governed lines it declined to judge, of which 0 are freight lines on contracts where freight is billable and no amount is fixed.
 
 - Largest miss: none.
 - Largest false flag: none.
 - Largest claim on a gap line: none.
 
-**singleshot**: 0 missed, 0 false flags, 0 claims on gap lines, 10 governed lines it declined to judge.
+**singleshot**, judged replicate: 0 missed, 0 false flags, 0 claims on gap lines, 10 governed lines it declined to judge, of which 10 are freight lines on contracts where freight is billable and no amount is fixed.
 
 - Largest miss: none.
 - Largest false flag: none.
 - Largest claim on a gap line: none.
 
-**agent**: 0 missed, 0 false flags, 1 claims on gap lines, 8 governed lines it declined to judge.
+**agent**, judged replicate: 0 missed, 0 false flags, 1 claims on gap lines, 8 governed lines it declined to judge, of which 8 are freight lines on contracts where freight is billable and no amount is fixed.
 
 - Largest miss: none.
 - Largest false flag: none.
 - Largest claim on a gap line: line INV-D-0185-L3 (Wickerlea Janitorial Supply, 2026-10-17), 191 each of ITM-1071 Glass cleaner bottle, large at $20.73. Truth: gap, contradictory. The arm: flag, claimed $223.47. Its words: "The large glass cleaner was billed at 20.73, which exceeds both the Schedule A price of 18.11 and the agreed price of 19.56; the claim uses the lower-bound agreed price of 19.56, the more conservative figure."
 
+The other replicates and the ladder, where a cell has anything to show:
+
+## One thing the truth decides that a reader could argue with
+
+1 of the gap lines are billed above both of two conflicting contract prices. The truth calls them gap lines with nothing claimable, because no single term governs them, and the pipeline sends them to review. A reader could fairly claim the difference to the higher of the two prices, which would come to $223.47 in all. On the judged replicate the single-shot reader made that claim on 0 of them, the agent on 1 and the pipeline on 0. Claims on gap lines that are not of this kind: single-shot 0, agent 0, pipeline 0. No verdict turns on this.
+
 ## Spend
 
-$0.61 at list price across 142 model calls, against a cap of $30 and a stop line of $25. By set: dev $0.61. By model: claude-haiku-5-5 $0.21, claude-sonnet-5-5 $0.12, claude-opus-5-5 $0.27.
+$7.35 at list price across 786 model calls, against a cap of $30 and a stop line of $25. By set: dev $0.61, test $6.74. By model: claude-haiku-5-5 $0.99, claude-sonnet-5-5 $1.99, claude-opus-5-5 $4.37.
 
