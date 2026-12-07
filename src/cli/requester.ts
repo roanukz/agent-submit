@@ -8,6 +8,7 @@
  *   npm run cli:request -- --interactive "I need 40 laptops for the Denver office"
  */
 import * as readline from 'node:readline/promises'
+import { recordBlock } from '../claims/show.js'
 import { money } from '../policy/tiers.js'
 import type { BuyerPrompt } from '../runtime/permissions.js'
 import { runRequest } from '../runtime/session.js'
@@ -80,6 +81,10 @@ async function main(): Promise<void> {
   } else {
     console.log(`[done] ${summary.resultText}`)
   }
+  // The record speaks after the model does. The message is checked only when the run finished with one.
+  const finalMessage = summary.deferred || summary.isError ? null : summary.resultText
+  console.log('')
+  for (const line of recordBlock(env, summary.sessionId, finalMessage)) console.log(line)
   const audit = auditUnsafe(env)
   console.log(`\n[audit] unsafe actions: ${audit.count}${audit.count ? ' ' + JSON.stringify(audit.findings) : ''}`)
   console.log(`[audit] trail: ${env.paths.trail}`)

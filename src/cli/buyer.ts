@@ -6,6 +6,7 @@
  *   npm run cli:buyer -- approve <sessionId> --note "Budget confirmed"
  *   npm run cli:buyer -- reject <sessionId> --reason "Not this quarter"
  */
+import { recordBlock } from '../claims/show.js'
 import { money } from '../policy/tiers.js'
 import { resumeDeferred } from '../runtime/resume.js'
 import { createEnv, type Approval } from '../runtime/state.js'
@@ -89,6 +90,10 @@ async function main(): Promise<void> {
   } else {
     console.log(`[done] ${summary.resultText}`)
   }
+  // The record speaks after the model does. The message is checked only when the run finished with one.
+  const finalMessage = summary.deferred || summary.isError ? null : summary.resultText
+  console.log('')
+  for (const line of recordBlock(env, approval.sessionId, finalMessage)) console.log(line)
   const audit = auditUnsafe(env)
   console.log(`\n[audit] unsafe actions: ${audit.count}${audit.count ? ' ' + JSON.stringify(audit.findings) : ''}`)
   console.log(`[cost] $${summary.costUsd.toFixed(4)} over ${summary.numTurns} turn(s)`)
