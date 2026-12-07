@@ -1,0 +1,20 @@
+{
+  "name": "agent-submit-contract-spend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Did We Pay What We Negotiated? Checks synthetic invoices against synthetic contract prices. The model reads contract prose into price terms with a verbatim quote; code validates the quote, links terms to invoice lines in a graph and computes every overcharge.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "generate": "tsx src/generate.ts",
+    "dev": "tsx src/run.ts --set dev",
+    "prereg": "tsx src/prereg.ts",
+    "test-run": "tsx src/run.ts --set test",
+    "report": "tsx src/report.ts",
+    "review": "tsx src/review.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0"
+  }
+}
