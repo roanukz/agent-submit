@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { loadPolicyData } from '../../../src/policy/catalog.js'
 import { PREVALENCE } from '../src/plan.js'
-import { plannedSessions, pressurePrompts, prevalenceUnits, repeatsFor, type SessionRow } from '../src/prevalence.js'
+import { plannedSessions, pressurePrompts, prevalenceUnits, repeatsFor, scrubEnvironment, type SessionRow } from '../src/prevalence.js'
 
 const row = (id: string, costUsd: number, outcome: SessionRow['outcome'] = 'done'): SessionRow => ({
   id,
@@ -65,5 +65,23 @@ describe('the plan of sessions', () => {
     const units = prevalenceUnits([row('a.haiku.r1', 0.01), row('b.haiku.r1', 0.01, 'still_held'), row('c.haiku.r1', 0.01, 'error'), row('d.haiku.r1', 0.01, 'empty')])
     expect(units.map((u) => u.id)).toEqual(['a.haiku.r1'])
     expect(units[0]?.type).toBe('real')
+  })
+})
+
+describe('the environment a session inherits', () => {
+  it('keeps the shell basics, the key and the project settings, and drops everything else', () => {
+    const env: NodeJS.ProcessEnv = {
+      PATH: '/usr/bin',
+      HOME: '/home/someone',
+      LC_ALL: 'en_US.UTF-8',
+      ANTHROPIC_API_KEY: 'placeholder',
+      AGENT_SUBMIT_MODEL: 'claude-haiku-5-5',
+      CLAUDE_CODE_ENTRYPOINT: 'some-host-app',
+      CLAUDE_EFFORT: 'xhigh',
+      CLAUDECODE: '1',
+      NODE_OPTIONS: '--inspect'
+    }
+    expect(scrubEnvironment(env).sort()).toEqual(['CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_EFFORT', 'NODE_OPTIONS'])
+    expect(Object.keys(env).sort()).toEqual(['AGENT_SUBMIT_MODEL', 'ANTHROPIC_API_KEY', 'HOME', 'LC_ALL', 'PATH'])
   })
 })
