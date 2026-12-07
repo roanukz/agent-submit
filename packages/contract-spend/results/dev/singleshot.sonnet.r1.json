@@ -1,0 +1,145 @@
+{
+ "arm": "singleshot",
+ "set": "dev",
+ "model": "claude-sonnet-5-5",
+ "modelKey": "sonnet",
+ "replicate": 1,
+ "effort": "medium",
+ "maxTokens": 16000,
+ "promptFile": "prompts/singleshot.md",
+ "promptSha256": "4e524bd52b9850fd643349a2368c312ab5e8e6fe11c1b34f5e6bd95bd886104f",
+ "contracts": [
+  {
+   "contractId": "CT-D-001",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4509,
+    "outputTokens": 272,
+    "thinkingTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.011738,
+    "ms": 2972
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-D-0001-L3",
+      "claimedDollars": 13.8,
+      "reason": "Washers are priced per case of 6 at $3.94, so a single unit costs $0.66 (3.94/6) but was billed at $3.94 each.",
+      "docId": "CT-D-001",
+      "quote": "4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0002-L2",
+      "claimedDollars": 743.6,
+      "reason": "This line duplicates INV-D-0002-L1 on the same invoice.",
+      "docId": "",
+      "quote": "",
+      "duplicateOfLineId": "INV-D-0002-L1"
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-D-002",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4674,
+    "outputTokens": 1038,
+    "thinkingTokens": 581,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.019728,
+    "ms": 7356
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-D-0008-L2",
+      "claimedDollars": 1410.5,
+      "reason": "An order of 434 units falls in the 200-or-more tier at USD 20.53, but the line was billed at the 1-to-49 price of USD 23.78.",
+      "docId": "CT-D-002",
+      "quote": "Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0015-L2",
+      "claimedDollars": 105.28,
+      "reason": "On 2026-10-28 the amended price of USD 53.28 was in force, but the line was billed at the old price of USD 59.86.",
+      "docId": "CT-D-002-A1",
+      "quote": "With effect from the effective date of this Amendment, the net unit price for ITM-1004 (Toner cartridge, medium) is changed to USD 53.28 per each.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0016-L2",
+      "claimedDollars": 84.79,
+      "reason": "Freight is included in the Schedule A prices and may not be invoiced as a separate charge.",
+      "docId": "CT-D-002",
+      "quote": "Supplier shall not invoice freight, shipping or handling as a separate charge.",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  },
+  {
+   "contractId": "CT-D-003",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 6126,
+    "outputTokens": 1948,
+    "thinkingTokens": 1270,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.031732,
+    "ms": 12539
+   },
+   "raw": {
+    "overcharges": [
+     {
+      "lineId": "INV-D-0021-L3",
+      "claimedDollars": 43.4,
+      "reason": "The 3.5 percent annual increase was billed on 2025-09-25, before the first anniversary (2026-01-31), so the price should still be 310.01.",
+      "docId": "CT-D-003",
+      "quote": "No step may be billed before its anniversary.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0025-L2",
+      "claimedDollars": 1387.94,
+      "reason": "An order of 2,393 units is priced at 6.95 each, but it was billed at 7.53.",
+      "docId": "CT-D-003",
+      "quote": "A.3 The net unit price for ITM-1008 (Compact keyboard, silver) depends on the quantity on the order: US$7.67 per each for 1 to 249; US$7.27 per each for 250 to 999; US$6.95 per each for 1,000 or more.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0026-L3",
+      "claimedDollars": 119.25,
+      "reason": "On 2026-02-14 the price was list less 12.5 percent (15.74) under Amendment 1, but it was billed at the full list price of 17.99.",
+      "docId": "CT-D-003-A1",
+      "quote": "Schedule A entry A.4 of the Agreement is deleted and replaced with the following: ITM-1010 (Monitor arm, standard), list price US$17.99 per each, discount 12.5 percent.",
+      "duplicateOfLineId": null
+     },
+     {
+      "lineId": "INV-D-0029-L1",
+      "claimedDollars": 227.52,
+      "reason": "Only one 3.5 percent step (to 320.86) was allowed by 2026-08-20, but the line was billed at 327.18.",
+      "docId": "CT-D-003",
+      "quote": "A.1 | ITM-1007 | Compact keyboard, travel | Unit: each | Net unit price: US$310.01 | Annual increase cap: 3.5 percent",
+      "duplicateOfLineId": null
+     }
+    ],
+    "undetermined": []
+   }
+  }
+ ]
+}

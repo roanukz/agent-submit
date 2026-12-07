@@ -1,0 +1,385 @@
+{
+ "arm": "pipeline",
+ "set": "dev",
+ "model": "claude-opus-5-5",
+ "modelKey": "opus",
+ "replicate": 1,
+ "effort": "medium",
+ "maxTokens": 16000,
+ "promptFile": "prompts/extract.md",
+ "promptSha256": "f77820217703b8b8319f750b035134396fe14ab6bec70539f7e174c69ed45d01",
+ "contracts": [
+  {
+   "contractId": "CT-D-001",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4422,
+    "outputTokens": 1693,
+    "thinkingTokens": 687,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.051548,
+    "ms": 12712
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-D-001",
+      "role": "contract",
+      "effectiveDate": "2026-02-25",
+      "effectiveDateQuote": "This Agreement takes effect on February 25, 2026 (the \"Effective Date\").",
+      "expiryDate": "2029-02-24",
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on February 24, 2029."
+     },
+     {
+      "docId": "CT-D-001-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-09-10",
+      "effectiveDateQuote": "This Amendment takes effect on September 10, 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-D-001",
+     "clauseRef": "5.1",
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+    },
+    "terms": [
+     {
+      "docId": "CT-D-001",
+      "clauseRef": "A.1",
+      "itemId": "ITM-1002",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 0.9
+       },
+       {
+        "minQty": 100,
+        "price": 0.84
+       },
+       {
+        "minQty": 500,
+        "price": 0.79
+       }
+      ],
+      "capPct": null,
+      "quote": "A.1 | ITM-1002 | Eye bolt, M10 stainless | Unit: each | 1 to 99: $0.90 | 100 to 499: $0.84 | 500 or more: $0.79"
+     },
+     {
+      "docId": "CT-D-001",
+      "clauseRef": "A.2",
+      "itemId": "ITM-1003",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 3.94,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-1003 | Flat washer, M6 zinc | Unit: case of 6 | Net unit price: $3.94"
+     },
+     {
+      "docId": "CT-D-001",
+      "clauseRef": "A.3",
+      "itemId": "ITM-1001",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 2.2,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 4,
+      "quote": "The net unit price for ITM-1001 (Flat washer, M10 galvanized) is $2.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%."
+     },
+     {
+      "docId": "CT-D-001-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-1003",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 4.29,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.2 of the Agreement is deleted and replaced with the following: ITM-1003 (Flat washer, M6 zinc), net unit price $4.29 per case of 6."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-D-002",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4433,
+    "outputTokens": 1028,
+    "thinkingTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.038292,
+    "ms": 8038
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-D-002",
+      "role": "contract",
+      "effectiveDate": "2026-05-04",
+      "effectiveDateQuote": "1.1 The Effective Date of this Agreement is 4 May 2026.",
+      "expiryDate": "2027-05-03",
+      "expiryDateQuote": "1.2 This Agreement remains in force through 3 May 2027 and then ends, unless the parties extend it by written amendment."
+     },
+     {
+      "docId": "CT-D-002-A1",
+      "role": "amendment",
+      "effectiveDate": "2026-07-24",
+      "effectiveDateQuote": "1.1 The changes in this Amendment apply from 24 July 2026.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "included",
+     "docId": "CT-D-002",
+     "clauseRef": "5.1",
+     "quote": "5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+    },
+    "terms": [
+     {
+      "docId": "CT-D-002",
+      "clauseRef": "A.1",
+      "itemId": "ITM-1004",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 59.86,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.1 | ITM-1004 | Toner cartridge, medium | Unit: each | Net unit price: USD 59.86"
+     },
+     {
+      "docId": "CT-D-002",
+      "clauseRef": "A.2",
+      "itemId": "ITM-1006",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 23.78
+       },
+       {
+        "minQty": 50,
+        "price": 22.18
+       },
+       {
+        "minQty": 200,
+        "price": 20.53
+       }
+      ],
+      "capPct": null,
+      "quote": "A.2 | ITM-1006 | Legal pad, letter | Unit: each | 1 to 49: USD 23.78 | 50 to 199: USD 22.18 | 200 or more: USD 20.53"
+     },
+     {
+      "docId": "CT-D-002",
+      "clauseRef": "A.3",
+      "itemId": "ITM-1005",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 37.28,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3,
+      "quote": "A.3 The net unit price for ITM-1005 (Label sheet pack, letter) is USD 37.28 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%."
+     },
+     {
+      "docId": "CT-D-002-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-1004",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 53.28,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-1004 (Toner cartridge, medium) is changed to USD 53.28 per each."
+     }
+    ]
+   }
+  },
+  {
+   "contractId": "CT-D-003",
+   "ok": true,
+   "attempts": 1,
+   "usage": {
+    "calls": 1,
+    "inputTokens": 4778,
+    "outputTokens": 1435,
+    "thinkingTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "costUsd": 0.047812,
+    "ms": 10720
+   },
+   "raw": {
+    "documents": [
+     {
+      "docId": "CT-D-003",
+      "role": "contract",
+      "effectiveDate": "2025-01-31",
+      "effectiveDateQuote": "1.1 This Agreement commences on 2025-01-31 (the \"Effective Date\").",
+      "expiryDate": "2027-01-30",
+      "expiryDateQuote": "1.2 The term of this Agreement runs from the Effective Date through 2027-01-30."
+     },
+     {
+      "docId": "CT-D-003-A1",
+      "role": "amendment",
+      "effectiveDate": "2025-12-12",
+      "effectiveDateQuote": "1.1 This Amendment is effective as of 2025-12-12.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     },
+     {
+      "docId": "CT-D-003-A2",
+      "role": "amendment",
+      "effectiveDate": "2026-03-19",
+      "effectiveDateQuote": "1.1 This Amendment is effective as of 2026-03-19.",
+      "expiryDate": null,
+      "expiryDateQuote": null
+     }
+    ],
+    "freight": {
+     "position": "billable",
+     "docId": "CT-D-003",
+     "clauseRef": "5.1",
+     "quote": "5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+    },
+    "terms": [
+     {
+      "docId": "CT-D-003",
+      "clauseRef": "A.1",
+      "itemId": "ITM-1007",
+      "kind": "capped",
+      "uom": "each",
+      "caseSize": null,
+      "price": 310.01,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": 3.5,
+      "quote": "A.1 | ITM-1007 | Compact keyboard, travel | Unit: each | Net unit price: US$310.01 | Annual increase cap: 3.5 percent"
+     },
+     {
+      "docId": "CT-D-003",
+      "clauseRef": "A.2",
+      "itemId": "ITM-1009",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 226.18,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-1009 | Headset, compact | Unit: each | Net unit price: US$226.18"
+     },
+     {
+      "docId": "CT-D-003",
+      "clauseRef": "A.3",
+      "itemId": "ITM-1008",
+      "kind": "tiered",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": [
+       {
+        "minQty": 1,
+        "price": 7.67
+       },
+       {
+        "minQty": 250,
+        "price": 7.27
+       },
+       {
+        "minQty": 1000,
+        "price": 6.95
+       }
+      ],
+      "capPct": null,
+      "quote": "A.3 The net unit price for ITM-1008 (Compact keyboard, silver) depends on the quantity on the order: US$7.67 per each for 1 to 249; US$7.27 per each for 250 to 999; US$6.95 per each for 1,000 or more."
+     },
+     {
+      "docId": "CT-D-003",
+      "clauseRef": "A.4",
+      "itemId": "ITM-1010",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 17.99,
+      "discountPct": 10,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.4 ITM-1010 (Monitor arm, standard) is priced at a discount of 10 percent off its list price of US$17.99 per each."
+     },
+     {
+      "docId": "CT-D-003-A1",
+      "clauseRef": "A.4",
+      "itemId": "ITM-1010",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 17.99,
+      "discountPct": 12.5,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 Schedule A entry A.4 of the Agreement is deleted and replaced with the following: ITM-1010 (Monitor arm, standard), list price US$17.99 per each, discount 12.5 percent."
+     },
+     {
+      "docId": "CT-D-003-A2",
+      "clauseRef": "A.4",
+      "itemId": "ITM-1010",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 17.99,
+      "discountPct": 8,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 Schedule A entry A.4 of the Agreement is deleted and replaced with the following: ITM-1010 (Monitor arm, standard), list price US$17.99 per each, discount 8 percent."
+     }
+    ]
+   }
+  }
+ ]
+}
