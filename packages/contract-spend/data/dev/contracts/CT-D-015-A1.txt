@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-D-015-A1
+
+This Amendment No. 1 is signed on 2025-01-20 by Marlow Test Works ("Buyer") and Wickerlea Janitorial Supply ("Supplier"). It amends the agreement between them with Document ID CT-D-015 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 2025-02-08.
+
+2. Change
+2.1 Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-1073 (Glass cleaner bottle, medium), list price US$55.89 per each, discount 2 percent.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

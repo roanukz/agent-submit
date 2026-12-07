@@ -1,0 +1,65 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-T-035
+
+This Master Supply Agreement (the "Agreement") is dated 2025-12-21 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Lanternfish Computing of Spokane, WA ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 2026-01-05 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 2029-01-04.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+4.6 Agreed price. ITM-2213 (Power adapter, pro) is supplied at $256.30 per each.
+
+5. Delivery and freight
+5.1 Freight is included in the prices. No separate freight or delivery charge is payable by Buyer.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2211 | Laptop dock, compact | Unit: each | 1 to 49: $17.76 | 50 to 199: $16.88 | 200 or more: $15.64
+A.2 | ITM-2216 | Headset, office | Unit: each | Net unit price: $18.89 | Annual increase cap: 4 percent
+
+A.3 The net unit price for ITM-2212 (Privacy screen, standard) is $9.94 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.4 The net unit price for ITM-2213 (Power adapter, pro) is $275.51 per each.
+A.5 ITM-2214 (USB-C cable, black) is priced at a discount of 15 percent off its list price of $6.75 per each.
+A.6 ITM-2215 (Network switch, standard) costs $21.08 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to $19.50, and once it reaches 100 it drops to $18.50.
+A.7 The net unit price for ITM-2217 (Compact keyboard, slim) is $17.25 per each.

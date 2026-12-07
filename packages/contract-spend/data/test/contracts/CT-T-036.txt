@@ -1,0 +1,66 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+SUPPLY AND PRICING AGREEMENT
+Document ID: CT-T-036
+
+This Supply and Pricing Agreement (the "Agreement") is dated 01/05/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Cinderbrook Furniture of Duluth, MN ("Supplier").
+
+1. Term
+1.1 The Effective Date of this Agreement is 01/13/2025.
+1.2 This Agreement remains in force through 01/12/2028 and then ends, unless the parties extend it by written amendment.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 45 days of the invoice date.
+3.4 Overdue amounts bear interest at 1 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 14 days of delivery. A restocking charge of 15 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Minnesota.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2223 | Footrest, low | Unit: each | 1 to 9: USD 331.05 | 10 to 49: USD 309.93 | 50 or more: USD 294.69
+A.2 | ITM-2225 | Chair mat, black | Unit: each | List price: USD 267.89 | Discount: 15 percent
+
+A.3 The net unit price for ITM-2218 (Coat rack, oak) is USD 58.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.4 ITM-2219 (Coat rack, black) costs USD 20.18 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to USD 19.20, and once it reaches 100 it drops to USD 17.79.
+A.5 The net unit price for ITM-2220 (Filing pedestal, gray) is USD 459.51 per each.
+A.6 ITM-2221 (Guest chair, gray) is priced at a discount of 22.5 percent off its list price of USD 87.72 per each.
+A.7 The net unit price for ITM-2222 (Guest chair, black) is USD 69.89 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.8 The net unit price for ITM-2224 (Desk top, low) is USD 157.71 per each.

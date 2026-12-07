@@ -217,6 +217,9 @@ const NAME_WORDS = [
 
 const LOCATIONS = ['Tacoma, WA', 'Portland, ME', 'Boulder, CO', 'Grand Rapids, MI', 'Durham, NC', 'Reno, NV', 'Mobile, AL', 'Tulsa, OK', 'Dayton, OH', 'Spokane, WA', 'Savannah, GA', 'Duluth, MN', 'Fresno, CA', 'Lubbock, TX', 'Erie, PA', 'Boise, ID']
 
+const DATE_STYLES: DateStyle[] = ['long', 'dmy', 'iso', 'us']
+const MONEY_STYLES: MoneyStyle[] = ['symbol', 'code', 'prefixed']
+const PERCENT_STYLES: PercentStyle[] = ['sign', 'word']
 const CASE_SIZES = [6, 10, 12]
 /** Only cheap items are sold by the case, so one mistaken line does not swamp the dollar totals. */
 const CASE_PRICE_LIMIT = 6
@@ -470,7 +473,8 @@ function buildContract(b: Build, index: number, supplier: Supplier, category: Ca
     items,
     amendments: [],
     gap: null,
-    style: { date: rng.pick(['long', 'dmy', 'iso', 'us']), money: rng.pick(['symbol', 'symbol', 'code', 'prefixed']), percent: rng.pick(['sign', 'word']), variant: rng.int(0, 2) }
+    // Formats rotate with the contract number, so even the small dev set shows every date and money format.
+    style: { date: DATE_STYLES[index % 4] as DateStyle, money: MONEY_STYLES[(index + Math.floor(index / 4)) % 3] as MoneyStyle, percent: PERCENT_STYLES[Math.floor(index / 2) % 2] as PercentStyle, variant: (index + Math.floor(index / 3)) % 3 }
   }
 
   let protectedItem: string | null = null
@@ -867,7 +871,7 @@ function plantContract(b: Build, c: ContractSpec): Slot[] {
   const total = rng.int(15, 30)
   const wantOver = Math.max(2, Math.round(total * 0.15))
   const wantDecoy = Math.max(1, Math.round(total * 0.1))
-  const wantGap = c.gap ? rng.int(4, 6) : 0
+  const wantGap = c.gap ? rng.int(5, 8) : 0
   const wantFreight = c.freight === 'billable' ? rng.int(1, 3) : 0
   const wantClean = total - wantOver - wantDecoy - wantGap - wantFreight
 
@@ -889,6 +893,9 @@ function plantContract(b: Build, c: ContractSpec): Slot[] {
   plantBalanced(p, OVERCHARGE_MAKERS, b.overCount, wantOver)
   for (let n = 0; n < wantFreight; n++) freightLine(p, 'clean')
   if (c.gap) gapLines(p, wantGap)
+  // A line that found no date to sit on was dropped. Top up with correct lines so every contract has at least fifteen.
+  const lineCount = () => p.slots.reduce((n, s) => n + s.lines.length, 0)
+  for (let attempt = 0; attempt < 60 && lineCount() < 15; attempt++) cleanLine(p)
 
   return p.slots
     .filter((s) => s.lines.length > 0)

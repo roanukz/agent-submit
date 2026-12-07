@@ -74,10 +74,8 @@ export function loadSet(set: SetName): DataSet {
   const amendmentIds = new Set(world.contracts.flatMap((c) => c.amendments.map((a) => a.id)))
   const documents: ContractDocument[] = readdirSync(join(dir, 'contracts'))
     .filter((name) => name.endsWith('.txt'))
+    .map((name) => name.slice(0, -4))
     .sort()
-    .map((name) => {
-      const id = name.slice(0, -4)
-      return { id, role: amendmentIds.has(id) ? 'amendment' : 'contract', text: readFileSync(join(dir, 'contracts', name), 'utf8') }
-    })
+    .map((id) => ({ id, role: amendmentIds.has(id) ? 'amendment' : 'contract', text: readFileSync(join(dir, 'contracts', `${id}.txt`), 'utf8') }))
   return assemble(world, invoices, truth, documents)
 }

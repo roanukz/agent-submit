@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-T-006-A1
+
+This Amendment No. 1 is signed on 29 January 2026 by Marlow Test Works ("Buyer") and Driftmark Packaging ("Supplier"). It amends the agreement between them with Document ID CT-T-006 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 14 February 2026.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-2032 (Foam sheet pack, large) is changed to 14% off its list price of $1.33 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

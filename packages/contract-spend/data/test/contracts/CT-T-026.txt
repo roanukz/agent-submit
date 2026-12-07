@@ -1,0 +1,65 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-T-026
+
+This Master Supply Agreement (the "Agreement") is dated 15 April 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Dovetail Run Office Supply of Boise, ID ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 4 May 2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 3 May 2026.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 250.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2154 | Copy paper ream, letter | Unit: each | Net unit price: USD 1.33 | Annual increase cap: 2%
+A.2 | ITM-2158 | Legal pad, large | Unit: each | Net unit price: USD 10.50 | Annual increase cap: 5%
+
+A.3 The net unit price for ITM-2153 (Whiteboard marker, legal) depends on the quantity on the order: USD 2.97 per each for 1 to 49; USD 2.73 per each for 50 to 199; USD 2.62 per each for 200 or more.
+A.4 For ITM-2155 (File folder pack, large), Supplier's published list price is USD 9.82 for each single unit, and Buyer is entitled to a reduction of 25% from that figure.
+A.5 Buyer will pay, and Supplier will accept, USD 20.35 for each single unit of ITM-2156 (Packing tape roll, letter) delivered under this Agreement.
+A.6 ITM-2157 (Toner cartridge, medium) costs USD 2.41 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 2.24, and once it reaches 500 it drops to USD 2.10.
+A.7 ITM-2159 (Desk stapler, large) is priced at a discount of 22.5% off its list price of USD 7.88 per each.
+A.8 Buyer will pay, and Supplier will accept, USD 14.09 for each single unit of ITM-2160 (Copy paper ream, red) delivered under this Agreement.

@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO PURCHASE AGREEMENT
+Document ID: CT-T-003-A1
+
+This Amendment No. 1 is signed on 2026-04-09 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-T-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2026-04-18.
+
+2. Change
+2.1 The parties have agreed a revised reduction for ITM-2021 (Power adapter, silver). From the date this Amendment takes effect, Buyer is entitled to 17.5 percent off the published list price of US$10.68 for each single unit, and the earlier reduction no longer applies.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

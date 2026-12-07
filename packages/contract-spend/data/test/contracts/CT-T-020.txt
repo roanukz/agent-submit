@@ -1,0 +1,64 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+SUPPLY AND PRICING AGREEMENT
+Document ID: CT-T-020
+
+This Supply and Pricing Agreement (the "Agreement") is dated 12/03/2024 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Riverjack Furniture of Reno, NV ("Supplier").
+
+1. Term
+1.1 The Effective Date of this Agreement is 12/08/2024.
+1.2 This Agreement remains in force through 12/07/2026 and then ends, unless the parties extend it by written amendment.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2123 | Monitor riser, low | Unit: each | Net unit price: US$131.92
+A.2 | ITM-2126 | Storage cabinet, gray | Unit: each | List price: US$257.13 | Discount: 12 percent
+
+A.3 The net unit price for ITM-2121 (Footrest, white) is US$175.97 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.4 For ITM-2122 (Desk frame, mesh), Supplier's published list price is US$48.12 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.
+A.5 ITM-2124 (Caster set, black) costs US$32.80 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$30.72, and once it reaches 100 it drops to US$28.61.
+A.6 ITM-2125 (Chair mat, mesh) is supplied at US$40.38 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.

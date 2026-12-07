@@ -44,7 +44,10 @@ export interface Validated {
   droppedFacts: DroppedFact[]
 }
 
-const QUOTE_MARKS: Record<string, string> = { '‘': "'", '’': "'", '‚': "'", '‛': "'", '′': "'", '`': "'", '´': "'", '“': '"', '”': '"', '„': '"', '‟': '"', '″': '"', '«': '"', '»': '"' }
+/** Quote marks, by code point, that are flattened to a straight single or double quote. */
+const SINGLE_QUOTES = [0x2018, 0x2019, 0x201a, 0x201b, 0x2032, 0x60]
+const DOUBLE_QUOTES = [0x201c, 0x201d, 0x201e, 0x201f, 0xab, 0xbb]
+const QUOTE_MARKS: Record<string, string> = Object.fromEntries([...SINGLE_QUOTES.map((c) => [String.fromCharCode(c), "'"]), ...DOUBLE_QUOTES.map((c) => [String.fromCharCode(c), '"'])])
 
 /**
  * The four allowed normalizations, with a map from each character of the

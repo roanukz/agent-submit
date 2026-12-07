@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-T-035-A1
+
+This Amendment No. 1 is signed on 2026-05-09 by Marlow Test Works ("Buyer") and Lanternfish Computing ("Supplier"). It amends the agreement between them with Document ID CT-T-035 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 2026-05-29.
+
+2. Change
+2.1 The parties have agreed a revised reduction for ITM-2214 (USB-C cable, black). From the date this Amendment takes effect, Buyer is entitled to 20 percent off the published list price of $6.75 for each single unit, and the earlier reduction no longer applies.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

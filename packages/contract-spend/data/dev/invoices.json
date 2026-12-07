@@ -1,0 +1,4466 @@
+{
+ "synthetic": true,
+ "set": "dev",
+ "asOf": "2026-12-01",
+ "invoices": [
+  {
+   "id": "INV-D-0001",
+   "supplierId": "SUP-001",
+   "date": "2026-03-11",
+   "lines": [
+    {
+     "id": "INV-D-0001-L1",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 1292,
+     "uom": "each",
+     "unitPrice": 0.79,
+     "extended": 1020.68
+    },
+    {
+     "id": "INV-D-0001-L2",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 521,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 1146.2
+    },
+    {
+     "id": "INV-D-0001-L3",
+     "itemId": "ITM-1003",
+     "description": "Flat washer, M6 zinc",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 3.94,
+     "extended": 23.64
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0002",
+   "supplierId": "SUP-001",
+   "date": "2026-03-29",
+   "lines": [
+    {
+     "id": "INV-D-0002-L1",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 338,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 743.6
+    },
+    {
+     "id": "INV-D-0002-L2",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 338,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 743.6
+    },
+    {
+     "id": "INV-D-0002-L3",
+     "itemId": "ITM-1003",
+     "description": "Flat washer, M6 zinc",
+     "quantity": 25,
+     "uom": "case",
+     "unitPrice": 3.94,
+     "extended": 98.5
+    },
+    {
+     "id": "INV-D-0002-L4",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 97,
+     "uom": "each",
+     "unitPrice": 0.9,
+     "extended": 87.3
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0003",
+   "supplierId": "SUP-001",
+   "date": "2026-05-10",
+   "lines": [
+    {
+     "id": "INV-D-0003-L1",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 832,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 1830.4
+    },
+    {
+     "id": "INV-D-0003-L2",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 31,
+     "uom": "each",
+     "unitPrice": 0.9,
+     "extended": 27.9
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0004",
+   "supplierId": "SUP-001",
+   "date": "2026-05-31",
+   "lines": [
+    {
+     "id": "INV-D-0004-L1",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 1133,
+     "uom": "each",
+     "unitPrice": 0.79,
+     "extended": 895.07
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0005",
+   "supplierId": "SUP-001",
+   "date": "2026-09-13",
+   "lines": [
+    {
+     "id": "INV-D-0005-L1",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 269,
+     "uom": "each",
+     "unitPrice": 0.84,
+     "extended": 225.96
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0006",
+   "supplierId": "SUP-001",
+   "date": "2026-10-22",
+   "lines": [
+    {
+     "id": "INV-D-0006-L1",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 396,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 871.2
+    },
+    {
+     "id": "INV-D-0006-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 214.92,
+     "extended": 214.92
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0007",
+   "supplierId": "SUP-001",
+   "date": "2026-11-23",
+   "lines": [
+    {
+     "id": "INV-D-0007-L1",
+     "itemId": "ITM-1002",
+     "description": "Eye bolt, M10 stainless",
+     "quantity": 1295,
+     "uom": "each",
+     "unitPrice": 0.79,
+     "extended": 1023.05
+    },
+    {
+     "id": "INV-D-0007-L2",
+     "itemId": "ITM-1001",
+     "description": "Flat washer, M10 galvanized",
+     "quantity": 558,
+     "uom": "each",
+     "unitPrice": 2.2,
+     "extended": 1227.6
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0008",
+   "supplierId": "SUP-002",
+   "date": "2026-05-17",
+   "lines": [
+    {
+     "id": "INV-D-0008-L1",
+     "itemId": "ITM-1005",
+     "description": "Label sheet pack, letter",
+     "quantity": 146,
+     "uom": "each",
+     "unitPrice": 37.28,
+     "extended": 5442.88
+    },
+    {
+     "id": "INV-D-0008-L2",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 434,
+     "uom": "each",
+     "unitPrice": 23.78,
+     "extended": 10320.52
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0009",
+   "supplierId": "SUP-002",
+   "date": "2026-05-20",
+   "lines": [
+    {
+     "id": "INV-D-0009-L1",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 198,
+     "uom": "each",
+     "unitPrice": 22.18,
+     "extended": 4391.64
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0010",
+   "supplierId": "SUP-002",
+   "date": "2026-06-16",
+   "lines": [
+    {
+     "id": "INV-D-0010-L1",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 29,
+     "uom": "each",
+     "unitPrice": 59.86,
+     "extended": 1735.94
+    },
+    {
+     "id": "INV-D-0010-L2",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 47,
+     "uom": "each",
+     "unitPrice": 23.78,
+     "extended": 1117.66
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0011",
+   "supplierId": "SUP-002",
+   "date": "2026-07-17",
+   "lines": [
+    {
+     "id": "INV-D-0011-L1",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 56,
+     "uom": "each",
+     "unitPrice": 22.18,
+     "extended": 1242.08
+    },
+    {
+     "id": "INV-D-0011-L2",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 36,
+     "uom": "each",
+     "unitPrice": 56.17,
+     "extended": 2022.12
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0012",
+   "supplierId": "SUP-002",
+   "date": "2026-09-14",
+   "lines": [
+    {
+     "id": "INV-D-0012-L1",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 357,
+     "uom": "each",
+     "unitPrice": 20.53,
+     "extended": 7329.21
+    },
+    {
+     "id": "INV-D-0012-L2",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 33,
+     "uom": "each",
+     "unitPrice": 53.28,
+     "extended": 1758.24
+    },
+    {
+     "id": "INV-D-0012-L3",
+     "itemId": "ITM-1005",
+     "description": "Label sheet pack, letter",
+     "quantity": 106,
+     "uom": "each",
+     "unitPrice": 37.28,
+     "extended": 3951.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0013",
+   "supplierId": "SUP-002",
+   "date": "2026-09-29",
+   "lines": [
+    {
+     "id": "INV-D-0013-L1",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 35,
+     "uom": "each",
+     "unitPrice": 53.28,
+     "extended": 1864.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0014",
+   "supplierId": "SUP-002",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "id": "INV-D-0014-L1",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 27,
+     "uom": "each",
+     "unitPrice": 53.28,
+     "extended": 1438.56
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0015",
+   "supplierId": "SUP-002",
+   "date": "2026-10-28",
+   "lines": [
+    {
+     "id": "INV-D-0015-L1",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 23.78,
+     "extended": 23.78
+    },
+    {
+     "id": "INV-D-0015-L2",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 16,
+     "uom": "each",
+     "unitPrice": 59.86,
+     "extended": 957.76
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0016",
+   "supplierId": "SUP-002",
+   "date": "2026-11-10",
+   "lines": [
+    {
+     "id": "INV-D-0016-L1",
+     "itemId": "ITM-1006",
+     "description": "Legal pad, letter",
+     "quantity": 135,
+     "uom": "each",
+     "unitPrice": 22.18,
+     "extended": 2994.3
+    },
+    {
+     "id": "INV-D-0016-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 84.79,
+     "extended": 84.79
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0017",
+   "supplierId": "SUP-002",
+   "date": "2026-11-19",
+   "lines": [
+    {
+     "id": "INV-D-0017-L1",
+     "itemId": "ITM-1004",
+     "description": "Toner cartridge, medium",
+     "quantity": 34,
+     "uom": "each",
+     "unitPrice": 53.28,
+     "extended": 1811.52
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0018",
+   "supplierId": "SUP-003",
+   "date": "2025-06-04",
+   "lines": [
+    {
+     "id": "INV-D-0018-L1",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 22,
+     "uom": "each",
+     "unitPrice": 16.19,
+     "extended": 356.18
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0019",
+   "supplierId": "SUP-003",
+   "date": "2025-07-01",
+   "lines": [
+    {
+     "id": "INV-D-0019-L1",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 33,
+     "uom": "each",
+     "unitPrice": 310.01,
+     "extended": 10230.33
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0020",
+   "supplierId": "SUP-003",
+   "date": "2025-08-03",
+   "lines": [
+    {
+     "id": "INV-D-0020-L1",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 204,
+     "uom": "each",
+     "unitPrice": 16.19,
+     "extended": 3302.76
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0021",
+   "supplierId": "SUP-003",
+   "date": "2025-09-25",
+   "lines": [
+    {
+     "id": "INV-D-0021-L1",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 536,
+     "uom": "each",
+     "unitPrice": 7.27,
+     "extended": 3896.72
+    },
+    {
+     "id": "INV-D-0021-L2",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 158,
+     "uom": "each",
+     "unitPrice": 16.19,
+     "extended": 2558.02
+    },
+    {
+     "id": "INV-D-0021-L3",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 4,
+     "uom": "each",
+     "unitPrice": 320.86,
+     "extended": 1283.44
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0022",
+   "supplierId": "SUP-003",
+   "date": "2025-09-27",
+   "lines": [
+    {
+     "id": "INV-D-0022-L1",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 20,
+     "uom": "each",
+     "unitPrice": 310.01,
+     "extended": 6200.2
+    },
+    {
+     "id": "INV-D-0022-L2",
+     "itemId": "ITM-1009",
+     "description": "Headset, compact",
+     "quantity": 13,
+     "uom": "each",
+     "unitPrice": 226.18,
+     "extended": 2940.34
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0023",
+   "supplierId": "SUP-003",
+   "date": "2025-10-20",
+   "lines": [
+    {
+     "id": "INV-D-0023-L1",
+     "itemId": "ITM-1009",
+     "description": "Headset, compact",
+     "quantity": 36,
+     "uom": "each",
+     "unitPrice": 226.18,
+     "extended": 8142.48
+    },
+    {
+     "id": "INV-D-0023-L2",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 49,
+     "uom": "each",
+     "unitPrice": 16.19,
+     "extended": 793.31
+    },
+    {
+     "id": "INV-D-0023-L3",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 2747,
+     "uom": "each",
+     "unitPrice": 6.95,
+     "extended": 19091.65
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0024",
+   "supplierId": "SUP-003",
+   "date": "2026-01-10",
+   "lines": [
+    {
+     "id": "INV-D-0024-L1",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 180,
+     "uom": "each",
+     "unitPrice": 15.74,
+     "extended": 2833.2
+    },
+    {
+     "id": "INV-D-0024-L2",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 33,
+     "uom": "each",
+     "unitPrice": 310.01,
+     "extended": 10230.33
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0025",
+   "supplierId": "SUP-003",
+   "date": "2026-02-03",
+   "lines": [
+    {
+     "id": "INV-D-0025-L1",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 152,
+     "uom": "each",
+     "unitPrice": 15.74,
+     "extended": 2392.48
+    },
+    {
+     "id": "INV-D-0025-L2",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 2393,
+     "uom": "each",
+     "unitPrice": 7.53,
+     "extended": 18019.29
+    },
+    {
+     "id": "INV-D-0025-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 201.4,
+     "extended": 201.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0026",
+   "supplierId": "SUP-003",
+   "date": "2026-02-14",
+   "lines": [
+    {
+     "id": "INV-D-0026-L1",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 600,
+     "uom": "each",
+     "unitPrice": 7.27,
+     "extended": 4362
+    },
+    {
+     "id": "INV-D-0026-L2",
+     "itemId": "ITM-1009",
+     "description": "Headset, compact",
+     "quantity": 24,
+     "uom": "each",
+     "unitPrice": 226.18,
+     "extended": 5428.32
+    },
+    {
+     "id": "INV-D-0026-L3",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 53,
+     "uom": "each",
+     "unitPrice": 17.99,
+     "extended": 953.47
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0027",
+   "supplierId": "SUP-003",
+   "date": "2026-05-18",
+   "lines": [
+    {
+     "id": "INV-D-0027-L1",
+     "itemId": "ITM-1010",
+     "description": "Monitor arm, standard",
+     "quantity": 231,
+     "uom": "each",
+     "unitPrice": 16.55,
+     "extended": 3823.05
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0028",
+   "supplierId": "SUP-003",
+   "date": "2026-08-04",
+   "lines": [
+    {
+     "id": "INV-D-0028-L1",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 12,
+     "uom": "each",
+     "unitPrice": 320.86,
+     "extended": 3850.32
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0029",
+   "supplierId": "SUP-003",
+   "date": "2026-08-20",
+   "lines": [
+    {
+     "id": "INV-D-0029-L1",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 36,
+     "uom": "each",
+     "unitPrice": 327.18,
+     "extended": 11778.48
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0030",
+   "supplierId": "SUP-003",
+   "date": "2026-09-06",
+   "lines": [
+    {
+     "id": "INV-D-0030-L1",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 1266,
+     "uom": "each",
+     "unitPrice": 6.95,
+     "extended": 8798.7
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0031",
+   "supplierId": "SUP-003",
+   "date": "2026-09-07",
+   "lines": [
+    {
+     "id": "INV-D-0031-L1",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 164,
+     "uom": "each",
+     "unitPrice": 7.67,
+     "extended": 1257.88
+    },
+    {
+     "id": "INV-D-0031-L2",
+     "itemId": "ITM-1009",
+     "description": "Headset, compact",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 226.18,
+     "extended": 452.36
+    },
+    {
+     "id": "INV-D-0031-L3",
+     "itemId": "ITM-1007",
+     "description": "Compact keyboard, travel",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 320.86,
+     "extended": 962.58
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0032",
+   "supplierId": "SUP-003",
+   "date": "2026-09-18",
+   "lines": [
+    {
+     "id": "INV-D-0032-L1",
+     "itemId": "ITM-1008",
+     "description": "Compact keyboard, silver",
+     "quantity": 2765,
+     "uom": "each",
+     "unitPrice": 6.95,
+     "extended": 19216.75
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0033",
+   "supplierId": "SUP-003",
+   "date": "2026-10-07",
+   "lines": [
+    {
+     "id": "INV-D-0033-L1",
+     "itemId": "ITM-1009",
+     "description": "Headset, compact",
+     "quantity": 25,
+     "uom": "each",
+     "unitPrice": 226.18,
+     "extended": 5654.5
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0034",
+   "supplierId": "SUP-004",
+   "date": "2025-11-11",
+   "lines": [
+    {
+     "id": "INV-D-0034-L1",
+     "itemId": "ITM-1011",
+     "description": "Footrest, mesh",
+     "quantity": 34,
+     "uom": "each",
+     "unitPrice": 355.61,
+     "extended": 12090.74
+    },
+    {
+     "id": "INV-D-0034-L2",
+     "itemId": "ITM-1012",
+     "description": "Desk top, low",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 281.34,
+     "extended": 562.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0035",
+   "supplierId": "SUP-004",
+   "date": "2025-11-16",
+   "lines": [
+    {
+     "id": "INV-D-0035-L1",
+     "itemId": "ITM-1014",
+     "description": "Bookcase, black",
+     "quantity": 15,
+     "uom": "each",
+     "unitPrice": 105.33,
+     "extended": 1579.95
+    },
+    {
+     "id": "INV-D-0035-L2",
+     "itemId": "ITM-1013",
+     "description": "Task chair, tall",
+     "quantity": 24,
+     "uom": "each",
+     "unitPrice": 92.45,
+     "extended": 2218.8
+    },
+    {
+     "id": "INV-D-0035-L3",
+     "itemId": "ITM-1016",
+     "description": "Coat rack, tall",
+     "quantity": 49,
+     "uom": "each",
+     "unitPrice": 440.12,
+     "extended": 21565.88
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0036",
+   "supplierId": "SUP-004",
+   "date": "2025-12-23",
+   "lines": [
+    {
+     "id": "INV-D-0036-L1",
+     "itemId": "ITM-1014",
+     "description": "Bookcase, black",
+     "quantity": 18,
+     "uom": "each",
+     "unitPrice": 105.33,
+     "extended": 1895.94
+    },
+    {
+     "id": "INV-D-0036-L2",
+     "itemId": "ITM-1011",
+     "description": "Footrest, mesh",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 355.61,
+     "extended": 1066.83
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0037",
+   "supplierId": "SUP-004",
+   "date": "2026-01-31",
+   "lines": [
+    {
+     "id": "INV-D-0037-L1",
+     "itemId": "ITM-1016",
+     "description": "Coat rack, tall",
+     "quantity": 35,
+     "uom": "each",
+     "unitPrice": 440.12,
+     "extended": 15404.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0038",
+   "supplierId": "SUP-004",
+   "date": "2026-02-15",
+   "lines": [
+    {
+     "id": "INV-D-0038-L1",
+     "itemId": "ITM-1013",
+     "description": "Task chair, tall",
+     "quantity": 19,
+     "uom": "each",
+     "unitPrice": 92.45,
+     "extended": 1756.55
+    },
+    {
+     "id": "INV-D-0038-L2",
+     "itemId": "ITM-1015",
+     "description": "Footrest, white",
+     "quantity": 10,
+     "uom": "each",
+     "unitPrice": 159.39,
+     "extended": 1593.9
+    },
+    {
+     "id": "INV-D-0038-L3",
+     "itemId": "ITM-1016",
+     "description": "Coat rack, tall",
+     "quantity": 59,
+     "uom": "each",
+     "unitPrice": 414.37,
+     "extended": 24447.83
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0039",
+   "supplierId": "SUP-004",
+   "date": "2026-03-16",
+   "lines": [
+    {
+     "id": "INV-D-0039-L1",
+     "itemId": "ITM-1016",
+     "description": "Coat rack, tall",
+     "quantity": 42,
+     "uom": "each",
+     "unitPrice": 471.93,
+     "extended": 19821.06
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0040",
+   "supplierId": "SUP-004",
+   "date": "2026-04-18",
+   "lines": [
+    {
+     "id": "INV-D-0040-L1",
+     "itemId": "ITM-1013",
+     "description": "Task chair, tall",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 92.45,
+     "extended": 92.45
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0041",
+   "supplierId": "SUP-004",
+   "date": "2026-05-29",
+   "lines": [
+    {
+     "id": "INV-D-0041-L1",
+     "itemId": "ITM-1012",
+     "description": "Desk top, low",
+     "quantity": 4,
+     "uom": "each",
+     "unitPrice": 281.34,
+     "extended": 1125.36
+    },
+    {
+     "id": "INV-D-0041-L2",
+     "itemId": "ITM-1017",
+     "description": "Caster set, black",
+     "quantity": 16,
+     "uom": "each",
+     "unitPrice": 213.67,
+     "extended": 3418.72
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0042",
+   "supplierId": "SUP-004",
+   "date": "2026-06-20",
+   "lines": [
+    {
+     "id": "INV-D-0042-L1",
+     "itemId": "ITM-1013",
+     "description": "Task chair, tall",
+     "quantity": 26,
+     "uom": "each",
+     "unitPrice": 92.45,
+     "extended": 2403.7
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0043",
+   "supplierId": "SUP-004",
+   "date": "2026-08-21",
+   "lines": [
+    {
+     "id": "INV-D-0043-L1",
+     "itemId": "ITM-1015",
+     "description": "Footrest, white",
+     "quantity": 13,
+     "uom": "each",
+     "unitPrice": 159.39,
+     "extended": 2072.07
+    },
+    {
+     "id": "INV-D-0043-L2",
+     "itemId": "ITM-1014",
+     "description": "Bookcase, black",
+     "quantity": 36,
+     "uom": "each",
+     "unitPrice": 110.87,
+     "extended": 3991.32
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0044",
+   "supplierId": "SUP-004",
+   "date": "2026-10-02",
+   "lines": [
+    {
+     "id": "INV-D-0044-L1",
+     "itemId": "ITM-1011",
+     "description": "Footrest, mesh",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 355.61,
+     "extended": 2133.66
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0045",
+   "supplierId": "SUP-004",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "id": "INV-D-0045-L1",
+     "itemId": "ITM-1017",
+     "description": "Caster set, black",
+     "quantity": 10,
+     "uom": "each",
+     "unitPrice": 219.01,
+     "extended": 2190.1
+    },
+    {
+     "id": "INV-D-0045-L2",
+     "itemId": "ITM-1013",
+     "description": "Task chair, tall",
+     "quantity": 25,
+     "uom": "each",
+     "unitPrice": 97.54,
+     "extended": 2438.5
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0046",
+   "supplierId": "SUP-005",
+   "date": "2024-12-16",
+   "lines": [
+    {
+     "id": "INV-D-0046-L1",
+     "itemId": "ITM-1022",
+     "description": "Filter paper box, amber",
+     "quantity": 160,
+     "uom": "each",
+     "unitPrice": 25.81,
+     "extended": 4129.6
+    },
+    {
+     "id": "INV-D-0046-L2",
+     "itemId": "ITM-1025",
+     "description": "Safety goggles, standard",
+     "quantity": 62,
+     "uom": "each",
+     "unitPrice": 11.55,
+     "extended": 716.1
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0047",
+   "supplierId": "SUP-005",
+   "date": "2025-03-07",
+   "lines": [
+    {
+     "id": "INV-D-0047-L1",
+     "itemId": "ITM-1023",
+     "description": "Sample vial pack, clear",
+     "quantity": 563,
+     "uom": "each",
+     "unitPrice": 4.02,
+     "extended": 2263.26
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0048",
+   "supplierId": "SUP-005",
+   "date": "2025-08-12",
+   "lines": [
+    {
+     "id": "INV-D-0048-L1",
+     "itemId": "ITM-1023",
+     "description": "Sample vial pack, clear",
+     "quantity": 319,
+     "uom": "each",
+     "unitPrice": 4.25,
+     "extended": 1355.75
+    },
+    {
+     "id": "INV-D-0048-L2",
+     "itemId": "ITM-1023",
+     "description": "Sample vial pack, clear",
+     "quantity": 319,
+     "uom": "each",
+     "unitPrice": 4.25,
+     "extended": 1355.75
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0049",
+   "supplierId": "SUP-005",
+   "date": "2026-05-17",
+   "lines": [
+    {
+     "id": "INV-D-0049-L1",
+     "itemId": "ITM-1022",
+     "description": "Filter paper box, amber",
+     "quantity": 198,
+     "uom": "each",
+     "unitPrice": 27.16,
+     "extended": 5377.68
+    },
+    {
+     "id": "INV-D-0049-L2",
+     "itemId": "ITM-1025",
+     "description": "Safety goggles, standard",
+     "quantity": 198,
+     "uom": "each",
+     "unitPrice": 11.86,
+     "extended": 2348.28
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0050",
+   "supplierId": "SUP-005",
+   "date": "2026-05-21",
+   "lines": [
+    {
+     "id": "INV-D-0050-L1",
+     "itemId": "ITM-1022",
+     "description": "Filter paper box, amber",
+     "quantity": 107,
+     "uom": "each",
+     "unitPrice": 27.16,
+     "extended": 2906.12
+    },
+    {
+     "id": "INV-D-0050-L2",
+     "itemId": "ITM-1021",
+     "description": "Pipette tips rack, amber",
+     "quantity": 329,
+     "uom": "each",
+     "unitPrice": 33.17,
+     "extended": 10912.93
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0051",
+   "supplierId": "SUP-005",
+   "date": "2026-07-26",
+   "lines": [
+    {
+     "id": "INV-D-0051-L1",
+     "itemId": "ITM-1025",
+     "description": "Safety goggles, standard",
+     "quantity": 16,
+     "uom": "each",
+     "unitPrice": 10.63,
+     "extended": 170.08
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0052",
+   "supplierId": "SUP-005",
+   "date": "2026-08-29",
+   "lines": [
+    {
+     "id": "INV-D-0052-L1",
+     "itemId": "ITM-1023",
+     "description": "Sample vial pack, clear",
+     "quantity": 1269,
+     "uom": "each",
+     "unitPrice": 4.25,
+     "extended": 5393.25
+    },
+    {
+     "id": "INV-D-0052-L2",
+     "itemId": "ITM-1025",
+     "description": "Safety goggles, standard",
+     "quantity": 71,
+     "uom": "each",
+     "unitPrice": 10.38,
+     "extended": 736.98
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0053",
+   "supplierId": "SUP-005",
+   "date": "2026-09-05",
+   "lines": [
+    {
+     "id": "INV-D-0053-L1",
+     "itemId": "ITM-1018",
+     "description": "Tube rack, amber",
+     "quantity": 41,
+     "uom": "each",
+     "unitPrice": 11.65,
+     "extended": 477.65
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0054",
+   "supplierId": "SUP-005",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "id": "INV-D-0054-L1",
+     "itemId": "ITM-1018",
+     "description": "Tube rack, amber",
+     "quantity": 127,
+     "uom": "each",
+     "unitPrice": 11.65,
+     "extended": 1479.55
+    },
+    {
+     "id": "INV-D-0054-L2",
+     "itemId": "ITM-1025",
+     "description": "Safety goggles, standard",
+     "quantity": 33,
+     "uom": "each",
+     "unitPrice": 11.32,
+     "extended": 373.56
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0055",
+   "supplierId": "SUP-106",
+   "date": "2026-03-17",
+   "lines": [
+    {
+     "id": "INV-D-0055-L1",
+     "itemId": "ITM-1030",
+     "description": "Corner protector, clear",
+     "quantity": 144,
+     "uom": "each",
+     "unitPrice": 11.42,
+     "extended": 1644.48
+    },
+    {
+     "id": "INV-D-0055-L2",
+     "itemId": "ITM-1032",
+     "description": "Shipping carton, clear",
+     "quantity": 24,
+     "uom": "each",
+     "unitPrice": 34.5,
+     "extended": 828
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0056",
+   "supplierId": "SUP-106",
+   "date": "2026-05-14",
+   "lines": [
+    {
+     "id": "INV-D-0056-L1",
+     "itemId": "ITM-1027",
+     "description": "Packing peanuts bag, light duty",
+     "quantity": 1194,
+     "uom": "each",
+     "unitPrice": 4.66,
+     "extended": 5564.04
+    },
+    {
+     "id": "INV-D-0056-L2",
+     "itemId": "ITM-1032",
+     "description": "Shipping carton, clear",
+     "quantity": 77,
+     "uom": "each",
+     "unitPrice": 33.07,
+     "extended": 2546.39
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0057",
+   "supplierId": "SUP-106",
+   "date": "2026-06-06",
+   "lines": [
+    {
+     "id": "INV-D-0057-L1",
+     "itemId": "ITM-1030",
+     "description": "Corner protector, clear",
+     "quantity": 41,
+     "uom": "each",
+     "unitPrice": 11.42,
+     "extended": 468.22
+    },
+    {
+     "id": "INV-D-0057-L2",
+     "itemId": "ITM-1032",
+     "description": "Shipping carton, clear",
+     "quantity": 24,
+     "uom": "each",
+     "unitPrice": 34.5,
+     "extended": 828
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0058",
+   "supplierId": "SUP-106",
+   "date": "2026-09-29",
+   "lines": [
+    {
+     "id": "INV-D-0058-L1",
+     "itemId": "ITM-1026",
+     "description": "Bubble mailer, medium",
+     "quantity": 37,
+     "uom": "each",
+     "unitPrice": 39.46,
+     "extended": 1460.02
+    },
+    {
+     "id": "INV-D-0058-L2",
+     "itemId": "ITM-1030",
+     "description": "Corner protector, clear",
+     "quantity": 113,
+     "uom": "each",
+     "unitPrice": 11.82,
+     "extended": 1335.66
+    },
+    {
+     "id": "INV-D-0058-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 158.19,
+     "extended": 158.19
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0059",
+   "supplierId": "SUP-106",
+   "date": "2026-10-02",
+   "lines": [
+    {
+     "id": "INV-D-0059-L1",
+     "itemId": "ITM-1027",
+     "description": "Packing peanuts bag, light duty",
+     "quantity": 820,
+     "uom": "each",
+     "unitPrice": 4.44,
+     "extended": 3640.8
+    },
+    {
+     "id": "INV-D-0059-L2",
+     "itemId": "ITM-1028",
+     "description": "Pallet strap coil, medium",
+     "quantity": 109,
+     "uom": "each",
+     "unitPrice": 1.8,
+     "extended": 196.2
+    },
+    {
+     "id": "INV-D-0059-L3",
+     "itemId": "ITM-1032",
+     "description": "Shipping carton, clear",
+     "quantity": 83,
+     "uom": "each",
+     "unitPrice": 33.07,
+     "extended": 2744.81
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0060",
+   "supplierId": "SUP-106",
+   "date": "2026-11-03",
+   "lines": [
+    {
+     "id": "INV-D-0060-L1",
+     "itemId": "ITM-1030",
+     "description": "Corner protector, clear",
+     "quantity": 151,
+     "uom": "each",
+     "unitPrice": 11.42,
+     "extended": 1724.42
+    },
+    {
+     "id": "INV-D-0060-L2",
+     "itemId": "ITM-1032",
+     "description": "Shipping carton, clear",
+     "quantity": 78,
+     "uom": "each",
+     "unitPrice": 33.07,
+     "extended": 2579.46
+    },
+    {
+     "id": "INV-D-0060-L3",
+     "itemId": "ITM-1027",
+     "description": "Packing peanuts bag, light duty",
+     "quantity": 223,
+     "uom": "each",
+     "unitPrice": 4.66,
+     "extended": 1039.18
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0061",
+   "supplierId": "SUP-107",
+   "date": "2025-02-06",
+   "lines": [
+    {
+     "id": "INV-D-0061-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 215,
+     "uom": "each",
+     "unitPrice": 7.24,
+     "extended": 1556.6
+    },
+    {
+     "id": "INV-D-0061-L2",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 1223,
+     "uom": "each",
+     "unitPrice": 3.26,
+     "extended": 3986.98
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0062",
+   "supplierId": "SUP-107",
+   "date": "2025-02-08",
+   "lines": [
+    {
+     "id": "INV-D-0062-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 180,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 1353.6
+    },
+    {
+     "id": "INV-D-0062-L2",
+     "itemId": "ITM-1033",
+     "description": "Glass cleaner bottle, unscented",
+     "quantity": 10,
+     "uom": "each",
+     "unitPrice": 11.68,
+     "extended": 116.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0063",
+   "supplierId": "SUP-107",
+   "date": "2025-02-24",
+   "lines": [
+    {
+     "id": "INV-D-0063-L1",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 738,
+     "uom": "each",
+     "unitPrice": 3.49,
+     "extended": 2575.62
+    },
+    {
+     "id": "INV-D-0063-L2",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 186,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 1398.72
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0064",
+   "supplierId": "SUP-107",
+   "date": "2025-03-24",
+   "lines": [
+    {
+     "id": "INV-D-0064-L1",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 2535,
+     "uom": "each",
+     "unitPrice": 3.26,
+     "extended": 8264.1
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0065",
+   "supplierId": "SUP-107",
+   "date": "2025-04-20",
+   "lines": [
+    {
+     "id": "INV-D-0065-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 95,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 714.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0066",
+   "supplierId": "SUP-107",
+   "date": "2025-05-04",
+   "lines": [
+    {
+     "id": "INV-D-0066-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 177,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 1331.04
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0067",
+   "supplierId": "SUP-107",
+   "date": "2025-08-30",
+   "lines": [
+    {
+     "id": "INV-D-0067-L1",
+     "itemId": "ITM-1033",
+     "description": "Glass cleaner bottle, unscented",
+     "quantity": 22,
+     "uom": "case",
+     "unitPrice": 11.68,
+     "extended": 256.96
+    },
+    {
+     "id": "INV-D-0067-L2",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 72,
+     "uom": "each",
+     "unitPrice": 7.78,
+     "extended": 560.16
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0068",
+   "supplierId": "SUP-107",
+   "date": "2025-11-23",
+   "lines": [
+    {
+     "id": "INV-D-0068-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 110,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 827.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0069",
+   "supplierId": "SUP-107",
+   "date": "2025-11-24",
+   "lines": [
+    {
+     "id": "INV-D-0069-L1",
+     "itemId": "ITM-1034",
+     "description": "Floor cleaner jug, blue",
+     "quantity": 49,
+     "uom": "each",
+     "unitPrice": 30.52,
+     "extended": 1495.48
+    },
+    {
+     "id": "INV-D-0069-L2",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 45.12
+    },
+    {
+     "id": "INV-D-0069-L3",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 45.12
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0070",
+   "supplierId": "SUP-107",
+   "date": "2025-12-08",
+   "lines": [
+    {
+     "id": "INV-D-0070-L1",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 354,
+     "uom": "each",
+     "unitPrice": 3.31,
+     "extended": 1171.74
+    },
+    {
+     "id": "INV-D-0070-L2",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 186,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 1398.72
+    },
+    {
+     "id": "INV-D-0070-L3",
+     "itemId": "ITM-1033",
+     "description": "Glass cleaner bottle, unscented",
+     "quantity": 27,
+     "uom": "case",
+     "unitPrice": 11.68,
+     "extended": 315.36
+    },
+    {
+     "id": "INV-D-0070-L4",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 306.75,
+     "extended": 306.75
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0071",
+   "supplierId": "SUP-107",
+   "date": "2025-12-17",
+   "lines": [
+    {
+     "id": "INV-D-0071-L1",
+     "itemId": "ITM-1033",
+     "description": "Glass cleaner bottle, unscented",
+     "quantity": 20,
+     "uom": "case",
+     "unitPrice": 11.68,
+     "extended": 233.6
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0072",
+   "supplierId": "SUP-107",
+   "date": "2026-01-01",
+   "lines": [
+    {
+     "id": "INV-D-0072-L1",
+     "itemId": "ITM-1035",
+     "description": "Dust pan set, heavy duty",
+     "quantity": 23,
+     "uom": "each",
+     "unitPrice": 7.52,
+     "extended": 172.96
+    },
+    {
+     "id": "INV-D-0072-L2",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 79,
+     "uom": "each",
+     "unitPrice": 3.78,
+     "extended": 298.62
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0073",
+   "supplierId": "SUP-107",
+   "date": "2026-02-17",
+   "lines": [
+    {
+     "id": "INV-D-0073-L1",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 174,
+     "uom": "each",
+     "unitPrice": 3.78,
+     "extended": 657.72
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0074",
+   "supplierId": "SUP-107",
+   "date": "2026-06-07",
+   "lines": [
+    {
+     "id": "INV-D-0074-L1",
+     "itemId": "ITM-1034",
+     "description": "Floor cleaner jug, blue",
+     "quantity": 26,
+     "uom": "each",
+     "unitPrice": 30.52,
+     "extended": 793.52
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0075",
+   "supplierId": "SUP-107",
+   "date": "2026-08-18",
+   "lines": [
+    {
+     "id": "INV-D-0075-L1",
+     "itemId": "ITM-1036",
+     "description": "Microfiber cloth pack, standard",
+     "quantity": 532,
+     "uom": "each",
+     "unitPrice": 3.49,
+     "extended": 1856.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0076",
+   "supplierId": "SUP-108",
+   "date": "2026-04-12",
+   "lines": [
+    {
+     "id": "INV-D-0076-L1",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 248,
+     "uom": "each",
+     "unitPrice": 5.03,
+     "extended": 1247.44
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0077",
+   "supplierId": "SUP-108",
+   "date": "2026-04-25",
+   "lines": [
+    {
+     "id": "INV-D-0077-L1",
+     "itemId": "ITM-1039",
+     "description": "Terminal block, long",
+     "quantity": 231,
+     "uom": "each",
+     "unitPrice": 14.04,
+     "extended": 3243.24
+    },
+    {
+     "id": "INV-D-0077-L2",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 59,
+     "uom": "each",
+     "unitPrice": 62.06,
+     "extended": 3661.54
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0078",
+   "supplierId": "SUP-108",
+   "date": "2026-05-03",
+   "lines": [
+    {
+     "id": "INV-D-0078-L1",
+     "itemId": "ITM-1040",
+     "description": "Wire nut bag, white",
+     "quantity": 177,
+     "uom": "each",
+     "unitPrice": 29.69,
+     "extended": 5255.13
+    },
+    {
+     "id": "INV-D-0078-L2",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 69.75,
+     "extended": 209.25
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0079",
+   "supplierId": "SUP-108",
+   "date": "2026-05-18",
+   "lines": [
+    {
+     "id": "INV-D-0079-L1",
+     "itemId": "ITM-1042",
+     "description": "Cable tie bag, long",
+     "quantity": 171,
+     "uom": "each",
+     "unitPrice": 7.2,
+     "extended": 1231.2
+    },
+    {
+     "id": "INV-D-0079-L2",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 65,
+     "uom": "each",
+     "unitPrice": 62.06,
+     "extended": 4033.9
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0080",
+   "supplierId": "SUP-108",
+   "date": "2026-05-25",
+   "lines": [
+    {
+     "id": "INV-D-0080-L1",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 851,
+     "uom": "each",
+     "unitPrice": 4.76,
+     "extended": 4050.76
+    },
+    {
+     "id": "INV-D-0080-L2",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 100,
+     "uom": "each",
+     "unitPrice": 66.29,
+     "extended": 6629
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0081",
+   "supplierId": "SUP-108",
+   "date": "2026-06-22",
+   "lines": [
+    {
+     "id": "INV-D-0081-L1",
+     "itemId": "ITM-1039",
+     "description": "Terminal block, long",
+     "quantity": 44,
+     "uom": "each",
+     "unitPrice": 14.04,
+     "extended": 617.76
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0082",
+   "supplierId": "SUP-108",
+   "date": "2026-07-05",
+   "lines": [
+    {
+     "id": "INV-D-0082-L1",
+     "itemId": "ITM-1042",
+     "description": "Cable tie bag, long",
+     "quantity": 111,
+     "uom": "each",
+     "unitPrice": 7.2,
+     "extended": 799.2
+    },
+    {
+     "id": "INV-D-0082-L2",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 207,
+     "uom": "each",
+     "unitPrice": 5.03,
+     "extended": 1041.21
+    },
+    {
+     "id": "INV-D-0082-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 47.71,
+     "extended": 47.71
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0083",
+   "supplierId": "SUP-108",
+   "date": "2026-08-02",
+   "lines": [
+    {
+     "id": "INV-D-0083-L1",
+     "itemId": "ITM-1039",
+     "description": "Terminal block, long",
+     "quantity": 105,
+     "uom": "each",
+     "unitPrice": 14.04,
+     "extended": 1474.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0084",
+   "supplierId": "SUP-108",
+   "date": "2026-08-29",
+   "lines": [
+    {
+     "id": "INV-D-0084-L1",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 69.75,
+     "extended": 139.5
+    },
+    {
+     "id": "INV-D-0084-L2",
+     "itemId": "ITM-1042",
+     "description": "Cable tie bag, long",
+     "quantity": 136,
+     "uom": "each",
+     "unitPrice": 7.58,
+     "extended": 1030.88
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0085",
+   "supplierId": "SUP-108",
+   "date": "2026-09-10",
+   "lines": [
+    {
+     "id": "INV-D-0085-L1",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 613,
+     "uom": "each",
+     "unitPrice": 4.76,
+     "extended": 2917.88
+    },
+    {
+     "id": "INV-D-0085-L2",
+     "itemId": "ITM-1041",
+     "description": "Wire nut bag, long",
+     "quantity": 48,
+     "uom": "each",
+     "unitPrice": 66.29,
+     "extended": 3181.92
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0086",
+   "supplierId": "SUP-108",
+   "date": "2026-09-22",
+   "lines": [
+    {
+     "id": "INV-D-0086-L1",
+     "itemId": "ITM-1042",
+     "description": "Cable tie bag, long",
+     "quantity": 52,
+     "uom": "each",
+     "unitPrice": 7.2,
+     "extended": 374.4
+    },
+    {
+     "id": "INV-D-0086-L2",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 499,
+     "uom": "each",
+     "unitPrice": 4.76,
+     "extended": 2375.24
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0087",
+   "supplierId": "SUP-108",
+   "date": "2026-09-25",
+   "lines": [
+    {
+     "id": "INV-D-0087-L1",
+     "itemId": "ITM-1042",
+     "description": "Cable tie bag, long",
+     "quantity": 79,
+     "uom": "each",
+     "unitPrice": 7.2,
+     "extended": 568.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0088",
+   "supplierId": "SUP-108",
+   "date": "2026-09-29",
+   "lines": [
+    {
+     "id": "INV-D-0088-L1",
+     "itemId": "ITM-1040",
+     "description": "Wire nut bag, white",
+     "quantity": 118,
+     "uom": "each",
+     "unitPrice": 27.87,
+     "extended": 3288.66
+    },
+    {
+     "id": "INV-D-0088-L2",
+     "itemId": "ITM-1039",
+     "description": "Terminal block, long",
+     "quantity": 100,
+     "uom": "each",
+     "unitPrice": 15.81,
+     "extended": 1581
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0089",
+   "supplierId": "SUP-108",
+   "date": "2026-10-22",
+   "lines": [
+    {
+     "id": "INV-D-0089-L1",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 248,
+     "uom": "each",
+     "unitPrice": 5.03,
+     "extended": 1247.44
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0090",
+   "supplierId": "SUP-108",
+   "date": "2026-11-14",
+   "lines": [
+    {
+     "id": "INV-D-0090-L1",
+     "itemId": "ITM-1037",
+     "description": "Conduit strap, black",
+     "quantity": 2027,
+     "uom": "each",
+     "unitPrice": 4.76,
+     "extended": 9648.52
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0091",
+   "supplierId": "SUP-109",
+   "date": "2026-05-06",
+   "lines": [
+    {
+     "id": "INV-D-0091-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 1021,
+     "uom": "each",
+     "unitPrice": 1.79,
+     "extended": 1827.59
+    },
+    {
+     "id": "INV-D-0091-L2",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 171,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 1079.01
+    },
+    {
+     "id": "INV-D-0091-L3",
+     "itemId": "ITM-1046",
+     "description": "Anchor sleeve, M10 stainless",
+     "quantity": 1,
+     "uom": "case",
+     "unitPrice": 3.71,
+     "extended": 3.71
+    },
+    {
+     "id": "INV-D-0091-L4",
+     "itemId": "ITM-1044",
+     "description": "Cotter pin, M16 zinc",
+     "quantity": 14,
+     "uom": "case",
+     "unitPrice": 6.52,
+     "extended": 91.28
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0092",
+   "supplierId": "SUP-109",
+   "date": "2026-06-12",
+   "lines": [
+    {
+     "id": "INV-D-0092-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 2252,
+     "uom": "each",
+     "unitPrice": 1.79,
+     "extended": 4031.08
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0093",
+   "supplierId": "SUP-109",
+   "date": "2026-06-14",
+   "lines": [
+    {
+     "id": "INV-D-0093-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 109,
+     "uom": "each",
+     "unitPrice": 1.99,
+     "extended": 216.91
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0094",
+   "supplierId": "SUP-109",
+   "date": "2026-06-19",
+   "lines": [
+    {
+     "id": "INV-D-0094-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 543,
+     "uom": "each",
+     "unitPrice": 1.91,
+     "extended": 1037.13
+    },
+    {
+     "id": "INV-D-0094-L2",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 47,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 296.57
+    },
+    {
+     "id": "INV-D-0094-L3",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 47,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 296.57
+    },
+    {
+     "id": "INV-D-0094-L4",
+     "itemId": "ITM-1044",
+     "description": "Cotter pin, M16 zinc",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 6.93,
+     "extended": 41.58
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0095",
+   "supplierId": "SUP-109",
+   "date": "2026-06-25",
+   "lines": [
+    {
+     "id": "INV-D-0095-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 229,
+     "uom": "each",
+     "unitPrice": 2.21,
+     "extended": 506.09
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0096",
+   "supplierId": "SUP-109",
+   "date": "2026-06-28",
+   "lines": [
+    {
+     "id": "INV-D-0096-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 195,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 1230.45
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0097",
+   "supplierId": "SUP-109",
+   "date": "2026-06-29",
+   "lines": [
+    {
+     "id": "INV-D-0097-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 160,
+     "uom": "each",
+     "unitPrice": 1.99,
+     "extended": 318.4
+    },
+    {
+     "id": "INV-D-0097-L2",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 46,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 290.26
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0098",
+   "supplierId": "SUP-109",
+   "date": "2026-07-01",
+   "lines": [
+    {
+     "id": "INV-D-0098-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 411,
+     "uom": "each",
+     "unitPrice": 1.91,
+     "extended": 785.01
+    },
+    {
+     "id": "INV-D-0098-L2",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 79,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 498.49
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0099",
+   "supplierId": "SUP-109",
+   "date": "2026-07-17",
+   "lines": [
+    {
+     "id": "INV-D-0099-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 47,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 296.57
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0100",
+   "supplierId": "SUP-109",
+   "date": "2026-08-10",
+   "lines": [
+    {
+     "id": "INV-D-0100-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 175,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 1104.25
+    },
+    {
+     "id": "INV-D-0100-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 77.65,
+     "extended": 77.65
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0101",
+   "supplierId": "SUP-109",
+   "date": "2026-08-26",
+   "lines": [
+    {
+     "id": "INV-D-0101-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 61,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 384.91
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0102",
+   "supplierId": "SUP-109",
+   "date": "2026-08-29",
+   "lines": [
+    {
+     "id": "INV-D-0102-L1",
+     "itemId": "ITM-1043",
+     "description": "Carriage bolt, M12 stainless",
+     "quantity": 1118,
+     "uom": "each",
+     "unitPrice": 1.79,
+     "extended": 2001.22
+    },
+    {
+     "id": "INV-D-0102-L2",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 194,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 1224.14
+    },
+    {
+     "id": "INV-D-0102-L3",
+     "itemId": "ITM-1046",
+     "description": "Anchor sleeve, M10 stainless",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 3.71,
+     "extended": 22.26
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0103",
+   "supplierId": "SUP-109",
+   "date": "2026-10-13",
+   "lines": [
+    {
+     "id": "INV-D-0103-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 158,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 996.98
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0104",
+   "supplierId": "SUP-109",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "id": "INV-D-0104-L1",
+     "itemId": "ITM-1045",
+     "description": "Carriage bolt, M6 zinc",
+     "quantity": 35,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 220.85
+    },
+    {
+     "id": "INV-D-0104-L2",
+     "itemId": "ITM-1046",
+     "description": "Anchor sleeve, M10 stainless",
+     "quantity": 17,
+     "uom": "case",
+     "unitPrice": 3.71,
+     "extended": 63.07
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0105",
+   "supplierId": "SUP-110",
+   "date": "2025-04-27",
+   "lines": [
+    {
+     "id": "INV-D-0105-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 139,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 3486.12
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0106",
+   "supplierId": "SUP-110",
+   "date": "2025-07-08",
+   "lines": [
+    {
+     "id": "INV-D-0106-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 721,
+     "uom": "each",
+     "unitPrice": 5.99,
+     "extended": 4318.79
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0107",
+   "supplierId": "SUP-110",
+   "date": "2025-09-19",
+   "lines": [
+    {
+     "id": "INV-D-0107-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 32,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 802.56
+    },
+    {
+     "id": "INV-D-0107-L2",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 99,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 671.22
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0108",
+   "supplierId": "SUP-110",
+   "date": "2025-10-09",
+   "lines": [
+    {
+     "id": "INV-D-0108-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 17,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 115.26
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0109",
+   "supplierId": "SUP-110",
+   "date": "2025-10-14",
+   "lines": [
+    {
+     "id": "INV-D-0109-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 328,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 2069.68
+    },
+    {
+     "id": "INV-D-0109-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 160.72,
+     "extended": 160.72
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0110",
+   "supplierId": "SUP-110",
+   "date": "2025-11-22",
+   "lines": [
+    {
+     "id": "INV-D-0110-L1",
+     "itemId": "ITM-1048",
+     "description": "Hanging folder box, red",
+     "quantity": 14,
+     "uom": "case",
+     "unitPrice": 23.03,
+     "extended": 322.42
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0111",
+   "supplierId": "SUP-110",
+   "date": "2025-12-17",
+   "lines": [
+    {
+     "id": "INV-D-0111-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 207,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 5191.56
+    },
+    {
+     "id": "INV-D-0111-L2",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 516,
+     "uom": "each",
+     "unitPrice": 5.99,
+     "extended": 3090.84
+    },
+    {
+     "id": "INV-D-0111-L3",
+     "itemId": "ITM-1048",
+     "description": "Hanging folder box, red",
+     "quantity": 1,
+     "uom": "case",
+     "unitPrice": 23.03,
+     "extended": 23.03
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0112",
+   "supplierId": "SUP-110",
+   "date": "2025-12-18",
+   "lines": [
+    {
+     "id": "INV-D-0112-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 82,
+     "uom": "each",
+     "unitPrice": 26.33,
+     "extended": 2159.06
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0113",
+   "supplierId": "SUP-110",
+   "date": "2025-12-20",
+   "lines": [
+    {
+     "id": "INV-D-0113-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 57,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 1429.56
+    },
+    {
+     "id": "INV-D-0113-L2",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 90,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 610.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0114",
+   "supplierId": "SUP-110",
+   "date": "2026-01-05",
+   "lines": [
+    {
+     "id": "INV-D-0114-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 131,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 3285.48
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0115",
+   "supplierId": "SUP-110",
+   "date": "2026-01-07",
+   "lines": [
+    {
+     "id": "INV-D-0115-L1",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 28,
+     "uom": "each",
+     "unitPrice": 25.08,
+     "extended": 702.24
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0116",
+   "supplierId": "SUP-110",
+   "date": "2026-02-04",
+   "lines": [
+    {
+     "id": "INV-D-0116-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 379,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 2391.49
+    },
+    {
+     "id": "INV-D-0116-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 62.58,
+     "extended": 62.58
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0117",
+   "supplierId": "SUP-110",
+   "date": "2026-04-03",
+   "lines": [
+    {
+     "id": "INV-D-0117-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 60,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 406.8
+    },
+    {
+     "id": "INV-D-0117-L2",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 60,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 406.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0118",
+   "supplierId": "SUP-110",
+   "date": "2026-05-23",
+   "lines": [
+    {
+     "id": "INV-D-0118-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 41,
+     "uom": "each",
+     "unitPrice": 6.78,
+     "extended": 277.98
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0119",
+   "supplierId": "SUP-110",
+   "date": "2026-06-05",
+   "lines": [
+    {
+     "id": "INV-D-0119-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 1311,
+     "uom": "each",
+     "unitPrice": 6.67,
+     "extended": 8744.37
+    },
+    {
+     "id": "INV-D-0119-L2",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 163,
+     "uom": "each",
+     "unitPrice": 28.07,
+     "extended": 4575.41
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0120",
+   "supplierId": "SUP-110",
+   "date": "2026-07-19",
+   "lines": [
+    {
+     "id": "INV-D-0120-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 1381,
+     "uom": "each",
+     "unitPrice": 5.99,
+     "extended": 8272.19
+    },
+    {
+     "id": "INV-D-0120-L2",
+     "itemId": "ITM-1049",
+     "description": "Toner cartridge, recycled",
+     "quantity": 173,
+     "uom": "each",
+     "unitPrice": 27.6,
+     "extended": 4774.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0121",
+   "supplierId": "SUP-110",
+   "date": "2026-07-26",
+   "lines": [
+    {
+     "id": "INV-D-0121-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 421,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 2656.51
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0122",
+   "supplierId": "SUP-110",
+   "date": "2026-08-22",
+   "lines": [
+    {
+     "id": "INV-D-0122-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 84,
+     "uom": "each",
+     "unitPrice": 7.35,
+     "extended": 617.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0123",
+   "supplierId": "SUP-110",
+   "date": "2026-08-26",
+   "lines": [
+    {
+     "id": "INV-D-0123-L1",
+     "itemId": "ITM-1047",
+     "description": "Gel pen, medium",
+     "quantity": 362,
+     "uom": "each",
+     "unitPrice": 6.31,
+     "extended": 2284.22
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0124",
+   "supplierId": "SUP-111",
+   "date": "2025-08-03",
+   "lines": [
+    {
+     "id": "INV-D-0124-L1",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 24,
+     "uom": "each",
+     "unitPrice": 122.38,
+     "extended": 2937.12
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0125",
+   "supplierId": "SUP-111",
+   "date": "2025-08-06",
+   "lines": [
+    {
+     "id": "INV-D-0125-L1",
+     "itemId": "ITM-1050",
+     "description": "HDMI cable, slim",
+     "quantity": 51,
+     "uom": "each",
+     "unitPrice": 22.19,
+     "extended": 1131.69
+    },
+    {
+     "id": "INV-D-0125-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 151.21,
+     "extended": 151.21
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0126",
+   "supplierId": "SUP-111",
+   "date": "2025-10-05",
+   "lines": [
+    {
+     "id": "INV-D-0126-L1",
+     "itemId": "ITM-1053",
+     "description": "Patch cable, office",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 51.27,
+     "extended": 102.54
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0127",
+   "supplierId": "SUP-111",
+   "date": "2025-11-29",
+   "lines": [
+    {
+     "id": "INV-D-0127-L1",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 34,
+     "uom": "each",
+     "unitPrice": 122.38,
+     "extended": 4160.92
+    },
+    {
+     "id": "INV-D-0127-L2",
+     "itemId": "ITM-1053",
+     "description": "Patch cable, office",
+     "quantity": 35,
+     "uom": "each",
+     "unitPrice": 51.27,
+     "extended": 1794.45
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0128",
+   "supplierId": "SUP-111",
+   "date": "2026-03-04",
+   "lines": [
+    {
+     "id": "INV-D-0128-L1",
+     "itemId": "ITM-1051",
+     "description": "Laptop dock, standard",
+     "quantity": 25,
+     "uom": "each",
+     "unitPrice": 264.83,
+     "extended": 6620.75
+    },
+    {
+     "id": "INV-D-0128-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 174.06,
+     "extended": 174.06
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0129",
+   "supplierId": "SUP-111",
+   "date": "2026-04-11",
+   "lines": [
+    {
+     "id": "INV-D-0129-L1",
+     "itemId": "ITM-1050",
+     "description": "HDMI cable, slim",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 23.3,
+     "extended": 69.9
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0130",
+   "supplierId": "SUP-111",
+   "date": "2026-04-20",
+   "lines": [
+    {
+     "id": "INV-D-0130-L1",
+     "itemId": "ITM-1051",
+     "description": "Laptop dock, standard",
+     "quantity": 17,
+     "uom": "each",
+     "unitPrice": 264.83,
+     "extended": 4502.11
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0131",
+   "supplierId": "SUP-111",
+   "date": "2026-04-24",
+   "lines": [
+    {
+     "id": "INV-D-0131-L1",
+     "itemId": "ITM-1051",
+     "description": "Laptop dock, standard",
+     "quantity": 14,
+     "uom": "each",
+     "unitPrice": 264.83,
+     "extended": 3707.62
+    },
+    {
+     "id": "INV-D-0131-L2",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 122.38,
+     "extended": 244.76
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0132",
+   "supplierId": "SUP-111",
+   "date": "2026-06-13",
+   "lines": [
+    {
+     "id": "INV-D-0132-L1",
+     "itemId": "ITM-1051",
+     "description": "Laptop dock, standard",
+     "quantity": 29,
+     "uom": "each",
+     "unitPrice": 264.83,
+     "extended": 7680.07
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0133",
+   "supplierId": "SUP-111",
+   "date": "2026-08-02",
+   "lines": [
+    {
+     "id": "INV-D-0133-L1",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 128.1,
+     "extended": 256.2
+    },
+    {
+     "id": "INV-D-0133-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 318.89,
+     "extended": 318.89
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0134",
+   "supplierId": "SUP-111",
+   "date": "2026-09-21",
+   "lines": [
+    {
+     "id": "INV-D-0134-L1",
+     "itemId": "ITM-1051",
+     "description": "Laptop dock, standard",
+     "quantity": 17,
+     "uom": "each",
+     "unitPrice": 277.96,
+     "extended": 4725.32
+    },
+    {
+     "id": "INV-D-0134-L2",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 19,
+     "uom": "each",
+     "unitPrice": 124.83,
+     "extended": 2371.77
+    },
+    {
+     "id": "INV-D-0134-L3",
+     "itemId": "ITM-1053",
+     "description": "Patch cable, office",
+     "quantity": 10,
+     "uom": "each",
+     "unitPrice": 64.09,
+     "extended": 640.9
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0135",
+   "supplierId": "SUP-111",
+   "date": "2026-11-19",
+   "lines": [
+    {
+     "id": "INV-D-0135-L1",
+     "itemId": "ITM-1052",
+     "description": "HDMI cable, travel",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 129.98,
+     "extended": 129.98
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0136",
+   "supplierId": "SUP-112",
+   "date": "2024-12-22",
+   "lines": [
+    {
+     "id": "INV-D-0136-L1",
+     "itemId": "ITM-1058",
+     "description": "Task chair, oak",
+     "quantity": 34,
+     "uom": "each",
+     "unitPrice": 457.57,
+     "extended": 15557.38
+    },
+    {
+     "id": "INV-D-0136-L2",
+     "itemId": "ITM-1057",
+     "description": "Filing pedestal, tall",
+     "quantity": 59,
+     "uom": "each",
+     "unitPrice": 34.63,
+     "extended": 2043.17
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0137",
+   "supplierId": "SUP-112",
+   "date": "2025-02-25",
+   "lines": [
+    {
+     "id": "INV-D-0137-L1",
+     "itemId": "ITM-1054",
+     "description": "Caster set, mesh",
+     "quantity": 2,
+     "uom": "each",
+     "unitPrice": 255.28,
+     "extended": 510.56
+    },
+    {
+     "id": "INV-D-0137-L2",
+     "itemId": "ITM-1057",
+     "description": "Filing pedestal, tall",
+     "quantity": 62,
+     "uom": "each",
+     "unitPrice": 34.63,
+     "extended": 2147.06
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0138",
+   "supplierId": "SUP-112",
+   "date": "2025-05-27",
+   "lines": [
+    {
+     "id": "INV-D-0138-L1",
+     "itemId": "ITM-1058",
+     "description": "Task chair, oak",
+     "quantity": 13,
+     "uom": "each",
+     "unitPrice": 457.57,
+     "extended": 5948.41
+    },
+    {
+     "id": "INV-D-0138-L2",
+     "itemId": "ITM-1054",
+     "description": "Caster set, mesh",
+     "quantity": 16,
+     "uom": "each",
+     "unitPrice": 255.28,
+     "extended": 4084.48
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0139",
+   "supplierId": "SUP-112",
+   "date": "2025-06-15",
+   "lines": [
+    {
+     "id": "INV-D-0139-L1",
+     "itemId": "ITM-1054",
+     "description": "Caster set, mesh",
+     "quantity": 36,
+     "uom": "each",
+     "unitPrice": 255.28,
+     "extended": 9190.08
+    },
+    {
+     "id": "INV-D-0139-L2",
+     "itemId": "ITM-1055",
+     "description": "Caster set, white",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 72.69,
+     "extended": 218.07
+    },
+    {
+     "id": "INV-D-0139-L3",
+     "itemId": "ITM-1057",
+     "description": "Filing pedestal, tall",
+     "quantity": 93,
+     "uom": "each",
+     "unitPrice": 34.63,
+     "extended": 3220.59
+    },
+    {
+     "id": "INV-D-0139-L4",
+     "itemId": "ITM-1059",
+     "description": "Chair mat, low",
+     "quantity": 598,
+     "uom": "each",
+     "unitPrice": 35.67,
+     "extended": 21330.66
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0140",
+   "supplierId": "SUP-112",
+   "date": "2025-07-10",
+   "lines": [
+    {
+     "id": "INV-D-0140-L1",
+     "itemId": "ITM-1058",
+     "description": "Task chair, oak",
+     "quantity": 13,
+     "uom": "each",
+     "unitPrice": 466.72,
+     "extended": 6067.36
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0141",
+   "supplierId": "SUP-112",
+   "date": "2026-03-17",
+   "lines": [
+    {
+     "id": "INV-D-0141-L1",
+     "itemId": "ITM-1059",
+     "description": "Chair mat, low",
+     "quantity": 421,
+     "uom": "each",
+     "unitPrice": 33.88,
+     "extended": 14263.48
+    },
+    {
+     "id": "INV-D-0141-L2",
+     "itemId": "ITM-1054",
+     "description": "Caster set, mesh",
+     "quantity": 14,
+     "uom": "each",
+     "unitPrice": 264.21,
+     "extended": 3698.94
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0142",
+   "supplierId": "SUP-112",
+   "date": "2026-07-06",
+   "lines": [
+    {
+     "id": "INV-D-0142-L1",
+     "itemId": "ITM-1056",
+     "description": "Guest chair, white",
+     "quantity": 49,
+     "uom": "each",
+     "unitPrice": 35.1,
+     "extended": 1719.9
+    },
+    {
+     "id": "INV-D-0142-L2",
+     "itemId": "ITM-1054",
+     "description": "Caster set, mesh",
+     "quantity": 14,
+     "uom": "each",
+     "unitPrice": 264.21,
+     "extended": 3698.94
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0143",
+   "supplierId": "SUP-112",
+   "date": "2026-07-22",
+   "lines": [
+    {
+     "id": "INV-D-0143-L1",
+     "itemId": "ITM-1056",
+     "description": "Guest chair, white",
+     "quantity": 236,
+     "uom": "each",
+     "unitPrice": 35.1,
+     "extended": 8283.6
+    },
+    {
+     "id": "INV-D-0143-L2",
+     "itemId": "ITM-1058",
+     "description": "Task chair, oak",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 475.5,
+     "extended": 1426.5
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0144",
+   "supplierId": "SUP-112",
+   "date": "2026-10-13",
+   "lines": [
+    {
+     "id": "INV-D-0144-L1",
+     "itemId": "ITM-1057",
+     "description": "Filing pedestal, tall",
+     "quantity": 165,
+     "uom": "each",
+     "unitPrice": 34.63,
+     "extended": 5713.95
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0145",
+   "supplierId": "SUP-112",
+   "date": "2026-11-21",
+   "lines": [
+    {
+     "id": "INV-D-0145-L1",
+     "itemId": "ITM-1059",
+     "description": "Chair mat, low",
+     "quantity": 239,
+     "uom": "each",
+     "unitPrice": 33.88,
+     "extended": 8097.32
+    },
+    {
+     "id": "INV-D-0145-L2",
+     "itemId": "ITM-1057",
+     "description": "Filing pedestal, tall",
+     "quantity": 169,
+     "uom": "each",
+     "unitPrice": 34.63,
+     "extended": 5852.47
+    },
+    {
+     "id": "INV-D-0145-L3",
+     "itemId": "ITM-1055",
+     "description": "Caster set, white",
+     "quantity": 12,
+     "uom": "each",
+     "unitPrice": 68.6,
+     "extended": 823.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0146",
+   "supplierId": "SUP-113",
+   "date": "2025-06-10",
+   "lines": [
+    {
+     "id": "INV-D-0146-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 142,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 3084.24
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0147",
+   "supplierId": "SUP-113",
+   "date": "2025-07-22",
+   "lines": [
+    {
+     "id": "INV-D-0147-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 157,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 3410.04
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0148",
+   "supplierId": "SUP-113",
+   "date": "2025-08-01",
+   "lines": [
+    {
+     "id": "INV-D-0148-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 217,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 4713.24
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0149",
+   "supplierId": "SUP-113",
+   "date": "2025-08-17",
+   "lines": [
+    {
+     "id": "INV-D-0149-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 185,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 4018.2
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0150",
+   "supplierId": "SUP-113",
+   "date": "2025-08-19",
+   "lines": [
+    {
+     "id": "INV-D-0150-L1",
+     "itemId": "ITM-1062",
+     "description": "Glass beaker, clear",
+     "quantity": 182,
+     "uom": "each",
+     "unitPrice": 29.27,
+     "extended": 5327.14
+    },
+    {
+     "id": "INV-D-0150-L2",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 184,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 3996.48
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0151",
+   "supplierId": "SUP-113",
+   "date": "2025-09-11",
+   "lines": [
+    {
+     "id": "INV-D-0151-L1",
+     "itemId": "ITM-1060",
+     "description": "Safety goggles, sterile",
+     "quantity": 26,
+     "uom": "case",
+     "unitPrice": 24.16,
+     "extended": 628.16
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0152",
+   "supplierId": "SUP-113",
+   "date": "2025-10-29",
+   "lines": [
+    {
+     "id": "INV-D-0152-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 187,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 4061.64
+    },
+    {
+     "id": "INV-D-0152-L2",
+     "itemId": "ITM-1062",
+     "description": "Glass beaker, clear",
+     "quantity": 539,
+     "uom": "each",
+     "unitPrice": 27.09,
+     "extended": 14601.51
+    },
+    {
+     "id": "INV-D-0152-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 228.85,
+     "extended": 228.85
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0153",
+   "supplierId": "SUP-113",
+   "date": "2025-11-04",
+   "lines": [
+    {
+     "id": "INV-D-0153-L1",
+     "itemId": "ITM-1060",
+     "description": "Safety goggles, sterile",
+     "quantity": 24,
+     "uom": "case",
+     "unitPrice": 24.16,
+     "extended": 579.84
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0154",
+   "supplierId": "SUP-113",
+   "date": "2026-01-01",
+   "lines": [
+    {
+     "id": "INV-D-0154-L1",
+     "itemId": "ITM-1062",
+     "description": "Glass beaker, clear",
+     "quantity": 127,
+     "uom": "each",
+     "unitPrice": 29.27,
+     "extended": 3717.29
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0155",
+   "supplierId": "SUP-113",
+   "date": "2026-01-04",
+   "lines": [
+    {
+     "id": "INV-D-0155-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 197,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 4278.84
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0156",
+   "supplierId": "SUP-113",
+   "date": "2026-01-20",
+   "lines": [
+    {
+     "id": "INV-D-0156-L1",
+     "itemId": "ITM-1062",
+     "description": "Glass beaker, clear",
+     "quantity": 539,
+     "uom": "each",
+     "unitPrice": 27.09,
+     "extended": 14601.51
+    },
+    {
+     "id": "INV-D-0156-L2",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 119,
+     "uom": "each",
+     "unitPrice": 21.72,
+     "extended": 2584.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0157",
+   "supplierId": "SUP-113",
+   "date": "2026-08-25",
+   "lines": [
+    {
+     "id": "INV-D-0157-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 110,
+     "uom": "each",
+     "unitPrice": 22.37,
+     "extended": 2460.7
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0158",
+   "supplierId": "SUP-113",
+   "date": "2026-09-09",
+   "lines": [
+    {
+     "id": "INV-D-0158-L1",
+     "itemId": "ITM-1061",
+     "description": "Weigh boat pack, small",
+     "quantity": 38,
+     "uom": "each",
+     "unitPrice": 22.37,
+     "extended": 850.06
+    },
+    {
+     "id": "INV-D-0158-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 245.21,
+     "extended": 245.21
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0159",
+   "supplierId": "SUP-113",
+   "date": "2026-09-26",
+   "lines": [
+    {
+     "id": "INV-D-0159-L1",
+     "itemId": "ITM-1062",
+     "description": "Glass beaker, clear",
+     "quantity": 26,
+     "uom": "each",
+     "unitPrice": 31.18,
+     "extended": 810.68
+    },
+    {
+     "id": "INV-D-0159-L2",
+     "itemId": "ITM-1060",
+     "description": "Safety goggles, sterile",
+     "quantity": 1,
+     "uom": "case",
+     "unitPrice": 23.56,
+     "extended": 23.56
+    },
+    {
+     "id": "INV-D-0159-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 49.3,
+     "extended": 49.3
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0160",
+   "supplierId": "SUP-114",
+   "date": "2024-12-05",
+   "lines": [
+    {
+     "id": "INV-D-0160-L1",
+     "itemId": "ITM-1069",
+     "description": "Stretch wrap roll, white",
+     "quantity": 2131,
+     "uom": "each",
+     "unitPrice": 1.03,
+     "extended": 2194.93
+    },
+    {
+     "id": "INV-D-0160-L2",
+     "itemId": "ITM-1067",
+     "description": "Bubble mailer, large",
+     "quantity": 539,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 991.76
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0161",
+   "supplierId": "SUP-114",
+   "date": "2025-03-23",
+   "lines": [
+    {
+     "id": "INV-D-0161-L1",
+     "itemId": "ITM-1066",
+     "description": "Pallet strap coil, large",
+     "quantity": 197,
+     "uom": "each",
+     "unitPrice": 23.83,
+     "extended": 4694.51
+    },
+    {
+     "id": "INV-D-0161-L2",
+     "itemId": "ITM-1067",
+     "description": "Bubble mailer, large",
+     "quantity": 1139,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 2095.76
+    },
+    {
+     "id": "INV-D-0161-L3",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 543,
+     "uom": "each",
+     "unitPrice": 0.66,
+     "extended": 358.38
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0162",
+   "supplierId": "SUP-114",
+   "date": "2025-05-11",
+   "lines": [
+    {
+     "id": "INV-D-0162-L1",
+     "itemId": "ITM-1067",
+     "description": "Bubble mailer, large",
+     "quantity": 752,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 1383.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0163",
+   "supplierId": "SUP-114",
+   "date": "2025-06-27",
+   "lines": [
+    {
+     "id": "INV-D-0163-L1",
+     "itemId": "ITM-1068",
+     "description": "Kraft paper roll, white",
+     "quantity": 158,
+     "uom": "each",
+     "unitPrice": 7.37,
+     "extended": 1164.46
+    },
+    {
+     "id": "INV-D-0163-L2",
+     "itemId": "ITM-1069",
+     "description": "Stretch wrap roll, white",
+     "quantity": 231,
+     "uom": "each",
+     "unitPrice": 1.18,
+     "extended": 272.58
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0164",
+   "supplierId": "SUP-114",
+   "date": "2025-08-08",
+   "lines": [
+    {
+     "id": "INV-D-0164-L1",
+     "itemId": "ITM-1063",
+     "description": "Void fill roll, large",
+     "quantity": 184,
+     "uom": "each",
+     "unitPrice": 17.58,
+     "extended": 3234.72
+    },
+    {
+     "id": "INV-D-0164-L2",
+     "itemId": "ITM-1065",
+     "description": "Pallet strap coil, white",
+     "quantity": 585,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 1076.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0165",
+   "supplierId": "SUP-114",
+   "date": "2025-08-19",
+   "lines": [
+    {
+     "id": "INV-D-0165-L1",
+     "itemId": "ITM-1064",
+     "description": "Corner protector, light duty",
+     "quantity": 185,
+     "uom": "each",
+     "unitPrice": 23.42,
+     "extended": 4332.7
+    },
+    {
+     "id": "INV-D-0165-L2",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 539,
+     "uom": "each",
+     "unitPrice": 0.88,
+     "extended": 474.32
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0166",
+   "supplierId": "SUP-114",
+   "date": "2025-09-08",
+   "lines": [
+    {
+     "id": "INV-D-0166-L1",
+     "itemId": "ITM-1064",
+     "description": "Corner protector, light duty",
+     "quantity": 107,
+     "uom": "each",
+     "unitPrice": 23.42,
+     "extended": 2505.94
+    },
+    {
+     "id": "INV-D-0166-L2",
+     "itemId": "ITM-1069",
+     "description": "Stretch wrap roll, white",
+     "quantity": 909,
+     "uom": "each",
+     "unitPrice": 1.12,
+     "extended": 1018.08
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0167",
+   "supplierId": "SUP-114",
+   "date": "2025-10-10",
+   "lines": [
+    {
+     "id": "INV-D-0167-L1",
+     "itemId": "ITM-1067",
+     "description": "Bubble mailer, large",
+     "quantity": 1076,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 1979.84
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0168",
+   "supplierId": "SUP-114",
+   "date": "2026-05-19",
+   "lines": [
+    {
+     "id": "INV-D-0168-L1",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 550,
+     "uom": "each",
+     "unitPrice": 0.66,
+     "extended": 363
+    },
+    {
+     "id": "INV-D-0168-L2",
+     "itemId": "ITM-1065",
+     "description": "Pallet strap coil, white",
+     "quantity": 434,
+     "uom": "each",
+     "unitPrice": 1.84,
+     "extended": 798.56
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0169",
+   "supplierId": "SUP-114",
+   "date": "2026-06-05",
+   "lines": [
+    {
+     "id": "INV-D-0169-L1",
+     "itemId": "ITM-1065",
+     "description": "Pallet strap coil, white",
+     "quantity": 15,
+     "uom": "each",
+     "unitPrice": 2.13,
+     "extended": 31.95
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0170",
+   "supplierId": "SUP-114",
+   "date": "2026-08-18",
+   "lines": [
+    {
+     "id": "INV-D-0170-L1",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 484,
+     "uom": "each",
+     "unitPrice": 0.68,
+     "extended": 329.12
+    },
+    {
+     "id": "INV-D-0170-L2",
+     "itemId": "ITM-1069",
+     "description": "Stretch wrap roll, white",
+     "quantity": 573,
+     "uom": "each",
+     "unitPrice": 1.2,
+     "extended": 687.6
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0171",
+   "supplierId": "SUP-114",
+   "date": "2026-08-24",
+   "lines": [
+    {
+     "id": "INV-D-0171-L1",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 1176,
+     "uom": "each",
+     "unitPrice": 0.68,
+     "extended": 799.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0172",
+   "supplierId": "SUP-114",
+   "date": "2026-10-12",
+   "lines": [
+    {
+     "id": "INV-D-0172-L1",
+     "itemId": "ITM-1067",
+     "description": "Bubble mailer, large",
+     "quantity": 225,
+     "uom": "each",
+     "unitPrice": 1.92,
+     "extended": 432
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0173",
+   "supplierId": "SUP-114",
+   "date": "2026-10-15",
+   "lines": [
+    {
+     "id": "INV-D-0173-L1",
+     "itemId": "ITM-1069",
+     "description": "Stretch wrap roll, white",
+     "quantity": 1205,
+     "uom": "each",
+     "unitPrice": 1.06,
+     "extended": 1277.3
+    },
+    {
+     "id": "INV-D-0173-L2",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 33.78,
+     "extended": 33.78
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0174",
+   "supplierId": "SUP-114",
+   "date": "2026-10-29",
+   "lines": [
+    {
+     "id": "INV-D-0174-L1",
+     "itemId": "ITM-1070",
+     "description": "Packing peanuts bag, medium",
+     "quantity": 327,
+     "uom": "each",
+     "unitPrice": 0.68,
+     "extended": 222.36
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0175",
+   "supplierId": "SUP-115",
+   "date": "2024-12-07",
+   "lines": [
+    {
+     "id": "INV-D-0175-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 9,
+     "uom": "each",
+     "unitPrice": 35.41,
+     "extended": 318.69
+    },
+    {
+     "id": "INV-D-0175-L2",
+     "itemId": "ITM-1075",
+     "description": "Dust pan set, medium",
+     "quantity": 186,
+     "uom": "each",
+     "unitPrice": 9.26,
+     "extended": 1722.36
+    },
+    {
+     "id": "INV-D-0175-L3",
+     "itemId": "ITM-1073",
+     "description": "Glass cleaner bottle, medium",
+     "quantity": 22,
+     "uom": "each",
+     "unitPrice": 53.1,
+     "extended": 1168.2
+    },
+    {
+     "id": "INV-D-0175-L4",
+     "itemId": "ITM-1073",
+     "description": "Glass cleaner bottle, medium",
+     "quantity": 22,
+     "uom": "each",
+     "unitPrice": 53.1,
+     "extended": 1168.2
+    },
+    {
+     "id": "INV-D-0175-L5",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 270.67,
+     "extended": 270.67
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0176",
+   "supplierId": "SUP-115",
+   "date": "2025-03-26",
+   "lines": [
+    {
+     "id": "INV-D-0176-L1",
+     "itemId": "ITM-1073",
+     "description": "Glass cleaner bottle, medium",
+     "quantity": 3,
+     "uom": "each",
+     "unitPrice": 54.77,
+     "extended": 164.31
+    },
+    {
+     "id": "INV-D-0176-L2",
+     "itemId": "ITM-1075",
+     "description": "Dust pan set, medium",
+     "quantity": 229,
+     "uom": "each",
+     "unitPrice": 10.13,
+     "extended": 2319.77
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0177",
+   "supplierId": "SUP-115",
+   "date": "2025-06-06",
+   "lines": [
+    {
+     "id": "INV-D-0177-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 66,
+     "uom": "each",
+     "unitPrice": 33.18,
+     "extended": 2189.88
+    },
+    {
+     "id": "INV-D-0177-L2",
+     "itemId": "ITM-1071",
+     "description": "Glass cleaner bottle, large",
+     "quantity": 212,
+     "uom": "each",
+     "unitPrice": 19.56,
+     "extended": 4146.72
+    },
+    {
+     "id": "INV-D-0177-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 207.24,
+     "extended": 207.24
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0178",
+   "supplierId": "SUP-115",
+   "date": "2025-07-06",
+   "lines": [
+    {
+     "id": "INV-D-0178-L1",
+     "itemId": "ITM-1071",
+     "description": "Glass cleaner bottle, large",
+     "quantity": 180,
+     "uom": "each",
+     "unitPrice": 18.11,
+     "extended": 3259.8
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0179",
+   "supplierId": "SUP-115",
+   "date": "2025-07-21",
+   "lines": [
+    {
+     "id": "INV-D-0179-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 201,
+     "uom": "each",
+     "unitPrice": 36.3,
+     "extended": 7296.3
+    },
+    {
+     "id": "INV-D-0179-L2",
+     "itemId": "ITM-1071",
+     "description": "Glass cleaner bottle, large",
+     "quantity": 99,
+     "uom": "each",
+     "unitPrice": 18.11,
+     "extended": 1792.89
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0180",
+   "supplierId": "SUP-115",
+   "date": "2025-07-30",
+   "lines": [
+    {
+     "id": "INV-D-0180-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 140,
+     "uom": "each",
+     "unitPrice": 35.41,
+     "extended": 4957.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0181",
+   "supplierId": "SUP-115",
+   "date": "2025-08-25",
+   "lines": [
+    {
+     "id": "INV-D-0181-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 233,
+     "uom": "each",
+     "unitPrice": 35.41,
+     "extended": 8250.53
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0182",
+   "supplierId": "SUP-115",
+   "date": "2025-10-23",
+   "lines": [
+    {
+     "id": "INV-D-0182-L1",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 132,
+     "uom": "each",
+     "unitPrice": 35.41,
+     "extended": 4674.12
+    },
+    {
+     "id": "INV-D-0182-L2",
+     "itemId": "ITM-1074",
+     "description": "Disinfectant wipes tub, green",
+     "quantity": 226,
+     "uom": "each",
+     "unitPrice": 10.5,
+     "extended": 2373
+    },
+    {
+     "id": "INV-D-0182-L3",
+     "itemId": "ITM-1071",
+     "description": "Glass cleaner bottle, large",
+     "quantity": 167,
+     "uom": "each",
+     "unitPrice": 19.56,
+     "extended": 3266.52
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0183",
+   "supplierId": "SUP-115",
+   "date": "2026-04-02",
+   "lines": [
+    {
+     "id": "INV-D-0183-L1",
+     "itemId": "ITM-1075",
+     "description": "Dust pan set, medium",
+     "quantity": 18,
+     "uom": "each",
+     "unitPrice": 9.26,
+     "extended": 166.68
+    },
+    {
+     "id": "INV-D-0183-L2",
+     "itemId": "ITM-1074",
+     "description": "Disinfectant wipes tub, green",
+     "quantity": 190,
+     "uom": "each",
+     "unitPrice": 12.07,
+     "extended": 2293.3
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0184",
+   "supplierId": "SUP-115",
+   "date": "2026-09-12",
+   "lines": [
+    {
+     "id": "INV-D-0184-L1",
+     "itemId": "ITM-1075",
+     "description": "Dust pan set, medium",
+     "quantity": 215,
+     "uom": "each",
+     "unitPrice": 9.26,
+     "extended": 1990.9
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0185",
+   "supplierId": "SUP-115",
+   "date": "2026-10-17",
+   "lines": [
+    {
+     "id": "INV-D-0185-L1",
+     "itemId": "ITM-1074",
+     "description": "Disinfectant wipes tub, green",
+     "quantity": 59,
+     "uom": "each",
+     "unitPrice": 11.4,
+     "extended": 672.6
+    },
+    {
+     "id": "INV-D-0185-L2",
+     "itemId": "ITM-1072",
+     "description": "Dust pan set, lemon",
+     "quantity": 77,
+     "uom": "each",
+     "unitPrice": 36.3,
+     "extended": 2795.1
+    },
+    {
+     "id": "INV-D-0185-L3",
+     "itemId": "ITM-1071",
+     "description": "Glass cleaner bottle, large",
+     "quantity": 191,
+     "uom": "each",
+     "unitPrice": 20.73,
+     "extended": 3959.43
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0186",
+   "supplierId": "SUP-116",
+   "date": "2025-07-03",
+   "lines": [
+    {
+     "id": "INV-D-0186-L1",
+     "itemId": "ITM-1077",
+     "description": "Extension cord, white",
+     "quantity": 44,
+     "uom": "each",
+     "unitPrice": 22.27,
+     "extended": 979.88
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0187",
+   "supplierId": "SUP-116",
+   "date": "2025-08-22",
+   "lines": [
+    {
+     "id": "INV-D-0187-L1",
+     "itemId": "ITM-1080",
+     "description": "Terminal block, gray",
+     "quantity": 229,
+     "uom": "each",
+     "unitPrice": 33.72,
+     "extended": 7721.88
+    },
+    {
+     "id": "INV-D-0187-L2",
+     "itemId": "ITM-1079",
+     "description": "Wire nut bag, short",
+     "quantity": 242,
+     "uom": "each",
+     "unitPrice": 1.29,
+     "extended": 312.18
+    },
+    {
+     "id": "INV-D-0187-L3",
+     "itemId": "ITM-1077",
+     "description": "Extension cord, white",
+     "quantity": 104,
+     "uom": "each",
+     "unitPrice": 22.27,
+     "extended": 2316.08
+    },
+    {
+     "id": "INV-D-0187-L4",
+     "itemId": "ITM-1081",
+     "description": "Power strip, black",
+     "quantity": 185,
+     "uom": "each",
+     "unitPrice": 5.44,
+     "extended": 1006.4
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0188",
+   "supplierId": "SUP-116",
+   "date": "2025-09-07",
+   "lines": [
+    {
+     "id": "INV-D-0188-L1",
+     "itemId": "ITM-1080",
+     "description": "Terminal block, gray",
+     "quantity": 121,
+     "uom": "each",
+     "unitPrice": 36.65,
+     "extended": 4434.65
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0189",
+   "supplierId": "SUP-116",
+   "date": "2025-09-29",
+   "lines": [
+    {
+     "id": "INV-D-0189-L1",
+     "itemId": "ITM-1080",
+     "description": "Terminal block, gray",
+     "quantity": 116,
+     "uom": "each",
+     "unitPrice": 33.72,
+     "extended": 3911.52
+    },
+    {
+     "id": "INV-D-0189-L2",
+     "itemId": "ITM-1076",
+     "description": "Power strip, white",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 17.88,
+     "extended": 107.28
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0190",
+   "supplierId": "SUP-116",
+   "date": "2025-11-17",
+   "lines": [
+    {
+     "id": "INV-D-0190-L1",
+     "itemId": "ITM-1080",
+     "description": "Terminal block, gray",
+     "quantity": 206,
+     "uom": "each",
+     "unitPrice": 33.72,
+     "extended": 6946.32
+    },
+    {
+     "id": "INV-D-0190-L2",
+     "itemId": "ITM-1077",
+     "description": "Extension cord, white",
+     "quantity": 86,
+     "uom": "each",
+     "unitPrice": 22.27,
+     "extended": 1915.22
+    },
+    {
+     "id": "INV-D-0190-L3",
+     "itemId": "FREIGHT",
+     "description": "Freight and delivery",
+     "quantity": 1,
+     "uom": "each",
+     "unitPrice": 120.65,
+     "extended": 120.65
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0191",
+   "supplierId": "SUP-116",
+   "date": "2026-02-16",
+   "lines": [
+    {
+     "id": "INV-D-0191-L1",
+     "itemId": "ITM-1079",
+     "description": "Wire nut bag, short",
+     "quantity": 726,
+     "uom": "each",
+     "unitPrice": 1.29,
+     "extended": 936.54
+    },
+    {
+     "id": "INV-D-0191-L2",
+     "itemId": "ITM-1080",
+     "description": "Terminal block, gray",
+     "quantity": 200,
+     "uom": "each",
+     "unitPrice": 33.72,
+     "extended": 6744
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0192",
+   "supplierId": "SUP-116",
+   "date": "2026-02-18",
+   "lines": [
+    {
+     "id": "INV-D-0192-L1",
+     "itemId": "ITM-1076",
+     "description": "Power strip, white",
+     "quantity": 6,
+     "uom": "each",
+     "unitPrice": 17.88,
+     "extended": 107.28
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0193",
+   "supplierId": "SUP-116",
+   "date": "2026-09-10",
+   "lines": [
+    {
+     "id": "INV-D-0193-L1",
+     "itemId": "ITM-1081",
+     "description": "Power strip, black",
+     "quantity": 222,
+     "uom": "each",
+     "unitPrice": 5.44,
+     "extended": 1207.68
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0194",
+   "supplierId": "SUP-116",
+   "date": "2026-10-17",
+   "lines": [
+    {
+     "id": "INV-D-0194-L1",
+     "itemId": "ITM-1076",
+     "description": "Power strip, white",
+     "quantity": 25,
+     "uom": "case",
+     "unitPrice": 17.88,
+     "extended": 447
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0195",
+   "supplierId": "SUP-116",
+   "date": "2026-10-31",
+   "lines": [
+    {
+     "id": "INV-D-0195-L1",
+     "itemId": "ITM-1079",
+     "description": "Wire nut bag, short",
+     "quantity": 593,
+     "uom": "each",
+     "unitPrice": 1.34,
+     "extended": 794.62
+    }
+   ]
+  },
+  {
+   "id": "INV-D-0196",
+   "supplierId": "SUP-116",
+   "date": "2026-11-23",
+   "lines": [
+    {
+     "id": "INV-D-0196-L1",
+     "itemId": "ITM-1077",
+     "description": "Extension cord, white",
+     "quantity": 133,
+     "uom": "each",
+     "unitPrice": 22.27,
+     "extended": 2961.91
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-T-028
+
+This Master Supply Agreement (the "Agreement") is dated 02/12/2026 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Umberline Furniture of Tulsa, OK ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 03/11/2026 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 09/10/2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is included in the prices. No separate freight or delivery charge is payable by Buyer.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Ohio.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2167 | Monitor riser, oak | Unit: each | List price: $37.41 | Discount: 15 percent
+A.2 | ITM-2172 | Coat rack, mesh | Unit: each | Net unit price: $88.75 | Annual increase cap: 5 percent
+
+A.3 ITM-2166 (Desk top, mesh) costs $23.24 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $22.00, and once it reaches 200 it drops to $20.92.
+A.4 The net unit price for ITM-2168 (Coat rack, walnut) is $171.32 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.5 The net unit price for ITM-2169 (Bookcase, gray) is $90.25 per each.
+A.6 The net unit price for ITM-2170 (Desk frame, gray) depends on the quantity on the order: $353.28 per each for 1 to 9; $327.03 per each for 10 to 49; $307.34 per each for 50 or more.
+A.7 ITM-2171 (Task chair, mesh) is priced at a discount of 20 percent off its list price of $147.44 per each.
+A.8 Buyer will pay, and Supplier will accept, $51.11 for each single unit of ITM-2173 (Storage cabinet, black) delivered under this Agreement.

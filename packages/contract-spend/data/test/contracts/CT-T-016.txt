@@ -1,0 +1,67 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-T-016
+
+This Purchase Agreement (the "Agreement") is dated 11/26/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Hollowpine Electrical of Tacoma, WA ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 12/08/2025 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 06/07/2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $500.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+4.6 Agreed price. ITM-2091 (Power strip, short) is supplied at $2.66 per each.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Oregon.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-2090 | LED tube, long | Unit: each | 1 to 99: $3.28 | 100 to 499: $3.11 | 500 or more: $2.86
+A.2 | ITM-2091 | Power strip, short | Unit: each | Net unit price: $2.45
+A.3 | ITM-2096 | Extension cord, indoor | Unit: each | Net unit price: $26.72 | Annual increase cap: 2 percent
+A.4 | ITM-2097 | Junction box, indoor | Unit: each | List price: $18.69 | Discount: 20 percent
+
+A.5 The net unit price for ITM-2092 (Power strip, indoor) is $2.01 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.6 For ITM-2093 (Heat shrink kit, outdoor), Supplier's published list price is $25.20 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.
+A.7 The net unit price for ITM-2094 (Outlet cover, short) depends on the quantity on the order: $2.15 per each for 1 to 99; $2.04 per each for 100 to 499; $1.93 per each for 500 or more.
+A.8 The net unit price for ITM-2095 (Cable tie bag, white) is $7.33 per case of 6.
