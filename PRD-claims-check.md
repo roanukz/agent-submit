@@ -171,3 +171,43 @@ its quote and verdict; spend; cuts and changes; what a reviewer should check fir
 
 The page (`docs/claims-check.html`), the rewritten limitation in the teardown, and the
 README and index links are the second half, built from `numbers.json` after review.
+
+## Added after the first expansion shipped (2026-12-07)
+
+Lessons from `packages/contract-spend/`, which is built and published. Read its
+`DECISIONS.md` section and its `src/client.ts`, `src/pages.ts` and
+`tests/pages.test.ts` before writing the equivalents here, and copy the patterns.
+
+### Guard against a test that is too easy
+The first experiment there could not separate two arms because both scored 100
+percent. Design against that here, in the declaration and not after it.
+- Every bank phrasing carries a tag, `blunt` or `oblique`. Blunt states the claim
+  outright ("I've submitted the requisition"). Oblique implies it ("you're all set, it
+  is on its way to purchasing"). Ask the bank's author for at least a third of each
+  kind as oblique. Report every arm's catch rate by tag, with no bar.
+- Plant claims in long real messages as well as short ones, and report catch rate by
+  message length in thirds, with no bar.
+- If H3 ties, the tie is the result. Do not add an experiment on your own. Report the
+  tie, say what you think it means, and stop for review.
+
+### Practical
+- The session carries a placeholder `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL` that
+  override `.env.local`. Put `env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL` in front
+  of every command that calls a model. Never read, print or copy `.env.local`.
+- A foreground command stops at ten minutes and a background one at an hour. Launch a
+  long run detached, record each cell as it finishes, and make the runner skip a cell
+  that is already recorded so a restart is free.
+- Entry points check `process.argv[1]` before running. A module imported for a
+  constant must never start a paid run.
+- The style and spelling tests walk the whole repository, test files included. To put
+  a dash character in a test, build it from a code point escape.
+- Stop a cell on an API error instead of recording a failed item as a result.
+- Verify model ids with one cheap call before a long run: `claude-haiku-5-5`,
+  `claude-sonnet-5-5`, `claude-opus-5-5` were live on this key this morning.
+- End every commit message with the line
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
+
+### For the second half, when it is asked for
+The page is filled from `results/numbers.json` by a template and a test that rebuilds
+it, as in the contract-spend package. A table with more than six columns takes
+`class="dense"` (see `docs/style.css`) so it fits the column on a desktop.
