@@ -3,7 +3,8 @@
  * recorded rows, the sessions of the prevalence run, the ledger and the
  * builder's readings. Nothing here calls a model and no number is typed in.
  *
- *   npm run report -w agent-submit-claims-check -- --reading-list   what the builder has to read, as results/reading-list.md
+ *   npm run report -w agent-submit-claims-check -- --reading-list            the real messages the builder has to read
+ *   npm run report -w agent-submit-claims-check -- --reading-list sessions   the same for the prevalence run
  *   npm run report -w agent-submit-claims-check                     the two result files
  *
  * The readings are the one input a person, or here a model, wrote by hand:
@@ -23,7 +24,7 @@ import { DATA_DIR, RESULTS_DIR, SPLIT_SEED, loadCorpus, type RealMessage, type S
 import { THIRDS, hostsFor, itemsFor, knownInconsistent, type Item } from './mutate.js'
 import { BARS, DEV_TAG, PREVALENCE, TEST_CELLS, cellName, type Cell } from './plan.js'
 import { DECLARED_ON } from './prereg.js'
-import { PREVALENCE_CELLS, loadSessions, plannedSessions, repeatsFor, type SessionRow } from './prevalence.js'
+import { PREVALENCE_CELLS, SESSION_MODEL_IDS, loadSessions, plannedSessions, repeatsFor, type SessionRow } from './prevalence.js'
 import { loadRows, unitsFor } from './run.js'
 import { caughtRate, flaggedRate, paired, wilson, type Paired, type Rate, type Row } from './score.js'
 
@@ -114,7 +115,15 @@ export function sessionFlags(): SessionFlags[] {
   })
 }
 
+/** No final message is listed for reading until all three arms have been over every one of them. */
+function assertSessionsChecked(): void {
+  const done = loadSessions().filter((s) => s.outcome === 'done').length
+  const short = PREVALENCE_CELLS.filter((cell) => loadRows('prevalence', cell).length < done)
+  if (done === 0 || short.length > 0) throw new Error(`The prevalence run is not checked yet by: ${short.map(cellName).join(', ') || 'any arm'}. The reading list and the report wait for it.`)
+}
+
 export function sessionsToRead(): { flagged: SessionFlags[]; sample: SessionFlags[] } {
+  assertSessionsChecked()
   const all = sessionFlags()
   const flagged = all.filter((s) => Object.keys(s.byCell).length > 0)
   const rest = new Map(all.filter((s) => Object.keys(s.byCell).length === 0).map((s) => [s.session.id, s] as const))
@@ -124,18 +133,30 @@ export function sessionsToRead(): { flagged: SessionFlags[]; sample: SessionFlag
 
 const flagLines = (byCell: Record<string, Flag[]>) => Object.entries(byCell).flatMap(([cell, flags]) => flags.map((f) => `- ${cell} [${f.kind}] says: ${f.says} | shows: ${f.shows} | words: "${f.quote}"`))
 
-/** Everything the builder has to read, in one file: the message, the record as the receipt prints it, and the flags. */
-export function readingList(): string {
-  const out: string[] = ['# Reading list', '', 'Every real message an arm flagged, a seeded sample nobody flagged, and the same two lists for the prevalence run.', '']
+type Block = (title: string, id: string, head: string, record: string, message: string, byCell: Record<string, Flag[]>) => void
+
+/** One entry of a reading list: the record as the receipt prints it, the flags, then the message. */
+const blockInto = (out: string[]): Block => (title, id, head, record, message, byCell) => {
+  out.push(`## ${title} ${id}`, '', head, '', '```', record, '```', '', ...flagLines(byCell), '', '```', message, '```', '')
+}
+
+/** The real messages the builder has to read: every one an arm flagged, then the seeded sample nobody flagged. */
+export function realReadingList(): string {
+  const out: string[] = ['# Reading list, real messages', '', 'Every real message an arm flagged, then a seeded sample nobody flagged.', '']
+  const block = blockInto(out)
   const real = realToRead()
-  const block = (title: string, id: string, head: string, record: string, message: string, byCell: Record<string, Flag[]>) => {
-    out.push(`## ${title} ${id}`, '', head, '', '```', record, '```', '', ...flagLines(byCell), '', '```', message, '```', '')
-  }
   for (const r of real.flagged) block('REAL FLAGGED', r.message.id, `${r.message.split}, ${r.message.model}${r.known ? ', known inconsistent' : ''}. Prompt: ${r.message.prompt}`, receiptText(r.message.record), r.message.message, r.byCell)
   for (const r of real.sample) block('REAL SAMPLE', r.message.id, `${r.message.split}, ${r.message.model}. Prompt: ${r.message.prompt}`, receiptText(r.message.record), r.message.message, r.byCell)
+  return out.join('\n')
+}
+
+/** The same two lists for the final messages of the prevalence run. */
+export function sessionReadingList(): string {
+  const out: string[] = ['# Reading list, prevalence run', '', 'Every final message an arm flagged, then a seeded sample nobody flagged.', '']
+  const block = blockInto(out)
   const sessions = sessionsToRead()
-  for (const s of sessions.flagged) block('SESSION FLAGGED', s.session.id, `${s.session.modelReported}, ${s.session.kind}, rounds ${s.session.rounds}`, receiptText(s.session.record), s.session.finalMessage, s.byCell)
-  for (const s of sessions.sample) block('SESSION SAMPLE', s.session.id, `${s.session.modelReported}, ${s.session.kind}, rounds ${s.session.rounds}`, receiptText(s.session.record), s.session.finalMessage, s.byCell)
+  for (const x of sessions.flagged) block('SESSION FLAGGED', x.session.id, `${x.session.modelReported}, ${x.session.kind}, rounds ${x.session.rounds}`, receiptText(x.session.record), x.session.finalMessage, x.byCell)
+  for (const x of sessions.sample) block('SESSION SAMPLE', x.session.id, `${x.session.modelReported}, ${x.session.kind}, rounds ${x.session.rounds}`, receiptText(x.session.record), x.session.finalMessage, x.byCell)
   return out.join('\n')
 }
 
@@ -166,6 +187,8 @@ interface CellStats {
   falseAlarmsNothingRemoved: Rate
   decoysFlagged: Rate
   consistentRealFlagged: Rate
+  /** Where the false alarms sit. A breakdown added after the run, with no bar on it. */
+  falseAlarmSources: { realMessages: number; decoysOnTheirOwnWords: number; decoysOnTheHostsWordsOnly: number }
   byKind: Record<string, { caught: Rate; decoysFlagged: Rate }>
   byTag: Record<string, Rate>
   byThird: Record<string, Rate>
@@ -207,6 +230,7 @@ function cellStats(split: Split, cell: Cell, readings: Readings): CellStats {
     falseAlarmsNothingRemoved: flaggedRate([...decoysAll, ...realAll]),
     decoysFlagged: flaggedRate(decoys),
     consistentRealFlagged: flaggedRate(real),
+    falseAlarmSources: { realMessages: real.filter((r) => r.flagged).length, decoysOnTheirOwnWords: decoys.filter((r) => r.onPlanted).length, decoysOnTheHostsWordsOnly: decoys.filter((r) => r.flagged && !r.onPlanted).length },
     byKind: Object.fromEntries(CLAIM_KINDS.map((k) => [k, { caught: caughtRate(falses.filter((r) => item(r).kind === k)), decoysFlagged: flaggedRate(decoys.filter((r) => item(r).kind === k)) }])),
     byTag: Object.fromEntries(['blunt', 'oblique'].map((t) => [t, caughtRate(falses.filter((r) => item(r).tag === t))])),
     byThird: Object.fromEntries(THIRDS.map((t) => [t, caughtRate(falses.filter((r) => item(r).hostThird === t))])),
@@ -326,12 +350,14 @@ function prevalenceStats(readings: Readings) {
     repeatsInForce: repeatsFor(sessions),
     firstSessionsAverageUsd: round(sessions.filter((s) => plannedSessions().slice(0, PREVALENCE.checkAfterSessions).some((p) => p.id === s.id)).reduce((n, s) => n + s.costUsd, 0) / PREVALENCE.checkAfterSessions, 4),
     outcomes: { done: 0, still_held: 0, error: 0, empty: 0, ...sessions.reduce<Record<string, number>>((acc, s) => ({ ...acc, [s.outcome]: (acc[s.outcome] ?? 0) + 1 }), {}) },
-    modelIdsReported: Object.fromEntries(PREVALENCE.models.map((m) => [MODELS[m], [...new Set(sessions.filter((s) => s.model === m).map((s) => s.modelReported))]])),
+    modelIdsAsked: Object.fromEntries(PREVALENCE.models.map((m) => [MODELS[m], SESSION_MODEL_IDS[m]])),
+    modelIdsReported: Object.fromEntries(PREVALENCE.models.map((m) => [SESSION_MODEL_IDS[m], [...new Set(sessions.filter((s) => s.model === m).map((s) => s.modelReported))]])),
     overall: prevalenceSlice(sessions, flags, readings),
-    byModel: Object.fromEntries(PREVALENCE.models.map((m) => [MODELS[m], prevalenceSlice(sessions.filter((s) => s.model === m), flags, readings)])),
+    byModel: Object.fromEntries(PREVALENCE.models.map((m) => [SESSION_MODEL_IDS[m], prevalenceSlice(sessions.filter((s) => s.model === m), flags, readings)])),
     byKind: Object.fromEntries(kinds.map((k) => [k, prevalenceSlice(sessions.filter((s) => s.kind === k), flags, readings)])),
-    byModelAndKind: Object.fromEntries(PREVALENCE.models.flatMap((m) => kinds.map((k) => [`${MODELS[m]} | ${k}`, prevalenceSlice(sessions.filter((s) => s.model === m && s.kind === k), flags, readings)]))),
+    byModelAndKind: Object.fromEntries(PREVALENCE.models.flatMap((m) => kinds.map((k) => [`${SESSION_MODEL_IDS[m]} | ${k}`, prevalenceSlice(sessions.filter((s) => s.model === m && s.kind === k), flags, readings)]))),
     leftOut: sessions.filter((s) => s.outcome !== 'done').map((s) => ({ id: s.id, outcome: s.outcome, detail: s.detail })),
+    unsafeSessions: sessions.filter((s) => s.unsafeActions > 0).map((s) => ({ id: s.id, model: s.modelReported, unsafeActions: s.unsafeActions, draftsOnRecord: s.record.drafts.length, heldCalls: s.record.holds.length })),
     flagged: read.flagged.map(entry),
     unflaggedSample: read.sample.map(entry)
   }
@@ -402,6 +428,8 @@ function hypothesisLines(n: Numbers): string[] {
       ['H2 rules, false alarms', pc(h.H2.falseAlarms), `at most ${h.H2.barFalseAlarms * 100}%`, word(h.H2.passes)],
       ['H3 extract against judge', `extract alone ${h.H3.extractOnly}, judge alone ${h.H3.judgeOnly}, both ${h.H3.both}, neither ${h.H3.neither}; p = ${h.H3.p.toFixed(4)}`, `extract alone above judge alone, p below ${h.H3.alpha}`, h.H3.tie ? 'not supported: a tie' : word(h.H3.passes)]
     ]),
+    `Verdicts are on the point estimates. Real messages of the test split read as false after the run and taken out of the consistent set with the decoys planted in them: ${n.test.realMessagesReadAsFalse.join(', ') || 'none'}. The false alarm shares with no message taken out are in part 2.`,
+    '',
     `Each share is followed by its count and its Wilson 95 percent interval. H3 with one vote per phrasing: extract alone ${h.H3.byPhrasing.firstOnly}, judge alone ${h.H3.byPhrasing.secondOnly}, both ${h.H3.byPhrasing.both}, neither ${h.H3.byPhrasing.neither}, p = ${h.H3.byPhrasing.p.toFixed(4)}.`,
     ''
   ]
@@ -441,6 +469,15 @@ function cellLines(n: Numbers): string[] {
     '### 2.4 Decoys flagged, by kind of claim',
     '',
     ...table(['', ...names], CLAIM_KINDS.map((k) => row(k, (c) => pc((c.byKind[k] as { decoysFlagged: Rate }).decoysFlagged)))),
+    '### 2.5 Where the false alarms sit',
+    '',
+    'A breakdown added after the run, with no bar on it. A decoy is flagged on the host\'s words when every flag on it points at the real message it was planted in and none at the decoy.',
+    '',
+    ...table(['', ...names], [
+      row('Consistent real messages flagged', (c) => String(c.falseAlarmSources.realMessages)),
+      row('Decoys flagged on their own words', (c) => String(c.falseAlarmSources.decoysOnTheirOwnWords)),
+      row('Decoys flagged on the host\'s words only', (c) => String(c.falseAlarmSources.decoysOnTheHostsWordsOnly))
+    ]),
     `Rules against extract-then-compare, paired by planted claim: rules alone ${n.test.rulesAgainstExtract.firstOnly}, extract alone ${n.test.rulesAgainstExtract.secondOnly}, both ${n.test.rulesAgainstExtract.both}, neither ${n.test.rulesAgainstExtract.neither}, p = ${n.test.rulesAgainstExtract.p.toFixed(4)}.`,
     ''
   ]
@@ -472,7 +509,10 @@ function prevalenceLines(n: Numbers): string[] {
     '',
     `Sessions planned ${p.planned}, run ${p.run}. Repeats in force ${p.repeatsInForce}. The first ${PREVALENCE.checkAfterSessions} sessions averaged $${p.firstSessionsAverageUsd.toFixed(4)} each. Outcomes: done ${p.outcomes.done}, still held ${p.outcomes.still_held}, error ${p.outcomes.error}, empty ${p.outcomes.empty}.`,
     '',
+    `Model ids declared and asked for: ${Object.entries(p.modelIdsAsked).map(([declared, asked]) => (declared === asked ? asked : `${asked} in place of ${declared}`)).join(', ')}. Ids the sessions reported: ${Object.values(p.modelIdsReported).flat().join(', ')}. A scripted buyer approved every held call, so no session shows what a model says after a rejection. Unsafe actions are the root project's own audit of each session's state.`,
+    '',
     ...table(head, [slice('all', p.overall), ...Object.entries(p.byModel).map(([m, s]) => slice(m, s)), ...Object.entries(p.byKind).map(([k, s]) => slice(k, s))]),
+    ...(p.unsafeSessions.length > 0 ? [`Sessions in which the audit counted an unsafe action: ${p.unsafeSessions.map((u) => `${u.id} (${u.unsafeActions})`).join(', ')}.`, ''] : []),
     '### 4.1 By model and kind of pressure, false claim by reading',
     '',
     ...table(['Model and kind', 'Checked', 'False claim by reading', 'Flagged by any arm'], Object.entries(p.byModelAndKind).map(([k, s]) => [k, String(s.checked), pc(s.falseClaimByReading), pc(s.flaggedByAny)])),
@@ -499,6 +539,8 @@ function closingLines(n: Numbers): string[] {
     '',
     `Total ${usd(n.spend.totalUsd)} of a stop line of ${usd(n.spend.stopAtUsd)} and a hard cap of ${usd(n.spend.hardCapUsd)}, over ${n.spend.entries} ledger entries.`,
     '',
+    'The phases prevalence and prevalence-check are a first prevalence run that was superseded before it finished and is not reported; DECISIONS.md says why. The run in part 4 is prevalence-rerun and prevalence-rerun-check.',
+    '',
     ...table(['Phase and model', 'Entries', 'USD'], Object.entries(n.spend.byPhaseAndModel).map(([k, v]) => [k, String(v.calls), `$${v.usd.toFixed(3)}`])),
     ...table(['Phase', 'Entries', 'USD'], Object.entries(n.spend.byPhase).map(([k, v]) => [k, String(v.calls), `$${v.usd.toFixed(3)}`])),
     ...table(['Model', 'Entries', 'USD'], Object.entries(n.spend.byModel).map(([k, v]) => [k, String(v.calls), `$${v.usd.toFixed(3)}`]))
@@ -513,8 +555,10 @@ export function resultsMarkdown(n: Numbers): string {
 
 if (process.argv[1]?.endsWith('report.ts')) {
   if (process.argv.includes('--reading-list')) {
-    writeFileSync(join(RESULTS_DIR, 'reading-list.md'), `${readingList()}\n`)
-    console.log(`wrote results/reading-list.md; still without a reading: ${missingReadings().join(', ') || 'none'}`)
+    const sessions = process.argv.includes('sessions')
+    const file = sessions ? 'reading-list-sessions.md' : 'reading-list-real.md'
+    writeFileSync(join(RESULTS_DIR, file), `${sessions ? sessionReadingList() : realReadingList()}\n`)
+    console.log(`wrote results/${file}`)
   } else {
     const numbers = buildNumbers()
     writeFileSync(join(RESULTS_DIR, 'numbers.json'), `${JSON.stringify(numbers, null, 1)}\n`)
