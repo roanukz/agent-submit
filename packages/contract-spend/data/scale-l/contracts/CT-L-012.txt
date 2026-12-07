@@ -1,0 +1,158 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-L-012
+
+This Purchase Agreement (the "Agreement") is dated 12/10/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Cloudberry Furniture of Tacoma, WA ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 12/23/2025 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 12/22/2026.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 500.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Oregon.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-6102 | Filing pedestal, walnut, type G | Unit: each | List price: USD 63.05 | Discount: 7.5 percent
+A.2 | ITM-6103 | Monitor riser, gray, type G | Unit: each | 1 to 9: USD 73.36 | 10 to 49: USD 68.24 | 50 or more: USD 64.95
+A.3 | ITM-6105 | Bookcase, black, type A | Unit: each | Net unit price: USD 17.98 | Annual increase cap: 2 percent
+A.4 | ITM-6106 | Footrest, tall, type J | Unit: each | List price: USD 226.07 | Discount: 12.5 percent
+A.5 | ITM-6107 | Storage cabinet, low, type M | Unit: each | 1 to 24: USD 30.35 | 25 to 99: USD 28.61 | 100 or more: USD 26.73
+A.6 | ITM-6109 | Monitor riser, tall, type B | Unit: each | Net unit price: USD 52.62 | Annual increase cap: 2 percent
+A.7 | ITM-6113 | Coat rack, oak, type E | Unit: each | Net unit price: USD 19.95 | Annual increase cap: 4 percent
+A.8 | ITM-6115 | Guest chair, gray, type J | Unit: each | 1 to 9: USD 61.00 | 10 to 49: USD 56.63 | 50 or more: USD 53.94
+A.9 | ITM-6118 | Footrest, low, type K | Unit: each | List price: USD 99.04 | Discount: 15 percent
+A.10 | ITM-6119 | Storage cabinet, low, type L | Unit: each | 1 to 24: USD 23.03 | 25 to 99: USD 21.82 | 100 or more: USD 20.89
+A.11 | ITM-6122 | Coat rack, mesh, type C | Unit: each | List price: USD 121.55 | Discount: 12 percent
+A.12 | ITM-6123 | Footrest, low, type E | Unit: each | 1 to 9: USD 127.31 | 10 to 49: USD 119.20 | 50 or more: USD 113.03
+A.13 | ITM-6130 | Desk frame, mesh, type C | Unit: each | List price: USD 144.04 | Discount: 12.5 percent
+A.14 | ITM-6131 | Footrest, black, type H | Unit: each | 1 to 9: USD 252.57 | 10 to 49: USD 233.72 | 50 or more: USD 217.99
+A.15 | ITM-6133 | Footrest, mesh, type H | Unit: each | Net unit price: USD 251.24 | Annual increase cap: 3.5 percent
+A.16 | ITM-6135 | Coat rack, low, type D | Unit: each | 1 to 24: USD 45.75 | 25 to 99: USD 43.03 | 100 or more: USD 41.01
+A.17 | ITM-6136 | Desk frame, walnut, type K | Unit: each | Net unit price: USD 193.10
+A.18 | ITM-6146 | Desk frame, black, type M | Unit: each | List price: USD 223.03 | Discount: 25 percent
+A.19 | ITM-6153 | Chair mat, gray, type L | Unit: each | Net unit price: USD 115.16 | Annual increase cap: 3 percent
+A.20 | ITM-6154 | Chair mat, oak, type E | Unit: each | List price: USD 572.97 | Discount: 12.5 percent
+A.21 | ITM-6156 | Task chair, walnut, type K | Unit: each | Net unit price: USD 177.44
+A.22 | ITM-6158 | Footrest, mesh, type A | Unit: each | List price: USD 23.21 | Discount: 18 percent
+A.23 | ITM-6160 | Chair mat, oak, type B | Unit: each | Net unit price: USD 23.40
+A.24 | ITM-6164 | Footrest, mesh, type E | Unit: each | Net unit price: USD 68.66
+A.25 | ITM-6168 | Bookcase, walnut, type H | Unit: each | Net unit price: USD 387.74
+A.26 | ITM-6169 | Guest chair, walnut, type C | Unit: each | Net unit price: USD 438.07 | Annual increase cap: 3.5 percent
+A.27 | ITM-6173 | Filing pedestal, oak, type C | Unit: each | Net unit price: USD 256.45 | Annual increase cap: 3 percent
+A.28 | ITM-6174 | Monitor riser, walnut, type E | Unit: each | List price: USD 58.80 | Discount: 7.5 percent
+A.29 | ITM-6175 | Storage cabinet, low, type C | Unit: each | 1 to 9: USD 153.93 | 10 to 49: USD 142.94 | 50 or more: USD 134.37
+A.30 | ITM-6179 | Monitor riser, low, type E | Unit: each | 1 to 24: USD 27.49 | 25 to 99: USD 26.25 | 100 or more: USD 24.52
+A.31 | ITM-6183 | Monitor riser, black, type J | Unit: each | 1 to 9: USD 323.91 | 10 to 49: USD 301.56 | 50 or more: USD 282.47
+A.32 | ITM-6187 | Coat rack, white, type E | Unit: each | 1 to 24: USD 54.40 | 25 to 99: USD 50.77 | 100 or more: USD 48.07
+A.33 | ITM-6188 | Storage cabinet, tall, type G | Unit: each | Net unit price: USD 69.27
+A.34 | ITM-6190 | Caster set, gray, type B | Unit: each | List price: USD 205.27 | Discount: 20 percent
+A.35 | ITM-6193 | Monitor riser, gray, type C | Unit: each | Net unit price: USD 93.70 | Annual increase cap: 2.5 percent
+A.36 | ITM-6194 | Monitor riser, low, type G | Unit: each | List price: USD 21.81 | Discount: 7.5 percent
+A.37 | ITM-6195 | Task chair, low, type H | Unit: each | 1 to 9: USD 71.62 | 10 to 49: USD 68.19 | 50 or more: USD 63.10
+A.38 | ITM-6198 | Monitor riser, low, type M | Unit: each | List price: USD 403.46 | Discount: 18 percent
+
+A.39 The net unit price for ITM-6104 (Filing pedestal, low, type J) is USD 31.96 per each.
+A.40 The net unit price for ITM-6108 (Desk frame, white, type H) is USD 18.30 per each.
+A.41 ITM-6110 (Filing pedestal, gray, type G) is priced at a discount of 25 percent off its list price of USD 226.92 per each.
+A.42 ITM-6111 (Bookcase, walnut, type A) costs USD 84.42 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 80.69, and once it reaches 50 it drops to USD 75.79.
+A.43 Buyer will pay, and Supplier will accept, USD 124.49 for each single unit of ITM-6112 (Bookcase, walnut, type D) delivered under this Agreement.
+A.44 For ITM-6114 (Chair mat, mesh, type K), Supplier's published list price is USD 415.62 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure.
+A.45 Buyer will pay, and Supplier will accept, USD 24.73 for each single unit of ITM-6116 (Desk top, black, type C) delivered under this Agreement.
+A.46 The net unit price for ITM-6117 (Chair mat, gray, type A) is USD 486.67 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.47 The net unit price for ITM-6120 (Chair mat, black, type G) is USD 62.14 per each.
+A.48 The net unit price for ITM-6121 (Monitor riser, walnut, type B) is USD 73.26 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.49 Buyer will pay, and Supplier will accept, USD 41.11 for each single unit of ITM-6124 (Caster set, oak, type E) delivered under this Agreement.
+A.50 The net unit price for ITM-6125 (Caster set, tall, type L) is USD 254.63 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.51 For ITM-6126 (Desk top, mesh, type K), Supplier's published list price is USD 263.01 for each single unit, and Buyer is entitled to a reduction of 18 percent from that figure.
+A.52 ITM-6127 (Filing pedestal, black, type L) costs USD 101.56 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 95.30, and once it reaches 50 it drops to USD 90.78.
+A.53 The net unit price for ITM-6128 (Footrest, low, type D) is USD 79.28 per each.
+A.54 ITM-6129 (Filing pedestal, oak, type D) is supplied at USD 21.34 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.55 The net unit price for ITM-6132 (Chair mat, low, type D) is USD 72.43 per each.
+A.56 ITM-6134 (Chair mat, gray, type D) is priced at a discount of 12 percent off its list price of USD 470.98 per each.
+A.57 ITM-6137 (Filing pedestal, mesh, type A) is supplied at USD 15.76 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.58 For ITM-6138 (Filing pedestal, white, type L), Supplier's published list price is USD 20.15 for each single unit, and Buyer is entitled to a reduction of 10 percent from that figure.
+A.59 The net unit price for ITM-6139 (Coat rack, black, type D) depends on the quantity on the order: USD 80.41 per each for 1 to 9; USD 76.47 per each for 10 to 49; USD 72.62 per each for 50 or more.
+A.60 The net unit price for ITM-6140 (Task chair, low, type B) is USD 177.46 per each.
+A.61 ITM-6141 (Filing pedestal, low, type C) is supplied at USD 164.32 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.62 For ITM-6142 (Desk top, white, type M), Supplier's published list price is USD 525.61 for each single unit, and Buyer is entitled to a reduction of 10 percent from that figure.
+A.63 The net unit price for ITM-6143 (Task chair, mesh, type G) depends on the quantity on the order: USD 40.37 per each for 1 to 49; USD 38.17 per each for 50 to 199; USD 35.58 per each for 200 or more.
+A.64 Buyer will pay, and Supplier will accept, USD 97.37 for each single unit of ITM-6144 (Storage cabinet, mesh, type B) delivered under this Agreement.
+A.65 The net unit price for ITM-6145 (Chair mat, mesh, type E) is USD 52.13 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.66 The net unit price for ITM-6147 (Coat rack, gray, type J) depends on the quantity on the order: USD 22.22 per each for 1 to 24; USD 20.61 per each for 25 to 99; USD 19.07 per each for 100 or more.
+A.67 The net unit price for ITM-6148 (Coat rack, black, type G) is USD 23.46 per each.
+A.68 The net unit price for ITM-6149 (Chair mat, walnut, type D) is USD 33.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.69 ITM-6150 (Desk top, tall, type K) is priced at a discount of 7.5 percent off its list price of USD 43.15 per each.
+A.70 ITM-6151 (Filing pedestal, oak, type J) costs USD 169.72 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 161.38, and once it reaches 50 it drops to USD 154.90.
+A.71 The net unit price for ITM-6152 (Caster set, mesh, type H) is USD 520.22 per each.
+A.72 The net unit price for ITM-6155 (Guest chair, white, type J) depends on the quantity on the order: USD 63.94 per each for 1 to 9; USD 60.62 per each for 10 to 49; USD 57.31 per each for 50 or more.
+A.73 The net unit price for ITM-6157 (Guest chair, low, type A) is USD 103.80 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.74 ITM-6159 (Guest chair, oak, type M) costs USD 18.75 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to USD 17.32, and once it reaches 100 it drops to USD 16.09.
+A.75 The net unit price for ITM-6161 (Desk frame, tall, type C) is USD 462.67 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.76 For ITM-6162 (Desk frame, mesh, type J), Supplier's published list price is USD 65.24 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.77 The net unit price for ITM-6163 (Chair mat, mesh, type A) depends on the quantity on the order: USD 92.65 per each for 1 to 9; USD 87.34 per each for 10 to 49; USD 83.75 per each for 50 or more.
+A.78 ITM-6165 (Chair mat, oak, type F) is supplied at USD 131.28 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.
+A.79 ITM-6166 (Footrest, gray, type A) is priced at a discount of 18 percent off its list price of USD 349.72 per each.
+A.80 The net unit price for ITM-6167 (Storage cabinet, black, type D) depends on the quantity on the order: USD 69.95 per each for 1 to 9; USD 65.92 per each for 10 to 49; USD 62.11 per each for 50 or more.
+A.81 For ITM-6170 (Coat rack, black, type J), Supplier's published list price is USD 131.20 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure.
+A.82 The net unit price for ITM-6171 (Coat rack, oak, type F) depends on the quantity on the order: USD 21.92 per each for 1 to 49; USD 20.85 per each for 50 to 199; USD 19.87 per each for 200 or more.
+A.83 Buyer will pay, and Supplier will accept, USD 454.49 for each single unit of ITM-6172 (Footrest, black, type G) delivered under this Agreement.
+A.84 The net unit price for ITM-6176 (Footrest, mesh, type F) is USD 87.36 per each.
+A.85 ITM-6177 (Footrest, walnut, type E) is supplied at USD 34.36 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.86 ITM-6178 (Desk top, black, type E) is priced at a discount of 25 percent off its list price of USD 279.51 per each.
+A.87 The net unit price for ITM-6180 (Desk top, walnut, type F) is USD 222.03 per each.
+A.88 The net unit price for ITM-6181 (Task chair, gray, type B) is USD 157.10 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.89 ITM-6182 (Monitor riser, gray, type K) is priced at a discount of 7.5 percent off its list price of USD 114.80 per each.
+A.90 The net unit price for ITM-6184 (Coat rack, oak, type J) is USD 15.87 per each.
+A.91 ITM-6185 (Chair mat, tall, type L) is supplied at USD 413.82 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.92 ITM-6186 (Monitor riser, black, type B) is priced at a discount of 5 percent off its list price of USD 258.73 per each.
+A.93 ITM-6189 (Chair mat, white, type F) is supplied at USD 25.47 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.
+A.94 The net unit price for ITM-6191 (Bookcase, mesh, type K) depends on the quantity on the order: USD 569.90 per each for 1 to 9; USD 533.10 per each for 10 to 49; USD 501.70 per each for 50 or more.
+A.95 Buyer will pay, and Supplier will accept, USD 48.50 for each single unit of ITM-6192 (Guest chair, low, type F) delivered under this Agreement.
+A.96 The net unit price for ITM-6196 (Desk top, tall, type A) is USD 23.05 per each.
+A.97 The net unit price for ITM-6197 (Guest chair, walnut, type L) is USD 231.70 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.98 ITM-6199 (Storage cabinet, low, type E) costs USD 353.49 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 328.21, and once it reaches 50 it drops to USD 310.25.
+A.99 Buyer will pay, and Supplier will accept, USD 44.10 for each single unit of ITM-6200 (Footrest, oak, type L) delivered under this Agreement.
+A.100 The net unit price for ITM-6201 (Storage cabinet, white, type M) is USD 266.76 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.

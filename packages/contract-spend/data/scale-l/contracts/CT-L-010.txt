@@ -1,0 +1,157 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-L-010
+
+This Master Supply Agreement (the "Agreement") is dated 5 October 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Copperwick Office Supply of Fresno, CA ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 14 October 2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 13 October 2028.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Colorado.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5904 | Sticky note pad, recycled, type G | Unit: each | Net unit price: US$13.68 | Annual increase cap: 4%
+A.2 | ITM-5908 | Label sheet pack, large, type J | Unit: each | Net unit price: US$2.41 | Annual increase cap: 2%
+A.3 | ITM-5909 | File folder pack, blue, type B | Unit: each | 1 to 24: US$25.10 | 25 to 99: US$23.79 | 100 or more: US$22.42
+A.4 | ITM-5910 | Sticky note pad, legal, type L | Unit: each | List price: US$24.53 | Discount: 10%
+A.5 | ITM-5911 | Label sheet pack, recycled, type B | Unit: each | Net unit price: US$22.51
+A.6 | ITM-5914 | Sticky note pad, large, type K | Unit: each | List price: US$41.21 | Discount: 7.5%
+A.7 | ITM-5916 | Toner cartridge, blue, type E | Unit: each | Net unit price: US$29.56 | Annual increase cap: 5%
+A.8 | ITM-5919 | Hanging folder box, recycled, type M | Unit: each | Net unit price: US$1.76
+A.9 | ITM-5931 | Packing tape roll, legal, type M | Unit: each | Net unit price: US$32.52
+A.10 | ITM-5933 | Whiteboard marker, blue, type H | Unit: each | 1 to 99: US$3.21 | 100 to 499: US$2.96 | 500 or more: US$2.81
+A.11 | ITM-5934 | Binder clip box, black, type G | Unit: each | List price: US$38.53 | Discount: 15%
+A.12 | ITM-5935 | Label sheet pack, letter, type H | Unit: each | Net unit price: US$3.10
+A.13 | ITM-5939 | Legal pad, recycled, type C | Unit: each | Net unit price: US$65.12
+A.14 | ITM-5943 | Desk stapler, medium, type D | Unit: each | Net unit price: US$5.81
+A.15 | ITM-5944 | Gel pen, letter, type B | Unit: each | Net unit price: US$2.05 | Annual increase cap: 4%
+A.16 | ITM-5947 | Legal pad, letter, type B | Unit: case of 6 | Net unit price: US$8.41
+A.17 | ITM-5949 | Copy paper ream, letter, type B | Unit: each | 1 to 49: US$20.03 | 50 to 199: US$18.57 | 200 or more: US$17.66
+A.18 | ITM-5951 | Sticky note pad, black, type D | Unit: each | Net unit price: US$2.06
+A.19 | ITM-5953 | Whiteboard marker, blue, type E | Unit: each | 1 to 249: US$4.53 | 250 to 999: US$4.22 | 1,000 or more: US$3.97
+A.20 | ITM-5954 | Sticky note pad, red, type K | Unit: each | List price: US$5.94 | Discount: 25%
+A.21 | ITM-5958 | Label sheet pack, letter, type G | Unit: each | List price: US$41.88 | Discount: 7.5%
+A.22 | ITM-5960 | Sticky note pad, medium, type B | Unit: each | Net unit price: US$19.80 | Annual increase cap: 4%
+A.23 | ITM-5962 | Label sheet pack, large, type B | Unit: each | List price: US$4.96 | Discount: 18%
+A.24 | ITM-5965 | File folder pack, blue, type C | Unit: each | 1 to 249: US$3.01 | 250 to 999: US$2.88 | 1,000 or more: US$2.76
+A.25 | ITM-5967 | Hanging folder box, large, type D | Unit: case of 10 | Net unit price: US$13.52
+A.26 | ITM-5973 | Sticky note pad, blue, type F | Unit: each | 1 to 24: US$17.22 | 25 to 99: US$16.16 | 100 or more: US$14.99
+A.27 | ITM-5974 | Label sheet pack, recycled, type G | Unit: each | List price: US$90.88 | Discount: 5%
+A.28 | ITM-5975 | Hanging folder box, blue, type G | Unit: each | Net unit price: US$3.12
+A.29 | ITM-5979 | Binder clip box, legal, type M | Unit: each | Net unit price: US$11.14
+A.30 | ITM-5985 | Copy paper ream, legal, type B | Unit: each | 1 to 9: US$65.25 | 10 to 49: US$62.37 | 50 or more: US$59.15
+A.31 | ITM-5988 | Hanging folder box, letter, type H | Unit: each | Net unit price: US$2.38 | Annual increase cap: 2.5%
+A.32 | ITM-5991 | Label sheet pack, black, type G | Unit: each | Net unit price: US$9.91
+A.33 | ITM-5997 | Binder clip box, legal, type C | Unit: each | 1 to 24: US$14.58 | 25 to 99: US$13.69 | 100 or more: US$13.13
+A.34 | ITM-6001 | Toner cartridge, red, type M | Unit: each | 1 to 49: US$8.90 | 50 to 199: US$8.21 | 200 or more: US$7.77
+
+A.35 ITM-5902 (Sticky note pad, letter, type K) is priced at a discount of 18% off its list price of US$25.44 per case of 12.
+A.36 The net unit price for ITM-5903 (Packing tape roll, black, type B) is US$55.06 per each.
+A.37 ITM-5905 (Legal pad, legal, type H) costs US$28.99 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$27.07, and once it reaches 100 it drops to US$25.87.
+A.38 ITM-5906 (Copy paper ream, red, type J) is priced at a discount of 12% off its list price of US$10.87 per each.
+A.39 Buyer will pay, and Supplier will accept, US$75.94 for each single unit of ITM-5907 (Label sheet pack, letter, type B) delivered under this Agreement.
+A.40 ITM-5912 (Hanging folder box, blue, type J) is supplied at US$17.22 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.41 The net unit price for ITM-5913 (Whiteboard marker, medium, type D) depends on the quantity on the order: US$8.69 per each for 1 to 99; US$8.03 per each for 100 to 499; US$7.51 per each for 500 or more.
+A.42 The net unit price for ITM-5915 (Label sheet pack, black, type M) is US$8.69 per each.
+A.43 ITM-5917 (Toner cartridge, red, type K) costs US$6.20 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to US$5.85, and once it reaches 500 it drops to US$5.40.
+A.44 ITM-5918 (Desk stapler, legal, type K) is priced at a discount of 18% off its list price of US$22.08 per case of 12.
+A.45 The net unit price for ITM-5920 (Binder clip box, recycled, type L) is US$23.00 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.46 The net unit price for ITM-5921 (Toner cartridge, red, type D) depends on the quantity on the order: US$1.45 per each for 1 to 249; US$1.37 per each for 250 to 999; US$1.29 per each for 1,000 or more.
+A.47 For ITM-5922 (Legal pad, medium, type G), Supplier's published list price is US$52.75 for each single unit, and Buyer is entitled to a reduction of 8% from that figure.
+A.48 Buyer will pay, and Supplier will accept, US$56.70 for each case of 12 units of ITM-5923 (Sticky note pad, letter, type J) delivered under this Agreement.
+A.49 ITM-5924 (Hanging folder box, black, type F) is supplied at US$3.81 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5% over the price of the year before.
+A.50 The net unit price for ITM-5925 (Hanging folder box, large, type H) depends on the quantity on the order: US$37.31 per each for 1 to 49; US$35.42 per each for 50 to 199; US$33.13 per each for 200 or more.
+A.51 ITM-5926 (Gel pen, letter, type K) is priced at a discount of 7.5% off its list price of US$7.68 per each.
+A.52 Buyer will pay, and Supplier will accept, US$38.29 for each single unit of ITM-5927 (Sticky note pad, letter, type G) delivered under this Agreement.
+A.53 ITM-5928 (Packing tape roll, recycled, type E) is supplied at US$7.06 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5% over the price of the year before.
+A.54 ITM-5929 (Packing tape roll, medium, type D) costs US$10.76 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to US$10.10, and once it reaches 500 it drops to US$9.32.
+A.55 For ITM-5930 (Desk stapler, recycled, type A), Supplier's published list price is US$5.36 for each single unit, and Buyer is entitled to a reduction of 8% from that figure.
+A.56 The net unit price for ITM-5932 (Toner cartridge, legal, type A) is US$18.51 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.
+A.57 ITM-5936 (File folder pack, blue, type F) is supplied at US$2.28 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.58 The net unit price for ITM-5937 (Copy paper ream, legal, type G) depends on the quantity on the order: US$5.66 per each for 1 to 49; US$5.37 per each for 50 to 199; US$5.10 per each for 200 or more.
+A.59 ITM-5938 (Sticky note pad, recycled, type E) is priced at a discount of 10% off its list price of US$27.12 per case of 6.
+A.60 ITM-5940 (Binder clip box, large, type M) is supplied at US$5.85 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5% over the price of the year before.
+A.61 ITM-5941 (Copy paper ream, medium, type B) costs US$2.06 for each single unit. Once the quantity on an order reaches 250, the price for every unit on that order drops to US$1.95, and once it reaches 1,000 it drops to US$1.86.
+A.62 ITM-5942 (Whiteboard marker, black, type G) is priced at a discount of 7.5% off its list price of US$47.81 per each.
+A.63 The net unit price for ITM-5945 (Hanging folder box, letter, type F) depends on the quantity on the order: US$2.79 per each for 1 to 249; US$2.62 per each for 250 to 999; US$2.41 per each for 1,000 or more.
+A.64 ITM-5946 (Label sheet pack, large, type L) is priced at a discount of 10% off its list price of US$3.93 per each.
+A.65 ITM-5948 (Binder clip box, medium, type H) is supplied at US$1.73 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.66 ITM-5950 (Packing tape roll, blue, type H) is priced at a discount of 12.5% off its list price of US$3.38 per each.
+A.67 The net unit price for ITM-5952 (File folder pack, black, type M) is US$3.00 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.68 The net unit price for ITM-5955 (Desk stapler, medium, type E) is US$64.80 per each.
+A.69 The net unit price for ITM-5956 (Toner cartridge, medium, type J) is US$12.34 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.70 The net unit price for ITM-5957 (Packing tape roll, black, type H) depends on the quantity on the order: US$1.80 per each for 1 to 249; US$1.71 per each for 250 to 999; US$1.58 per each for 1,000 or more.
+A.71 Buyer will pay, and Supplier will accept, US$1.70 for each single unit of ITM-5959 (File folder pack, letter, type G) delivered under this Agreement.
+A.72 The net unit price for ITM-5961 (Gel pen, legal, type C) depends on the quantity on the order: US$46.38 per each for 1 to 49; US$44.07 per each for 50 to 199; US$41.85 per each for 200 or more.
+A.73 The net unit price for ITM-5963 (Desk stapler, medium, type F) is US$4.40 per each.
+A.74 The net unit price for ITM-5964 (Whiteboard marker, letter, type M) is US$42.12 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.75 For ITM-5966 (Hanging folder box, letter, type A), Supplier's published list price is US$31.22 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure.
+A.76 The net unit price for ITM-5968 (Copy paper ream, letter, type H) is US$10.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.77 The net unit price for ITM-5969 (Toner cartridge, large, type F) depends on the quantity on the order: US$10.10 per each for 1 to 99; US$9.61 per each for 100 to 499; US$9.17 per each for 500 or more.
+A.78 For ITM-5970 (Toner cartridge, blue, type H), Supplier's published list price is US$2.72 for each single unit, and Buyer is entitled to a reduction of 7.5% from that figure.
+A.79 The net unit price for ITM-5971 (Packing tape roll, legal, type D) is US$29.08 per each.
+A.80 The net unit price for ITM-5972 (Whiteboard marker, medium, type H) is US$66.58 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%.
+A.81 The net unit price for ITM-5976 (Label sheet pack, blue, type J) is US$66.90 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%.
+A.82 The net unit price for ITM-5977 (Toner cartridge, legal, type M) depends on the quantity on the order: US$2.54 per each for 1 to 249; US$2.37 per each for 250 to 999; US$2.26 per each for 1,000 or more.
+A.83 ITM-5978 (Hanging folder box, red, type A) is priced at a discount of 12% off its list price of US$82.24 per each.
+A.84 The net unit price for ITM-5980 (Packing tape roll, blue, type D) is US$7.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.85 The net unit price for ITM-5981 (Gel pen, medium, type G) depends on the quantity on the order: US$18.02 per each for 1 to 49; US$16.67 per each for 50 to 199; US$15.39 per each for 200 or more.
+A.86 ITM-5982 (Legal pad, blue, type K) is priced at a discount of 7.5% off its list price of US$7.25 per each.
+A.87 The net unit price for ITM-5983 (File folder pack, medium, type H) is US$13.66 per each.
+A.88 ITM-5984 (Copy paper ream, red, type D) is supplied at US$13.40 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.89 ITM-5986 (Whiteboard marker, blue, type G) is priced at a discount of 22.5% off its list price of US$12.60 per case of 6.
+A.90 The net unit price for ITM-5987 (Gel pen, legal, type F) is US$6.31 per each.
+A.91 The net unit price for ITM-5989 (Packing tape roll, recycled, type M) depends on the quantity on the order: US$13.54 per each for 1 to 24; US$12.59 per each for 25 to 99; US$11.70 per each for 100 or more.
+A.92 ITM-5990 (Binder clip box, large, type A) is priced at a discount of 5% off its list price of US$18.88 per each.
+A.93 The net unit price for ITM-5992 (Desk stapler, black, type H) is US$2.48 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.94 The net unit price for ITM-5993 (Desk stapler, black, type F) depends on the quantity on the order: US$36.47 per each for 1 to 49; US$34.01 per each for 50 to 199; US$32.24 per each for 200 or more.
+A.95 ITM-5994 (Desk stapler, recycled, type M) is priced at a discount of 8% off its list price of US$2.78 per each.
+A.96 The net unit price for ITM-5995 (Copy paper ream, recycled, type E) is US$1.39 per each.
+A.97 The net unit price for ITM-5996 (Desk stapler, medium, type J) is US$1.96 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.98 ITM-5998 (Whiteboard marker, legal, type M) is priced at a discount of 20% off its list price of US$30.12 per case of 12.
+A.99 The net unit price for ITM-5999 (Copy paper ream, blue, type C) is US$1.89 per each.
+A.100 The net unit price for ITM-6000 (Gel pen, black, type H) is US$6.15 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%.

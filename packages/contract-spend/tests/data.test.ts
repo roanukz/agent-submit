@@ -8,7 +8,7 @@ import { SETS, isHeldOut } from '../src/world.js'
 /** Figure dash through horizontal bar, built from code points so this file holds none of them. */
 const LONG_DASH = new RegExp(`[${String.fromCharCode(0x2012)}-${String.fromCharCode(0x2015)}]`)
 
-for (const set of ['dev', 'test'] as const) {
+for (const set of ['dev', 'test', 'scale-m', 'scale-l'] as const) {
   describe(`the ${set} set`, () => {
     const cfg = SETS[set]
     const fresh = buildSet(set)
@@ -35,12 +35,18 @@ for (const set of ['dev', 'test'] as const) {
       expect(readdirSync(join(DATA_DIR, set, 'contracts')).length).toBe(fresh.documents.length)
     })
 
-    it('gives every contract 3 to 8 items, 0 to 2 amendments and 15 to 30 invoice lines', () => {
+    it(cfg.scale ? `gives every contract exactly ${cfg.scale.items} priced items and ${cfg.scale.lines} invoice lines` : 'gives every contract 3 to 8 items, 0 to 2 amendments and 15 to 30 invoice lines', () => {
       for (const c of fresh.world.contracts) {
+        const lines = fresh.truth.filter((t) => t.contractId === c.id).length
+        if (cfg.scale) {
+          expect(c.items.length, c.id).toBe(cfg.scale.items)
+          expect(lines, c.id).toBe(cfg.scale.lines)
+          expect(c.amendments.length, c.id).toBeLessThanOrEqual(cfg.scale.items / 10 + 1)
+          continue
+        }
         expect(c.items.length, c.id).toBeGreaterThanOrEqual(3)
         expect(c.items.length, c.id).toBeLessThanOrEqual(8)
         expect(c.amendments.length, c.id).toBeLessThanOrEqual(2)
-        const lines = fresh.truth.filter((t) => t.contractId === c.id).length
         expect(lines, c.id).toBeGreaterThanOrEqual(15)
         expect(lines, c.id).toBeLessThanOrEqual(30)
       }

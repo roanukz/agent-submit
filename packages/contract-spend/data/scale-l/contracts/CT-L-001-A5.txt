@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 5 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-L-001-A5
+
+This Amendment No. 5 is signed on September 1, 2026 by Marlow Test Works ("Buyer") and Northwind Fasteners ("Supplier"). It amends the agreement between them with Document ID CT-L-001 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on September 17, 2026.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the net unit price for ITM-5054 (Wing nut, M6 zinc, type A) is changed to $0.80 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

@@ -1,0 +1,88 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-M-008
+
+This Master Supply Agreement (the "Agreement") is dated 06/12/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Riverjack Electrical of Spokane, WA ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 06/27/2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 12/26/2026.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$500.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Oregon.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3214 | Junction box, gray, type A | Unit: each | Net unit price: US$2.39
+A.2 | ITM-3215 | Cable tie bag, standard, type E | Unit: each | 1 to 9: US$58.54 | 10 to 49: US$55.37 | 50 or more: US$53.07
+A.3 | ITM-3220 | Conduit strap, gray, type L | Unit: each | Net unit price: US$3.61 | Annual increase cap: 3 percent
+A.4 | ITM-3221 | Terminal block, long, type K | Unit: each | List price: US$1.26 | Discount: 5 percent
+A.5 | ITM-3222 | Circuit breaker, indoor, type A | Unit: each | Net unit price: US$31.16
+A.6 | ITM-3223 | Terminal block, short, type E | Unit: each | 1 to 49: US$11.11 | 50 to 199: US$10.22 | 200 or more: US$9.50
+A.7 | ITM-3224 | Fuse pack, standard, type G | Unit: each | Net unit price: US$1.54 | Annual increase cap: 4 percent
+A.8 | ITM-3229 | Heat shrink kit, gray, type D | Unit: each | List price: US$6.71 | Discount: 10 percent
+A.9 | ITM-3231 | Wire nut bag, black, type L | Unit: each | 1 to 49: US$1.88 | 50 to 199: US$1.76 | 200 or more: US$1.69
+A.10 | ITM-3232 | Fuse pack, short, type A | Unit: each | Net unit price: US$19.56 | Annual increase cap: 3.5 percent
+A.11 | ITM-3233 | Power strip, indoor, type K | Unit: each | List price: US$2.87 | Discount: 7.5 percent
+A.12 | ITM-3234 | Extension cord, outdoor, type B | Unit: each | Net unit price: US$58.28
+A.13 | ITM-3235 | Power strip, short, type G | Unit: each | 1 to 24: US$54.80 | 25 to 99: US$51.77 | 100 or more: US$47.72
+A.14 | ITM-3236 | Heat shrink kit, standard, type M | Unit: each | Net unit price: US$1.20 | Annual increase cap: 4 percent
+A.15 | ITM-3238 | Terminal block, indoor, type E | Unit: each | Net unit price: US$42.45
+
+A.16 The net unit price for ITM-3212 (Extension cord, outdoor, type K) is US$1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.17 ITM-3213 (Fuse pack, standard, type J) is priced at a discount of 5 percent off its list price of US$72.61 per each.
+A.18 The net unit price for ITM-3216 (Heat shrink kit, indoor, type L) is US$3.25 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.19 ITM-3217 (Conduit strap, outdoor, type F) is priced at a discount of 10 percent off its list price of US$16.08 per case of 12.
+A.20 Buyer will pay, and Supplier will accept, US$2.05 for each single unit of ITM-3218 (Terminal block, indoor, type K) delivered under this Agreement.
+A.21 ITM-3219 (Cable tie bag, outdoor, type D) costs US$7.53 for each single unit. Once the quantity on an order reaches 250, the price for every unit on that order drops to US$7.07, and once it reaches 1,000 it drops to US$6.61.
+A.22 ITM-3225 (Fuse pack, gray, type K) is priced at a discount of 15 percent off its list price of US$33.50 per each.
+A.23 Buyer will pay, and Supplier will accept, US$2.04 for each single unit of ITM-3226 (Extension cord, standard, type A) delivered under this Agreement.
+A.24 The net unit price for ITM-3227 (Cable tie bag, indoor, type C) depends on the quantity on the order: US$30.60 per each for 1 to 49; US$28.87 per each for 50 to 199; US$27.32 per each for 200 or more.
+A.25 The net unit price for ITM-3228 (Fuse pack, outdoor, type H) is US$1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.26 Buyer will pay, and Supplier will accept, US$1.12 for each single unit of ITM-3230 (Fuse pack, indoor, type H) delivered under this Agreement.
+A.27 ITM-3237 (Terminal block, standard, type E) is priced at a discount of 15 percent off its list price of US$22.49 per each.
+A.28 ITM-3239 (Extension cord, black, type B) costs US$56.55 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$54.13, and once it reaches 50 it drops to US$51.32.
+A.29 The net unit price for ITM-3240 (Fuse pack, outdoor, type L) is US$7.19 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.30 For ITM-3241 (Conduit strap, outdoor, type K), Supplier's published list price is US$9.97 for each single unit, and Buyer is entitled to a reduction of 12 percent from that figure.

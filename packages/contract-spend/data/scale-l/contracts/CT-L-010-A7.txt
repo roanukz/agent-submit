@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 7 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-L-010-A7
+
+This Amendment No. 7 is signed on 26 September 2026 by Marlow Test Works ("Buyer") and Copperwick Office Supply ("Supplier"). It amends the agreement between them with Document ID CT-L-010 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 27 September 2026.
+
+2. Change
+2.1 Schedule A entry A.42 of the Agreement is deleted and replaced with the following: ITM-5915 (Label sheet pack, black, type M), net unit price US$8.13 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

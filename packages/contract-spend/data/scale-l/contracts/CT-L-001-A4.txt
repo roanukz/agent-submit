@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 4 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-L-001-A4
+
+This Amendment No. 4 is signed on August 18, 2026 by Marlow Test Works ("Buyer") and Northwind Fasteners ("Supplier"). It amends the agreement between them with Document ID CT-L-001 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on August 29, 2026.
+
+2. Change
+2.1 Schedule A entry A.35 of the Agreement is deleted and replaced with the following: ITM-5097 (Anchor sleeve, M6 zinc, type G), list price $0.97 per each, discount 22.5%.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

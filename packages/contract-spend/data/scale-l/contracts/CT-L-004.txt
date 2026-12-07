@@ -1,0 +1,158 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+SUPPLY AND PRICING AGREEMENT
+Document ID: CT-L-004
+
+This Supply and Pricing Agreement (the "Agreement") is dated 09/23/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Sable Creek Furniture of Grand Rapids, MI ("Supplier").
+
+1. Term
+1.1 The Effective Date of this Agreement is 10/01/2025.
+1.2 This Agreement remains in force through 03/31/2027 and then ends, unless the parties extend it by written amendment.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $250.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5304 | Chair mat, walnut, type F | Unit: each | Net unit price: $241.51 | Annual increase cap: 5 percent
+A.2 | ITM-5310 | Filing pedestal, tall, type J | Unit: each | List price: $77.01 | Discount: 7.5 percent
+A.3 | ITM-5313 | Chair mat, low, type C | Unit: each | Net unit price: $444.97
+A.4 | ITM-5319 | Bookcase, gray, type J | Unit: each | 1 to 9: $56.93 | 10 to 49: $52.91 | 50 or more: $50.04
+A.5 | ITM-5323 | Guest chair, low, type H | Unit: each | 1 to 9: $79.91 | 10 to 49: $75.95 | 50 or more: $70.03
+A.6 | ITM-5326 | Filing pedestal, black, type K | Unit: each | List price: $110.63 | Discount: 8 percent
+A.7 | ITM-5329 | Filing pedestal, black, type B | Unit: each | Net unit price: $196.88
+A.8 | ITM-5333 | Footrest, white, type H | Unit: each | Net unit price: $341.32
+A.9 | ITM-5336 | Desk top, oak, type L | Unit: each | Net unit price: $270.10 | Annual increase cap: 2.5 percent
+A.10 | ITM-5338 | Caster set, white, type J | Unit: each | List price: $63.43 | Discount: 7.5 percent
+A.11 | ITM-5342 | Caster set, black, type D | Unit: each | List price: $81.64 | Discount: 12.5 percent
+A.12 | ITM-5343 | Task chair, oak, type E | Unit: each | 1 to 9: $61.34 | 10 to 49: $57.05 | 50 or more: $54.43
+A.13 | ITM-5344 | Filing pedestal, mesh, type E | Unit: each | Net unit price: $35.70 | Annual increase cap: 3.5 percent
+A.14 | ITM-5346 | Bookcase, mesh, type G | Unit: each | List price: $275.37 | Discount: 12.5 percent
+A.15 | ITM-5352 | Desk top, oak, type J | Unit: each | Net unit price: $82.61 | Annual increase cap: 2.5 percent
+A.16 | ITM-5354 | Task chair, low, type K | Unit: each | List price: $94.85 | Discount: 20 percent
+A.17 | ITM-5357 | Task chair, black, type F | Unit: each | Net unit price: $21.38
+A.18 | ITM-5358 | Bookcase, low, type J | Unit: each | List price: $56.84 | Discount: 22.5 percent
+A.19 | ITM-5359 | Desk top, white, type C | Unit: each | 1 to 9: $199.31 | 10 to 49: $190.76 | 50 or more: $182.01
+A.20 | ITM-5360 | Caster set, oak, type G | Unit: each | Net unit price: $283.92 | Annual increase cap: 3 percent
+A.21 | ITM-5361 | Caster set, oak, type A | Unit: each | Net unit price: $38.30
+A.22 | ITM-5365 | Storage cabinet, oak, type E | Unit: each | Net unit price: $63.95
+A.23 | ITM-5367 | Desk top, gray, type E | Unit: each | 1 to 9: $594.75 | 10 to 49: $548.45 | 50 or more: $525.77
+A.24 | ITM-5369 | Task chair, mesh, type L | Unit: each | Net unit price: $69.15
+A.25 | ITM-5374 | Task chair, gray, type A | Unit: each | List price: $96.25 | Discount: 20 percent
+A.26 | ITM-5376 | Storage cabinet, gray, type C | Unit: each | Net unit price: $170.23 | Annual increase cap: 3 percent
+A.27 | ITM-5379 | Bookcase, mesh, type J | Unit: each | 1 to 49: $53.89 | 50 to 199: $49.93 | 200 or more: $46.16
+A.28 | ITM-5384 | Bookcase, black, type J | Unit: each | Net unit price: $495.40 | Annual increase cap: 4 percent
+A.29 | ITM-5385 | Chair mat, white, type C | Unit: each | Net unit price: $56.31
+A.30 | ITM-5388 | Chair mat, white, type B | Unit: each | Net unit price: $58.47 | Annual increase cap: 5 percent
+A.31 | ITM-5394 | Filing pedestal, black, type A | Unit: each | List price: $332.12 | Discount: 12 percent
+A.32 | ITM-5396 | Footrest, gray, type E | Unit: each | Net unit price: $78.76 | Annual increase cap: 2 percent
+A.33 | ITM-5398 | Monitor riser, mesh, type C | Unit: each | List price: $413.32 | Discount: 18 percent
+
+A.34 Buyer will pay, and Supplier will accept, $401.51 for each single unit of ITM-5301 (Task chair, gray, type G) delivered under this Agreement.
+A.35 For ITM-5302 (Storage cabinet, walnut, type B), Supplier's published list price is $45.91 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.
+A.36 The net unit price for ITM-5303 (Chair mat, gray, type C) depends on the quantity on the order: $521.10 per each for 1 to 9; $493.12 per each for 10 to 49; $454.62 per each for 50 or more.
+A.37 The net unit price for ITM-5305 (Coat rack, tall, type C) is $585.57 per each.
+A.38 ITM-5306 (Guest chair, oak, type H) is priced at a discount of 25 percent off its list price of $422.42 per each.
+A.39 The net unit price for ITM-5307 (Chair mat, tall, type C) depends on the quantity on the order: $27.87 per each for 1 to 49; $26.20 per each for 50 to 199; $25.10 per each for 200 or more.
+A.40 ITM-5308 (Caster set, white, type E) is supplied at $191.52 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.
+A.41 The net unit price for ITM-5309 (Chair mat, mesh, type L) is $161.17 per each.
+A.42 The net unit price for ITM-5311 (Task chair, mesh, type M) depends on the quantity on the order: $19.16 per each for 1 to 49; $18.30 per each for 50 to 199; $17.20 per each for 200 or more.
+A.43 ITM-5312 (Guest chair, tall, type E) is supplied at $27.03 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5 percent over the price of the year before.
+A.44 ITM-5314 (Filing pedestal, oak, type G) is priced at a discount of 7.5 percent off its list price of $40.28 per each.
+A.45 ITM-5315 (Monitor riser, oak, type M) costs $117.44 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $112.05, and once it reaches 50 it drops to $105.89.
+A.46 The net unit price for ITM-5316 (Task chair, mesh, type C) is $131.80 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.47 Buyer will pay, and Supplier will accept, $40.18 for each single unit of ITM-5317 (Desk top, white, type D) delivered under this Agreement.
+A.48 ITM-5318 (Monitor riser, mesh, type H) is priced at a discount of 7.5 percent off its list price of $94.85 per each.
+A.49 The net unit price for ITM-5320 (Monitor riser, oak, type B) is $17.47 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.50 The net unit price for ITM-5321 (Coat rack, walnut, type G) is $261.51 per each.
+A.51 ITM-5322 (Caster set, walnut, type H) is priced at a discount of 10 percent off its list price of $62.36 per each.
+A.52 The net unit price for ITM-5324 (Task chair, tall, type C) is $349.81 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.53 The net unit price for ITM-5325 (Storage cabinet, black, type C) is $34.63 per each.
+A.54 ITM-5327 (Coat rack, gray, type H) costs $105.92 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $98.87, and once it reaches 50 it drops to $93.26.
+A.55 ITM-5328 (Filing pedestal, gray, type E) is supplied at $458.38 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.56 For ITM-5330 (Task chair, mesh, type A), Supplier's published list price is $170.47 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure.
+A.57 The net unit price for ITM-5331 (Desk frame, oak, type E) depends on the quantity on the order: $321.64 per each for 1 to 9; $299.03 per each for 10 to 49; $279.87 per each for 50 or more.
+A.58 The net unit price for ITM-5332 (Desk frame, mesh, type B) is $61.86 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.59 For ITM-5334 (Filing pedestal, walnut, type B), Supplier's published list price is $203.83 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.60 The net unit price for ITM-5335 (Filing pedestal, black, type J) depends on the quantity on the order: $25.89 per each for 1 to 49; $24.53 per each for 50 to 199; $23.06 per each for 200 or more.
+A.61 Buyer will pay, and Supplier will accept, $18.16 for each single unit of ITM-5337 (Desk top, oak, type F) delivered under this Agreement.
+A.62 ITM-5339 (Footrest, white, type A) costs $452.00 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $426.19, and once it reaches 50 it drops to $393.21.
+A.63 The net unit price for ITM-5340 (Monitor riser, white, type L) is $544.10 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.64 Buyer will pay, and Supplier will accept, $23.65 for each single unit of ITM-5341 (Chair mat, white, type G) delivered under this Agreement.
+A.65 Buyer will pay, and Supplier will accept, $106.86 for each single unit of ITM-5345 (Task chair, black, type E) delivered under this Agreement.
+A.66 The net unit price for ITM-5347 (Filing pedestal, low, type K) depends on the quantity on the order: $52.03 per each for 1 to 24; $48.51 per each for 25 to 99; $45.20 per each for 100 or more.
+A.67 The net unit price for ITM-5348 (Monitor riser, white, type K) is $41.61 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.68 The net unit price for ITM-5349 (Bookcase, tall, type E) is $181.13 per each.
+A.69 ITM-5350 (Caster set, low, type F) is priced at a discount of 5 percent off its list price of $329.38 per each.
+A.70 The net unit price for ITM-5351 (Desk frame, black, type G) depends on the quantity on the order: $277.32 per each for 1 to 9; $255.45 per each for 10 to 49; $244.23 per each for 50 or more.
+A.71 Buyer will pay, and Supplier will accept, $150.84 for each single unit of ITM-5353 (Filing pedestal, white, type C) delivered under this Agreement.
+A.72 ITM-5355 (Coat rack, mesh, type B) costs $178.05 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $167.05, and once it reaches 50 it drops to $153.78.
+A.73 The net unit price for ITM-5356 (Footrest, oak, type K) is $42.98 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.74 ITM-5362 (Bookcase, low, type B) is priced at a discount of 8 percent off its list price of $615.37 per each.
+A.75 The net unit price for ITM-5363 (Chair mat, black, type C) depends on the quantity on the order: $24.44 per each for 1 to 49; $23.29 per each for 50 to 199; $21.52 per each for 200 or more.
+A.76 The net unit price for ITM-5364 (Filing pedestal, gray, type A) is $292.51 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.77 ITM-5366 (Desk frame, white, type J) is priced at a discount of 25 percent off its list price of $49.12 per each.
+A.78 ITM-5368 (Desk frame, gray, type B) is supplied at $557.16 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5 percent over the price of the year before.
+A.79 ITM-5370 (Footrest, white, type C) is priced at a discount of 20 percent off its list price of $116.51 per each.
+A.80 ITM-5371 (Storage cabinet, oak, type B) costs $26.17 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to $24.86, and once it reaches 100 it drops to $23.78.
+A.81 The net unit price for ITM-5372 (Caster set, mesh, type J) is $14.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.82 The net unit price for ITM-5373 (Bookcase, tall, type A) is $50.84 per each.
+A.83 ITM-5375 (Bookcase, white, type G) costs $17.15 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $16.38, and once it reaches 200 it drops to $15.45.
+A.84 The net unit price for ITM-5377 (Task chair, gray, type C) is $280.01 per each.
+A.85 ITM-5378 (Footrest, black, type B) is priced at a discount of 12 percent off its list price of $44.10 per each.
+A.86 The net unit price for ITM-5380 (Monitor riser, black, type A) is $133.72 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.87 The net unit price for ITM-5381 (Desk frame, gray, type E) is $343.92 per each.
+A.88 For ITM-5382 (Caster set, walnut, type E), Supplier's published list price is $346.45 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.
+A.89 ITM-5383 (Storage cabinet, tall, type A) costs $227.41 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $215.34, and once it reaches 50 it drops to $203.95.
+A.90 For ITM-5386 (Chair mat, tall, type A), Supplier's published list price is $45.74 for each single unit, and Buyer is entitled to a reduction of 5 percent from that figure.
+A.91 ITM-5387 (Task chair, walnut, type C) costs $206.61 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $191.62, and once it reaches 50 it drops to $179.59.
+A.92 Buyer will pay, and Supplier will accept, $58.66 for each single unit of ITM-5389 (Chair mat, white, type K) delivered under this Agreement.
+A.93 For ITM-5390 (Monitor riser, walnut, type L), Supplier's published list price is $93.71 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure.
+A.94 ITM-5391 (Storage cabinet, mesh, type A) costs $391.05 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $369.81, and once it reaches 50 it drops to $350.83.
+A.95 ITM-5392 (Chair mat, walnut, type G) is supplied at $54.91 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.96 Buyer will pay, and Supplier will accept, $24.53 for each single unit of ITM-5393 (Desk top, tall, type C) delivered under this Agreement.
+A.97 The net unit price for ITM-5395 (Filing pedestal, gray, type H) depends on the quantity on the order: $164.29 per each for 1 to 9; $155.11 per each for 10 to 49; $147.73 per each for 50 or more.
+A.98 Buyer will pay, and Supplier will accept, $59.20 for each single unit of ITM-5397 (Guest chair, tall, type B) delivered under this Agreement.
+A.99 ITM-5399 (Monitor riser, white, type E) costs $109.41 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to $104.58, and once it reaches 50 it drops to $97.00.
+A.100 ITM-5400 (Storage cabinet, mesh, type F) is supplied at $327.33 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.

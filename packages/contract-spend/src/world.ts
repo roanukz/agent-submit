@@ -31,7 +31,7 @@ import {
   type Uom
 } from './terms.js'
 
-export type SetName = 'dev' | 'test'
+export type SetName = 'dev' | 'test' | 'scale-m' | 'scale-l'
 
 export interface SetConfig {
   set: SetName
@@ -41,7 +41,13 @@ export interface SetConfig {
   gaps: GapKind[]
   /** Contracts forced to expire within 90 days after the as-of date. */
   expiringSoon: number
-  prefix: 'D' | 'T'
+  prefix: 'D' | 'T' | 'M' | 'L'
+  /**
+   * The scale sets of experiment 2 fix the size of every contract: this many
+   * priced items and this many invoice lines. Dev and test leave it unset and
+   * draw 3 to 8 items and 15 to 30 lines.
+   */
+  scale?: { items: number; lines: number }
 }
 
 export const SETS: Record<SetName, SetConfig> = {
@@ -53,8 +59,13 @@ export const SETS: Record<SetName, SetConfig> = {
     gaps: ['never_priced', 'never_priced', 'never_priced', 'contradictory', 'contradictory', 'contradictory', 'expired', 'expired'],
     expiringSoon: 5,
     prefix: 'T'
-  }
+  },
+  'scale-m': { set: 'scale-m', seed: 3, contracts: 12, gaps: ['never_priced', 'contradictory', 'expired'], expiringSoon: 2, prefix: 'M', scale: { items: 30, lines: 200 } },
+  'scale-l': { set: 'scale-l', seed: 4, contracts: 12, gaps: ['never_priced', 'contradictory', 'expired'], expiringSoon: 2, prefix: 'L', scale: { items: 100, lines: 1000 } }
 }
+
+/** The leading digit of generated supplier ids and the first item number, per set, so no id repeats across sets. */
+const ID_BASE: Record<SetName, { supplier: number; item: number }> = { dev: { supplier: 1, item: 1001 }, test: { supplier: 2, item: 2001 }, 'scale-m': { supplier: 3, item: 3001 }, 'scale-l': { supplier: 4, item: 5001 } }
 
 /** Share of test-set clauses written in a family the dev set never shows. */
 export const HELD_OUT_SHARE = 0.25
@@ -217,6 +228,7 @@ const NAME_WORDS = [
 
 const LOCATIONS = ['Tacoma, WA', 'Portland, ME', 'Boulder, CO', 'Grand Rapids, MI', 'Durham, NC', 'Reno, NV', 'Mobile, AL', 'Tulsa, OK', 'Dayton, OH', 'Spokane, WA', 'Savannah, GA', 'Duluth, MN', 'Fresno, CA', 'Lubbock, TX', 'Erie, PA', 'Boise, ID']
 
+const TYPE_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M']
 const DATE_STYLES: DateStyle[] = ['long', 'dmy', 'iso', 'us']
 const MONEY_STYLES: MoneyStyle[] = ['symbol', 'code', 'prefixed']
 const PERCENT_STYLES: PercentStyle[] = ['sign', 'word']
@@ -254,13 +266,13 @@ function nicePrice(x: number, floor = 0.6): number {
 }
 
 function familyFor(kind: string, set: SetName, rng: Rng): string {
-  if (set === 'test' && rng.chance(HELD_OUT_SHARE)) return `${kind}-x`
+  if (set !== 'dev' && rng.chance(HELD_OUT_SHARE)) return `${kind}-x`
   return rng.chance(0.5) ? `${kind}-table` : `${kind}-a`
 }
 
 /** Clause families outside the schedule have two seen wordings, a and b, and one held out. */
 function clauseFamily(stem: string, set: SetName, rng: Rng): string {
-  if (set === 'test' && rng.chance(HELD_OUT_SHARE)) return `${stem}-x`
+  if (set !== 'dev' && rng.chance(HELD_OUT_SHARE)) return `${stem}-x`
   return rng.chance(0.5) ? `${stem}-a` : `${stem}-b`
 }
 
@@ -330,7 +342,9 @@ interface Build {
 
 function newItem(b: Build, category: Category, priceLimit = Infinity): Item {
   for (;;) {
-    const name = `${b.rng.pick(category.bases)}, ${b.rng.pick(category.variants)}`
+    // A scale set needs more distinct names than two word lists give, so its items carry a type letter as well.
+    const stem = `${b.rng.pick(category.bases)}, ${b.rng.pick(category.variants)}`
+    const name = b.cfg.scale ? `${stem}, type ${b.rng.pick(TYPE_LETTERS)}` : stem
     if (b.usedNames.has(name)) continue
     b.usedNames.add(name)
     const list = nicePrice(Math.exp(b.rng.range(Math.log(category.low), Math.log(Math.min(category.high, priceLimit)))))
@@ -393,7 +407,8 @@ function lastInvoiceDay(c: Pick<ContractSpec, 'finalExpiry'>): number {
 function buildAmendments(b: Build, c: ContractSpec, protectedItem: string | null, profile: Profile): void {
   const { rng, cfg } = b
   const drafts: Omit<AmendmentSpec, 'id' | 'number'>[] = []
-  let budget = rng.pick([0, 0, 1, 1, 1, 2, 2])
+  // Dev and test contracts carry 0 to 2 amendments. A scale contract carries about one for every ten priced items.
+  let budget = cfg.scale ? Math.round(cfg.scale.items / 10) : rng.pick([0, 0, 1, 1, 1, 2, 2])
 
   // An extension, for a contract that would otherwise have run out before the as-of date.
   const ranOut = dayNumber(c.expiryDate) < dayNumber(AS_OF) - 30
@@ -448,7 +463,7 @@ function buildContract(b: Build, index: number, supplier: Supplier, category: Ca
   const { rng, cfg } = b
   const id = `CT-${cfg.prefix}-${String(index + 1).padStart(3, '0')}`
   const { effectiveDate, expiryDate } = contractDates(profile, rng)
-  const count = gapKind === 'contradictory' ? rng.int(4, 8) : rng.int(3, 8)
+  const count = cfg.scale ? cfg.scale.items : gapKind === 'contradictory' ? rng.int(4, 8) : rng.int(3, 8)
   const kinds = rng.shuffle(PRICE_KINDS)
   // Every third contract is made to carry a case-priced item where its prices allow one.
   const forceCase = index % 3 === 0
@@ -551,7 +566,8 @@ function place(p: Planting, line: DraftLine, lo: number, hi: number): DraftLine 
   }
   for (let attempt = 0; attempt < 40; attempt++) {
     const day = rng.int(from, to)
-    if (!clearOfBoundaries(p, day) || p.slots.some((s) => s.day === day)) continue
+    // Dev and test have one invoice a day at most. A scale contract has more invoices than its term has days.
+    if (!clearOfBoundaries(p, day) || (!p.b.cfg.scale && p.slots.some((s) => s.day === day))) continue
     p.slots.push({ day, lines: [line] })
     return line
   }
@@ -868,17 +884,19 @@ function gapLines(p: Planting, wanted: number): void {
 function plantContract(b: Build, c: ContractSpec): Slot[] {
   const { rng } = b
   const p: Planting = { b, c, slots: [], first: dayNumber(c.effectiveDate) + 7, last: lastInvoiceDay(c) - 3, boundaries: boundaryDays(c) }
-  const total = rng.int(15, 30)
+  const scale = b.cfg.scale
+  const total = scale ? scale.lines : rng.int(15, 30)
   const wantOver = Math.max(2, Math.round(total * 0.15))
   const wantDecoy = Math.max(1, Math.round(total * 0.1))
-  const wantGap = c.gap ? rng.int(5, 8) : 0
-  const wantFreight = c.freight === 'billable' ? rng.int(1, 3) : 0
+  // At scale the gap lines and the billable freight lines are a fixed share of the contract's lines.
+  const wantGap = c.gap ? (scale ? Math.round(total * 0.05) : rng.int(5, 8)) : 0
+  const wantFreight = c.freight === 'billable' ? (scale ? Math.round(total * 0.04) : rng.int(1, 3)) : 0
   const wantClean = total - wantOver - wantDecoy - wantGap - wantFreight
 
   // Invoice dates first, spread across the term, so lines share invoices the way real ones do.
   for (let n = 0; n < Math.ceil(total / 2.4); n++) {
     const day = rng.int(p.first, p.last)
-    if (clearOfBoundaries(p, day) && !p.slots.some((s) => s.day === day)) p.slots.push({ day, lines: [] })
+    if (clearOfBoundaries(p, day) && (scale || !p.slots.some((s) => s.day === day))) p.slots.push({ day, lines: [] })
   }
   for (let n = 0; n < wantClean; n++) {
     const line = cleanLine(p)
@@ -895,7 +913,8 @@ function plantContract(b: Build, c: ContractSpec): Slot[] {
   if (c.gap) gapLines(p, wantGap)
   // A line that found no date to sit on was dropped. Top up with correct lines so every contract has at least fifteen.
   const lineCount = () => p.slots.reduce((n, s) => n + s.lines.length, 0)
-  for (let attempt = 0; attempt < 60 && lineCount() < 15; attempt++) cleanLine(p)
+  // A scale contract is topped up to its exact size.
+  for (let attempt = 0; attempt < (scale ? total : 60) && lineCount() < (scale ? total : 15); attempt++) cleanLine(p)
 
   return p.slots
     .filter((s) => s.lines.length > 0)
@@ -919,7 +938,7 @@ export function generateWorld(set: SetName): GeneratedSet {
     rng,
     items: [],
     usedNames: new Set(),
-    nextItem: set === 'dev' ? 1001 : 2001,
+    nextItem: ID_BASE[set].item,
     overCount: zeroCounts(Object.keys(OVERCHARGE_MAKERS) as OverchargeType[]),
     decoyCount: zeroCounts(Object.keys(DECOY_MAKERS) as DecoyType[]),
     raiseCount: 0,
@@ -932,7 +951,7 @@ export function generateWorld(set: SetName): GeneratedSet {
   const reused = suppliers.length
   for (let n = reused; n < cfg.contracts; n++) {
     const category = CATEGORIES[n % CATEGORIES.length] as Category
-    suppliers.push({ supplier: { id: `SUP-${set === 'dev' ? 1 : 2}${String(n + 1).padStart(2, '0')}`, name: `${words[n - reused] as string} ${category.suffix}`, location: rng.pick(LOCATIONS) }, category })
+    suppliers.push({ supplier: { id: `SUP-${ID_BASE[set].supplier}${String(n + 1).padStart(2, '0')}`, name: `${words[n - reused] as string} ${category.suffix}`, location: rng.pick(LOCATIONS) }, category })
   }
 
   // Which contracts carry a gap, and which are forced to expire soon. Fixed by a shuffle of the indexes.

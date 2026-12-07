@@ -1,0 +1,87 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-M-005
+
+This Purchase Agreement (the "Agreement") is dated October 19, 2024 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Meridian Lab Services of Durham, NC ("Supplier").
+
+1. Term
+1.1 This Agreement commences on November 7, 2024 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through November 6, 2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Carriage is for Buyer's account, and Supplier invoices it at cost alongside the goods.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Ohio.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3124 | Nitrile gloves box, small, type L | Unit: each | Net unit price: US$24.65
+A.2 | ITM-3127 | Filter paper box, sterile, type A | Unit: each | Net unit price: US$32.39 | Annual increase cap: 2%
+A.3 | ITM-3130 | Tube rack, sterile, type B | Unit: each | 1 to 249: US$4.47 | 250 to 999: US$4.27 | 1,000 or more: US$4.06
+A.4 | ITM-3131 | Lab coat, amber, type C | Unit: each | Net unit price: US$4.81 | Annual increase cap: 5%
+A.5 | ITM-3133 | Tube rack, standard, type K | Unit: each | List price: US$14.08 | Discount: 20%
+A.6 | ITM-3134 | Sample vial pack, medium, type G | Unit: each | 1 to 49: US$32.87 | 50 to 199: US$30.97 | 200 or more: US$29.29
+A.7 | ITM-3135 | Glass beaker, small, type M | Unit: each | Net unit price: US$5.19 | Annual increase cap: 2%
+A.8 | ITM-3136 | Sharps container, small, type J | Unit: each | Net unit price: US$1.92
+A.9 | ITM-3137 | Culture dish sleeve, large, type A | Unit: each | List price: US$9.23 | Discount: 8%
+A.10 | ITM-3138 | Lab coat, amber, type K | Unit: each | 1 to 49: US$1.90 | 50 to 199: US$1.81 | 200 or more: US$1.69
+A.11 | ITM-3141 | Weigh boat pack, small, type J | Unit: each | List price: US$86.12 | Discount: 7.5%
+A.12 | ITM-3142 | Safety goggles, medium, type E | Unit: each | 1 to 9: US$61.62 | 10 to 49: US$58.96 | 50 or more: US$55.15
+A.13 | ITM-3144 | Pipette tips rack, amber, type H | Unit: each | Net unit price: US$31.87
+A.14 | ITM-3146 | Filter paper box, amber, type J | Unit: each | 1 to 24: US$27.09 | 25 to 99: US$25.20 | 100 or more: US$24.11
+A.15 | ITM-3150 | Filter paper box, sterile, type F | Unit: each | 1 to 9: US$122.62 | 10 to 49: US$115.80 | 50 or more: US$108.92
+A.16 | ITM-3151 | Lab coat, blue, type M | Unit: each | Net unit price: US$14.53 | Annual increase cap: 5%
+
+A.17 ITM-3122 (Pipette tips rack, medium, type H) costs US$2.27 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$2.12, and once it reaches 200 it drops to US$1.98.
+A.18 The net unit price for ITM-3123 (Sharps container, small, type F) is US$17.45 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.19 For ITM-3125 (Weigh boat pack, clear, type H), Supplier's published list price is US$105.33 for each single unit, and Buyer is entitled to a reduction of 5% from that figure.
+A.20 ITM-3126 (Tube rack, small, type J) costs US$86.36 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$79.92, and once it reaches 50 it drops to US$75.37.
+A.21 The net unit price for ITM-3128 (Safety goggles, sterile, type J) is US$6.10 per each.
+A.22 ITM-3129 (Sample vial pack, amber, type K) is priced at a discount of 22.5% off its list price of US$31.54 per each.
+A.23 Buyer will pay, and Supplier will accept, US$43.84 for each case of 12 units of ITM-3132 (Sharps container, small, type L) delivered under this Agreement.
+A.24 The net unit price for ITM-3139 (Safety goggles, standard, type B) is US$4.39 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.25 Buyer will pay, and Supplier will accept, US$4.74 for each single unit of ITM-3140 (Glass beaker, amber, type A) delivered under this Agreement.
+A.26 The net unit price for ITM-3143 (Culture dish sleeve, large, type L) is US$24.67 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.
+A.27 ITM-3145 (Tube rack, amber, type A) is priced at a discount of 5% off its list price of US$30.92 per each.
+A.28 The net unit price for ITM-3147 (Sharps container, small, type D) is US$82.54 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.
+A.29 Buyer will pay, and Supplier will accept, US$2.90 for each single unit of ITM-3148 (Nitrile gloves box, large, type F) delivered under this Agreement.
+A.30 ITM-3149 (Safety goggles, standard, type K) is priced at a discount of 8% off its list price of US$8.38 per each.

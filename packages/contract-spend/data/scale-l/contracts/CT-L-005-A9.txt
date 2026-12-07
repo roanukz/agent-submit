@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 9 TO PURCHASE AGREEMENT
+Document ID: CT-L-005-A9
+
+This Amendment No. 9 is signed on May 29, 2026 by Marlow Test Works ("Buyer") and Meridian Lab Services ("Supplier"). It amends the agreement between them with Document ID CT-L-005 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of June 17, 2026.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-5452 (Safety goggles, sterile, type A) is changed to 4% off its list price of US$3.87 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

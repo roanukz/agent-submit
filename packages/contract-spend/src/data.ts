@@ -51,10 +51,9 @@ export function buildSet(set: SetName): DataSet {
   return assemble({ ...generated.world, trueReadings }, generated.invoices, generated.truth, documents)
 }
 
-const json = (value: unknown) => `${JSON.stringify(value, null, 1)}\n`
-
-/** Write a set to data/<set>/, replacing whatever was there. */
+/** Write a set to data/<set>/, replacing whatever was there. The scale sets are large, so they are written without indentation. */
 export function writeSet(set: SetName, data: DataSet): string {
+  const json = (value: unknown) => `${data.world.set.startsWith('scale') ? JSON.stringify(value) : JSON.stringify(value, null, 1)}\n`
   const dir = join(DATA_DIR, set)
   rmSync(dir, { recursive: true, force: true })
   mkdirSync(join(dir, 'contracts'), { recursive: true })

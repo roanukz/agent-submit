@@ -1,10 +1,12 @@
 /**
- * Write both data sets from their seeds.
+ * Write the data sets from their seeds.
  *
  *   npm run --workspace packages/contract-spend generate
  *
- * Dev is seed 1 with 16 contracts, test is seed 2 with 40. The same seed
- * writes the same bytes, and a test checks the committed files against a
+ * Dev is seed 1 with 16 contracts, test is seed 2 with 40. The two scale sets
+ * of experiment 2 are seed 3 (12 contracts of 30 items and 200 invoice lines)
+ * and seed 4 (12 contracts of 100 items and 1,000 invoice lines). The same
+ * seed writes the same bytes, and a test checks the committed files against a
  * fresh run.
  */
 import { buildSet, writeSet } from './data.js'
@@ -30,4 +32,6 @@ function summarize(set: SetName): void {
 if (process.argv[1]?.endsWith('generate.ts')) {
   summarize('dev')
   summarize('test')
+  summarize('scale-m')
+  summarize('scale-l')
 }

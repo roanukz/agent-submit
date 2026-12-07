@@ -1,0 +1,157 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-L-007
+
+This Purchase Agreement (the "Agreement") is dated 2024-11-02 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Snowmelt Janitorial Supply of Savannah, GA ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 2024-11-29 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 2027-11-28.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Colorado.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5610 | Trash liner roll, large, type C | Unit: each | 1 to 49: USD 1.70 | 50 to 199: USD 1.60 | 200 or more: USD 1.48
+A.2 | ITM-5618 | Toilet tissue roll, large, type B | Unit: each | 1 to 249: USD 3.40 | 250 to 999: USD 3.24 | 1,000 or more: USD 3.01
+A.3 | ITM-5619 | Paper towel roll, heavy duty, type J | Unit: each | Net unit price: USD 10.41
+A.4 | ITM-5623 | Scrub pad pack, standard, type F | Unit: case of 12 | Net unit price: USD 32.76
+A.5 | ITM-5628 | Microfiber cloth pack, standard, type A | Unit: each | List price: USD 13.07 | Discount: 8 percent
+A.6 | ITM-5630 | Microfiber cloth pack, lemon, type B | Unit: each | 1 to 24: USD 34.86 | 25 to 99: USD 33.08 | 100 or more: USD 30.86
+A.7 | ITM-5631 | Trash liner roll, medium, type H | Unit: each | Net unit price: USD 11.68
+A.8 | ITM-5633 | Scrub pad pack, blue, type G | Unit: each | Net unit price: USD 3.28 | Annual increase cap: 4 percent
+A.9 | ITM-5637 | Glass cleaner bottle, medium, type E | Unit: each | Net unit price: USD 3.75 | Annual increase cap: 5 percent
+A.10 | ITM-5638 | Microfiber cloth pack, heavy duty, type G | Unit: each | 1 to 49: USD 4.11 | 50 to 199: USD 3.92 | 200 or more: USD 3.73
+A.11 | ITM-5642 | Microfiber cloth pack, large, type B | Unit: each | 1 to 49: USD 3.12 | 50 to 199: USD 2.97 | 200 or more: USD 2.80
+A.12 | ITM-5644 | Microfiber cloth pack, heavy duty, type M | Unit: each | List price: USD 4.24 | Discount: 5 percent
+A.13 | ITM-5649 | Floor cleaner jug, lemon, type C | Unit: each | Net unit price: USD 40.63 | Annual increase cap: 2.5 percent
+A.14 | ITM-5651 | Glass cleaner bottle, green, type E | Unit: each | Net unit price: USD 9.74
+A.15 | ITM-5653 | Glass cleaner bottle, heavy duty, type F | Unit: each | Net unit price: USD 44.34 | Annual increase cap: 2 percent
+A.16 | ITM-5658 | Dust pan set, lemon, type H | Unit: each | 1 to 99: USD 6.02 | 100 to 499: USD 5.61 | 500 or more: USD 5.28
+A.17 | ITM-5659 | Dust pan set, heavy duty, type H | Unit: each | Net unit price: USD 2.81
+A.18 | ITM-5662 | Mop head, medium, type C | Unit: each | 1 to 249: USD 2.06 | 250 to 999: USD 1.93 | 1,000 or more: USD 1.84
+A.19 | ITM-5668 | Disinfectant wipes tub, blue, type B | Unit: each | List price: USD 16.59 | Discount: 10 percent
+A.20 | ITM-5670 | Trash liner roll, unscented, type C | Unit: each | 1 to 99: USD 3.29 | 100 to 499: USD 3.12 | 500 or more: USD 2.88
+A.21 | ITM-5671 | Trash liner roll, heavy duty, type E | Unit: each | Net unit price: USD 8.35
+A.22 | ITM-5672 | Floor cleaner jug, large, type G | Unit: each | List price: USD 10.35 | Discount: 7.5 percent
+A.23 | ITM-5674 | Paper towel roll, standard, type M | Unit: each | 1 to 249: USD 2.09 | 250 to 999: USD 1.95 | 1,000 or more: USD 1.82
+A.24 | ITM-5678 | Hand soap refill, large, type B | Unit: each | 1 to 249: USD 8.40 | 250 to 999: USD 7.85 | 1,000 or more: USD 7.27
+A.25 | ITM-5679 | Trash liner roll, green, type L | Unit: each | Net unit price: USD 3.60
+A.26 | ITM-5681 | Mop head, unscented, type H | Unit: each | Net unit price: USD 14.87 | Annual increase cap: 3 percent
+A.27 | ITM-5683 | Microfiber cloth pack, green, type A | Unit: case of 6 | Net unit price: USD 6.48
+A.28 | ITM-5685 | Trash liner roll, standard, type H | Unit: each | Net unit price: USD 1.28 | Annual increase cap: 2.5 percent
+A.29 | ITM-5686 | Trash liner roll, heavy duty, type D | Unit: each | 1 to 24: USD 22.12 | 25 to 99: USD 20.47 | 100 or more: USD 19.00
+A.30 | ITM-5690 | Paper towel roll, green, type H | Unit: each | 1 to 49: USD 1.18 | 50 to 199: USD 1.11 | 200 or more: USD 1.03
+A.31 | ITM-5692 | Hand soap refill, unscented, type D | Unit: each | List price: USD 8.69 | Discount: 12.5 percent
+A.32 | ITM-5696 | Toilet tissue roll, standard, type G | Unit: each | List price: USD 4.59 | Discount: 20 percent
+A.33 | ITM-5698 | Paper towel roll, large, type J | Unit: each | 1 to 249: USD 4.38 | 250 to 999: USD 4.08 | 1,000 or more: USD 3.87
+A.34 | ITM-5701 | Toilet tissue roll, green, type K | Unit: each | Net unit price: USD 21.43 | Annual increase cap: 3 percent
+
+A.35 ITM-5602 (Trash liner roll, standard, type E) costs USD 6.33 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 5.85, and once it reaches 200 it drops to USD 5.54.
+A.36 The net unit price for ITM-5603 (Air freshener can, large, type J) is USD 14.88 per case of 12.
+A.37 For ITM-5604 (Mop head, lemon, type C), Supplier's published list price is USD 44.70 for each case of 10 units, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.38 ITM-5605 (Dust pan set, medium, type J) is supplied at USD 9.71 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.39 The net unit price for ITM-5606 (Trash liner roll, unscented, type B) depends on the quantity on the order: USD 5.91 per each for 1 to 49; USD 5.56 per each for 50 to 199; USD 5.20 per each for 200 or more.
+A.40 Buyer will pay, and Supplier will accept, USD 6.64 for each single unit of ITM-5607 (Dust pan set, large, type D) delivered under this Agreement.
+A.41 ITM-5608 (Paper towel roll, blue, type A) is priced at a discount of 10 percent off its list price of USD 1.40 per each.
+A.42 The net unit price for ITM-5609 (Mop head, blue, type H) is USD 10.60 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.43 The net unit price for ITM-5611 (Hand soap refill, medium, type E) is USD 11.36 per each.
+A.44 ITM-5612 (Mop head, heavy duty, type D) is priced at a discount of 5 percent off its list price of USD 47.70 per each.
+A.45 ITM-5613 (Paper towel roll, heavy duty, type D) is supplied at USD 10.90 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.46 The net unit price for ITM-5614 (Glass cleaner bottle, blue, type D) depends on the quantity on the order: USD 55.12 per each for 1 to 24; USD 52.01 per each for 25 to 99; USD 48.36 per each for 100 or more.
+A.47 Buyer will pay, and Supplier will accept, USD 19.88 for each case of 12 units of ITM-5615 (Toilet tissue roll, standard, type E) delivered under this Agreement.
+A.48 ITM-5616 (Scrub pad pack, lemon, type B) is priced at a discount of 8 percent off its list price of USD 7.20 per each.
+A.49 The net unit price for ITM-5617 (Dust pan set, heavy duty, type C) is USD 2.27 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.50 For ITM-5620 (Toilet tissue roll, heavy duty, type J), Supplier's published list price is USD 2.76 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.51 The net unit price for ITM-5621 (Floor cleaner jug, lemon, type E) is USD 6.82 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.52 The net unit price for ITM-5622 (Scrub pad pack, blue, type D) depends on the quantity on the order: USD 2.79 per each for 1 to 249; USD 2.58 per each for 250 to 999; USD 2.43 per each for 1,000 or more.
+A.53 ITM-5624 (Floor cleaner jug, standard, type J) is priced at a discount of 5 percent off its list price of USD 2.44 per each.
+A.54 The net unit price for ITM-5625 (Trash liner roll, standard, type G) is USD 34.38 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.55 ITM-5626 (Trash liner roll, unscented, type F) costs USD 21.62 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 20.08, and once it reaches 200 it drops to USD 19.15.
+A.56 The net unit price for ITM-5627 (Toilet tissue roll, standard, type L) is USD 9.43 per case of 10.
+A.57 The net unit price for ITM-5629 (Toilet tissue roll, standard, type D) is USD 17.90 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.58 ITM-5632 (Floor cleaner jug, unscented, type D) is priced at a discount of 18 percent off its list price of USD 1.41 per each.
+A.59 The net unit price for ITM-5634 (Mop head, green, type M) depends on the quantity on the order: USD 1.34 per each for 1 to 99; USD 1.26 per each for 100 to 499; USD 1.20 per each for 500 or more.
+A.60 Buyer will pay, and Supplier will accept, USD 3.03 for each single unit of ITM-5635 (Floor cleaner jug, medium, type M) delivered under this Agreement.
+A.61 ITM-5636 (Scrub pad pack, lemon, type G) is priced at a discount of 7.5 percent off its list price of USD 11.72 per each.
+A.62 Buyer will pay, and Supplier will accept, USD 9.70 for each single unit of ITM-5639 (Mop head, medium, type E) delivered under this Agreement.
+A.63 For ITM-5640 (Trash liner roll, medium, type B), Supplier's published list price is USD 36.26 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure.
+A.64 ITM-5641 (Paper towel roll, lemon, type A) is supplied at USD 11.22 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.65 Buyer will pay, and Supplier will accept, USD 1.40 for each single unit of ITM-5643 (Paper towel roll, lemon, type L) delivered under this Agreement.
+A.66 ITM-5645 (Toilet tissue roll, large, type G) is supplied at USD 7.94 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.67 ITM-5646 (Hand soap refill, unscented, type F) costs USD 2.30 for each single unit. Once the quantity on an order reaches 250, the price for every unit on that order drops to USD 2.18, and once it reaches 1,000 it drops to USD 2.04.
+A.68 Buyer will pay, and Supplier will accept, USD 8.98 for each single unit of ITM-5647 (Microfiber cloth pack, blue, type B) delivered under this Agreement.
+A.69 ITM-5648 (Paper towel roll, unscented, type G) is priced at a discount of 20 percent off its list price of USD 28.65 per each.
+A.70 The net unit price for ITM-5650 (Hand soap refill, heavy duty, type E) depends on the quantity on the order: USD 3.42 per each for 1 to 99; USD 3.15 per each for 100 to 499; USD 2.95 per each for 500 or more.
+A.71 ITM-5652 (Disinfectant wipes tub, unscented, type E) is priced at a discount of 12 percent off its list price of USD 46.23 per each.
+A.72 The net unit price for ITM-5654 (Floor cleaner jug, blue, type F) depends on the quantity on the order: USD 3.80 per each for 1 to 249; USD 3.59 per each for 250 to 999; USD 3.41 per each for 1,000 or more.
+A.73 The net unit price for ITM-5655 (Toilet tissue roll, lemon, type B) is USD 22.31 per each.
+A.74 For ITM-5656 (Air freshener can, medium, type L), Supplier's published list price is USD 2.18 for each single unit, and Buyer is entitled to a reduction of 10 percent from that figure.
+A.75 ITM-5657 (Floor cleaner jug, heavy duty, type B) is supplied at USD 2.52 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.76 ITM-5660 (Hand soap refill, large, type G) is priced at a discount of 7.5 percent off its list price of USD 2.35 per each.
+A.77 The net unit price for ITM-5661 (Air freshener can, medium, type B) is USD 35.22 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.78 The net unit price for ITM-5663 (Dust pan set, green, type C) is USD 12.60 per case of 12.
+A.79 ITM-5664 (Glass cleaner bottle, heavy duty, type L) is priced at a discount of 25 percent off its list price of USD 34.79 per each.
+A.80 ITM-5665 (Dust pan set, large, type G) is supplied at USD 1.88 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.81 ITM-5666 (Scrub pad pack, standard, type A) costs USD 8.62 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 8.21, and once it reaches 500 it drops to USD 7.62.
+A.82 Buyer will pay, and Supplier will accept, USD 15.85 for each single unit of ITM-5667 (Floor cleaner jug, blue, type B) delivered under this Agreement.
+A.83 ITM-5669 (Glass cleaner bottle, large, type B) is supplied at USD 39.58 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.84 The net unit price for ITM-5673 (Air freshener can, standard, type H) is USD 1.78 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.85 Buyer will pay, and Supplier will accept, USD 21.30 for each single unit of ITM-5675 (Dust pan set, heavy duty, type K) delivered under this Agreement.
+A.86 For ITM-5676 (Dust pan set, medium, type M), Supplier's published list price is USD 15.30 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure.
+A.87 The net unit price for ITM-5677 (Air freshener can, heavy duty, type L) is USD 20.92 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.88 For ITM-5680 (Paper towel roll, medium, type D), Supplier's published list price is USD 2.15 for each single unit, and Buyer is entitled to a reduction of 25 percent from that figure.
+A.89 The net unit price for ITM-5682 (Microfiber cloth pack, medium, type J) depends on the quantity on the order: USD 46.59 per each for 1 to 49; USD 44.09 per each for 50 to 199; USD 40.57 per each for 200 or more.
+A.90 For ITM-5684 (Toilet tissue roll, unscented, type L), Supplier's published list price is USD 15.06 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure.
+A.91 The net unit price for ITM-5687 (Microfiber cloth pack, large, type D) is USD 5.95 per each.
+A.92 ITM-5688 (Scrub pad pack, unscented, type B) is priced at a discount of 22.5 percent off its list price of USD 17.22 per each.
+A.93 ITM-5689 (Floor cleaner jug, standard, type C) is supplied at USD 43.97 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5 percent over the price of the year before.
+A.94 Buyer will pay, and Supplier will accept, USD 41.89 for each case of 12 units of ITM-5691 (Trash liner roll, medium, type L) delivered under this Agreement.
+A.95 The net unit price for ITM-5693 (Toilet tissue roll, lemon, type C) is USD 1.71 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.96 ITM-5694 (Toilet tissue roll, lemon, type F) costs USD 1.31 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 1.21, and once it reaches 200 it drops to USD 1.12.
+A.97 Buyer will pay, and Supplier will accept, USD 44.13 for each case of 12 units of ITM-5695 (Paper towel roll, medium, type G) delivered under this Agreement.
+A.98 ITM-5697 (Dust pan set, unscented, type C) is supplied at USD 30.62 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.99 Buyer will pay, and Supplier will accept, USD 5.72 for each single unit of ITM-5699 (Toilet tissue roll, medium, type F) delivered under this Agreement.
+A.100 ITM-5700 (Microfiber cloth pack, green, type J) is priced at a discount of 12 percent off its list price of USD 55.48 per each.

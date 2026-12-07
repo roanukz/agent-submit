@@ -11,7 +11,7 @@ import type { Finding, TruthLine } from '../src/terms.js'
  * separately and must agree line for line. If this fails, one of them is
  * wrong, and nothing else in the package means anything until it is fixed.
  */
-for (const set of ['dev', 'test'] as const) {
+for (const set of ['dev', 'test', 'scale-m', 'scale-l'] as const) {
   describe(`ceiling equals truth on the ${set} set`, () => {
     // Generated in memory from the seed; another test holds the committed files equal to this.
     const data = buildSet(set)

@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 2 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-M-006-A2
+
+This Amendment No. 2 is signed on 4 May 2026 by Marlow Test Works ("Buyer") and Emberfield Packaging ("Supplier"). It amends the agreement between them with Document ID CT-M-006 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 20 May 2026.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-3168 (Kraft paper roll, light duty, type J) is changed to 26.5% off its list price of $9.11 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

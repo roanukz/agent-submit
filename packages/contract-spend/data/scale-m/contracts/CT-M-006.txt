@@ -1,0 +1,87 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-M-006
+
+This Master Supply Agreement (the "Agreement") is dated 11 December 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Emberfield Packaging of Tulsa, OK ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 7 January 2026 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 6 January 2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Colorado.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3152 | Shipping label roll, kraft, type F | Unit: case of 6 | List price: $16.74 | Discount: 25%
+A.2 | ITM-3154 | Foam sheet pack, kraft, type D | Unit: each | Net unit price: $7.88
+A.3 | ITM-3158 | Corner protector, heavy duty, type L | Unit: each | Net unit price: $8.09
+A.4 | ITM-3160 | Kraft paper roll, kraft, type H | Unit: each | List price: $2.19 | Discount: 5%
+A.5 | ITM-3165 | Shipping label roll, medium, type C | Unit: each | 1 to 99: $3.14 | 100 to 499: $2.91 | 500 or more: $2.69
+A.6 | ITM-3167 | Packing peanuts bag, light duty, type K | Unit: each | Net unit price: $19.95 | Annual increase cap: 2%
+A.7 | ITM-3170 | Bubble mailer, white, type C | Unit: each | Net unit price: $2.12
+A.8 | ITM-3172 | Packing peanuts bag, small, type J | Unit: each | List price: $4.06 | Discount: 12%
+A.9 | ITM-3173 | Bubble mailer, white, type F | Unit: each | 1 to 24: $40.96 | 25 to 99: $38.15 | 100 or more: $36.55
+A.10 | ITM-3175 | Pallet strap coil, medium, type L | Unit: each | Net unit price: $17.90 | Annual increase cap: 2%
+A.11 | ITM-3177 | Carton tape roll, small, type H | Unit: each | 1 to 49: $1.54 | 50 to 199: $1.46 | 200 or more: $1.38
+A.12 | ITM-3179 | Void fill roll, medium, type M | Unit: each | Net unit price: $1.20 | Annual increase cap: 3%
+
+A.13 The net unit price for ITM-3153 (Carton tape roll, medium, type L) depends on the quantity on the order: $11.22 per each for 1 to 49; $10.52 per each for 50 to 199; $9.68 per each for 200 or more.
+A.14 The net unit price for ITM-3155 (Pallet strap coil, clear, type J) is $11.63 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.15 ITM-3156 (Kraft paper roll, light duty, type M) is priced at a discount of 18% off its list price of $7.04 per each.
+A.16 The net unit price for ITM-3157 (Corner protector, heavy duty, type E) depends on the quantity on the order: $1.31 per each for 1 to 99; $1.24 per each for 100 to 499; $1.17 per each for 500 or more.
+A.17 ITM-3159 (Poly bag pack, medium, type M) is supplied at $42.01 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5% over the price of the year before.
+A.18 The net unit price for ITM-3161 (Shipping label roll, large, type G) depends on the quantity on the order: $1.23 per each for 1 to 249; $1.16 per each for 250 to 999; $1.10 per each for 1,000 or more.
+A.19 Buyer will pay, and Supplier will accept, $0.88 for each single unit of ITM-3162 (Kraft paper roll, small, type M) delivered under this Agreement.
+A.20 The net unit price for ITM-3163 (Void fill roll, kraft, type A) is $20.36 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.21 ITM-3164 (Packing peanuts bag, medium, type J) is priced at a discount of 25% off its list price of $5.82 per each.
+A.22 The net unit price for ITM-3166 (Shipping label roll, white, type C) is $2.25 per each.
+A.23 ITM-3168 (Kraft paper roll, light duty, type J) is priced at a discount of 22.5% off its list price of $9.11 per each.
+A.24 The net unit price for ITM-3169 (Shipping carton, kraft, type J) depends on the quantity on the order: $1.28 per each for 1 to 99; $1.18 per each for 100 to 499; $1.11 per each for 500 or more.
+A.25 ITM-3171 (Void fill roll, medium, type B) is supplied at $28.01 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.26 The net unit price for ITM-3174 (Corner protector, clear, type A) is $38.57 per each.
+A.27 ITM-3176 (Packing peanuts bag, light duty, type B) is priced at a discount of 20% off its list price of $55.67 per each.
+A.28 The net unit price for ITM-3178 (Void fill roll, small, type M) is $1.07 per each.
+A.29 ITM-3180 (Poly bag pack, large, type D) is priced at a discount of 12.5% off its list price of $28.00 per each.
+A.30 The net unit price for ITM-3181 (Corner protector, heavy duty, type A) depends on the quantity on the order: $1.12 per each for 1 to 249; $1.06 per each for 250 to 999; $1.00 per each for 1,000 or more.

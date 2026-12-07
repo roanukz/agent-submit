@@ -1,0 +1,16 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 4 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-L-008-A4
+
+This Amendment No. 4 is signed on 05/04/2026 by Marlow Test Works ("Buyer") and Oxbow Reach Electrical ("Supplier"). It amends the agreement between them with Document ID CT-L-008 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 05/20/2026.
+1.2 Dates written in figures in this Amendment are in month/day/year order.
+
+2. Change
+2.1 Schedule A entry A.91 of the Agreement is deleted and replaced with the following: ITM-5789 (Cable tie bag, short, type F), net unit price US$17.18 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

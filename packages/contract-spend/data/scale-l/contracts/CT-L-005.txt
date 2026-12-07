@@ -1,0 +1,157 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-L-005
+
+This Purchase Agreement (the "Agreement") is dated January 17, 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Meridian Lab Services of Durham, NC ("Supplier").
+
+1. Term
+1.1 This Agreement commences on February 16, 2025 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through August 15, 2026.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$500.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 45 days of the invoice date.
+3.4 Overdue amounts bear interest at 1% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is included in the prices. No separate freight or delivery charge is payable by Buyer.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 14 days of delivery. A restocking charge of 15% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Minnesota.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5406 | Weigh boat pack, clear, type M | Unit: each | 1 to 24: US$29.72 | 25 to 99: US$28.52 | 100 or more: US$26.88
+A.2 | ITM-5407 | Safety goggles, blue, type E | Unit: case of 10 | Net unit price: US$32.48
+A.3 | ITM-5409 | Culture dish sleeve, medium, type E | Unit: each | Net unit price: US$69.06 | Annual increase cap: 3.5%
+A.4 | ITM-5412 | Pipette tips rack, medium, type L | Unit: each | List price: US$15.48 | Discount: 18%
+A.5 | ITM-5416 | Sample vial pack, clear, type D | Unit: each | List price: US$22.83 | Discount: 12%
+A.6 | ITM-5420 | Wash bottle, clear, type L | Unit: case of 6 | List price: US$18.06 | Discount: 15%
+A.7 | ITM-5423 | Pipette tips rack, medium, type J | Unit: each | Net unit price: US$28.34
+A.8 | ITM-5425 | Nitrile gloves box, blue, type J | Unit: each | Net unit price: US$10.41 | Annual increase cap: 5%
+A.9 | ITM-5426 | Lab coat, blue, type A | Unit: each | 1 to 49: US$3.27 | 50 to 199: US$3.12 | 200 or more: US$2.98
+A.10 | ITM-5428 | Nitrile gloves box, large, type K | Unit: each | List price: US$9.25 | Discount: 20%
+A.11 | ITM-5433 | Glass beaker, amber, type K | Unit: each | Net unit price: US$5.65 | Annual increase cap: 2.5%
+A.12 | ITM-5434 | Sample vial pack, sterile, type G | Unit: each | 1 to 9: US$117.78 | 10 to 49: US$111.79 | 50 or more: US$103.30
+A.13 | ITM-5437 | Glass beaker, clear, type C | Unit: each | Net unit price: US$10.22 | Annual increase cap: 4%
+A.14 | ITM-5442 | Safety goggles, small, type L | Unit: each | 1 to 249: US$2.68 | 250 to 999: US$2.53 | 1,000 or more: US$2.41
+A.15 | ITM-5444 | Lab coat, amber, type H | Unit: case of 12 | List price: US$47.52 | Discount: 10%
+A.16 | ITM-5448 | Lab coat, sterile, type C | Unit: each | List price: US$2.73 | Discount: 25%
+A.17 | ITM-5451 | Wash bottle, clear, type G | Unit: each | Net unit price: US$2.01
+A.18 | ITM-5453 | Glass beaker, amber, type F | Unit: each | Net unit price: US$4.51 | Annual increase cap: 5%
+A.19 | ITM-5455 | Pipette tips rack, blue, type E | Unit: each | Net unit price: US$1.70
+A.20 | ITM-5456 | Filter paper box, large, type K | Unit: each | List price: US$3.64 | Discount: 10%
+A.21 | ITM-5460 | Lab coat, blue, type K | Unit: each | List price: US$62.75 | Discount: 12.5%
+A.22 | ITM-5464 | Sharps container, blue, type J | Unit: each | List price: US$6.21 | Discount: 8%
+A.23 | ITM-5468 | Sample vial pack, small, type G | Unit: each | List price: US$11.28 | Discount: 10%
+A.24 | ITM-5470 | Weigh boat pack, medium, type G | Unit: each | 1 to 9: US$76.60 | 10 to 49: US$71.74 | 50 or more: US$68.18
+A.25 | ITM-5475 | Glass beaker, medium, type L | Unit: case of 6 | Net unit price: US$13.70
+A.26 | ITM-5476 | Filter paper box, blue, type C | Unit: each | List price: US$21.13 | Discount: 15%
+A.27 | ITM-5478 | Filter paper box, standard, type B | Unit: each | 1 to 49: US$5.81 | 50 to 199: US$5.49 | 200 or more: US$5.09
+A.28 | ITM-5480 | Weigh boat pack, medium, type L | Unit: case of 6 | List price: US$13.26 | Discount: 7.5%
+A.29 | ITM-5481 | Culture dish sleeve, blue, type H | Unit: each | Net unit price: US$14.77 | Annual increase cap: 3%
+A.30 | ITM-5482 | Lab coat, large, type K | Unit: each | 1 to 24: US$37.71 | 25 to 99: US$35.17 | 100 or more: US$32.62
+A.31 | ITM-5484 | Lab coat, standard, type D | Unit: each | List price: US$3.26 | Discount: 20%
+A.32 | ITM-5487 | Nitrile gloves box, small, type D | Unit: each | Net unit price: US$15.46
+A.33 | ITM-5489 | Weigh boat pack, large, type F | Unit: each | Net unit price: US$24.07 | Annual increase cap: 3%
+A.34 | ITM-5491 | Culture dish sleeve, blue, type C | Unit: each | Net unit price: US$116.67
+A.35 | ITM-5492 | Filter paper box, sterile, type H | Unit: each | List price: US$16.51 | Discount: 5%
+A.36 | ITM-5493 | Wash bottle, amber, type E | Unit: each | Net unit price: US$71.89 | Annual increase cap: 5%
+A.37 | ITM-5497 | Weigh boat pack, blue, type C | Unit: each | Net unit price: US$118.18 | Annual increase cap: 4%
+A.38 | ITM-5500 | Tube rack, medium, type E | Unit: each | List price: US$4.39 | Discount: 7.5%
+A.39 | ITM-5501 | Weigh boat pack, blue, type M | Unit: each | Net unit price: US$7.87 | Annual increase cap: 4%
+
+A.40 The net unit price for ITM-5402 (Weigh boat pack, standard, type E) depends on the quantity on the order: US$6.60 per each for 1 to 49; US$6.13 per each for 50 to 199; US$5.85 per each for 200 or more.
+A.41 The net unit price for ITM-5403 (Filter paper box, amber, type A) is US$62.64 per each.
+A.42 ITM-5404 (Wash bottle, large, type K) is priced at a discount of 8% off its list price of US$2.31 per each.
+A.43 The net unit price for ITM-5405 (Lab coat, blue, type H) is US$68.39 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.44 ITM-5408 (Nitrile gloves box, sterile, type G) is priced at a discount of 5% off its list price of US$33.03 per each.
+A.45 The net unit price for ITM-5410 (Nitrile gloves box, large, type E) depends on the quantity on the order: US$4.62 per each for 1 to 99; US$4.35 per each for 100 to 499; US$4.05 per each for 500 or more.
+A.46 The net unit price for ITM-5411 (Sharps container, large, type J) is US$40.98 per each.
+A.47 ITM-5413 (Lab coat, sterile, type A) is supplied at US$3.59 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3% over the price of the year before.
+A.48 ITM-5414 (Weigh boat pack, large, type A) costs US$1.89 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to US$1.75, and once it reaches 500 it drops to US$1.64.
+A.49 Buyer will pay, and Supplier will accept, US$3.39 for each single unit of ITM-5415 (Pipette tips rack, medium, type D) delivered under this Agreement.
+A.50 The net unit price for ITM-5417 (Lab coat, medium, type L) is US$49.70 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%.
+A.51 The net unit price for ITM-5418 (Pipette tips rack, medium, type B) depends on the quantity on the order: US$78.53 per each for 1 to 9; US$74.71 per each for 10 to 49; US$69.76 per each for 50 or more.
+A.52 Buyer will pay, and Supplier will accept, US$67.90 for each single unit of ITM-5419 (Sample vial pack, large, type B) delivered under this Agreement.
+A.53 The net unit price for ITM-5421 (Tube rack, sterile, type A) is US$6.86 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%.
+A.54 The net unit price for ITM-5422 (Sharps container, small, type F) depends on the quantity on the order: US$2.43 per each for 1 to 99; US$2.32 per each for 100 to 499; US$2.18 per each for 500 or more.
+A.55 ITM-5424 (Glass beaker, standard, type J) is priced at a discount of 25% off its list price of US$11.84 per each.
+A.56 Buyer will pay, and Supplier will accept, US$26.89 for each case of 6 units of ITM-5427 (Pipette tips rack, small, type J) delivered under this Agreement.
+A.57 ITM-5429 (Sharps container, small, type M) is supplied at US$60.54 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3% over the price of the year before.
+A.58 ITM-5430 (Lab coat, clear, type D) costs US$86.81 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$83.26, and once it reaches 50 it drops to US$78.29.
+A.59 The net unit price for ITM-5431 (Lab coat, blue, type D) is US$3.53 per each.
+A.60 ITM-5432 (Tube rack, clear, type D) is priced at a discount of 8% off its list price of US$42.72 per case of 12.
+A.61 The net unit price for ITM-5435 (Lab coat, large, type E) is US$40.44 per case of 10.
+A.62 For ITM-5436 (Tube rack, amber, type M), Supplier's published list price is US$112.30 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure.
+A.63 ITM-5438 (Nitrile gloves box, small, type J) costs US$22.40 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$21.40, and once it reaches 100 it drops to US$19.85.
+A.64 The net unit price for ITM-5439 (Filter paper box, amber, type D) is US$21.38 per each.
+A.65 For ITM-5440 (Safety goggles, large, type F), Supplier's published list price is US$88.08 for each single unit, and Buyer is entitled to a reduction of 5% from that figure.
+A.66 The net unit price for ITM-5441 (Sample vial pack, blue, type F) is US$2.99 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.67 The net unit price for ITM-5443 (Pipette tips rack, large, type C) is US$36.68 per each.
+A.68 The net unit price for ITM-5445 (Lab coat, amber, type A) is US$7.12 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.69 The net unit price for ITM-5446 (Wash bottle, small, type G) depends on the quantity on the order: US$130.32 per each for 1 to 9; US$124.67 per each for 10 to 49; US$115.06 per each for 50 or more.
+A.70 The net unit price for ITM-5447 (Culture dish sleeve, amber, type J) is US$16.92 per each.
+A.71 The net unit price for ITM-5449 (Culture dish sleeve, medium, type M) is US$6.43 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.72 ITM-5450 (Culture dish sleeve, small, type E) costs US$39.72 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$38.11, and once it reaches 200 it drops to US$35.36.
+A.73 For ITM-5452 (Safety goggles, sterile, type A), Supplier's published list price is US$3.87 for each single unit, and Buyer is entitled to a reduction of 5% from that figure.
+A.74 ITM-5454 (Nitrile gloves box, sterile, type M) costs US$79.86 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$75.78, and once it reaches 50 it drops to US$70.77.
+A.75 The net unit price for ITM-5457 (Safety goggles, amber, type M) is US$97.46 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.76 The net unit price for ITM-5458 (Lab coat, medium, type J) depends on the quantity on the order: US$8.86 per each for 1 to 99; US$8.16 per each for 100 to 499; US$7.68 per each for 500 or more.
+A.77 The net unit price for ITM-5459 (Weigh boat pack, clear, type L) is US$32.56 per each.
+A.78 The net unit price for ITM-5461 (Culture dish sleeve, large, type B) is US$41.44 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.79 The net unit price for ITM-5462 (Culture dish sleeve, standard, type H) depends on the quantity on the order: US$84.09 per each for 1 to 9; US$80.07 per each for 10 to 49; US$76.21 per each for 50 or more.
+A.80 The net unit price for ITM-5463 (Weigh boat pack, amber, type C) is US$12.57 per each.
+A.81 The net unit price for ITM-5465 (Safety goggles, sterile, type F) is US$24.43 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.82 The net unit price for ITM-5466 (Safety goggles, amber, type A) depends on the quantity on the order: US$3.06 per each for 1 to 249; US$2.94 per each for 250 to 999; US$2.73 per each for 1,000 or more.
+A.83 The net unit price for ITM-5467 (Wash bottle, medium, type F) is US$20.35 per case of 12.
+A.84 ITM-5469 (Pipette tips rack, clear, type H) is supplied at US$106.61 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2% over the price of the year before.
+A.85 The net unit price for ITM-5471 (Tube rack, small, type G) is US$6.41 per each.
+A.86 ITM-5472 (Tube rack, small, type C) is priced at a discount of 22.5% off its list price of US$4.32 per each.
+A.87 The net unit price for ITM-5473 (Culture dish sleeve, blue, type B) is US$24.32 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%.
+A.88 The net unit price for ITM-5474 (Filter paper box, amber, type C) depends on the quantity on the order: US$28.13 per each for 1 to 24; US$26.86 per each for 25 to 99; US$25.26 per each for 100 or more.
+A.89 The net unit price for ITM-5477 (Pipette tips rack, sterile, type K) is US$3.67 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%.
+A.90 The net unit price for ITM-5479 (Sharps container, amber, type D) is US$11.11 per each.
+A.91 The net unit price for ITM-5483 (Lab coat, small, type J) is US$38.31 per each.
+A.92 The net unit price for ITM-5485 (Culture dish sleeve, clear, type K) is US$4.66 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%.
+A.93 The net unit price for ITM-5486 (Sample vial pack, standard, type H) depends on the quantity on the order: US$33.92 per each for 1 to 24; US$31.67 per each for 25 to 99; US$29.30 per each for 100 or more.
+A.94 ITM-5488 (Culture dish sleeve, amber, type B) is priced at a discount of 18% off its list price of US$62.94 per each.
+A.95 ITM-5490 (Wash bottle, small, type A) costs US$16.02 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$15.02, and once it reaches 100 it drops to US$14.26.
+A.96 The net unit price for ITM-5494 (Tube rack, sterile, type G) depends on the quantity on the order: US$85.70 per each for 1 to 9; US$81.53 per each for 10 to 49; US$76.70 per each for 50 or more.
+A.97 Buyer will pay, and Supplier will accept, US$2.28 for each single unit of ITM-5495 (Lab coat, amber, type K) delivered under this Agreement.
+A.98 For ITM-5496 (Glass beaker, sterile, type D), Supplier's published list price is US$2.34 for each single unit, and Buyer is entitled to a reduction of 12% from that figure.
+A.99 The net unit price for ITM-5498 (Glass beaker, large, type F) depends on the quantity on the order: US$117.24 per each for 1 to 9; US$111.17 per each for 10 to 49; US$103.36 per each for 50 or more.
+A.100 The net unit price for ITM-5499 (Sharps container, standard, type M) is US$41.78 per case of 10.

@@ -1,0 +1,157 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-L-006
+
+This Master Supply Agreement (the "Agreement") is dated 11 June 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Birchline Packaging of Boulder, CO ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 28 June 2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 27 June 2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Ohio.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5502 | Shipping carton, light duty, type G | Unit: each | Net unit price: $21.14 | Annual increase cap: 2%
+A.2 | ITM-5506 | Foam sheet pack, large, type A | Unit: each | Net unit price: $48.10 | Annual increase cap: 5%
+A.3 | ITM-5507 | Kraft paper roll, kraft, type H | Unit: each | Net unit price: $20.00
+A.4 | ITM-5508 | Carton tape roll, small, type K | Unit: each | List price: $64.26 | Discount: 18%
+A.5 | ITM-5510 | Foam sheet pack, medium, type H | Unit: each | Net unit price: $4.11 | Annual increase cap: 2%
+A.6 | ITM-5512 | Void fill roll, white, type D | Unit: case of 12 | List price: $44.40 | Discount: 8%
+A.7 | ITM-5514 | Void fill roll, kraft, type F | Unit: each | Net unit price: $3.01 | Annual increase cap: 2.5%
+A.8 | ITM-5516 | Bubble mailer, kraft, type M | Unit: each | List price: $28.36 | Discount: 12.5%
+A.9 | ITM-5518 | Shipping label roll, clear, type C | Unit: each | Net unit price: $7.63 | Annual increase cap: 5%
+A.10 | ITM-5527 | Poly bag pack, clear, type G | Unit: each | Net unit price: $3.67
+A.11 | ITM-5528 | Poly bag pack, heavy duty, type C | Unit: each | List price: $27.84 | Discount: 22.5%
+A.12 | ITM-5533 | Stretch wrap roll, kraft, type B | Unit: each | 1 to 249: $0.90 | 250 to 999: $0.84 | 1,000 or more: $0.79
+A.13 | ITM-5534 | Carton tape roll, light duty, type M | Unit: each | Net unit price: $30.15 | Annual increase cap: 2%
+A.14 | ITM-5536 | Pallet strap coil, kraft, type L | Unit: each | List price: $13.15 | Discount: 12%
+A.15 | ITM-5539 | Kraft paper roll, medium, type C | Unit: each | Net unit price: $6.62
+A.16 | ITM-5540 | Corner protector, small, type M | Unit: each | List price: $1.82 | Discount: 10%
+A.17 | ITM-5541 | Corner protector, light duty, type G | Unit: each | 1 to 99: $1.10 | 100 to 499: $1.03 | 500 or more: $0.98
+A.18 | ITM-5543 | Carton tape roll, white, type D | Unit: each | Net unit price: $5.29
+A.19 | ITM-5546 | Corner protector, light duty, type C | Unit: each | Net unit price: $43.30 | Annual increase cap: 2%
+A.20 | ITM-5550 | Carton tape roll, clear, type L | Unit: each | Net unit price: $1.20 | Annual increase cap: 5%
+A.21 | ITM-5552 | Shipping carton, clear, type E | Unit: case of 6 | List price: $21.36 | Discount: 8%
+A.22 | ITM-5553 | Foam sheet pack, heavy duty, type E | Unit: each | 1 to 49: $5.04 | 50 to 199: $4.79 | 200 or more: $4.49
+A.23 | ITM-5554 | Pallet strap coil, kraft, type C | Unit: each | Net unit price: $17.52 | Annual increase cap: 3%
+A.24 | ITM-5558 | Carton tape roll, white, type G | Unit: each | Net unit price: $7.19 | Annual increase cap: 4%
+A.25 | ITM-5561 | Packing peanuts bag, kraft, type M | Unit: each | 1 to 99: $0.93 | 100 to 499: $0.86 | 500 or more: $0.82
+A.26 | ITM-5564 | Carton tape roll, small, type J | Unit: each | List price: $65.86 | Discount: 12.5%
+A.27 | ITM-5566 | Bubble mailer, medium, type L | Unit: each | Net unit price: $5.71 | Annual increase cap: 5%
+A.28 | ITM-5569 | Poly bag pack, large, type A | Unit: each | 1 to 49: $4.07 | 50 to 199: $3.84 | 200 or more: $3.57
+A.29 | ITM-5572 | Poly bag pack, heavy duty, type F | Unit: case of 10 | List price: $32.70 | Discount: 22.5%
+A.30 | ITM-5573 | Packing peanuts bag, light duty, type D | Unit: each | 1 to 49: $51.63 | 50 to 199: $47.93 | 200 or more: $45.01
+A.31 | ITM-5574 | Foam sheet pack, heavy duty, type L | Unit: each | Net unit price: $33.05 | Annual increase cap: 3%
+A.32 | ITM-5576 | Kraft paper roll, small, type E | Unit: each | List price: $7.84 | Discount: 18%
+A.33 | ITM-5578 | Pallet strap coil, kraft, type K | Unit: each | Net unit price: $2.42 | Annual increase cap: 3.5%
+A.34 | ITM-5580 | Carton tape roll, small, type B | Unit: case of 6 | List price: $29.22 | Discount: 15%
+A.35 | ITM-5581 | Stretch wrap roll, kraft, type F | Unit: each | 1 to 24: $19.64 | 25 to 99: $18.33 | 100 or more: $17.20
+A.36 | ITM-5586 | Shipping label roll, heavy duty, type D | Unit: each | Net unit price: $1.26 | Annual increase cap: 3.5%
+A.37 | ITM-5592 | Stretch wrap roll, clear, type H | Unit: case of 10 | List price: $19.00 | Discount: 15%
+
+A.38 The net unit price for ITM-5503 (Packing peanuts bag, clear, type B) is $52.41 per each.
+A.39 For ITM-5504 (Shipping carton, heavy duty, type K), Supplier's published list price is $1.13 for each single unit, and Buyer is entitled to a reduction of 8% from that figure.
+A.40 The net unit price for ITM-5505 (Poly bag pack, large, type F) depends on the quantity on the order: $59.79 per each for 1 to 9; $55.46 per each for 10 to 49; $52.68 per each for 50 or more.
+A.41 The net unit price for ITM-5509 (Pallet strap coil, kraft, type H) depends on the quantity on the order: $57.08 per each for 1 to 24; $54.20 per each for 25 to 99; $50.74 per each for 100 or more.
+A.42 The net unit price for ITM-5511 (Kraft paper roll, light duty, type B) is $36.65 per each.
+A.43 The net unit price for ITM-5513 (Bubble mailer, small, type J) depends on the quantity on the order: $4.90 per each for 1 to 249; $4.69 per each for 250 to 999; $4.37 per each for 1,000 or more.
+A.44 Buyer will pay, and Supplier will accept, $1.96 for each single unit of ITM-5515 (Bubble mailer, light duty, type D) delivered under this Agreement.
+A.45 The net unit price for ITM-5517 (Kraft paper roll, medium, type E) depends on the quantity on the order: $8.20 per each for 1 to 99; $7.62 per each for 100 to 499; $7.13 per each for 500 or more.
+A.46 Buyer will pay, and Supplier will accept, $7.24 for each single unit of ITM-5519 (Carton tape roll, medium, type L) delivered under this Agreement.
+A.47 For ITM-5520 (Corner protector, medium, type F), Supplier's published list price is $8.44 for each single unit, and Buyer is entitled to a reduction of 12.5% from that figure.
+A.48 ITM-5521 (Foam sheet pack, kraft, type C) costs $4.04 for each single unit. Once the quantity on an order reaches 250, the price for every unit on that order drops to $3.81, and once it reaches 1,000 it drops to $3.55.
+A.49 The net unit price for ITM-5522 (Stretch wrap roll, medium, type F) is $16.12 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.50 The net unit price for ITM-5523 (Void fill roll, small, type L) is $1.20 per each.
+A.51 ITM-5524 (Kraft paper roll, heavy duty, type L) is priced at a discount of 7.5% off its list price of $2.08 per each.
+A.52 The net unit price for ITM-5525 (Kraft paper roll, clear, type H) depends on the quantity on the order: $11.54 per each for 1 to 49; $10.67 per each for 50 to 199; $9.94 per each for 200 or more.
+A.53 The net unit price for ITM-5526 (Shipping label roll, clear, type B) is $24.28 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.54 The net unit price for ITM-5529 (Stretch wrap roll, clear, type F) depends on the quantity on the order: $1.24 per each for 1 to 249; $1.16 per each for 250 to 999; $1.09 per each for 1,000 or more.
+A.55 ITM-5530 (Bubble mailer, white, type D) is supplied at $13.48 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.56 The net unit price for ITM-5531 (Foam sheet pack, heavy duty, type D) is $4.36 per each.
+A.57 ITM-5532 (Void fill roll, light duty, type B) is priced at a discount of 5% off its list price of $21.40 per case of 10.
+A.58 Buyer will pay, and Supplier will accept, $34.07 for each single unit of ITM-5535 (Kraft paper roll, light duty, type K) delivered under this Agreement.
+A.59 The net unit price for ITM-5537 (Carton tape roll, kraft, type G) depends on the quantity on the order: $1.33 per each for 1 to 49; $1.24 per each for 50 to 199; $1.17 per each for 200 or more.
+A.60 The net unit price for ITM-5538 (Packing peanuts bag, clear, type C) is $3.01 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.61 The net unit price for ITM-5542 (Foam sheet pack, medium, type B) is $1.25 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.62 ITM-5544 (Void fill roll, clear, type G) is priced at a discount of 10% off its list price of $36.58 per each.
+A.63 The net unit price for ITM-5545 (Carton tape roll, light duty, type L) depends on the quantity on the order: $5.22 per each for 1 to 249; $4.86 per each for 250 to 999; $4.60 per each for 1,000 or more.
+A.64 The net unit price for ITM-5547 (Carton tape roll, clear, type F) is $13.64 per case of 10.
+A.65 For ITM-5548 (Poly bag pack, small, type D), Supplier's published list price is $53.20 for each single unit, and Buyer is entitled to a reduction of 10% from that figure.
+A.66 The net unit price for ITM-5549 (Shipping carton, kraft, type E) depends on the quantity on the order: $7.58 per each for 1 to 49; $7.27 per each for 50 to 199; $6.95 per each for 200 or more.
+A.67 Buyer will pay, and Supplier will accept, $37.33 for each single unit of ITM-5551 (Shipping label roll, clear, type H) delivered under this Agreement.
+A.68 The net unit price for ITM-5555 (Stretch wrap roll, white, type J) is $5.68 per each.
+A.69 ITM-5556 (Shipping carton, kraft, type F) is priced at a discount of 18% off its list price of $46.80 per each.
+A.70 ITM-5557 (Foam sheet pack, white, type K) costs $6.76 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $6.29, and once it reaches 200 it drops to $5.83.
+A.71 Buyer will pay, and Supplier will accept, $29.98 for each single unit of ITM-5559 (Carton tape roll, heavy duty, type B) delivered under this Agreement.
+A.72 For ITM-5560 (Corner protector, medium, type E), Supplier's published list price is $19.20 for each single unit, and Buyer is entitled to a reduction of 8% from that figure.
+A.73 The net unit price for ITM-5562 (Kraft paper roll, white, type E) is $18.48 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.74 Buyer will pay, and Supplier will accept, $1.37 for each single unit of ITM-5563 (Carton tape roll, white, type K) delivered under this Agreement.
+A.75 The net unit price for ITM-5565 (Poly bag pack, kraft, type K) depends on the quantity on the order: $7.82 per each for 1 to 99; $7.44 per each for 100 to 499; $7.14 per each for 500 or more.
+A.76 Buyer will pay, and Supplier will accept, $22.84 for each single unit of ITM-5567 (Pallet strap coil, heavy duty, type K) delivered under this Agreement.
+A.77 ITM-5568 (Corner protector, kraft, type F) is priced at a discount of 15% off its list price of $6.76 per each.
+A.78 The net unit price for ITM-5570 (Packing peanuts bag, light duty, type M) is $1.54 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.79 Buyer will pay, and Supplier will accept, $20.23 for each single unit of ITM-5571 (Bubble mailer, heavy duty, type K) delivered under this Agreement.
+A.80 The net unit price for ITM-5575 (Foam sheet pack, clear, type G) is $7.14 per each.
+A.81 The net unit price for ITM-5577 (Void fill roll, large, type C) depends on the quantity on the order: $42.28 per each for 1 to 24; $40.27 per each for 25 to 99; $37.83 per each for 100 or more.
+A.82 The net unit price for ITM-5579 (Poly bag pack, medium, type J) is $5.13 per each.
+A.83 ITM-5582 (Pallet strap coil, heavy duty, type G) is supplied at $51.50 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5% over the price of the year before.
+A.84 The net unit price for ITM-5583 (Void fill roll, medium, type J) is $37.71 per case of 12.
+A.85 ITM-5584 (Poly bag pack, light duty, type K) is priced at a discount of 20% off its list price of $2.02 per each.
+A.86 ITM-5585 (Packing peanuts bag, large, type M) costs $3.78 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to $3.57, and once it reaches 500 it drops to $3.35.
+A.87 The net unit price for ITM-5587 (Void fill roll, heavy duty, type A) is $0.66 per each.
+A.88 ITM-5588 (Carton tape roll, large, type E) is priced at a discount of 12.5% off its list price of $9.61 per each.
+A.89 The net unit price for ITM-5589 (Bubble mailer, large, type K) depends on the quantity on the order: $4.16 per each for 1 to 49; $3.85 per each for 50 to 199; $3.62 per each for 200 or more.
+A.90 ITM-5590 (Stretch wrap roll, large, type J) is supplied at $6.95 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.91 Buyer will pay, and Supplier will accept, $1.47 for each single unit of ITM-5591 (Corner protector, light duty, type K) delivered under this Agreement.
+A.92 ITM-5593 (Corner protector, small, type H) costs $34.47 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $31.99, and once it reaches 200 it drops to $30.41.
+A.93 The net unit price for ITM-5594 (Shipping label roll, medium, type L) is $2.33 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3%.
+A.94 The net unit price for ITM-5595 (Shipping label roll, small, type B) is $47.61 per each.
+A.95 ITM-5596 (Carton tape roll, heavy duty, type K) is priced at a discount of 7.5% off its list price of $2.14 per each.
+A.96 The net unit price for ITM-5597 (Shipping label roll, light duty, type G) depends on the quantity on the order: $1.62 per each for 1 to 249; $1.51 per each for 250 to 999; $1.40 per each for 1,000 or more.
+A.97 The net unit price for ITM-5598 (Pallet strap coil, large, type H) is $1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.98 The net unit price for ITM-5599 (Packing peanuts bag, clear, type G) is $8.37 per each.
+A.99 ITM-5600 (Kraft paper roll, clear, type G) is priced at a discount of 15% off its list price of $15.37 per each.
+A.100 ITM-5601 (Packing peanuts bag, clear, type A) costs $23.58 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to $21.74, and once it reaches 100 it drops to $20.44.

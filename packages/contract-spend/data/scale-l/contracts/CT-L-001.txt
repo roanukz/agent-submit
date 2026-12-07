@@ -1,0 +1,158 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-L-001
+
+This Master Supply Agreement (the "Agreement") is dated December 7, 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Northwind Fasteners of Tacoma, WA ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on December 23, 2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on December 22, 2027.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below $500.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+4.6 Agreed price. ITM-5002 (Lock washer, M16 zinc, type E) is supplied at $8.44 per each.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Colorado.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5002 | Lock washer, M16 zinc, type E | Unit: each | Net unit price: $7.77
+A.2 | ITM-5006 | Hex bolt, M6 stainless, type E | Unit: each | Net unit price: $5.42
+A.3 | ITM-5008 | Hex bolt, M6 stainless, type A | Unit: each | Net unit price: $4.52 | Annual increase cap: 2%
+A.4 | ITM-5009 | Machine screw, M16 zinc, type K | Unit: each | List price: $5.20 | Discount: 15%
+A.5 | ITM-5013 | Carriage bolt, M8 black oxide, type H | Unit: each | List price: $1.76 | Discount: 15%
+A.6 | ITM-5016 | Anchor sleeve, M8 black oxide, type K | Unit: each | Net unit price: $2.49 | Annual increase cap: 4%
+A.7 | ITM-5024 | Anchor sleeve, M10 galvanized, type F | Unit: each | Net unit price: $1.20 | Annual increase cap: 3%
+A.8 | ITM-5025 | Flat washer, M12 stainless, type A | Unit: each | List price: $0.69 | Discount: 7.5%
+A.9 | ITM-5026 | Machine screw, M8 black oxide, type J | Unit: each | Net unit price: $6.49
+A.10 | ITM-5030 | Wing nut, M6 zinc, type G | Unit: each | Net unit price: $0.73
+A.11 | ITM-5033 | Cotter pin, M8 zinc, type G | Unit: each | List price: $7.43 | Discount: 10%
+A.12 | ITM-5035 | Threaded rod, M6 zinc, type H | Unit: each | 1 to 49: $7.97 | 50 to 199: $7.36 | 200 or more: $6.80
+A.13 | ITM-5036 | Wood screw, M6 zinc, type M | Unit: each | Net unit price: $1.63 | Annual increase cap: 3%
+A.14 | ITM-5037 | Threaded rod, M10 galvanized, type M | Unit: each | List price: $3.10 | Discount: 22.5%
+A.15 | ITM-5038 | Wood screw, M6 stainless, type L | Unit: each | Net unit price: $0.85
+A.16 | ITM-5039 | Flat washer, M6 zinc, type B | Unit: each | 1 to 249: $8.20 | 250 to 999: $7.63 | 1,000 or more: $7.28
+A.17 | ITM-5047 | Wing nut, M10 stainless, type E | Unit: each | 1 to 99: $1.28 | 100 to 499: $1.20 | 500 or more: $1.14
+A.18 | ITM-5052 | Wing nut, M8 zinc, type A | Unit: each | Net unit price: $6.37 | Annual increase cap: 5%
+A.19 | ITM-5053 | Flange nut, M10 stainless, type G | Unit: each | List price: $0.75 | Discount: 10%
+A.20 | ITM-5055 | Anchor sleeve, M8 black oxide, type E | Unit: each | 1 to 49: $0.90 | 50 to 199: $0.86 | 200 or more: $0.79
+A.21 | ITM-5059 | Carriage bolt, M6 stainless, type G | Unit: each | 1 to 99: $4.38 | 100 to 499: $4.06 | 500 or more: $3.79
+A.22 | ITM-5060 | Hex bolt, M8 zinc, type F | Unit: each | Net unit price: $1.22 | Annual increase cap: 3%
+A.23 | ITM-5063 | Flange nut, M6 stainless, type J | Unit: each | 1 to 49: $1.04 | 50 to 199: $0.96 | 200 or more: $0.92
+A.24 | ITM-5066 | Eye bolt, M8 zinc, type A | Unit: each | Net unit price: $0.83
+A.25 | ITM-5075 | Flange nut, M6 zinc, type A | Unit: each | 1 to 99: $5.78 | 100 to 499: $5.40 | 500 or more: $5.11
+A.26 | ITM-5077 | Wood screw, M16 zinc, type E | Unit: each | List price: $3.01 | Discount: 10%
+A.27 | ITM-5078 | Hex bolt, M12 stainless, type L | Unit: each | Net unit price: $7.16
+A.28 | ITM-5079 | Flat washer, M16 zinc, type C | Unit: each | 1 to 49: $0.90 | 50 to 199: $0.85 | 200 or more: $0.82
+A.29 | ITM-5086 | Wood screw, M16 zinc, type C | Unit: each | Net unit price: $1.62
+A.30 | ITM-5090 | Carriage bolt, M8 zinc, type D | Unit: each | Net unit price: $3.88
+A.31 | ITM-5092 | Wood screw, M12 stainless, type C | Unit: each | Net unit price: $2.59 | Annual increase cap: 5%
+A.32 | ITM-5094 | Wing nut, M12 stainless, type H | Unit: each | Net unit price: $1.90
+A.33 | ITM-5095 | Hex bolt, M8 black oxide, type G | Unit: each | 1 to 249: $3.63 | 250 to 999: $3.44 | 1,000 or more: $3.28
+A.34 | ITM-5096 | Machine screw, M10 galvanized, type J | Unit: each | Net unit price: $1.50 | Annual increase cap: 2%
+A.35 | ITM-5097 | Anchor sleeve, M6 zinc, type G | Unit: each | List price: $0.97 | Discount: 20%
+
+A.36 ITM-5001 (Machine screw, M10 galvanized, type M) is priced at a discount of 25% off its list price of $29.64 per case of 12.
+A.37 ITM-5003 (Hex bolt, M6 zinc, type B) costs $3.38 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $3.20, and once it reaches 200 it drops to $3.02.
+A.38 The net unit price for ITM-5004 (Threaded rod, M16 zinc, type C) is $2.48 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5%.
+A.39 ITM-5005 (Carriage bolt, M10 galvanized, type L) is priced at a discount of 25% off its list price of $0.90 per each.
+A.40 The net unit price for ITM-5007 (Hex bolt, M16 zinc, type H) depends on the quantity on the order: $2.49 per each for 1 to 99; $2.29 per each for 100 to 499; $2.17 per each for 500 or more.
+A.41 The net unit price for ITM-5010 (Machine screw, M10 stainless, type F) is $2.64 per each.
+A.42 The net unit price for ITM-5011 (Cotter pin, M16 zinc, type H) depends on the quantity on the order: $0.94 per each for 1 to 249; $0.87 per each for 250 to 999; $0.82 per each for 1,000 or more.
+A.43 The net unit price for ITM-5012 (Wing nut, M12 stainless, type K) is $1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.44 Buyer will pay, and Supplier will accept, $10.23 for each case of 6 units of ITM-5014 (Carriage bolt, M8 black oxide, type M) delivered under this Agreement.
+A.45 The net unit price for ITM-5015 (Threaded rod, M16 zinc, type L) depends on the quantity on the order: $5.99 per each for 1 to 49; $5.74 per each for 50 to 199; $5.31 per each for 200 or more.
+A.46 For ITM-5017 (Cotter pin, M8 zinc, type C), Supplier's published list price is $2.79 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure.
+A.47 The net unit price for ITM-5018 (Anchor sleeve, M12 stainless, type E) is $0.72 per each.
+A.48 The net unit price for ITM-5019 (Eye bolt, M6 stainless, type J) depends on the quantity on the order: $2.38 per each for 1 to 49; $2.25 per each for 50 to 199; $2.12 per each for 200 or more.
+A.49 The net unit price for ITM-5020 (Flat washer, M10 stainless, type D) is $1.70 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.
+A.50 ITM-5021 (Machine screw, M16 zinc, type B) is priced at a discount of 20% off its list price of $0.72 per each.
+A.51 The net unit price for ITM-5022 (Cotter pin, M10 stainless, type E) is $0.90 per each.
+A.52 The net unit price for ITM-5023 (Carriage bolt, M12 stainless, type M) depends on the quantity on the order: $7.28 per each for 1 to 249; $6.73 per each for 250 to 999; $6.28 per each for 1,000 or more.
+A.53 The net unit price for ITM-5027 (Flange nut, M6 stainless, type D) depends on the quantity on the order: $6.67 per each for 1 to 49; $6.31 per each for 50 to 199; $5.96 per each for 200 or more.
+A.54 ITM-5028 (Wing nut, M10 stainless, type H) is supplied at $6.41 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2% over the price of the year before.
+A.55 ITM-5029 (Eye bolt, M16 zinc, type C) is priced at a discount of 15% off its list price of $0.61 per each.
+A.56 ITM-5031 (Flat washer, M10 stainless, type B) costs $1.60 for each single unit. Once the quantity on an order reaches 250, the price for every unit on that order drops to $1.53, and once it reaches 1,000 it drops to $1.43.
+A.57 ITM-5032 (Eye bolt, M6 stainless, type K) is supplied at $4.16 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.58 Buyer will pay, and Supplier will accept, $0.66 for each single unit of ITM-5034 (Cotter pin, M10 stainless, type H) delivered under this Agreement.
+A.59 The net unit price for ITM-5040 (Wing nut, M10 stainless, type K) is $1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.60 For ITM-5041 (Carriage bolt, M6 stainless, type J), Supplier's published list price is $3.69 for each single unit, and Buyer is entitled to a reduction of 22.5% from that figure.
+A.61 Buyer will pay, and Supplier will accept, $28.59 for each case of 6 units of ITM-5042 (Wing nut, M6 stainless, type J) delivered under this Agreement.
+A.62 The net unit price for ITM-5043 (Hex bolt, M10 stainless, type H) depends on the quantity on the order: $1.00 per each for 1 to 99; $0.94 per each for 100 to 499; $0.89 per each for 500 or more.
+A.63 The net unit price for ITM-5044 (Wing nut, M6 zinc, type B) is $1.53 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.64 ITM-5045 (Cotter pin, M6 zinc, type K) is priced at a discount of 10% off its list price of $4.80 per case of 6.
+A.65 The net unit price for ITM-5046 (Anchor sleeve, M6 stainless, type C) is $1.21 per each.
+A.66 ITM-5048 (Machine screw, M8 zinc, type G) is supplied at $1.20 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2% over the price of the year before.
+A.67 ITM-5049 (Wood screw, M6 stainless, type D) is priced at a discount of 22.5% off its list price of $9.90 per case of 10.
+A.68 The net unit price for ITM-5050 (Wing nut, M10 galvanized, type H) is $1.33 per each.
+A.69 ITM-5051 (Threaded rod, M10 galvanized, type B) costs $4.07 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $3.78, and once it reaches 200 it drops to $3.56.
+A.70 Buyer will pay, and Supplier will accept, $0.87 for each single unit of ITM-5054 (Wing nut, M6 zinc, type A) delivered under this Agreement.
+A.71 The net unit price for ITM-5056 (Lock washer, M10 stainless, type B) is $1.79 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.72 ITM-5057 (Carriage bolt, M6 zinc, type J) is priced at a discount of 20% off its list price of $1.75 per each.
+A.73 The net unit price for ITM-5058 (Machine screw, M10 stainless, type B) is $0.61 per each.
+A.74 ITM-5061 (Wing nut, M8 black oxide, type C) is priced at a discount of 25% off its list price of $0.83 per each.
+A.75 The net unit price for ITM-5062 (Cotter pin, M16 zinc, type D) is $1.65 per each.
+A.76 The net unit price for ITM-5064 (Machine screw, M6 stainless, type K) is $5.63 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%.
+A.77 ITM-5065 (Threaded rod, M8 black oxide, type G) is priced at a discount of 7.5% off its list price of $1.52 per each.
+A.78 The net unit price for ITM-5067 (Anchor sleeve, M10 galvanized, type E) depends on the quantity on the order: $5.43 per each for 1 to 249; $5.21 per each for 250 to 999; $4.89 per each for 1,000 or more.
+A.79 ITM-5068 (Carriage bolt, M6 zinc, type H) is supplied at $2.67 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.80 For ITM-5069 (Machine screw, M8 black oxide, type E), Supplier's published list price is $1.69 for each single unit, and Buyer is entitled to a reduction of 20% from that figure.
+A.81 The net unit price for ITM-5070 (Flat washer, M12 stainless, type D) is $2.09 per each.
+A.82 The net unit price for ITM-5071 (Anchor sleeve, M8 black oxide, type J) depends on the quantity on the order: $0.90 per each for 1 to 99; $0.85 per each for 100 to 499; $0.81 per each for 500 or more.
+A.83 The net unit price for ITM-5072 (Anchor sleeve, M10 galvanized, type M) is $1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2%.
+A.84 ITM-5073 (Carriage bolt, M12 stainless, type A) is priced at a discount of 22.5% off its list price of $2.17 per each.
+A.85 The net unit price for ITM-5074 (Flange nut, M6 zinc, type G) is $0.99 per each.
+A.86 ITM-5076 (Hex bolt, M8 black oxide, type M) is supplied at $1.20 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.87 ITM-5080 (Threaded rod, M10 galvanized, type G) is supplied at $2.96 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.88 ITM-5081 (Anchor sleeve, M10 stainless, type G) is priced at a discount of 7.5% off its list price of $1.77 per each.
+A.89 The net unit price for ITM-5082 (Wing nut, M6 stainless, type B) is $20.33 per case of 12.
+A.90 The net unit price for ITM-5083 (Cotter pin, M10 galvanized, type K) depends on the quantity on the order: $0.90 per each for 1 to 99; $0.85 per each for 100 to 499; $0.81 per each for 500 or more.
+A.91 ITM-5084 (Hex bolt, M12 stainless, type B) is supplied at $2.84 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5% over the price of the year before.
+A.92 ITM-5085 (Carriage bolt, M6 zinc, type L) is priced at a discount of 20% off its list price of $1.29 per each.
+A.93 ITM-5087 (Eye bolt, M16 zinc, type H) costs $7.06 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to $6.66, and once it reaches 500 it drops to $6.25.
+A.94 ITM-5088 (Lock washer, M12 stainless, type L) is supplied at $2.05 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3% over the price of the year before.
+A.95 ITM-5089 (Flange nut, M6 stainless, type B) is priced at a discount of 7.5% off its list price of $2.07 per each.
+A.96 The net unit price for ITM-5091 (Hex bolt, M10 galvanized, type H) depends on the quantity on the order: $4.43 per each for 1 to 249; $4.16 per each for 250 to 999; $3.90 per each for 1,000 or more.
+A.97 For ITM-5093 (Threaded rod, M6 stainless, type D), Supplier's published list price is $0.78 for each single unit, and Buyer is entitled to a reduction of 5% from that figure.
+A.98 Buyer will pay, and Supplier will accept, $1.11 for each single unit of ITM-5098 (Machine screw, M10 stainless, type A) delivered under this Agreement.
+A.99 ITM-5099 (Wing nut, M10 galvanized, type C) costs $4.11 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to $3.84, and once it reaches 200 it drops to $3.58.
+A.100 ITM-5100 (Anchor sleeve, M8 zinc, type K) is supplied at $1.38 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3% over the price of the year before.

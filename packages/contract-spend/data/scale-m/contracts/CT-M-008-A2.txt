@@ -1,0 +1,16 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 2 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-M-008-A2
+
+This Amendment No. 2 is signed on 03/29/2026 by Marlow Test Works ("Buyer") and Riverjack Electrical ("Supplier"). It amends the agreement between them with Document ID CT-M-008 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 04/04/2026.
+1.2 Dates written in figures in this Amendment are in month/day/year order.
+
+2. Change
+2.1 Schedule A entry A.11 of the Agreement is deleted and replaced with the following: ITM-3233 (Power strip, indoor, type K), list price US$2.87 per each, discount 3.5 percent.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 8 TO PURCHASE AGREEMENT
+Document ID: CT-L-005-A8
+
+This Amendment No. 8 is signed on May 24, 2026 by Marlow Test Works ("Buyer") and Meridian Lab Services ("Supplier"). It amends the agreement between them with Document ID CT-L-005 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of June 7, 2026.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-5464 (Sharps container, blue, type J) is changed to 4% off its list price of US$6.21 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

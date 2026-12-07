@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 2 TO PURCHASE AGREEMENT
+Document ID: CT-L-003-A2
+
+This Amendment No. 2 is signed on 2025-06-26 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-L-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2025-07-13.
+
+2. Change
+2.1 Schedule A entry A.82 of the Agreement is deleted and replaced with the following: ITM-5272 (Headset, silver, type L), net unit price US$15.79 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

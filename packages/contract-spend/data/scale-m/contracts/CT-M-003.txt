@@ -1,0 +1,88 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-M-003
+
+This Purchase Agreement (the "Agreement") is dated 2024-12-12 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Ridgeway Computing of Boulder, CO ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 2024-12-28 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 2026-06-27.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$250.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+4.6 Agreed price. ITM-3063 (Power adapter, black, type A) is supplied at US$223.35 per each.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3063 | Power adapter, black, type A | Unit: each | Net unit price: US$237.27
+A.2 | ITM-3071 | Webcam, silver, type H | Unit: each | Net unit price: US$30.28
+A.3 | ITM-3074 | Privacy screen, standard, type J | Unit: each | List price: US$121.21 | Discount: 8 percent
+A.4 | ITM-3076 | Headset, office, type M | Unit: each | Net unit price: US$15.38 | Annual increase cap: 3 percent
+A.5 | ITM-3077 | Wireless mouse, office, type C | Unit: each | 1 to 24: US$17.85 | 25 to 99: US$16.94 | 100 or more: US$15.84
+A.6 | ITM-3081 | Network switch, pro, type B | Unit: each | 1 to 9: US$179.57 | 10 to 49: US$170.79 | 50 or more: US$159.01
+A.7 | ITM-3085 | USB-C cable, black, type C | Unit: each | 1 to 9: US$57.61 | 10 to 49: US$53.73 | 50 or more: US$50.94
+A.8 | ITM-3087 | Network switch, slim, type G | Unit: each | Net unit price: US$35.23
+A.9 | ITM-3091 | USB-C cable, silver, type C | Unit: each | Net unit price: US$171.49
+
+A.10 ITM-3062 (Privacy screen, silver, type L) is priced at a discount of 10 percent off its list price of US$231.30 per each.
+A.11 ITM-3064 (Power adapter, pro, type F) is supplied at US$243.31 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.12 The net unit price for ITM-3065 (Privacy screen, silver, type H) depends on the quantity on the order: US$78.44 per each for 1 to 9; US$74.08 per each for 10 to 49; US$69.43 per each for 50 or more.
+A.13 ITM-3066 (HDMI cable, silver, type J) is priced at a discount of 15 percent off its list price of US$9.89 per each.
+A.14 The net unit price for ITM-3067 (Power adapter, standard, type A) is US$93.25 per each.
+A.15 The net unit price for ITM-3068 (Compact keyboard, pro, type C) is US$295.98 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.16 ITM-3069 (Patch cable, silver, type L) costs US$10.21 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$9.55, and once it reaches 200 it drops to US$9.11.
+A.17 ITM-3070 (Compact keyboard, pro, type E) is priced at a discount of 7.5 percent off its list price of US$32.78 per each.
+A.18 The net unit price for ITM-3072 (Webcam, black, type E) is US$38.00 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.19 The net unit price for ITM-3073 (Monitor arm, pro, type J) depends on the quantity on the order: US$16.94 per each for 1 to 49; US$15.74 per each for 50 to 199; US$15.04 per each for 200 or more.
+A.20 The net unit price for ITM-3075 (Monitor arm, pro, type E) is US$140.46 per each.
+A.21 ITM-3078 (Network switch, compact, type L) is priced at a discount of 7.5 percent off its list price of US$73.56 per each.
+A.22 Buyer will pay, and Supplier will accept, US$7.46 for each single unit of ITM-3079 (Compact keyboard, silver, type E) delivered under this Agreement.
+A.23 The net unit price for ITM-3080 (Headset, pro, type K) is US$6.66 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.24 ITM-3082 (USB-C cable, pro, type J) is priced at a discount of 12 percent off its list price of US$95.94 per each.
+A.25 Buyer will pay, and Supplier will accept, US$5.73 for each single unit of ITM-3083 (Webcam, slim, type E) delivered under this Agreement.
+A.26 ITM-3084 (Privacy screen, silver, type F) is supplied at US$157.73 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.27 ITM-3086 (Network switch, office, type G) is priced at a discount of 22.5 percent off its list price of US$74.95 per each.
+A.28 The net unit price for ITM-3088 (Wireless mouse, travel, type A) is US$110.22 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.29 The net unit price for ITM-3089 (Monitor arm, silver, type M) depends on the quantity on the order: US$165.21 per each for 1 to 9; US$157.48 per each for 10 to 49; US$145.43 per each for 50 or more.
+A.30 For ITM-3090 (Headset, standard, type C), Supplier's published list price is US$170.40 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure.

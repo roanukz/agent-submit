@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 2 TO PURCHASE AGREEMENT
+Document ID: CT-M-003-A2
+
+This Amendment No. 2 is signed on 2026-02-23 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-M-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2026-03-02.
+
+2. Change
+2.1 The expiry date stated in clause 1.2 of the Agreement is changed to 2027-06-27.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

@@ -1,0 +1,87 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+SUPPLY AND PRICING AGREEMENT
+Document ID: CT-M-002
+
+This Supply and Pricing Agreement (the "Agreement") is dated 24 October 2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Harborlight Office Supply of Portland, ME ("Supplier").
+
+1. Term
+1.1 The Effective Date of this Agreement is 1 November 2025.
+1.2 This Agreement remains in force through 31 October 2027 and then ends, unless the parties extend it by written amendment.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5% per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5% of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Oregon.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3032 | Sticky note pad, legal, type E | Unit: each | List price: USD 43.17 | Discount: 12.5%
+A.2 | ITM-3034 | Label sheet pack, blue, type F | Unit: each | Net unit price: USD 22.59
+A.3 | ITM-3035 | Legal pad, red, type F | Unit: each | Net unit price: USD 2.66 | Annual increase cap: 2%
+A.4 | ITM-3036 | Sticky note pad, large, type F | Unit: each | List price: USD 1.57 | Discount: 8%
+A.5 | ITM-3043 | Toner cartridge, legal, type D | Unit: each | Net unit price: USD 4.45 | Annual increase cap: 5%
+A.6 | ITM-3044 | Whiteboard marker, red, type C | Unit: each | List price: USD 19.99 | Discount: 25%
+A.7 | ITM-3054 | Sticky note pad, red, type E | Unit: each | Net unit price: USD 26.68
+A.8 | ITM-3055 | Gel pen, letter, type M | Unit: each | Net unit price: USD 19.47 | Annual increase cap: 3.5%
+A.9 | ITM-3058 | Sticky note pad, black, type G | Unit: each | Net unit price: USD 78.72
+
+A.10 The net unit price for ITM-3031 (Legal pad, large, type C) is USD 13.91 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5%.
+A.11 ITM-3033 (Label sheet pack, black, type F) costs USD 3.72 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to USD 3.43, and once it reaches 500 it drops to USD 3.23.
+A.12 The net unit price for ITM-3037 (Sticky note pad, recycled, type F) depends on the quantity on the order: USD 24.75 per each for 1 to 49; USD 23.63 per each for 50 to 199; USD 22.47 per each for 200 or more.
+A.13 Buyer will pay, and Supplier will accept, USD 4.58 for each single unit of ITM-3038 (Packing tape roll, medium, type E) delivered under this Agreement.
+A.14 The net unit price for ITM-3039 (Copy paper ream, large, type J) is USD 41.47 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%.
+A.15 ITM-3040 (File folder pack, letter, type K) is priced at a discount of 5% off its list price of USD 6.17 per each.
+A.16 The net unit price for ITM-3041 (Whiteboard marker, legal, type M) depends on the quantity on the order: USD 2.63 per each for 1 to 99; USD 2.46 per each for 100 to 499; USD 2.35 per each for 500 or more.
+A.17 The net unit price for ITM-3042 (Desk stapler, letter, type H) is USD 1.83 per each.
+A.18 The net unit price for ITM-3045 (Hanging folder box, letter, type H) depends on the quantity on the order: USD 10.60 per each for 1 to 99; USD 9.76 per each for 100 to 499; USD 9.09 per each for 500 or more.
+A.19 The net unit price for ITM-3046 (Hanging folder box, recycled, type A) is USD 23.61 per each.
+A.20 ITM-3047 (Label sheet pack, red, type J) is supplied at USD 5.46 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5% over the price of the year before.
+A.21 For ITM-3048 (Whiteboard marker, black, type K), Supplier's published list price is USD 4.24 for each single unit, and Buyer is entitled to a reduction of 7.5% from that figure.
+A.22 ITM-3049 (Desk stapler, red, type D) costs USD 1.50 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 1.40, and once it reaches 200 it drops to USD 1.34.
+A.23 The net unit price for ITM-3050 (Hanging folder box, blue, type E) is USD 27.18 per each.
+A.24 ITM-3051 (Legal pad, legal, type C) is supplied at USD 1.76 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4% over the price of the year before.
+A.25 For ITM-3052 (Binder clip box, legal, type E), Supplier's published list price is USD 12.18 for each single unit, and Buyer is entitled to a reduction of 7.5% from that figure.
+A.26 ITM-3053 (Label sheet pack, legal, type G) costs USD 25.79 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 24.56, and once it reaches 200 it drops to USD 22.68.
+A.27 ITM-3056 (Gel pen, recycled, type J) is priced at a discount of 25% off its list price of USD 27.36 per case of 12.
+A.28 The net unit price for ITM-3057 (Legal pad, recycled, type D) depends on the quantity on the order: USD 1.65 per each for 1 to 249; USD 1.52 per each for 250 to 999; USD 1.40 per each for 1,000 or more.
+A.29 ITM-3059 (File folder pack, recycled, type J) is supplied at USD 67.30 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5% over the price of the year before.
+A.30 ITM-3060 (Legal pad, recycled, type K) is priced at a discount of 12% off its list price of USD 3.08 per each.

@@ -1,0 +1,88 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-M-012
+
+This Purchase Agreement (the "Agreement") is dated 01/06/2026 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Summerlode Furniture of Reno, NV ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 01/29/2026 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 01/28/2029.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below USD 100.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 30 days of the invoice date.
+3.4 Overdue amounts bear interest at 2 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 Freight is included in the prices. No separate freight or delivery charge is payable by Buyer.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 45 days of delivery. A restocking charge of 10 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Georgia.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-3332 | Guest chair, white, type A | Unit: each | 1 to 9: USD 186.85 | 10 to 49: USD 172.01 | 50 or more: USD 159.77
+A.2 | ITM-3333 | Bookcase, mesh, type J | Unit: each | Net unit price: USD 31.88 | Annual increase cap: 3.5 percent
+A.3 | ITM-3335 | Monitor riser, gray, type L | Unit: each | Net unit price: USD 325.23
+A.4 | ITM-3336 | Filing pedestal, low, type L | Unit: each | 1 to 9: USD 197.88 | 10 to 49: USD 185.98 | 50 or more: USD 173.74
+A.5 | ITM-3341 | Chair mat, walnut, type L | Unit: each | Net unit price: USD 19.13 | Annual increase cap: 3.5 percent
+A.6 | ITM-3343 | Task chair, walnut, type L | Unit: each | Net unit price: USD 18.14
+A.7 | ITM-3347 | Monitor riser, gray, type H | Unit: each | Net unit price: USD 106.83
+A.8 | ITM-3351 | Storage cabinet, white, type E | Unit: each | Net unit price: USD 165.32
+A.9 | ITM-3352 | Footrest, mesh, type L | Unit: each | 1 to 24: USD 20.79 | 25 to 99: USD 19.43 | 100 or more: USD 18.43
+A.10 | ITM-3358 | Task chair, gray, type B | Unit: each | List price: USD 359.71 | Discount: 5 percent
+
+A.11 ITM-3334 (Chair mat, walnut, type F) is priced at a discount of 12.5 percent off its list price of USD 621.78 per each.
+A.12 The net unit price for ITM-3337 (Caster set, mesh, type M) is USD 123.33 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.13 ITM-3338 (Footrest, walnut, type D) is priced at a discount of 5 percent off its list price of USD 544.37 per each.
+A.14 Buyer will pay, and Supplier will accept, USD 116.22 for each single unit of ITM-3339 (Footrest, low, type D) delivered under this Agreement.
+A.15 The net unit price for ITM-3340 (Bookcase, mesh, type M) depends on the quantity on the order: USD 60.96 per each for 1 to 9; USD 57.93 per each for 10 to 49; USD 54.63 per each for 50 or more.
+A.16 For ITM-3342 (Desk top, black, type F), Supplier's published list price is USD 33.67 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure.
+A.17 The net unit price for ITM-3344 (Chair mat, tall, type B) depends on the quantity on the order: USD 177.57 per each for 1 to 9; USD 167.65 per each for 10 to 49; USD 156.18 per each for 50 or more.
+A.18 ITM-3345 (Guest chair, tall, type K) is supplied at USD 16.75 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.19 For ITM-3346 (Guest chair, gray, type B), Supplier's published list price is USD 49.34 for each single unit, and Buyer is entitled to a reduction of 15 percent from that figure.
+A.20 ITM-3348 (Footrest, gray, type A) costs USD 39.25 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to USD 36.43, and once it reaches 100 it drops to USD 33.54.
+A.21 The net unit price for ITM-3349 (Guest chair, gray, type A) is USD 27.27 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.22 For ITM-3350 (Storage cabinet, walnut, type E), Supplier's published list price is USD 88.25 for each single unit, and Buyer is entitled to a reduction of 20 percent from that figure.
+A.23 ITM-3353 (Footrest, oak, type G) is supplied at USD 51.55 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.24 For ITM-3354 (Desk top, oak, type B), Supplier's published list price is USD 520.54 for each single unit, and Buyer is entitled to a reduction of 5 percent from that figure.
+A.25 Buyer will pay, and Supplier will accept, USD 91.77 for each single unit of ITM-3355 (Filing pedestal, white, type M) delivered under this Agreement.
+A.26 ITM-3356 (Footrest, oak, type H) costs USD 73.82 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to USD 68.35, and once it reaches 50 it drops to USD 63.43.
+A.27 The net unit price for ITM-3357 (Monitor riser, mesh, type A) is USD 53.89 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.28 Buyer will pay, and Supplier will accept, USD 23.52 for each single unit of ITM-3359 (Desk frame, white, type E) delivered under this Agreement.
+A.29 ITM-3360 (Chair mat, black, type C) costs USD 18.70 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to USD 17.30, and once it reaches 200 it drops to USD 16.54.
+A.30 The net unit price for ITM-3361 (Task chair, low, type M) is USD 146.84 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.

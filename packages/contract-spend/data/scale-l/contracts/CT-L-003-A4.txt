@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 4 TO PURCHASE AGREEMENT
+Document ID: CT-L-003-A4
+
+This Amendment No. 4 is signed on 2025-10-10 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-L-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2025-10-17.
+
+2. Change
+2.1 Schedule A entry A.28 of the Agreement is deleted and replaced with the following: ITM-5286 (Patch cable, black, type C), list price US$299.81 per each, discount 25 percent.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

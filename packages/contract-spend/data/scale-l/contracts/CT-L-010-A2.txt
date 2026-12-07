@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 2 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-L-010-A2
+
+This Amendment No. 2 is signed on 15 February 2026 by Marlow Test Works ("Buyer") and Copperwick Office Supply ("Supplier"). It amends the agreement between them with Document ID CT-L-010 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 5 March 2026.
+
+2. Change
+2.1 Schedule A entry A.27 of the Agreement is deleted and replaced with the following: ITM-5974 (Label sheet pack, recycled, type G), list price US$90.88 per each, discount 1%.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

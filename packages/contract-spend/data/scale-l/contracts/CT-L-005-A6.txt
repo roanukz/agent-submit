@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 6 TO PURCHASE AGREEMENT
+Document ID: CT-L-005-A6
+
+This Amendment No. 6 is signed on May 2, 2026 by Marlow Test Works ("Buyer") and Meridian Lab Services ("Supplier"). It amends the agreement between them with Document ID CT-L-005 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of May 3, 2026.
+
+2. Change
+2.1 The parties have agreed a revised rate for ITM-5455 (Pipette tips rack, blue, type E). From the date this Amendment takes effect, Buyer pays US$1.59 for each single unit of that item, and the earlier rate no longer applies.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

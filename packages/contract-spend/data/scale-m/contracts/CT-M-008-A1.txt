@@ -1,0 +1,16 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO MASTER SUPPLY AGREEMENT
+Document ID: CT-M-008-A1
+
+This Amendment No. 1 is signed on 11/03/2025 by Marlow Test Works ("Buyer") and Riverjack Electrical ("Supplier"). It amends the agreement between them with Document ID CT-M-008 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment takes effect on 11/21/2025.
+1.2 Dates written in figures in this Amendment are in month/day/year order.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the net unit price for ITM-3230 (Fuse pack, indoor, type H) is changed to US$0.99 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

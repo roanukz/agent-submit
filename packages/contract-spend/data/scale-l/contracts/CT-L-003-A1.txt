@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO PURCHASE AGREEMENT
+Document ID: CT-L-003-A1
+
+This Amendment No. 1 is signed on 2025-06-25 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-L-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2025-06-30.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-5226 (Laptop dock, black, type G) is changed to 5 percent off its list price of US$391.58 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

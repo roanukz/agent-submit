@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 1 TO PURCHASE AGREEMENT
+Document ID: CT-M-003-A1
+
+This Amendment No. 1 is signed on 2025-12-14 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-M-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2025-12-20.
+
+2. Change
+2.1 The parties have agreed a revised rate for ITM-3091 (USB-C cable, silver, type C). From the date this Amendment takes effect, Buyer pays US$163.40 for each single unit of that item, and the earlier rate no longer applies.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

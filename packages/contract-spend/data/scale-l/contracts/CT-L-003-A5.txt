@@ -1,0 +1,15 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+AMENDMENT NO. 5 TO PURCHASE AGREEMENT
+Document ID: CT-L-003-A5
+
+This Amendment No. 5 is signed on 2025-11-05 by Marlow Test Works ("Buyer") and Ridgeway Computing ("Supplier"). It amends the agreement between them with Document ID CT-L-003 (the "Agreement").
+
+1. Effective date
+1.1 This Amendment is effective as of 2025-11-15.
+
+2. Change
+2.1 With effect from the effective date of this Amendment, the discount for ITM-5242 (Network switch, silver, type M) is changed to 11 percent off its list price of US$77.23 per each.
+
+3. Everything else
+3.1 Except as changed by this Amendment, the Agreement continues in force as written.

@@ -1,0 +1,158 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+MASTER SUPPLY AGREEMENT
+Document ID: CT-L-008
+
+This Master Supply Agreement (the "Agreement") is dated 10/13/2025 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Oxbow Reach Electrical of Tulsa, OK ("Supplier").
+
+1. Term
+1.1 This Agreement takes effect on 10/18/2025 (the "Effective Date").
+1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 10/17/2026.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+1.4 Dates written in figures in this Agreement are in month/day/year order.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$250.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 45 days of the invoice date.
+3.4 Overdue amounts bear interest at 1 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 14 days of delivery. A restocking charge of 15 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 30 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Maine.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5707 | Heat shrink kit, indoor, type A | Unit: each | Net unit price: US$5.14 | Annual increase cap: 5 percent
+A.2 | ITM-5716 | Heat shrink kit, black, type K | Unit: each | 1 to 49: US$31.75 | 50 to 199: US$30.07 | 200 or more: US$28.61
+A.3 | ITM-5717 | Junction box, indoor, type F | Unit: each | Net unit price: US$8.49
+A.4 | ITM-5719 | LED tube, standard, type J | Unit: each | Net unit price: US$7.45 | Annual increase cap: 3.5 percent
+A.5 | ITM-5720 | Fuse pack, gray, type D | Unit: each | 1 to 24: US$14.76 | 25 to 99: US$13.94 | 100 or more: US$13.35
+A.6 | ITM-5722 | Conduit strap, outdoor, type E | Unit: each | List price: US$1.85 | Discount: 25 percent
+A.7 | ITM-5725 | Wire nut bag, long, type E | Unit: case of 6 | Net unit price: US$8.52
+A.8 | ITM-5728 | Conduit strap, outdoor, type K | Unit: each | 1 to 24: US$17.70 | 25 to 99: US$16.86 | 100 or more: US$15.84
+A.9 | ITM-5731 | Terminal block, standard, type C | Unit: each | Net unit price: US$1.20 | Annual increase cap: 2.5 percent
+A.10 | ITM-5735 | Outlet cover, long, type L | Unit: each | Net unit price: US$55.64 | Annual increase cap: 5 percent
+A.11 | ITM-5740 | Fuse pack, outdoor, type K | Unit: each | 1 to 49: US$7.16 | 50 to 199: US$6.87 | 200 or more: US$6.52
+A.12 | ITM-5741 | Wire nut bag, white, type J | Unit: each | Net unit price: US$22.11
+A.13 | ITM-5743 | Power strip, standard, type A | Unit: each | Net unit price: US$4.83 | Annual increase cap: 5 percent
+A.14 | ITM-5744 | Outlet cover, outdoor, type G | Unit: each | 1 to 24: US$51.75 | 25 to 99: US$49.40 | 100 or more: US$46.81
+A.15 | ITM-5746 | Cable tie bag, black, type J | Unit: case of 12 | List price: US$54.84 | Discount: 10 percent
+A.16 | ITM-5747 | Wire nut bag, gray, type M | Unit: each | Net unit price: US$5.07 | Annual increase cap: 3.5 percent
+A.17 | ITM-5754 | Power strip, short, type C | Unit: each | List price: US$24.46 | Discount: 18 percent
+A.18 | ITM-5755 | Heat shrink kit, short, type L | Unit: each | Net unit price: US$10.23 | Annual increase cap: 3 percent
+A.19 | ITM-5757 | Conduit strap, gray, type B | Unit: each | Net unit price: US$0.77
+A.20 | ITM-5760 | Junction box, outdoor, type D | Unit: each | 1 to 49: US$49.15 | 50 to 199: US$45.89 | 200 or more: US$43.66
+A.21 | ITM-5761 | Wire nut bag, white, type G | Unit: each | Net unit price: US$18.38
+A.22 | ITM-5766 | Extension cord, outdoor, type J | Unit: case of 10 | List price: US$42.10 | Discount: 12.5 percent
+A.23 | ITM-5770 | Heat shrink kit, white, type B | Unit: each | List price: US$57.53 | Discount: 5 percent
+A.24 | ITM-5777 | Junction box, indoor, type C | Unit: each | Net unit price: US$4.23
+A.25 | ITM-5779 | Extension cord, standard, type G | Unit: each | Net unit price: US$5.34 | Annual increase cap: 3.5 percent
+A.26 | ITM-5780 | LED tube, gray, type K | Unit: each | 1 to 249: US$8.89 | 250 to 999: US$8.20 | 1,000 or more: US$7.55
+A.27 | ITM-5781 | Cable tie bag, long, type K | Unit: case of 6 | Net unit price: US$23.31
+A.28 | ITM-5788 | Cable tie bag, outdoor, type D | Unit: each | 1 to 49: US$1.72 | 50 to 199: US$1.59 | 200 or more: US$1.50
+A.29 | ITM-5797 | Circuit breaker, long, type L | Unit: case of 10 | Net unit price: US$12.92
+A.30 | ITM-5799 | Extension cord, white, type F | Unit: each | Net unit price: US$5.41 | Annual increase cap: 4 percent
+A.31 | ITM-5801 | Conduit strap, long, type E | Unit: each | Net unit price: US$8.94
+
+A.32 ITM-5702 (Wire nut bag, outdoor, type C) is priced at a discount of 25 percent off its list price of US$1.80 per each.
+A.33 The net unit price for ITM-5703 (Junction box, short, type E) is US$1.92 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.34 ITM-5704 (Circuit breaker, white, type L) costs US$1.21 for each single unit. Once the quantity on an order reaches 100, the price for every unit on that order drops to US$1.12, and once it reaches 500 it drops to US$1.04.
+A.35 The net unit price for ITM-5705 (Extension cord, long, type M) is US$9.26 per case of 10.
+A.36 ITM-5706 (Outlet cover, black, type D) is priced at a discount of 12 percent off its list price of US$4.45 per each.
+A.37 The net unit price for ITM-5708 (Extension cord, indoor, type G) depends on the quantity on the order: US$17.27 per each for 1 to 24; US$16.44 per each for 25 to 99; US$15.21 per each for 100 or more.
+A.38 The net unit price for ITM-5709 (Cable tie bag, gray, type C) is US$10.60 per each.
+A.39 ITM-5710 (Cable tie bag, gray, type J) is priced at a discount of 20 percent off its list price of US$2.88 per each.
+A.40 ITM-5711 (Extension cord, gray, type B) is supplied at US$7.55 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5 percent over the price of the year before.
+A.41 The net unit price for ITM-5712 (Heat shrink kit, gray, type M) depends on the quantity on the order: US$41.81 per each for 1 to 49; US$39.49 per each for 50 to 199; US$36.70 per each for 200 or more.
+A.42 Buyer will pay, and Supplier will accept, US$4.66 for each case of 6 units of ITM-5713 (Junction box, outdoor, type J) delivered under this Agreement.
+A.43 ITM-5714 (Wire nut bag, short, type C) is priced at a discount of 20 percent off its list price of US$3.75 per each.
+A.44 The net unit price for ITM-5715 (Power strip, black, type A) is US$51.85 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.45 ITM-5718 (Power strip, black, type K) is priced at a discount of 18 percent off its list price of US$9.59 per each.
+A.46 The net unit price for ITM-5721 (Extension cord, standard, type L) is US$9.15 per each.
+A.47 The net unit price for ITM-5723 (Junction box, gray, type D) is US$1.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.48 ITM-5724 (Outlet cover, short, type B) costs US$53.67 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$50.49, and once it reaches 100 it drops to US$46.74.
+A.49 For ITM-5726 (Conduit strap, long, type A), Supplier's published list price is US$1.13 for each single unit, and Buyer is entitled to a reduction of 5 percent from that figure.
+A.50 The net unit price for ITM-5727 (Heat shrink kit, white, type A) is US$11.33 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.51 The net unit price for ITM-5729 (Outlet cover, gray, type K) is US$20.54 per each.
+A.52 ITM-5730 (Terminal block, indoor, type C) is priced at a discount of 12.5 percent off its list price of US$27.62 per each.
+A.53 The net unit price for ITM-5732 (LED tube, standard, type E) depends on the quantity on the order: US$12.91 per each for 1 to 49; US$12.24 per each for 50 to 199; US$11.65 per each for 200 or more.
+A.54 The net unit price for ITM-5733 (Wire nut bag, long, type A) is US$0.90 per each.
+A.55 For ITM-5734 (Extension cord, long, type G), Supplier's published list price is US$12.06 for each case of 6 units, and Buyer is entitled to a reduction of 25 percent from that figure.
+A.56 The net unit price for ITM-5736 (LED tube, standard, type F) depends on the quantity on the order: US$9.62 per each for 1 to 249; US$9.13 per each for 250 to 999; US$8.76 per each for 1,000 or more.
+A.57 The net unit price for ITM-5737 (Junction box, gray, type A) is US$60.80 per each.
+A.58 ITM-5738 (Wire nut bag, gray, type H) is priced at a discount of 18 percent off its list price of US$59.65 per each.
+A.59 The net unit price for ITM-5739 (Wire nut bag, outdoor, type M) is US$23.14 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.60 ITM-5742 (Cable tie bag, black, type D) is priced at a discount of 20 percent off its list price of US$2.78 per each.
+A.61 The net unit price for ITM-5745 (Power strip, gray, type G) is US$1.48 per each.
+A.62 The net unit price for ITM-5748 (Terminal block, outdoor, type J) depends on the quantity on the order: US$2.00 per each for 1 to 49; US$1.91 per each for 50 to 199; US$1.80 per each for 200 or more.
+A.63 Buyer will pay, and Supplier will accept, US$8.24 for each single unit of ITM-5749 (Conduit strap, standard, type C) delivered under this Agreement.
+A.64 ITM-5750 (Terminal block, short, type G) is priced at a discount of 25 percent off its list price of US$23.65 per each.
+A.65 The net unit price for ITM-5751 (Fuse pack, short, type H) is US$2.96 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.66 ITM-5752 (Junction box, indoor, type J) costs US$1.25 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$1.17, and once it reaches 200 it drops to US$1.10.
+A.67 The net unit price for ITM-5753 (LED tube, black, type C) is US$9.60 per each.
+A.68 The net unit price for ITM-5756 (Conduit strap, white, type B) depends on the quantity on the order: US$0.90 per each for 1 to 249; US$0.86 per each for 250 to 999; US$0.80 per each for 1,000 or more.
+A.69 ITM-5758 (Terminal block, black, type A) is priced at a discount of 15 percent off its list price of US$3.85 per each.
+A.70 The net unit price for ITM-5759 (Terminal block, indoor, type L) is US$1.47 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.71 For ITM-5762 (Cable tie bag, white, type B), Supplier's published list price is US$11.48 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.72 The net unit price for ITM-5763 (Terminal block, long, type A) is US$1.90 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.73 The net unit price for ITM-5764 (Heat shrink kit, outdoor, type A) depends on the quantity on the order: US$1.09 per each for 1 to 249; US$1.02 per each for 250 to 999; US$0.97 per each for 1,000 or more.
+A.74 Buyer will pay, and Supplier will accept, US$25.55 for each single unit of ITM-5765 (Extension cord, short, type H) delivered under this Agreement.
+A.75 The net unit price for ITM-5767 (LED tube, short, type F) is US$64.78 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.76 ITM-5768 (Wire nut bag, white, type F) costs US$13.44 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$12.80, and once it reaches 100 it drops to US$12.16.
+A.77 The net unit price for ITM-5769 (Heat shrink kit, indoor, type K) is US$20.06 per each.
+A.78 ITM-5771 (Terminal block, gray, type M) is supplied at US$76.71 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.79 The net unit price for ITM-5772 (LED tube, long, type D) depends on the quantity on the order: US$3.74 per each for 1 to 49; US$3.56 per each for 50 to 199; US$3.30 per each for 200 or more.
+A.80 The net unit price for ITM-5773 (Circuit breaker, indoor, type F) is US$1.39 per each.
+A.81 For ITM-5774 (Wire nut bag, black, type F), Supplier's published list price is US$16.24 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure.
+A.82 The net unit price for ITM-5775 (Junction box, short, type B) is US$45.42 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2.5 percent.
+A.83 The net unit price for ITM-5776 (Power strip, indoor, type J) depends on the quantity on the order: US$1.79 per each for 1 to 99; US$1.67 per each for 100 to 499; US$1.58 per each for 500 or more.
+A.84 ITM-5778 (Wire nut bag, short, type B) is priced at a discount of 15 percent off its list price of US$1.69 per each.
+A.85 ITM-5782 (LED tube, indoor, type K) is priced at a discount of 22.5 percent off its list price of US$25.53 per each.
+A.86 The net unit price for ITM-5783 (Conduit strap, outdoor, type M) is US$2.75 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.87 The net unit price for ITM-5784 (Terminal block, outdoor, type C) depends on the quantity on the order: US$25.38 per each for 1 to 24; US$23.37 per each for 25 to 99; US$21.76 per each for 100 or more.
+A.88 The net unit price for ITM-5785 (Extension cord, black, type G) is US$37.96 per each.
+A.89 ITM-5786 (LED tube, black, type L) is priced at a discount of 15 percent off its list price of US$18.97 per each.
+A.90 ITM-5787 (LED tube, indoor, type M) is supplied at US$1.75 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2 percent over the price of the year before.
+A.91 Buyer will pay, and Supplier will accept, US$15.87 for each single unit of ITM-5789 (Cable tie bag, short, type F) delivered under this Agreement.
+A.92 ITM-5790 (Cable tie bag, black, type F) is priced at a discount of 10 percent off its list price of US$46.34 per each.
+A.93 The net unit price for ITM-5791 (Cable tie bag, gray, type L) is US$4.64 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.94 The net unit price for ITM-5792 (Heat shrink kit, black, type J) depends on the quantity on the order: US$7.37 per each for 1 to 99; US$6.83 per each for 100 to 499; US$6.53 per each for 500 or more.
+A.95 The net unit price for ITM-5793 (Cable tie bag, standard, type A) is US$16.00 per each.
+A.96 For ITM-5794 (LED tube, black, type G), Supplier's published list price is US$25.69 for each single unit, and Buyer is entitled to a reduction of 18 percent from that figure.
+A.97 ITM-5795 (Outlet cover, short, type L) is supplied at US$1.20 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.98 The net unit price for ITM-5796 (LED tube, gray, type E) depends on the quantity on the order: US$10.65 per each for 1 to 249; US$9.89 per each for 250 to 999; US$9.33 per each for 1,000 or more.
+A.99 ITM-5798 (Power strip, white, type M) is priced at a discount of 18 percent off its list price of US$17.38 per each.
+A.100 The net unit price for ITM-5800 (LED tube, standard, type G) depends on the quantity on the order: US$1.64 per each for 1 to 249; US$1.54 per each for 250 to 999; US$1.45 per each for 1,000 or more.

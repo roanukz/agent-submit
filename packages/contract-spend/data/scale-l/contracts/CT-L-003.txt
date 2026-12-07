@@ -1,0 +1,157 @@
+SYNTHETIC DOCUMENT. Generated for testing. Not a real agreement.
+
+PURCHASE AGREEMENT
+Document ID: CT-L-003
+
+This Purchase Agreement (the "Agreement") is dated 2024-11-12 and is made between Marlow Test Works ("Buyer"), a synthetic company, and Ridgeway Computing of Boulder, CO ("Supplier").
+
+1. Term
+1.1 This Agreement commences on 2024-12-10 (the "Effective Date").
+1.2 The term of this Agreement runs from the Effective Date through 2026-06-09.
+1.3 Any extension of this Agreement must be made by a written amendment signed by both parties.
+
+2. Scope
+2.1 Supplier shall supply the items listed in Schedule A as Buyer orders them.
+2.2 This Agreement sets prices for the items listed in Schedule A and for no other item.
+
+3. Orders and invoices
+3.1 Buyer places orders by purchase order. Each line of an invoice bills one order.
+3.2 Supplier may decline an order with a total value below US$150.00.
+3.3 Supplier shall invoice after delivery, and Buyer shall pay undisputed amounts within 60 days of the invoice date.
+3.4 Overdue amounts bear interest at 1.5 percent per month.
+
+4. Prices
+4.1 The prices in Schedule A are in US dollars, exclude tax, and hold for the term except as Schedule A itself provides.
+4.2 Where Schedule A states prices by quantity, the quantity on a single order decides the price, and that price applies to every unit on the order.
+4.3 Where Schedule A allows an annual increase, the price may step up on each anniversary of the Effective Date, whether or not Supplier billed the earlier step. Each step is measured against the highest price this clause allowed for the year before and is rounded to the nearest cent. No step may be billed before its anniversary.
+4.4 Where Schedule A states a discount, the net unit price is the list price less the discount, rounded to the nearest cent.
+4.5 Where Schedule A prices an item by the case, a quantity invoiced in single units is priced at the case price divided by the number of units in the case.
+
+5. Delivery and freight
+5.1 The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge.
+5.2 Risk in the goods passes to Buyer on delivery.
+
+6. Returns
+6.1 Buyer may return unopened goods within 30 days of delivery. A restocking charge of 5 percent of the returned value applies.
+
+7. Termination
+7.1 Either party may end this Agreement for a material breach that is not cured within 15 days of written notice.
+
+8. Confidentiality
+8.1 Each party shall keep the prices and terms of this Agreement confidential and shall use them only to perform it.
+
+9. Liability
+9.1 Neither party is liable for indirect or consequential loss. Each party's total liability is limited to the amounts paid under this Agreement in the 12 months before the claim.
+
+10. Governing law
+10.1 This Agreement is governed by the laws of the State of Oregon.
+
+11. Entire agreement and amendments
+11.1 This Agreement and its Schedule are the entire agreement between the parties on its subject.
+11.2 This Agreement may be changed only by a written amendment signed by both parties. From its effective date an amendment prevails over the earlier text it changes.
+
+SCHEDULE A: PRICE SCHEDULE
+All prices are in US dollars and exclude tax.
+
+Ref | Item | Description | Unit | Pricing
+A.1 | ITM-5212 | Patch cable, standard, type J | Unit: each | Net unit price: US$18.95
+A.2 | ITM-5213 | Webcam, black, type K | Unit: each | 1 to 49: US$5.89 | 50 to 199: US$5.43 | 200 or more: US$5.10
+A.3 | ITM-5221 | Wireless mouse, compact, type K | Unit: each | 1 to 24: US$35.11 | 25 to 99: US$32.37 | 100 or more: US$30.22
+A.4 | ITM-5222 | USB-C cable, black, type E | Unit: each | List price: US$49.78 | Discount: 25 percent
+A.5 | ITM-5224 | Power adapter, black, type F | Unit: each | Net unit price: US$88.51
+A.6 | ITM-5226 | Laptop dock, black, type G | Unit: each | List price: US$391.58 | Discount: 8 percent
+A.7 | ITM-5228 | Headset, travel, type L | Unit: each | Net unit price: US$11.63
+A.8 | ITM-5229 | Monitor arm, office, type B | Unit: each | 1 to 9: US$92.53 | 10 to 49: US$85.93 | 50 or more: US$81.28
+A.9 | ITM-5230 | HDMI cable, office, type M | Unit: each | List price: US$14.07 | Discount: 12.5 percent
+A.10 | ITM-5241 | Wireless mouse, compact, type L | Unit: each | 1 to 24: US$19.53 | 25 to 99: US$18.34 | 100 or more: US$17.53
+A.11 | ITM-5242 | Network switch, silver, type M | Unit: each | List price: US$77.23 | Discount: 15 percent
+A.12 | ITM-5243 | USB-C cable, black, type D | Unit: each | Net unit price: US$6.72 | Annual increase cap: 3 percent
+A.13 | ITM-5245 | HDMI cable, compact, type F | Unit: each | 1 to 9: US$59.45 | 10 to 49: US$56.17 | 50 or more: US$51.70
+A.14 | ITM-5246 | Network switch, pro, type G | Unit: each | List price: US$392.63 | Discount: 20 percent
+A.15 | ITM-5248 | HDMI cable, standard, type H | Unit: each | Net unit price: US$12.79
+A.16 | ITM-5249 | Webcam, office, type B | Unit: each | 1 to 9: US$379.99 | 10 to 49: US$353.30 | 50 or more: US$336.42
+A.17 | ITM-5250 | USB-C cable, standard, type A | Unit: each | List price: US$7.72 | Discount: 8 percent
+A.18 | ITM-5251 | Webcam, travel, type G | Unit: each | Net unit price: US$32.82 | Annual increase cap: 4 percent
+A.19 | ITM-5255 | Power adapter, silver, type M | Unit: each | Net unit price: US$82.34 | Annual increase cap: 5 percent
+A.20 | ITM-5260 | Privacy screen, office, type C | Unit: each | Net unit price: US$126.91
+A.21 | ITM-5263 | Network switch, slim, type B | Unit: each | Net unit price: US$41.37 | Annual increase cap: 3 percent
+A.22 | ITM-5265 | HDMI cable, office, type H | Unit: each | 1 to 9: US$93.50 | 10 to 49: US$88.29 | 50 or more: US$81.59
+A.23 | ITM-5268 | USB-C cable, black, type G | Unit: each | Net unit price: US$25.10
+A.24 | ITM-5279 | Privacy screen, compact, type G | Unit: each | Net unit price: US$11.81 | Annual increase cap: 3 percent
+A.25 | ITM-5281 | USB-C cable, pro, type F | Unit: each | 1 to 9: US$81.21 | 10 to 49: US$76.81 | 50 or more: US$70.94
+A.26 | ITM-5284 | USB-C cable, silver, type C | Unit: each | Net unit price: US$274.35
+A.27 | ITM-5285 | Network switch, pro, type F | Unit: each | 1 to 9: US$122.57 | 10 to 49: US$115.04 | 50 or more: US$106.03
+A.28 | ITM-5286 | Patch cable, black, type C | Unit: each | List price: US$299.81 | Discount: 20 percent
+A.29 | ITM-5296 | Network switch, silver, type C | Unit: each | Net unit price: US$275.25
+A.30 | ITM-5297 | Webcam, standard, type G | Unit: each | 1 to 9: US$91.62 | 10 to 49: US$86.85 | 50 or more: US$80.21
+A.31 | ITM-5298 | USB-C cable, office, type L | Unit: each | List price: US$332.24 | Discount: 12 percent
+A.32 | ITM-5299 | Privacy screen, slim, type A | Unit: each | Net unit price: US$49.68 | Annual increase cap: 4 percent
+A.33 | ITM-5300 | Wireless mouse, office, type M | Unit: each | Net unit price: US$102.47
+
+A.34 ITM-5201 (Power adapter, black, type E) costs US$101.52 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$94.13, and once it reaches 50 it drops to US$89.35.
+A.35 For ITM-5202 (USB-C cable, standard, type K), Supplier's published list price is US$95.55 for each single unit, and Buyer is entitled to a reduction of 22.5 percent from that figure.
+A.36 The net unit price for ITM-5203 (Patch cable, slim, type E) is US$364.18 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.37 The net unit price for ITM-5204 (Monitor arm, slim, type L) is US$8.25 per each.
+A.38 ITM-5205 (Webcam, standard, type K) costs US$87.61 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$83.66, and once it reaches 50 it drops to US$79.28.
+A.39 For ITM-5206 (Webcam, office, type H), Supplier's published list price is US$206.57 for each single unit, and Buyer is entitled to a reduction of 8 percent from that figure.
+A.40 ITM-5207 (Headset, office, type M) is supplied at US$7.55 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 4 percent over the price of the year before.
+A.41 The net unit price for ITM-5208 (Laptop dock, silver, type A) is US$16.60 per each.
+A.42 ITM-5209 (Network switch, slim, type D) costs US$106.82 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$101.81, and once it reaches 50 it drops to US$97.56.
+A.43 For ITM-5210 (Privacy screen, standard, type D), Supplier's published list price is US$203.50 for each single unit, and Buyer is entitled to a reduction of 12.5 percent from that figure.
+A.44 ITM-5211 (Power adapter, standard, type H) is supplied at US$12.44 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.45 ITM-5214 (Patch cable, pro, type C) is priced at a discount of 10 percent off its list price of US$9.33 per each.
+A.46 The net unit price for ITM-5215 (Laptop dock, travel, type L) is US$250.89 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.47 The net unit price for ITM-5216 (Privacy screen, travel, type H) is US$193.97 per each.
+A.48 ITM-5217 (HDMI cable, pro, type D) costs US$7.93 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$7.61, and once it reaches 200 it drops to US$7.07.
+A.49 ITM-5218 (Privacy screen, silver, type K) is priced at a discount of 25 percent off its list price of US$7.54 per each.
+A.50 ITM-5219 (Webcam, silver, type H) is supplied at US$7.61 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 5 percent over the price of the year before.
+A.51 The net unit price for ITM-5220 (Monitor arm, silver, type K) is US$125.74 per each.
+A.52 ITM-5223 (Patch cable, office, type M) is supplied at US$33.83 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.53 The net unit price for ITM-5225 (Monitor arm, travel, type H) depends on the quantity on the order: US$330.40 per each for 1 to 9; US$312.08 per each for 10 to 49; US$291.76 per each for 50 or more.
+A.54 ITM-5227 (USB-C cable, compact, type D) is supplied at US$6.03 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3.5 percent over the price of the year before.
+A.55 The net unit price for ITM-5231 (Wireless mouse, slim, type D) is US$8.40 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.56 Buyer will pay, and Supplier will accept, US$132.74 for each single unit of ITM-5232 (HDMI cable, silver, type A) delivered under this Agreement.
+A.57 ITM-5233 (Privacy screen, compact, type A) costs US$376.88 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$354.87, and once it reaches 50 it drops to US$330.06.
+A.58 ITM-5234 (Laptop dock, office, type L) is priced at a discount of 18 percent off its list price of US$18.31 per each.
+A.59 The net unit price for ITM-5235 (Headset, black, type D) is US$12.64 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 5 percent.
+A.60 The net unit price for ITM-5236 (Webcam, compact, type L) is US$302.22 per each.
+A.61 ITM-5237 (Power adapter, silver, type K) costs US$124.98 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$115.43, and once it reaches 50 it drops to US$107.98.
+A.62 ITM-5238 (Network switch, standard, type J) is priced at a discount of 12.5 percent off its list price of US$26.06 per each.
+A.63 The net unit price for ITM-5239 (HDMI cable, office, type K) is US$5.94 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.64 Buyer will pay, and Supplier will accept, US$284.32 for each single unit of ITM-5240 (Network switch, black, type K) delivered under this Agreement.
+A.65 The net unit price for ITM-5244 (Power adapter, standard, type J) is US$138.77 per each.
+A.66 The net unit price for ITM-5247 (Patch cable, standard, type M) is US$18.23 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.67 The net unit price for ITM-5252 (USB-C cable, office, type D) is US$15.52 per each.
+A.68 ITM-5253 (Privacy screen, black, type G) costs US$54.19 for each single unit. Once the quantity on an order reaches 25, the price for every unit on that order drops to US$50.22, and once it reaches 100 it drops to US$46.65.
+A.69 For ITM-5254 (Compact keyboard, pro, type J), Supplier's published list price is US$154.02 for each single unit, and Buyer is entitled to a reduction of 7.5 percent from that figure.
+A.70 Buyer will pay, and Supplier will accept, US$122.55 for each single unit of ITM-5256 (Compact keyboard, black, type B) delivered under this Agreement.
+A.71 The net unit price for ITM-5257 (HDMI cable, slim, type E) depends on the quantity on the order: US$192.51 per each for 1 to 9; US$183.71 per each for 10 to 49; US$170.67 per each for 50 or more.
+A.72 For ITM-5258 (USB-C cable, silver, type D), Supplier's published list price is US$54.88 for each single unit, and Buyer is entitled to a reduction of 5 percent from that figure.
+A.73 ITM-5259 (Webcam, black, type E) is supplied at US$35.53 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 2.5 percent over the price of the year before.
+A.74 ITM-5261 (Compact keyboard, office, type B) costs US$24.79 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$23.42, and once it reaches 200 it drops to US$21.71.
+A.75 ITM-5262 (Webcam, silver, type E) is priced at a discount of 5 percent off its list price of US$42.32 per each.
+A.76 The net unit price for ITM-5264 (USB-C cable, compact, type C) is US$125.74 per each.
+A.77 ITM-5266 (Webcam, travel, type F) is priced at a discount of 12 percent off its list price of US$169.68 per each.
+A.78 The net unit price for ITM-5267 (Power adapter, black, type J) is US$73.92 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.79 ITM-5269 (Patch cable, slim, type J) costs US$266.18 for each single unit. Once the quantity on an order reaches 10, the price for every unit on that order drops to US$250.21, and once it reaches 50 it drops to US$237.23.
+A.80 ITM-5270 (Laptop dock, black, type C) is priced at a discount of 15 percent off its list price of US$6.71 per each.
+A.81 ITM-5271 (Compact keyboard, office, type K) is supplied at US$14.96 for each single unit during the first contract year. In each later contract year the price may go up, but never by more than 3 percent over the price of the year before.
+A.82 Buyer will pay, and Supplier will accept, US$14.80 for each single unit of ITM-5272 (Headset, silver, type L) delivered under this Agreement.
+A.83 The net unit price for ITM-5273 (Patch cable, travel, type M) depends on the quantity on the order: US$164.49 per each for 1 to 9; US$151.89 per each for 10 to 49; US$140.33 per each for 50 or more.
+A.84 ITM-5274 (Webcam, black, type C) is priced at a discount of 12 percent off its list price of US$8.29 per each.
+A.85 The net unit price for ITM-5275 (USB-C cable, pro, type C) is US$55.05 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3 percent.
+A.86 The net unit price for ITM-5276 (Monitor arm, slim, type M) is US$6.27 per each.
+A.87 ITM-5277 (Power adapter, pro, type H) costs US$7.64 for each single unit. Once the quantity on an order reaches 50, the price for every unit on that order drops to US$7.23, and once it reaches 200 it drops to US$6.75.
+A.88 ITM-5278 (HDMI cable, slim, type M) is priced at a discount of 12.5 percent off its list price of US$33.47 per each.
+A.89 Buyer will pay, and Supplier will accept, US$14.95 for each single unit of ITM-5280 (Privacy screen, black, type M) delivered under this Agreement.
+A.90 ITM-5282 (Patch cable, slim, type G) is priced at a discount of 7.5 percent off its list price of US$107.87 per each.
+A.91 The net unit price for ITM-5283 (Monitor arm, standard, type E) is US$7.87 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent.
+A.92 The net unit price for ITM-5287 (Wireless mouse, travel, type F) is US$71.68 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
+A.93 The net unit price for ITM-5288 (Headset, black, type G) is US$321.01 per each.
+A.94 The net unit price for ITM-5289 (Network switch, slim, type L) depends on the quantity on the order: US$319.12 per each for 1 to 9; US$304.04 per each for 10 to 49; US$284.05 per each for 50 or more.
+A.95 For ITM-5290 (Laptop dock, silver, type J), Supplier's published list price is US$81.87 for each single unit, and Buyer is entitled to a reduction of 12 percent from that figure.
+A.96 The net unit price for ITM-5291 (Network switch, slim, type C) is US$190.85 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4 percent.
+A.97 The net unit price for ITM-5292 (Wireless mouse, compact, type H) is US$84.23 per each.
+A.98 The net unit price for ITM-5293 (Headset, travel, type K) depends on the quantity on the order: US$12.66 per each for 1 to 24; US$11.71 per each for 25 to 99; US$11.07 per each for 100 or more.
+A.99 ITM-5294 (Compact keyboard, travel, type L) is priced at a discount of 10 percent off its list price of US$10.15 per each.
+A.100 The net unit price for ITM-5295 (Privacy screen, compact, type B) is US$34.53 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5 percent.
