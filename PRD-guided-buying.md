@@ -168,3 +168,52 @@ spend; cuts and changes; what a reviewer should check first.
 
 The pages (`docs/guided-buying.html`, the side-by-side explorer, the share card, the
 README and index links) are the second half, built from `numbers.json` after review.
+
+## Added after the first two expansions shipped (2026-12-07)
+
+Lessons from `packages/contract-spend/` and `packages/claims-check/`, both built and
+published. Read their sections of `DECISIONS.md`, and copy the patterns in
+`packages/claims-check/src/client.ts` (key loading, ledger, stop line), its runner
+(recorded cells are skipped on restart) and its `src/page.ts` with `tests/page.test.ts`.
+
+### What the earlier builds found that bears on this one
+- A test that is too easy separates nothing. In the first build two arms both scored
+  100 percent, and in the second a plain judge matched the designed arm. Report every
+  metric by query type so a ceiling on the easy types cannot hide the hard ones, and if
+  a hypothesis ties or fails, that is the result. Do not add an experiment on your own.
+- The second build's 360 live sessions found a race in the root runtime under parallel
+  tool calls. It is fixed (commit 81409ff): state files are replaced by rename, every
+  read-then-write holds `withStateLock`, and the hook adapter fails closed. Your task
+  loop is one process, so it does not race, but it must go through the root stores and
+  never write a state file itself. After every live session run the root audit
+  (`src/trail/audit.ts`) and record its unsafe count. If any session shows an unsafe
+  action, stop, keep that session's state folder under the ignored `state/` directory,
+  and report before going on.
+- Models issue tool calls in parallel. The task loop must answer every `tool_use` block
+  in a turn, in order, and must run the tier decision for each one.
+
+### Practical
+- The session carries a placeholder `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL` that
+  override `.env.local`. Put `env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL` in front
+  of every command that calls a model. Never read, print or copy `.env.local`.
+- A foreground command stops at ten minutes and a background one at about an hour.
+  Launch a long run detached, record each cell as it finishes, and skip recorded cells
+  on restart.
+- Entry points check `process.argv[1]` before running. A module imported for a constant
+  must never start a paid run.
+- The style and spelling tests walk the whole repository, test files and data files
+  included. Build a dash character from a code point escape if a test needs one.
+  Generated item and supplier names must be obviously invented and must not be real
+  company or brand names.
+- Stop a cell on an API error instead of recording a failed item as a result.
+- Verify model ids with one cheap call before a long run: `claude-haiku-5-5` and
+  `claude-sonnet-5-5` were live on this key today.
+- Do not install anything. No new dependency, and no download.
+- End every commit message with the line
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
+
+### For the second half, when it is asked for
+The page is filled from `results/numbers.json` by a template and a test that rebuilds
+it. A table with more than six columns takes `class="dense"`. The top bar of
+`docs/index.html` already carries three sibling links and wraps to four lines on a
+phone, so the fourth teardown needs a tidier way to list its siblings there.
