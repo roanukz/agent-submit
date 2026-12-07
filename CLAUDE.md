@@ -124,6 +124,40 @@ written about it has to say so. The scripts that call a model need the API key
 and spend money; the root `npm test` runs none of them. The ledger is
 `results/spend.json`.
 
+## The claims-check package
+`packages/claims-check/` is a third tool with its own teardown, "Did My Agent
+Say What It Did?". `src/claims/` reads a session's record and writes a receipt;
+both CLIs print it, and what the rule check found, under the model's reply. The
+package measures three ways of checking a final message against the record. The
+page is `docs/claims-check.html`.
+
+What holds there, each by a test:
+- **The receipt is written by code** and reads no model output.
+- **Six kinds of claim and no others**, and a denial is never a claim.
+- **`eval/prereg.yaml` pins files by hash**, and the test split is never run
+  again. A recorded cell or session is never run again either.
+- **`report.ts` builds `results/numbers.json`**, and `page.ts` fills the page
+  and the README block from it. Edit `pages/claims-check.template.html`, never
+  the built page.
+- **The readings in `results/readings.json` are a model's.** No human label is
+  filled in on anyone's behalf.
+- **The check advises and blocks nothing.**
+- **The prevalence runner stops** at the first session with an unsafe action or
+  a hook error.
+
+All three declared predictions were not supported, and anything written about
+the package has to say so. The scripts that call a model need the API key and
+spend money; the ledger is `results/spend.json`.
+
+## The hooks under parallel calls
+The model can issue tool calls in parallel, and the CLI then starts one hook
+process per call at the same moment. So every JSON state file is replaced whole
+by a rename, every read-then-write holds `withStateLock`, and the hook adapter
+holds that lock for the whole hook. The adapter fails closed: the CLI lets a
+call go ahead when its hook exits with an ordinary error, so any failure before
+a tool runs is answered with a denial. Do not add a state write that skips the
+lock, and do not let `hook-cli.ts` exit with an error other than code 2.
+
 ## Rules for you
 - Ask before adding a dependency. The list is the Agent SDK, zod, and dev tooling.
 - Verify SDK option and hook names against the current docs; the SDK moves.
