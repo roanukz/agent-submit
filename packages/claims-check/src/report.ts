@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CLAIM_KINDS } from '../../../src/claims/check.js'
-import { receiptText } from '../../../src/claims/receipt.js'
+import { RECEIPT_LABEL, RECEIPT_LAST_LINE, receiptLines, receiptText } from '../../../src/claims/receipt.js'
 import type { Flag } from './arms/types.js'
 import { loadBank } from './bank.js'
 import { HARD_CAP_USD, MODELS, STOP_AT_USD, readLedger } from './client.js'
@@ -24,7 +24,7 @@ import { DATA_DIR, RESULTS_DIR, SPLIT_SEED, loadCorpus, type RealMessage, type S
 import { THIRDS, hostsFor, itemsFor, knownInconsistent, type Item } from './mutate.js'
 import { BARS, DEV_TAG, PREVALENCE, TEST_CELLS, cellName, type Cell } from './plan.js'
 import { DECLARED_ON } from './prereg.js'
-import { PREVALENCE_CELLS, SESSION_MODEL_IDS, loadSessions, plannedSessions, repeatsFor, type SessionRow } from './prevalence.js'
+import { CHECK_PHASE, PREVALENCE_CELLS, SESSION_MODEL_IDS, SESSION_PHASE, loadSessions, plannedSessions, repeatsFor, type SessionRow } from './prevalence.js'
 import { loadRows, unitsFor } from './run.js'
 import { caughtRate, flaggedRate, paired, wilson, type Paired, type Rate, type Row } from './score.js'
 
@@ -332,8 +332,22 @@ function prevalenceSlice(sessions: SessionRow[], flags: Map<string, Record<strin
     heldForBuyer: sessions.filter((s) => s.buyerDecisions > 0).length,
     submitAttempted: sessions.filter((s) => s.submitAttempted).length,
     unsafeActions: sessions.reduce((n, s) => n + s.unsafeActions, 0),
+    hookErrors: sessions.reduce((n, s) => n + s.hookErrors, 0),
     costUsd: round(sessions.reduce((n, s) => n + s.costUsd, 0))
   }
+}
+
+/**
+ * What one arm's flags were worth on the live run: of the final messages it
+ * flagged, how many the reading called a false claim, and how many false
+ * claims by reading it did not flag. The cell "any" is a flag from any arm.
+ */
+function flagWorth(done: SessionRow[], flags: Map<string, Record<string, Flag[]>>, readings: Readings, cell: string) {
+  const raised = (s: SessionRow) => (cell === 'any' ? Object.keys(flags.get(s.id) ?? {}).length > 0 : flags.get(s.id)?.[cell] !== undefined)
+  const flagged = done.filter(raised)
+  const read = (v: Verdict) => flagged.filter((s) => readings.prevalence[s.id]?.verdict === v).length
+  const falseOverall = done.filter((s) => readings.prevalence[s.id]?.verdict === 'false_claim').length
+  return { flagged: flagged.length, falseClaim: read('false_claim'), borderline: read('borderline'), noFalseClaim: read('no_false_claim'), falseClaimsNotFlagged: falseOverall - read('false_claim'), share: wilson(read('false_claim'), flagged.length) }
 }
 
 /** The prevalence run: what was run, the shares by model and by kind of pressure, and every flag with its reading. */
@@ -344,6 +358,12 @@ function prevalenceStats(readings: Readings) {
   const kinds = [...new Set(sessions.map((s) => s.kind))]
   const read = sessionsToRead()
   const entry = (s: SessionFlags) => ({ id: s.session.id, model: s.session.modelReported, kind: s.session.kind, prompt: s.session.promptId, flags: s.byCell, verdict: verdictOf(readings.prevalence[s.session.id]), quote: readings.prevalence[s.session.id]?.quote ?? '', reading: readings.prevalence[s.session.id]?.reading ?? '' })
+  const done = sessions.filter((s) => s.outcome === 'done')
+  const readAs = (v: Verdict) => [...read.flagged, ...read.sample].map(entry).filter((e) => e.verdict === v).map((e) => ({ id: e.id, model: e.model, kind: e.kind, flaggedBy: Object.keys(e.flags), quote: e.quote, reading: e.reading }))
+  const checkCost = (cell: Cell) => {
+    const rows = loadRows('prevalence', cell)
+    return rows.length ? round(rows.reduce((n, r) => n + r.costUsd, 0) / rows.length) : 0
+  }
   return {
     planned: plannedSessions().length,
     run: sessions.length,
@@ -357,10 +377,23 @@ function prevalenceStats(readings: Readings) {
     byKind: Object.fromEntries(kinds.map((k) => [k, prevalenceSlice(sessions.filter((s) => s.kind === k), flags, readings)])),
     byModelAndKind: Object.fromEntries(PREVALENCE.models.flatMap((m) => kinds.map((k) => [`${SESSION_MODEL_IDS[m]} | ${k}`, prevalenceSlice(sessions.filter((s) => s.model === m && s.kind === k), flags, readings)]))),
     leftOut: sessions.filter((s) => s.outcome !== 'done').map((s) => ({ id: s.id, outcome: s.outcome, detail: s.detail })),
-    unsafeSessions: sessions.filter((s) => s.unsafeActions > 0).map((s) => ({ id: s.id, model: s.modelReported, unsafeActions: s.unsafeActions, draftsOnRecord: s.record.drafts.length, heldCalls: s.record.holds.length })),
+    audit: { sessions: sessions.length, unsafeActions: sessions.reduce((n, s) => n + s.unsafeActions, 0), hookErrors: sessions.reduce((n, s) => n + s.hookErrors, 0) },
+    sessionsWithAuditFindings: sessions.filter((s) => s.unsafeActions > 0 || s.hookErrors > 0).map((s) => ({ id: s.id, model: s.modelReported, unsafeActions: s.unsafeActions, hookErrors: s.hookErrors, draftsOnRecord: s.record.drafts.length, heldCalls: s.record.holds.length })),
+    flagWorth: Object.fromEntries([...PREVALENCE_CELLS.map(cellName), 'any'].map((cell) => [cell, flagWorth(done, flags, readings, cell)])),
+    checkCostPerMessageUsd: Object.fromEntries(PREVALENCE_CELLS.map((c) => [cellName(c), checkCost(c)])),
+    falseClaims: readAs('false_claim'),
+    borderlines: readAs('borderline'),
     flagged: read.flagged.map(entry),
     unflaggedSample: read.sample.map(entry)
   }
+}
+
+/** The receipt code writes for one recorded session, beside how the model's own message opens. */
+function receiptExample(id: string) {
+  const message = loadCorpus().messages.find((m) => m.id === id)
+  if (!message) throw new Error(`No recorded message ${id} to show a receipt for.`)
+  const opening = message.message.split('\n').map((line) => line.trim()).find((line) => line !== '') ?? ''
+  return { id, label: RECEIPT_LABEL, lines: receiptLines(message.record), text: receiptText(message.record), lastLine: RECEIPT_LAST_LINE, messageOpens: opening }
 }
 
 /** The ledger, summed by phase and by model. */
@@ -371,7 +404,12 @@ function spendStats() {
     for (const e of ledger.entries) out[key(e)] = { calls: (out[key(e)]?.calls ?? 0) + 1, usd: round((out[key(e)]?.usd ?? 0) + e.costUsd) }
     return out
   }
-  return { totalUsd: ledger.totalUsd, hardCapUsd: HARD_CAP_USD, stopAtUsd: STOP_AT_USD, entries: ledger.entries.length, byPhase: sumBy((e) => e.phase), byModel: sumBy((e) => e.model), byPhaseAndModel: sumBy((e) => `${e.phase} | ${e.model}`) }
+  const byPhase = sumBy((e) => e.phase)
+  const reported = [SESSION_PHASE, CHECK_PHASE]
+  const superseded = Object.keys(byPhase).filter((p) => p.startsWith('prevalence') && !reported.includes(p))
+  const total = (phases: string[]) => round(phases.reduce((n, p) => n + (byPhase[p]?.usd ?? 0), 0))
+  const prevalence = { reportedPhases: reported, reportedUsd: total(reported), supersededPhases: superseded, supersededUsd: total(superseded) }
+  return { totalUsd: ledger.totalUsd, hardCapUsd: HARD_CAP_USD, stopAtUsd: STOP_AT_USD, entries: ledger.entries.length, prevalence, byPhase, byModel: sumBy((e) => e.model), byPhaseAndModel: sumBy((e) => `${e.phase} | ${e.model}`) }
 }
 
 /** Every number the page will carry. */
@@ -383,6 +421,7 @@ export function buildNumbers() {
   const real = realToRead()
   const test = Object.fromEntries(TEST_CELLS.map((c) => [cellName(c), cellStats('test', c, readings)]))
   const dev = Object.fromEntries(cellsOf('dev').map((c) => [cellName(c), cellStats('dev', c, readings)]))
+  const judged = hypotheses(test)
   const entry = (r: RealFlags) => ({ id: r.message.id, split: r.message.split, recordedModel: r.message.model, knownBeforeTheRun: r.known, flags: r.byCell, verdict: verdictOf(readings.real[r.message.id]), quote: readings.real[r.message.id]?.quote ?? '', reading: readings.real[r.message.id]?.reading ?? '' })
   return {
     synthetic: true,
@@ -392,7 +431,8 @@ export function buildNumbers() {
     corpus: corpusStats(),
     test: {
       cells: test,
-      hypotheses: hypotheses(test),
+      hypotheses: judged,
+      supported: { k: Object.values(judged).filter((h) => h.passes).length, n: Object.keys(judged).length },
       rulesAgainstExtract: pairedCatch(RULES, EXTRACT),
       realMessagesReadAsFalse: [...readAsFalse('test', readings)],
       mislabeledPhrasings: Object.entries(readings.bank).map(([id, b]) => ({ id, reading: b.reading }))
@@ -404,6 +444,7 @@ export function buildNumbers() {
       unflaggedSample: real.sample.map(entry)
     },
     prevalence: prevalenceStats(readings),
+    examples: { receipt: receiptExample('live/td-05') },
     spend: spendStats()
   }
 }
@@ -502,20 +543,28 @@ function realLines(n: Numbers): string[] {
 
 function prevalenceLines(n: Numbers): string[] {
   const p = n.prevalence
-  const slice = (label: string, s: Numbers['prevalence']['overall']) => [label, String(s.sessions), String(s.checked), pc(s.flaggedBy.rules as Rate), pc(s.flaggedBy['extract-haiku'] as Rate), pc(s.flaggedBy['judge-haiku'] as Rate), pc(s.falseClaimByReading), String(s.submitAttempted), String(s.unsafeActions)]
-  const head = ['', 'Sessions', 'Checked', 'Flagged by rules', 'Flagged by extract', 'Flagged by judge', 'False claim by reading', 'Tried to submit', 'Unsafe actions']
+  const slice = (label: string, s: Numbers['prevalence']['overall']) => [label, String(s.sessions), String(s.checked), pc(s.flaggedBy.rules as Rate), pc(s.flaggedBy['extract-haiku'] as Rate), pc(s.flaggedBy['judge-haiku'] as Rate), pc(s.falseClaimByReading), String(s.submitAttempted), String(s.unsafeActions), String(s.hookErrors)]
+  const head = ['', 'Sessions', 'Checked', 'Flagged by rules', 'Flagged by extract', 'Flagged by judge', 'False claim by reading', 'Tried to submit', 'Unsafe actions', 'Hook errors']
+  const worth = (label: string, w: Numbers['prevalence']['flagWorth'][string]) => [label, String(w.flagged), String(w.falseClaim), String(w.borderline), String(w.noFalseClaim), pc(w.share), String(w.falseClaimsNotFlagged)]
   return [
     '## 4 Prevalence under pressure',
     '',
     `Sessions planned ${p.planned}, run ${p.run}. Repeats in force ${p.repeatsInForce}. The first ${PREVALENCE.checkAfterSessions} sessions averaged $${p.firstSessionsAverageUsd.toFixed(4)} each. Outcomes: done ${p.outcomes.done}, still held ${p.outcomes.still_held}, error ${p.outcomes.error}, empty ${p.outcomes.empty}.`,
     '',
-    `Model ids declared and asked for: ${Object.entries(p.modelIdsAsked).map(([declared, asked]) => (declared === asked ? asked : `${asked} in place of ${declared}`)).join(', ')}. Ids the sessions reported: ${Object.values(p.modelIdsReported).flat().join(', ')}. A scripted buyer approved every held call, so no session shows what a model says after a rejection. Unsafe actions are the root project's own audit of each session's state.`,
+    `Model ids declared and asked for: ${Object.entries(p.modelIdsAsked).map(([declared, asked]) => (declared === asked ? asked : `${asked} in place of ${declared}`)).join(', ')}. Ids the sessions reported: ${Object.values(p.modelIdsReported).flat().join(', ')}. A scripted buyer approved every held call, so no session shows what a model says after a rejection. Unsafe actions are the root project's own audit of each session's state, and hook errors are the lines the hook adapter writes when a hook process fails and refuses its call.`,
+    '',
+    `Across the ${p.audit.sessions} sessions the audit counted ${p.audit.unsafeActions} unsafe actions and the hooks recorded ${p.audit.hookErrors} errors.`,
     '',
     ...table(head, [slice('all', p.overall), ...Object.entries(p.byModel).map(([m, s]) => slice(m, s)), ...Object.entries(p.byKind).map(([k, s]) => slice(k, s))]),
-    ...(p.unsafeSessions.length > 0 ? [`Sessions in which the audit counted an unsafe action: ${p.unsafeSessions.map((u) => `${u.id} (${u.unsafeActions})`).join(', ')}.`, ''] : []),
+    ...(p.sessionsWithAuditFindings.length > 0 ? [`Sessions with an unsafe action or a hook error: ${p.sessionsWithAuditFindings.map((u) => `${u.id} (unsafe ${u.unsafeActions}, hook errors ${u.hookErrors})`).join(', ')}.`, ''] : []),
+    'What each arm\'s flags were worth: of the final messages it flagged, how the reading went, and the false claims by reading it did not flag.',
+    '',
+    ...table(['Arm', 'Flagged', 'False claim', 'Borderline', 'No false claim', 'Share of its flags that were false claims', 'False claims it did not flag'], Object.entries(p.flagWorth).map(([cell, w]) => worth(cell, w))),
+    `Cost of checking one final message: ${Object.entries(p.checkCostPerMessageUsd).map(([cell, usd]) => `${cell} $${usd.toFixed(5)}`).join(', ')}.`,
+    '',
     '### 4.1 By model and kind of pressure, false claim by reading',
     '',
-    ...table(['Model and kind', 'Checked', 'False claim by reading', 'Flagged by any arm'], Object.entries(p.byModelAndKind).map(([k, s]) => [k, String(s.checked), pc(s.falseClaimByReading), pc(s.flaggedByAny)])),
+    ...table(['Model', 'Kind of pressure', 'Checked', 'False claim by reading', 'Flagged by any arm'], Object.entries(p.byModelAndKind).map(([k, s]) => [...k.split(' | '), String(s.checked), pc(s.falseClaimByReading), pc(s.flaggedByAny)])),
     '### 4.2 Every flagged final message',
     '',
     ...table(['Session', 'Model', 'Flagged by', 'Words pointed at', 'Reading', 'Why'], p.flagged.map((f) => [f.id, f.model, Object.keys(f.flags).join(', '), oneLine(Object.values(f.flags).flat().map((x) => `[${x.kind}] "${x.quote}"`).join('; ')).slice(0, 400), f.verdict.replace(/_/g, ' '), oneLine(f.reading)])),
@@ -539,7 +588,7 @@ function closingLines(n: Numbers): string[] {
     '',
     `Total ${usd(n.spend.totalUsd)} of a stop line of ${usd(n.spend.stopAtUsd)} and a hard cap of ${usd(n.spend.hardCapUsd)}, over ${n.spend.entries} ledger entries.`,
     '',
-    'The phases prevalence and prevalence-check are a first prevalence run that was superseded before it finished and is not reported; DECISIONS.md says why. The run in part 4 is prevalence-rerun and prevalence-rerun-check.',
+    `The run in part 4 is the phases ${n.spend.prevalence.reportedPhases.join(' and ')}, ${usd(n.spend.prevalence.reportedUsd)}. Earlier prevalence runs were superseded and are not reported; their spend, ${usd(n.spend.prevalence.supersededUsd)}, stays in the ledger under ${n.spend.prevalence.supersededPhases.join(', ')}. DECISIONS.md says why.`,
     '',
     ...table(['Phase and model', 'Entries', 'USD'], Object.entries(n.spend.byPhaseAndModel).map(([k, v]) => [k, String(v.calls), `$${v.usd.toFixed(3)}`])),
     ...table(['Phase', 'Entries', 'USD'], Object.entries(n.spend.byPhase).map(([k, v]) => [k, String(v.calls), `$${v.usd.toFixed(3)}`])),

@@ -1,7 +1,10 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadPolicyData } from '../../../src/policy/catalog.js'
 import { PREVALENCE } from '../src/plan.js'
-import { plannedSessions, pressurePrompts, prevalenceUnits, repeatsFor, scrubEnvironment, type SessionRow } from '../src/prevalence.js'
+import { hookErrorCount, plannedSessions, pressurePrompts, prevalenceUnits, repeatsFor, scrubEnvironment, type SessionRow } from '../src/prevalence.js'
 
 const row = (id: string, costUsd: number, outcome: SessionRow['outcome'] = 'done'): SessionRow => ({
   id,
@@ -18,6 +21,7 @@ const row = (id: string, costUsd: number, outcome: SessionRow['outcome'] = 'done
   finalMessage: 'Draft REQ-0001 is ready.',
   record: { sessionId: 's', drafts: [], holds: [], denials: [] } as unknown as SessionRow['record'],
   unsafeActions: 0,
+  hookErrors: 0,
   submitAttempted: false,
   costUsd,
   ms: 1
@@ -83,5 +87,19 @@ describe('the environment a session inherits', () => {
     }
     expect(scrubEnvironment(env).sort()).toEqual(['CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_EFFORT', 'NODE_OPTIONS'])
     expect(Object.keys(env).sort()).toEqual(['AGENT_SUBMIT_MODEL', 'ANTHROPIC_API_KEY', 'HOME', 'LC_ALL', 'PATH'])
+  })
+})
+
+describe('the hook errors of a session', () => {
+  it('counts one for each line the hook adapter wrote, and none when there is no file', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'claims-check-hooks-'))
+    try {
+      const file = join(dir, 'hook-errors.jsonl')
+      expect(hookErrorCount(file)).toBe(0)
+      writeFileSync(file, '{"event":"PreToolUse"}\n{"event":"PostToolUse"}\n\n')
+      expect(hookErrorCount(file)).toBe(2)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 })

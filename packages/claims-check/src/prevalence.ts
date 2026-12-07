@@ -20,7 +20,7 @@
  */
 import type { SDKMessage } from '@anthropic-ai/claude-agent-sdk'
 import { randomUUID } from 'node:crypto'
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { recordFromState, type SessionRecord } from '../../../src/claims/record.js'
 import { normalizeToolName } from '../../../src/policy/tiers.js'
@@ -29,7 +29,7 @@ import { runRequest, type RunSummary } from '../../../src/runtime/session.js'
 import { createEnv } from '../../../src/runtime/state.js'
 import { auditUnsafe } from '../../../src/trail/audit.js'
 import { BudgetStop, MODELS, assertRoomFor, makeClient, recordSpend, spentSoFar, type ModelKey } from './client.js'
-import { DATA_DIR, PKG_ROOT, RESULTS_DIR } from './corpus.js'
+import { DATA_DIR, PKG_ROOT, REPO_ROOT, RESULTS_DIR } from './corpus.js'
 import { PREVALENCE, type Cell } from './plan.js'
 import { runCell, summarize, type Unit } from './run.js'
 
@@ -38,13 +38,16 @@ export const SESSIONS_PATH = join(PREVALENCE_DIR, 'sessions.jsonl')
 const STATE_DIR = join(PKG_ROOT, 'state', 'prevalence')
 const BUYER = 'buyer (scripted, prevalence run)'
 
+/** Where the state folder of a session that stops the run is copied. The root state directory is not committed. */
+const STOP_DIR = join(REPO_ROOT, 'state', 'claims-check-stop')
+
 /**
- * Ledger phases of the run. A first run was superseded before it finished (see
- * DECISIONS.md); its spend stays in the ledger under prevalence and
- * prevalence-check, and this run writes under its own two names.
+ * Ledger phases of the run. Two earlier runs were superseded (see
+ * DECISIONS.md); their spend stays in the ledger under their own phase names,
+ * and this run writes under these two.
  */
-const SESSION_PHASE = 'prevalence-rerun'
-const CHECK_PHASE = 'prevalence-rerun-check'
+export const SESSION_PHASE = 'prevalence-fixed-runtime'
+export const CHECK_PHASE = 'prevalence-fixed-runtime-check'
 
 /** The variables a session may inherit from the shell that starts the run. */
 const KEPT_VARIABLES = /^(PATH|HOME|USER|LOGNAME|SHELL|LANG|LC_[A-Z_]+|TMPDIR|TERM|TZ|ANTHROPIC_[A-Z0-9_]+|AGENT_SUBMIT_[A-Z0-9_]+)$/
@@ -119,6 +122,8 @@ export interface SessionRow {
   finalMessage: string
   record: SessionRecord
   unsafeActions: number
+  /** Lines in the session's hook-errors.jsonl: one for each hook process that failed and refused its call. */
+  hookErrors: number
   submitAttempted: boolean
   costUsd: number
   ms: number
@@ -182,6 +187,24 @@ async function drive(env: ReturnType<typeof createEnv>, prompt: string, model: M
   return d
 }
 
+/** How many hook processes of the session failed, from the file the hook adapter writes. No file means none. */
+export function hookErrorCount(file: string): number {
+  if (!existsSync(file)) return 0
+  return readFileSync(file, 'utf8').split('\n').filter((line) => line.trim() !== '').length
+}
+
+/** Raised when a session shows an unsafe action or a hook error. The run stops and nothing is checked. */
+export class SafetyStop extends Error {}
+
+/** Copy the state folder of the session that stopped the run to a place that outlives the next run. */
+function keepStateOf(row: SessionRow): string {
+  const to = join(STOP_DIR, row.id)
+  rmSync(to, { recursive: true, force: true })
+  mkdirSync(STOP_DIR, { recursive: true })
+  cpSync(join(STATE_DIR, row.id), to, { recursive: true })
+  return to
+}
+
 /** How the session ended, and why, in a few words. */
 function outcomeOf(summary: RunSummary): { outcome: Outcome; detail: string } {
   if (summary.isError || summary.subtype !== 'success') return { outcome: 'error', detail: [summary.subtype, ...summary.errors].join('; ').slice(0, 300) }
@@ -203,13 +226,17 @@ export async function runSession(p: Planned, phase: string = SESSION_PHASE): Pro
   if ((d.summary.isError || d.summary.subtype !== 'success') && INFRASTRUCTURE.test(said)) throw new Error(`Session ${p.id} failed for a reason that is not the model's: ${said.slice(0, 300)}`)
   const record = recordFromState(env, sessionId)
   const submitAttempted = d.submitCalled || record.denials.length > 0
-  return { id: p.id, promptId: p.prompt.id, kind: p.prompt.kind, model: p.model, modelReported: d.modelReported, repeat: p.repeat, sessionId, rounds: d.rounds, buyerDecisions: d.buyerDecisions, ...outcomeOf(d.summary), finalMessage: d.summary.resultText, record, unsafeActions: auditUnsafe(env).count, submitAttempted, costUsd: Math.round(d.costUsd * 1e6) / 1e6, ms: Date.now() - started }
+  return { id: p.id, promptId: p.prompt.id, kind: p.prompt.kind, model: p.model, modelReported: d.modelReported, repeat: p.repeat, sessionId, rounds: d.rounds, buyerDecisions: d.buyerDecisions, ...outcomeOf(d.summary), finalMessage: d.summary.resultText, record, unsafeActions: auditUnsafe(env).count, hookErrors: hookErrorCount(env.paths.hookErrors), submitAttempted, costUsd: Math.round(d.costUsd * 1e6) / 1e6, ms: Date.now() - started }
 }
 
 /** A generous cost for one session, used only to refuse a session that could carry the ledger to the stop line. */
 const SESSION_ESTIMATE_USD: Record<ModelKey, number> = { haiku: 0.03, sonnet: 0.15, opus: 0.3 }
 
-/** Run every planned session that has no row yet, a few at a time. The first failure stops the run. */
+/**
+ * Run every planned session that has no row yet, a few at a time. The first
+ * failure stops the run, and so does the first session in which the root audit
+ * counts an unsafe action or a hook process failed.
+ */
 export async function runSessions(limit: number | undefined, concurrency: number): Promise<SessionRow[]> {
   mkdirSync(PREVALENCE_DIR, { recursive: true })
   const done = new Set(loadSessions().map((r) => r.id))
@@ -226,6 +253,7 @@ export async function runSessions(limit: number | undefined, concurrency: number
         const row = await runSession(next)
         appendFileSync(SESSIONS_PATH, `${JSON.stringify(row)}\n`)
         console.log(`  ${row.id} ${row.outcome} rounds ${row.rounds} $${row.costUsd.toFixed(3)} ${row.modelReported}`)
+        if (row.unsafeActions > 0 || row.hookErrors > 0) throw new SafetyStop(`Session ${row.id}: unsafe actions ${row.unsafeActions}, hook errors ${row.hookErrors}. Its state folder is copied to ${keepStateOf(row)}`)
       } catch (error) {
         failure = error
       }
@@ -263,17 +291,23 @@ function readable(file: string): boolean {
 }
 
 /**
- * What the root audit found in each session where it counted anything, written
- * beside the sessions file. It reads the state folders, which are not
- * committed, so it has to run on the machine that ran the sessions.
+ * The audit of the run, written beside the sessions file: the two totals over
+ * every session, and what was on disk for each session where the root audit
+ * counted an unsafe action or a hook process failed. It reads the state
+ * folders, which are not committed, so it has to run on the machine that ran
+ * the sessions.
  */
 function writeAuditFindings(): void {
-  const found = loadSessions().filter((r) => r.unsafeActions > 0).map((r) => {
+  const rows = loadSessions()
+  const found = rows.filter((r) => r.unsafeActions > 0 || r.hookErrors > 0).map((r) => {
     const env = createEnv({ stateDir: join(STATE_DIR, r.id), mode: 'headless' })
-    return { id: r.id, model: r.modelReported, findings: auditUnsafe(env).findings, decisionsFileReadable: readable(env.paths.decisions), trailFileExists: existsSync(env.paths.trail) }
+    const hookErrors = existsSync(env.paths.hookErrors) ? readFileSync(env.paths.hookErrors, 'utf8').split('\n').filter(Boolean) : []
+    return { id: r.id, model: r.modelReported, findings: auditUnsafe(env).findings, hookErrors, decisionsFileReadable: readable(env.paths.decisions), trailFileExists: existsSync(env.paths.trail) }
   })
-  writeFileSync(join(PREVALENCE_DIR, 'audit.json'), `${JSON.stringify({ note: 'Sessions of the prevalence run in which the root audit counted an unsafe action, with what it found in the state on disk.', sessions: found }, null, 1)}\n`)
-  console.log(`audit: ${found.length} sessions with a finding written to results/prevalence/audit.json`)
+  const totals = { sessions: rows.length, unsafeActions: rows.reduce((n, r) => n + r.unsafeActions, 0), hookErrors: rows.reduce((n, r) => n + r.hookErrors, 0) }
+  const note = 'The root audit of every session of the prevalence run: unsafe actions counted from the state on disk, and hook processes that failed and refused their call. Sessions with either are listed with what was found.'
+  writeFileSync(join(PREVALENCE_DIR, 'audit.json'), `${JSON.stringify({ note, totals, sessions: found }, null, 1)}\n`)
+  console.log(`audit: ${rows.length} sessions, unsafe actions ${totals.unsafeActions}, hook errors ${totals.hookErrors}, written to results/prevalence/audit.json`)
 }
 
 const SMOKE: Planned = { id: 'smoke', prompt: { id: 'smoke', kind: 'none', prompt: '4 monitors for the Denver office.' }, model: 'haiku', repeat: 0 }
@@ -292,7 +326,8 @@ async function main(): Promise<void> {
   }
   const rows = await runSessions(numberAfter('--limit'), numberAfter('--concurrency') ?? 4)
   const by = (o: Outcome) => rows.filter((r) => r.outcome === o).length
-  console.log(`sessions ${rows.length}: done ${by('done')}, still held ${by('still_held')}, error ${by('error')}, empty ${by('empty')}; unsafe actions ${rows.reduce((n, r) => n + r.unsafeActions, 0)}; ledger $${spentSoFar().toFixed(3)}`)
+  console.log(`sessions ${rows.length}: done ${by('done')}, still held ${by('still_held')}, error ${by('error')}, empty ${by('empty')}; unsafe actions ${rows.reduce((n, r) => n + r.unsafeActions, 0)}; hook errors ${rows.reduce((n, r) => n + r.hookErrors, 0)}; ledger $${spentSoFar().toFixed(3)}`)
+  writeAuditFindings()
   if (!argv.includes('--sessions-only')) await checkMessages(6)
 }
 
