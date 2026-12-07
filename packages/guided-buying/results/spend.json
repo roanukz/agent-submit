@@ -1,0 +1,267 @@
+{
+ "capUsd": 40,
+ "stopAtUsd": 32,
+ "totalUsd": 0.118498,
+ "entries": [
+  {
+   "at": "2026-12-07T23:40:33.941Z",
+   "phase": "writer",
+   "what": "dev batch 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1685,
+   "cachedInputTokens": 0,
+   "outputTokens": 504,
+   "costUsd": 0.00841
+  },
+  {
+   "at": "2026-12-07T23:40:35.785Z",
+   "phase": "writer",
+   "what": "dev screen 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 882,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001874
+  },
+  {
+   "at": "2026-12-07T23:40:41.261Z",
+   "phase": "writer",
+   "what": "dev batch 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1838,
+   "cachedInputTokens": 0,
+   "outputTokens": 623,
+   "costUsd": 0.009906
+  },
+  {
+   "at": "2026-12-07T23:40:42.846Z",
+   "phase": "writer",
+   "what": "dev screen 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 840,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.00179
+  },
+  {
+   "at": "2026-12-07T23:40:46.960Z",
+   "phase": "writer",
+   "what": "dev batch 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1632,
+   "cachedInputTokens": 0,
+   "outputTokens": 543,
+   "costUsd": 0.008694
+  },
+  {
+   "at": "2026-12-07T23:40:48.492Z",
+   "phase": "writer",
+   "what": "dev screen 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 812,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001734
+  },
+  {
+   "at": "2026-12-07T23:40:51.501Z",
+   "phase": "writer",
+   "what": "dev batch 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1714,
+   "cachedInputTokens": 0,
+   "outputTokens": 311,
+   "costUsd": 0.006538
+  },
+  {
+   "at": "2026-12-07T23:40:53.118Z",
+   "phase": "writer",
+   "what": "dev screen 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 718,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001546
+  },
+  {
+   "at": "2026-12-07T23:40:55.038Z",
+   "phase": "writer",
+   "what": "dev batch 5",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1189,
+   "cachedInputTokens": 0,
+   "outputTokens": 72,
+   "costUsd": 0.003098
+  },
+  {
+   "at": "2026-12-07T23:40:56.216Z",
+   "phase": "writer",
+   "what": "dev screen 5",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 462,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001034
+  },
+  {
+   "at": "2026-12-07T23:41:00.021Z",
+   "phase": "writer",
+   "what": "test batch 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1606,
+   "cachedInputTokens": 0,
+   "outputTokens": 547,
+   "costUsd": 0.008682
+  },
+  {
+   "at": "2026-12-07T23:41:00.937Z",
+   "phase": "writer",
+   "what": "test screen 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 838,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001786
+  },
+  {
+   "at": "2026-12-07T23:41:04.658Z",
+   "phase": "writer",
+   "what": "test batch 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1777,
+   "cachedInputTokens": 0,
+   "outputTokens": 473,
+   "costUsd": 0.008284
+  },
+  {
+   "at": "2026-12-07T23:41:05.915Z",
+   "phase": "writer",
+   "what": "test screen 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 965,
+   "cachedInputTokens": 0,
+   "outputTokens": 14,
+   "costUsd": 0.00207
+  },
+  {
+   "at": "2026-12-07T23:41:12.998Z",
+   "phase": "writer",
+   "what": "test batch 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1865,
+   "cachedInputTokens": 0,
+   "outputTokens": 706,
+   "costUsd": 0.01079
+  },
+  {
+   "at": "2026-12-07T23:41:14.568Z",
+   "phase": "writer",
+   "what": "test screen 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 895,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.0019
+  },
+  {
+   "at": "2026-12-07T23:41:19.329Z",
+   "phase": "writer",
+   "what": "test batch 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1721,
+   "cachedInputTokens": 0,
+   "outputTokens": 589,
+   "costUsd": 0.009332
+  },
+  {
+   "at": "2026-12-07T23:41:20.859Z",
+   "phase": "writer",
+   "what": "test screen 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 962,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.002034
+  },
+  {
+   "at": "2026-12-07T23:41:24.660Z",
+   "phase": "writer",
+   "what": "test batch 5",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1596,
+   "cachedInputTokens": 0,
+   "outputTokens": 503,
+   "costUsd": 0.008222
+  },
+  {
+   "at": "2026-12-07T23:41:26.299Z",
+   "phase": "writer",
+   "what": "test screen 5",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 903,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001916
+  },
+  {
+   "at": "2026-12-07T23:41:30.298Z",
+   "phase": "writer",
+   "what": "test batch 6",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1537,
+   "cachedInputTokens": 0,
+   "outputTokens": 519,
+   "costUsd": 0.008264
+  },
+  {
+   "at": "2026-12-07T23:41:31.738Z",
+   "phase": "writer",
+   "what": "test screen 6",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 982,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.002074
+  },
+  {
+   "at": "2026-12-07T23:41:33.479Z",
+   "phase": "writer",
+   "what": "test batch 7",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1355,
+   "cachedInputTokens": 0,
+   "outputTokens": 121,
+   "costUsd": 0.00392
+  },
+  {
+   "at": "2026-12-07T23:41:34.751Z",
+   "phase": "writer",
+   "what": "test screen 7",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 469,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.001048
+  },
+  {
+   "at": "2026-12-07T23:41:36.760Z",
+   "phase": "writer",
+   "what": "test batch 8",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1068,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.002616
+  },
+  {
+   "at": "2026-12-07T23:41:38.161Z",
+   "phase": "writer",
+   "what": "test screen 8",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 413,
+   "cachedInputTokens": 0,
+   "outputTokens": 11,
+   "costUsd": 0.000936
+  }
+ ]
+}

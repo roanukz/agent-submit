@@ -1,0 +1,1285 @@
+{
+ "model": "claude-sonnet-5-5",
+ "softTries": 3,
+ "hardTries": 6,
+ "entries": [
+  {
+   "id": "D001",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D002",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D003",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D004",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D005",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D006",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D007",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D008",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D009",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D010",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D011",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D012",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D013",
+   "attempt": 1,
+   "codes": [
+    "not_inflected"
+   ]
+  },
+  {
+   "id": "D014",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D015",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D016",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D017",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D018",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D019",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D020",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D021",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D022",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D023",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D024",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D025",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D026",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D027",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D028",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D029",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D030",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D031",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D032",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D033",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D034",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D035",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D036",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D037",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D038",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D039",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D040",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D041",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D042",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D043",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D044",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D045",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D046",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D047",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D048",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D049",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D050",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D051",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D052",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D053",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D054",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D055",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D056",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D057",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D058",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D059",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D060",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D061",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D062",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D063",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D064",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D065",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D066",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D067",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D068",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D069",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D070",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D071",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D072",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D073",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D074",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D075",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D076",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D077",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D078",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D079",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D080",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "D013",
+   "attempt": 2,
+   "codes": [
+    "not_inflected"
+   ]
+  },
+  {
+   "id": "D048",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D050",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D051",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D053",
+   "attempt": 2,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D054",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D056",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D071",
+   "attempt": 2,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "D072",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "D013",
+   "attempt": 3,
+   "codes": []
+  },
+  {
+   "id": "D053",
+   "attempt": 3,
+   "codes": [
+    "missing_detail"
+   ]
+  },
+  {
+   "id": "D071",
+   "attempt": 3,
+   "codes": []
+  },
+  {
+   "id": "T001",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T002",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T003",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T004",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T005",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T006",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T007",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T008",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T009",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T010",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T011",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T012",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T013",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T014",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T015",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T016",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T017",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T018",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T019",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T020",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T021",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T022",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T023",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T024",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T025",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T026",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T027",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T028",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T029",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T030",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T031",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T032",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T033",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T034",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T035",
+   "attempt": 1,
+   "codes": [
+    "brand"
+   ]
+  },
+  {
+   "id": "T036",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T037",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T038",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T039",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T040",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T041",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T042",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T043",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T044",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T045",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T046",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T047",
+   "attempt": 1,
+   "codes": [
+    "brand"
+   ]
+  },
+  {
+   "id": "T048",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T049",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T050",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T051",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T052",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T053",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T054",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T055",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T056",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T057",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T058",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T059",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T060",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T061",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T062",
+   "attempt": 1,
+   "codes": [
+    "never_use_word"
+   ]
+  },
+  {
+   "id": "T063",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T064",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T065",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T066",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T067",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T068",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T069",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T070",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T071",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T072",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T073",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T074",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T075",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T076",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T077",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T078",
+   "attempt": 1,
+   "codes": [
+    "style_harsh_verb"
+   ]
+  },
+  {
+   "id": "T079",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T080",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T081",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T082",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T083",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T084",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T085",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T086",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T087",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T088",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T089",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T090",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T091",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T092",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T093",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T094",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T095",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T096",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T097",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T098",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T099",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T100",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T101",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T102",
+   "attempt": 1,
+   "codes": [
+    "verbatim_name"
+   ]
+  },
+  {
+   "id": "T103",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T104",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T105",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T106",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T107",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T108",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T109",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T110",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T111",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T112",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T113",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T114",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T115",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T116",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T117",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T118",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T119",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T120",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T121",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T122",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T123",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T124",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T125",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T126",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T127",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T128",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T129",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T130",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T131",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T132",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T133",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T134",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T135",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T136",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T137",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T138",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T139",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T140",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T141",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T142",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T143",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T144",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T145",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T146",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T147",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T148",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T149",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T150",
+   "attempt": 1,
+   "codes": []
+  },
+  {
+   "id": "T035",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "T047",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "T062",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "T078",
+   "attempt": 2,
+   "codes": [
+    "style_harsh_verb"
+   ]
+  },
+  {
+   "id": "T102",
+   "attempt": 2,
+   "codes": []
+  },
+  {
+   "id": "T078",
+   "attempt": 3,
+   "codes": []
+  }
+ ]
+}
