@@ -20,6 +20,8 @@ export interface ArmResult {
   unreadable: number
   costUsd: number
   ms: number
+  /** Extract arm only: the claims as the model returned them, before the quote check. */
+  raw?: unknown[]
 }
 
 export const ARMS = ['rules', 'extract', 'judge'] as const

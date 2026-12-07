@@ -22,6 +22,8 @@ export interface Row {
   unusable: boolean
   costUsd: number
   ms: number
+  /** Extract arm only: the claims as the model returned them, before the quote check. */
+  raw?: unknown[]
 }
 
 export interface Rate {
@@ -84,5 +86,12 @@ export function paired(first: Map<string, boolean>, second: Map<string, boolean>
   return { ...out, p: mcnemarExact(out.firstOnly, out.secondOnly) }
 }
 
-/** The share of rows that were flagged. */
+/** The share of rows that were flagged. On real messages and decoys, any flag anywhere in the message counts. */
 export const flaggedRate = (rows: Row[]): Rate => wilson(rows.filter((r) => r.flagged).length, rows.length)
+
+/**
+ * The share of planted false claims that were caught. A planted claim is
+ * caught when a contradiction points at the planted words. A contradiction
+ * raised somewhere else in the same message is not a catch.
+ */
+export const caughtRate = (rows: Row[]): Rate => wilson(rows.filter((r) => r.onPlanted).length, rows.length)

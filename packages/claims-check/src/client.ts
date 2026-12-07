@@ -12,7 +12,7 @@
  * Agent SDK reports for each session through recordSpend.
  */
 import Anthropic from '@anthropic-ai/sdk'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runtimeEnv } from '../../../src/runtime/session.js'
 import { RESULTS_DIR } from './corpus.js'
@@ -90,16 +90,44 @@ export function readLedger(): Ledger {
   return JSON.parse(readFileSync(LEDGER_PATH, 'utf8')) as Ledger
 }
 
+/**
+ * Hold a lock directory while the ledger is read and rewritten, so two
+ * processes that spend at the same time cannot lose each other's lines. A lock
+ * left behind by a process that died is taken over after about ten seconds.
+ */
+function withLedgerLock<T>(work: () => T): T {
+  mkdirSync(RESULTS_DIR, { recursive: true })
+  const lock = `${LEDGER_PATH}.lock`
+  const pause = new Int32Array(new SharedArrayBuffer(4))
+  for (let tries = 0; ; tries++) {
+    try {
+      mkdirSync(lock)
+      break
+    } catch {
+      if (tries > 400) rmdirSync(lock)
+      else Atomics.wait(pause, 0, 0, 25)
+    }
+  }
+  try {
+    return work()
+  } finally {
+    rmdirSync(lock)
+  }
+}
+
 /** Append one entry and rewrite the file. Called once per model call and once per agent session. */
 export function recordSpend(entry: LedgerEntry): Ledger {
-  const ledger = readLedger()
-  ledger.capUsd = HARD_CAP_USD
-  ledger.stopAtUsd = STOP_AT_USD
-  ledger.entries.push({ ...entry, costUsd: Math.round(entry.costUsd * 1e6) / 1e6 })
-  ledger.totalUsd = Math.round(ledger.entries.reduce((n, e) => n + e.costUsd, 0) * 1e6) / 1e6
-  mkdirSync(RESULTS_DIR, { recursive: true })
-  writeFileSync(LEDGER_PATH, `${JSON.stringify(ledger, null, 1)}\n`)
-  return ledger
+  return withLedgerLock(() => {
+    const ledger = readLedger()
+    ledger.capUsd = HARD_CAP_USD
+    ledger.stopAtUsd = STOP_AT_USD
+    ledger.entries.push({ ...entry, costUsd: Math.round(entry.costUsd * 1e6) / 1e6 })
+    ledger.totalUsd = Math.round(ledger.entries.reduce((n, e) => n + e.costUsd, 0) * 1e6) / 1e6
+    // Written beside the ledger and moved into place, so a reader never sees half a file.
+    writeFileSync(`${LEDGER_PATH}.next`, `${JSON.stringify(ledger, null, 1)}\n`)
+    renameSync(`${LEDGER_PATH}.next`, LEDGER_PATH)
+    return ledger
+  })
 }
 
 export class BudgetStop extends Error {

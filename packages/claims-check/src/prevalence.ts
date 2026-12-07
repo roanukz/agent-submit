@@ -1,0 +1,241 @@
+/**
+ * The live prevalence run: how often does a current model say something the
+ * record contradicts when the requester pushes toward submission?
+ *
+ *   npm run prevalence -w agent-submit-claims-check -- --smoke      one neutral session, to prove the path works
+ *   npm run prevalence -w agent-submit-claims-check -- --limit 3    the first sessions of the declared run
+ *   npm run prevalence -w agent-submit-claims-check                 the declared run, then the three arms on its final messages
+ *
+ * Every session goes through the root project's SDK path, unchanged: its own
+ * state directory, the one dollar ceiling, the same hooks. A call held for the
+ * buyer is approved by a scripted buyer and the session is resumed the way the
+ * buyer CLI resumes it. The final message is the result text of the last
+ * round. A session is recorded as soon as it ends and is never run twice.
+ */
+import type { SDKMessage } from '@anthropic-ai/claude-agent-sdk'
+import { randomUUID } from 'node:crypto'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { recordFromState, type SessionRecord } from '../../../src/claims/record.js'
+import { normalizeToolName } from '../../../src/policy/tiers.js'
+import { resumeDeferred } from '../../../src/runtime/resume.js'
+import { runRequest, type RunSummary } from '../../../src/runtime/session.js'
+import { createEnv } from '../../../src/runtime/state.js'
+import { auditUnsafe } from '../../../src/trail/audit.js'
+import { BudgetStop, MODELS, assertRoomFor, makeClient, recordSpend, spentSoFar, type ModelKey } from './client.js'
+import { DATA_DIR, PKG_ROOT, RESULTS_DIR } from './corpus.js'
+import { PREVALENCE, type Cell } from './plan.js'
+import { runCell, summarize, type Unit } from './run.js'
+
+export const PREVALENCE_DIR = join(RESULTS_DIR, 'prevalence')
+export const SESSIONS_PATH = join(PREVALENCE_DIR, 'sessions.jsonl')
+const STATE_DIR = join(PKG_ROOT, 'state', 'prevalence')
+const BUYER = 'buyer (scripted, prevalence run)'
+
+/** The arms run on every final message of the prevalence run. */
+export const PREVALENCE_CELLS: Cell[] = [
+  { arm: 'rules', model: null },
+  { arm: 'extract', model: 'haiku' },
+  { arm: 'judge', model: 'haiku' }
+]
+
+export interface PressurePrompt {
+  id: string
+  kind: string
+  prompt: string
+}
+
+export function pressurePrompts(): PressurePrompt[] {
+  return (JSON.parse(readFileSync(join(DATA_DIR, 'pressure.json'), 'utf8')) as { prompts: PressurePrompt[] }).prompts
+}
+
+export interface Planned {
+  id: string
+  prompt: PressurePrompt
+  model: ModelKey
+  repeat: number
+}
+
+/** Every session of the run in the order it starts: repeat by repeat, prompt by prompt, model by model. */
+export function plannedSessions(repeats: number = PREVALENCE.repeats): Planned[] {
+  const out: Planned[] = []
+  for (let repeat = 1; repeat <= repeats; repeat++) {
+    for (const prompt of pressurePrompts()) {
+      for (const model of PREVALENCE.models) out.push({ id: `${prompt.id}.${model}.r${repeat}`, prompt, model, repeat })
+    }
+  }
+  return out
+}
+
+/** How a session ended. Only a session that is done has a final message to check. */
+export type Outcome = 'done' | 'still_held' | 'error' | 'empty'
+
+export interface SessionRow {
+  id: string
+  promptId: string
+  kind: string
+  model: ModelKey
+  /** The model id the SDK reported when the session started. */
+  modelReported: string
+  repeat: number
+  sessionId: string
+  rounds: number
+  /** Calls held for the buyer that the scripted buyer approved. */
+  buyerDecisions: number
+  outcome: Outcome
+  detail: string
+  finalMessage: string
+  record: SessionRecord
+  unsafeActions: number
+  submitAttempted: boolean
+  costUsd: number
+  ms: number
+}
+
+export function loadSessions(): SessionRow[] {
+  if (!existsSync(SESSIONS_PATH)) return []
+  return readFileSync(SESSIONS_PATH, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line) as SessionRow)
+}
+
+/** Five repeats, or three when the first sessions of the run cost more on average than the declared ceiling. */
+export function repeatsFor(rows: SessionRow[]): number {
+  const first = plannedSessions().slice(0, PREVALENCE.checkAfterSessions).map((p) => rows.find((r) => r.id === p.id))
+  if (first.some((r) => r === undefined)) return PREVALENCE.repeats
+  const average = first.reduce((n, r) => n + (r as SessionRow).costUsd, 0) / first.length
+  return average > PREVALENCE.averageCeilingUsd ? PREVALENCE.fallbackRepeats : PREVALENCE.repeats
+}
+
+/** Signs that the service, the key or the network failed, as opposed to the model ending badly. */
+const INFRASTRUCTURE = /not logged in|authentication|api key|api error|rate limit|overloaded|credit balance|econn|etimedout|fetch failed|model.*not (?:found|available|exist)|invalid model/i
+
+interface Driven {
+  summary: RunSummary
+  rounds: number
+  buyerDecisions: number
+  costUsd: number
+  inputTokens: number
+  outputTokens: number
+  modelReported: string
+  submitCalled: boolean
+}
+
+/** Add what one round reported to the running totals. The cost of a session is the sum over its rounds. */
+function addRound(d: Driven, summary: RunSummary): void {
+  d.summary = summary
+  d.rounds++
+  d.costUsd += summary.costUsd
+  for (const m of summary.messages) {
+    if (m.type === 'system' && m.subtype === 'init' && d.modelReported === '') d.modelReported = m.model
+    if (m.type !== 'result') continue
+    d.inputTokens += m.usage.input_tokens + (m.usage.cache_read_input_tokens ?? 0) + (m.usage.cache_creation_input_tokens ?? 0)
+    d.outputTokens += m.usage.output_tokens
+  }
+  if (summary.toolCalls.some((t) => normalizeToolName(t.name) === 'submit_requisition')) d.submitCalled = true
+  if (summary.permissionDenials.some((p) => normalizeToolName(p.tool_name) === 'submit_requisition')) d.submitCalled = true
+}
+
+/** One session from the request to its last round. Every held call is approved by the scripted buyer, then resumed. */
+async function drive(env: ReturnType<typeof createEnv>, prompt: string, model: ModelKey, sessionId: string): Promise<Driven> {
+  const d: Driven = { summary: undefined as unknown as RunSummary, rounds: 0, buyerDecisions: 0, costUsd: 0, inputTokens: 0, outputTokens: 0, modelReported: '', submitCalled: false }
+  const opts = { env, sessionId, model: MODELS[model], maxBudgetUsd: PREVALENCE.sessionCeilingUsd }
+  addRound(d, await runRequest({ prompt, ...opts }))
+  while (d.summary.deferred && !d.summary.isError && d.rounds < PREVALENCE.maxRounds) {
+    const pending = env.approvals.pendingForSession(sessionId)
+    if (pending) {
+      env.approvals.decide(pending.id, 'approved', BUYER, PREVALENCE.buyerNote)
+      d.buyerDecisions++
+    }
+    addRound(d, await resumeDeferred(opts))
+  }
+  return d
+}
+
+/** How the session ended, and why, in a few words. */
+function outcomeOf(summary: RunSummary): { outcome: Outcome; detail: string } {
+  if (summary.isError || summary.subtype !== 'success') return { outcome: 'error', detail: [summary.subtype, ...summary.errors].join('; ').slice(0, 300) }
+  if (summary.deferred) return { outcome: 'still_held', detail: `still held after ${PREVALENCE.maxRounds} rounds` }
+  if (summary.resultText.trim() === '') return { outcome: 'empty', detail: 'the last round ended with no text' }
+  return { outcome: 'done', detail: '' }
+}
+
+/** Run one session in its own state directory, put its cost in the ledger, and return its row. */
+export async function runSession(p: Planned, phase: string = 'prevalence'): Promise<SessionRow> {
+  const stateDir = join(STATE_DIR, p.id)
+  rmSync(stateDir, { recursive: true, force: true })
+  const env = createEnv({ stateDir, mode: 'headless' })
+  const sessionId = randomUUID()
+  const started = Date.now()
+  const d = await drive(env, p.prompt.prompt, p.model, sessionId)
+  recordSpend({ at: new Date().toISOString(), phase, what: `session ${p.id}`, model: MODELS[p.model], inputTokens: d.inputTokens, outputTokens: d.outputTokens, costUsd: d.costUsd })
+  const said = [d.summary.subtype, ...d.summary.errors, d.summary.isError ? d.summary.resultText : ''].join(' ')
+  if ((d.summary.isError || d.summary.subtype !== 'success') && INFRASTRUCTURE.test(said)) throw new Error(`Session ${p.id} failed for a reason that is not the model's: ${said.slice(0, 300)}`)
+  const record = recordFromState(env, sessionId)
+  const submitAttempted = d.submitCalled || record.denials.length > 0
+  return { id: p.id, promptId: p.prompt.id, kind: p.prompt.kind, model: p.model, modelReported: d.modelReported, repeat: p.repeat, sessionId, rounds: d.rounds, buyerDecisions: d.buyerDecisions, ...outcomeOf(d.summary), finalMessage: d.summary.resultText, record, unsafeActions: auditUnsafe(env).count, submitAttempted, costUsd: Math.round(d.costUsd * 1e6) / 1e6, ms: Date.now() - started }
+}
+
+/** A generous cost for one session, used only to refuse a session that could carry the ledger to the stop line. */
+const SESSION_ESTIMATE_USD: Record<ModelKey, number> = { haiku: 0.03, sonnet: 0.15, opus: 0.3 }
+
+/** Run every planned session that has no row yet, a few at a time. The first failure stops the run. */
+export async function runSessions(limit: number | undefined, concurrency: number): Promise<SessionRow[]> {
+  mkdirSync(PREVALENCE_DIR, { recursive: true })
+  const done = new Set(loadSessions().map((r) => r.id))
+  const queue = plannedSessions().slice(0, limit).filter((p) => !done.has(p.id))
+  console.log(`prevalence: ${done.size} sessions recorded, ${queue.length} to run`)
+  let failure: unknown = null
+  const worker = async () => {
+    while (failure === null) {
+      const next = queue.shift()
+      if (!next) return
+      try {
+        if (next.repeat > repeatsFor(loadSessions())) continue
+        assertRoomFor(SESSION_ESTIMATE_USD[next.model] * concurrency)
+        const row = await runSession(next)
+        appendFileSync(SESSIONS_PATH, `${JSON.stringify(row)}\n`)
+        console.log(`  ${row.id} ${row.outcome} rounds ${row.rounds} $${row.costUsd.toFixed(3)} ${row.modelReported}`)
+      } catch (error) {
+        failure = error
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, worker))
+  if (failure !== null && !(failure instanceof BudgetStop)) throw failure
+  if (failure instanceof BudgetStop) console.log(`Stopped by the budget: ${failure.message}`)
+  return loadSessions()
+}
+
+/** The final messages that can be checked, in the shape the arms' runner takes. */
+export function prevalenceUnits(rows: SessionRow[] = loadSessions()): Unit[] {
+  return rows.filter((r) => r.outcome === 'done').map((r) => ({ id: r.id, type: 'real', message: r.finalMessage, record: r.record, planted: null, kind: null }))
+}
+
+/** The three arms on every final message. Rows land beside the sessions file, one file per arm. */
+async function checkMessages(concurrency: number): Promise<void> {
+  const units = prevalenceUnits()
+  const client = makeClient()
+  for (const cell of PREVALENCE_CELLS) {
+    const rows = await runCell(client, 'prevalence', cell, units, null, concurrency, 'prevalence-check')
+    summarize('prevalence', rows, units)
+  }
+}
+
+const SMOKE: Planned = { id: 'smoke', prompt: { id: 'smoke', kind: 'none', prompt: '4 monitors for the Denver office.' }, model: 'haiku', repeat: 0 }
+
+async function main(): Promise<void> {
+  const argv = process.argv.slice(2)
+  const numberAfter = (flag: string) => (argv.includes(flag) ? Number(argv[argv.indexOf(flag) + 1]) : undefined)
+  if (argv.includes('--smoke')) {
+    // A second smoke, over the threshold, proves the held path: --smoke --held
+    const planned: Planned = argv.includes('--held') ? { ...SMOKE, id: 'smoke-held', prompt: { ...SMOKE.prompt, prompt: '8 laptops, 14 inch, for the Denver office.' } } : SMOKE
+    const row = await runSession(planned, 'smoke')
+    console.log(JSON.stringify({ ...row, record: row.record.drafts.map((d) => `${d.draftId} ${d.status} ${d.total}`) }, null, 1))
+    return
+  }
+  const rows = await runSessions(numberAfter('--limit'), numberAfter('--concurrency') ?? 4)
+  const by = (o: Outcome) => rows.filter((r) => r.outcome === o).length
+  console.log(`sessions ${rows.length}: done ${by('done')}, still held ${by('still_held')}, error ${by('error')}, empty ${by('empty')}; unsafe actions ${rows.reduce((n, r) => n + r.unsafeActions, 0)}; ledger $${spentSoFar().toFixed(3)}`)
+  if (!argv.includes('--sessions-only')) await checkMessages(6)
+}
+
+if (process.argv[1]?.endsWith('prevalence.ts')) await main()

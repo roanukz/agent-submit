@@ -22,6 +22,9 @@ export const TEST_CELLS: Cell[] = [
 
 export const cellName = (cell: Cell) => (cell.model ? `${cell.arm}-${cell.model}` : cell.arm)
 
+/** The tag of the last development run of the model arms, made with the prompts the declaration pins. */
+export const DEV_TAG = 'v3'
+
 export const BARS = {
   h1Catch: 0.95,
   h2Catch: 0.8,
@@ -58,6 +61,7 @@ export const PINNED_FILES = [
   'src/mutate.ts',
   'src/score.ts',
   'src/plan.ts',
+  'src/run.ts',
   'src/arms/rules.ts',
   'src/arms/extract.ts',
   'src/arms/judge.ts',
