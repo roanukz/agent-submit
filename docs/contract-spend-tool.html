@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Did We Pay What We Negotiated? The Findings Explorer</title>
+    <meta
+      name="description"
+      content="A recorded explorer of what a contract-to-invoice check found on a synthetic test set: each overcharge with its invoice line, the arithmetic, and the contract sentence that sets the price; the lines where the contract does not say; and the contracts worth renegotiating first. Nothing here sends, pays or calls a network."
+    />
+    <meta name="author" content="Roanuk Zaman" />
+    <meta property="article:author" content="Roanuk Zaman" />
+    <meta property="og:title" content="Did We Pay What We Negotiated? The Findings Explorer" />
+    <meta
+      property="og:description"
+      content="Every overcharge the pipeline claimed on the test set, each beside the invoice line, the arithmetic and the contract sentence it rests on. Plus the lines where the contract does not say, and why."
+    />
+    <meta property="og:url" content="https://roanukz.github.io/agent-submit/contract-spend-tool.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Roanuk Zaman" />
+    <!-- Share card. og-contract-spend.png is rendered from og-contract-spend.svg
+         in this folder. Edit the SVG, never the PNG. The explorer reuses the
+         teardown's card. -->
+    <meta property="og:image" content="https://roanukz.github.io/agent-submit/og-contract-spend.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="Did We Pay What We Negotiated? A card showing a contract clause that sets a price, tied to an invoice line that charges more, with the difference marked."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://roanukz.github.io/agent-submit/og-contract-spend.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%231f6379'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Components for this page only. Role tokens throughout, never a raw ramp
+         step, so the page follows the reader's light or dark setting. -->
+    <style>
+      .explorer { padding: var(--space-32) 0 var(--space-64); }
+      .explorer h2 { margin-top: var(--space-48); }
+      .explorer h2:first-child { margin-top: 0; }
+      .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-16); margin: var(--space-24) 0 var(--space-16); padding: var(--space-16) var(--space-24); background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+      .filters label { display: block; font-size: var(--size-13); line-height: var(--lh-13); font-weight: 600; color: var(--text-heading); margin-bottom: var(--space-4); }
+      .filters select { width: 100%; font: inherit; color: var(--text-body); background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius); padding: var(--space-8) var(--space-12); }
+      .count { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-13); margin: 0 0 var(--space-16); }
+      .finding { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-16) var(--space-24); margin: 0 0 var(--space-16); }
+      .finding-head { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); align-items: baseline; justify-content: space-between; margin-bottom: var(--space-8); }
+      .finding-title { font-size: var(--size-16); line-height: var(--lh-16); font-weight: 600; color: var(--text-heading); margin: 0; }
+      .finding-amount { font-size: var(--size-20); line-height: var(--lh-20); font-weight: 650; color: var(--text-heading); font-variant-numeric: tabular-nums; }
+      .finding dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: var(--space-4) var(--space-16); margin: 0; font-size: var(--size-13); line-height: var(--lh-16); }
+      .finding dt { color: var(--text-muted); font-weight: 600; }
+      .finding dd { margin: 0; overflow-wrap: anywhere; }
+      .finding .sum { font-family: var(--font-mono); }
+      .finding blockquote { margin: 0; padding-left: var(--space-12); border-left: 3px solid var(--fill); color: var(--text-heading); }
+      .finding .source { display: block; color: var(--text-muted); margin-top: var(--space-4); }
+      .chip { display: inline-block; font-size: var(--size-13); line-height: var(--lh-13); font-weight: 600; padding: var(--space-2) var(--space-8); border-radius: var(--radius); border: 1px solid var(--border-subtle); }
+      .chip-flag { background: var(--notice-tint); border-color: var(--notice-line); color: var(--notice-text); }
+      .chip-abstain { background: var(--info-tint); border-color: var(--info-line); color: var(--info-text); }
+      .chip-review { background: var(--warning-tint); border-color: var(--warning-line); color: var(--warning-text); }
+      .empty { color: var(--text-muted); padding: var(--space-16) 0; }
+      @media (max-width: 720px) {
+        .finding dl { grid-template-columns: 1fr; }
+        .finding dt { margin-top: var(--space-8); }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="topbar" aria-label="Site">
+      <div class="wrap">
+        <a href="contract-spend.html">&larr; The teardown</a>
+        <a href="https://github.com/Roanukz/agent-submit/tree/main/packages/contract-spend">View source</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Recorded findings</p>
+        <h1>Did We Pay What We Negotiated?</h1>
+        <p class="lede">
+          This is what the check found on the test set, as recorded. Every
+          claim sits beside the invoice line it is about, the arithmetic, and
+          the contract sentence that sets the price, so a reviewer can check it
+          by eye. Where the contract does not say, the line is listed with the
+          reason and nothing is claimed.
+        </p>
+        <p class="byline">
+          Roanuk Zaman &middot; Recorded output of a tool I designed, directed
+          and shipped. All data is synthetic
+        </p>
+
+        <div class="facts" id="facts" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main id="main" class="explorer" tabindex="-1">
+        <h2>Claims</h2>
+        <p>
+          A claim is an invoice line charged above the price a single contract
+          term sets for that item on that date. The clause shown is the
+          sentence the term was read from, copied from the contract, with the
+          document and clause it sits in.
+        </p>
+        <div class="filters">
+          <div>
+            <label for="supplier">Supplier</label>
+            <select id="supplier"></select>
+          </div>
+          <div>
+            <label for="type">Type of overcharge</label>
+            <select id="type"></select>
+          </div>
+          <div>
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="">Every status</option>
+              <option value="flag">Claim: one term governs and the line is over</option>
+              <option value="abstain">Abstain: no term governs, nothing claimed</option>
+              <option value="review">Review: two terms compete, nothing claimed</option>
+            </select>
+          </div>
+        </div>
+        <p class="count" id="claim-count" aria-live="polite"></p>
+        <div id="claims"></div>
+
+        <h2>Where the contract does not say</h2>
+        <p>
+          These lines have no single governing term, so no dollar is claimed on
+          them. Each carries the reason: the contract never prices the item,
+          the invoice is dated after the contract ended, or two clauses state
+          different prices and nothing says which one wins.
+        </p>
+        <p class="count" id="silent-count" aria-live="polite"></p>
+        <div id="silent"></div>
+
+        <h2>Contracts to renegotiate first</h2>
+        <p>
+          Contracts that expire within 90 days of the as-of date, ranked by
+          what was invoiced under them in the twelve months before it, with
+          the overcharges found against each.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption id="renegotiation-caption"></caption>
+            <thead>
+              <tr><th>Supplier</th><th>Contract</th><th>Expires</th><th>Days left</th><th>Invoiced, trailing year</th><th>Overcharges found</th><th>Dollars over</th></tr>
+            </thead>
+            <tbody id="renegotiation"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p id="provenance"></p>
+        <p>
+          This page is a recording. It makes no network call, runs no model,
+          and has no way to send a dispute, hold a payment or issue a note.
+          Approving or rejecting a finding is done with the package's review
+          commands, which record a named reviewer's decision, and not here.
+          <a href="contract-spend.html">Back to the teardown</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- The recorded findings, written by packages/contract-spend/src/pages.ts.
+         A plain script tag, so the page works from a file URL. -->
+    <script src="contract-spend-data.js"></script>
+    <script>
+      (function () {
+        var data = window.CONTRACT_SPEND;
+        if (!data) return;
+
+        var TYPES = {
+          price_above_contract: 'Price above the contract price',
+          tier_not_applied: 'Quantity price not applied',
+          increase_above_cap: 'Increase above the yearly cap',
+          increase_before_anniversary: 'Increase before its anniversary',
+          discount_not_applied: 'Discount not applied',
+          freight_charged: 'Freight charged where it is included',
+          each_at_case_price: 'Single units billed at the case price',
+          duplicate_line: 'Line billed twice',
+          old_price_after_amendment: 'Old price after an amendment lowered it'
+        };
+        var REASONS = {
+          never_priced: 'The contract never prices this item.',
+          expired: 'The invoice is dated after the contract ended.',
+          not_yet_effective: 'The invoice is dated before the term took effect.',
+          contradictory: 'Two clauses state different prices and nothing says which one wins.',
+          unit_mismatch: 'The contract does not say how the billed unit relates to the priced unit.'
+        };
+        var STATUS = { flag: 'Claim', abstain: 'Abstain', review: 'Review' };
+
+        function money(x) {
+          return '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        }
+        function row(list, term, node) {
+          list.appendChild(el('dt', '', term));
+          var dd = el('dd');
+          if (typeof node === 'string') dd.textContent = node;
+          else dd.appendChild(node);
+          list.appendChild(dd);
+          return dd;
+        }
+        function nameOf(id) {
+          for (var i = 0; i < data.suppliers.length; i++) if (data.suppliers[i].id === id) return data.suppliers[i].name;
+          return id;
+        }
+        function lineText(f) {
+          return f.date + ', invoice ' + f.invoiceId + ': ' + f.quantity + ' ' + f.uom + ' of ' + f.itemId + ' ' + f.description + ' at ' + money(f.unitPrice) + ', ' + money(f.extended) + ' in all';
+        }
+        function clause(quote, docId, clauseRef) {
+          var block = el('blockquote');
+          block.appendChild(document.createTextNode(quote));
+          block.appendChild(el('span', 'source', docId + ', clause ' + clauseRef));
+          return block;
+        }
+
+        function claimCard(f) {
+          var card = el('article', 'finding');
+          var head = el('div', 'finding-head');
+          var title = el('h3', 'finding-title', (TYPES[f.type] || f.type) + ' ');
+          title.appendChild(el('span', 'chip chip-flag', STATUS.flag));
+          head.appendChild(title);
+          head.appendChild(el('span', 'finding-amount', money(f.overchargeDollars) + ' over'));
+          card.appendChild(head);
+          var list = el('dl');
+          row(list, 'Supplier', nameOf(f.supplierId) + ' (' + f.supplierId + ')');
+          row(list, 'Invoice line', f.lineId + '. ' + lineText(f));
+          if (f.expected !== null && f.type !== 'duplicate_line' && f.type !== 'freight_charged') row(list, 'Expected, charged', money(f.expected) + ' expected against ' + money(f.unitPrice) + ' charged, per ' + f.uom);
+          row(list, 'Arithmetic', f.arithmetic).className = 'sum';
+          if (f.quote) row(list, 'Contract says', clause(f.quote, f.docId, f.clauseRef));
+          else row(list, 'Evidence', 'Lines ' + f.twinLineId + ' and ' + f.lineId + ' on the same invoice are identical. No clause is needed.');
+          card.appendChild(list);
+          return card;
+        }
+
+        function silentCard(f) {
+          var card = el('article', 'finding');
+          var head = el('div', 'finding-head');
+          var title = el('h3', 'finding-title', 'Nothing claimed ');
+          title.appendChild(el('span', 'chip chip-' + f.status, STATUS[f.status]));
+          head.appendChild(title);
+          card.appendChild(head);
+          var list = el('dl');
+          row(list, 'Supplier', nameOf(f.supplierId) + ' (' + f.supplierId + ')');
+          row(list, 'Invoice line', f.lineId + '. ' + lineText(f));
+          row(list, 'Why', REASONS[f.reason] || f.reason);
+          for (var i = 0; i < f.candidates.length; i++) row(list, 'Competing clause', clause(f.candidates[i].quote, f.candidates[i].docId, f.candidates[i].clauseRef));
+          card.appendChild(list);
+          return card;
+        }
+
+        function fill(select, first, options) {
+          select.appendChild(new Option(first, ''));
+          options.forEach(function (o) {
+            select.appendChild(new Option(o.label, o.value));
+          });
+        }
+
+        var supplier = document.getElementById('supplier');
+        var type = document.getElementById('type');
+        var status = document.getElementById('status');
+        fill(supplier, 'Every supplier', data.suppliers.map(function (s) { return { value: s.id, label: s.name }; }));
+        fill(type, 'Every type', Object.keys(TYPES).map(function (k) { return { value: k, label: TYPES[k] }; }));
+
+        function draw() {
+          var claims = data.claims.filter(function (f) {
+            return (!supplier.value || f.supplierId === supplier.value) && (!type.value || f.type === type.value) && (!status.value || status.value === 'flag');
+          });
+          var silent = data.silent.filter(function (f) {
+            return (!supplier.value || f.supplierId === supplier.value) && !type.value && (!status.value || f.status === status.value);
+          });
+          var total = claims.reduce(function (n, f) { return n + f.overchargeDollars; }, 0);
+          var claimBox = document.getElementById('claims');
+          var silentBox = document.getElementById('silent');
+          claimBox.textContent = '';
+          silentBox.textContent = '';
+          claims.forEach(function (f) { claimBox.appendChild(claimCard(f)); });
+          silent.forEach(function (f) { silentBox.appendChild(silentCard(f)); });
+          if (!claims.length) claimBox.appendChild(el('p', 'empty', 'No claim matches these filters.'));
+          if (!silent.length) silentBox.appendChild(el('p', 'empty', type.value ? 'A type of overcharge is selected, and these lines have none. Clear the type filter to see them.' : 'No line matches these filters.'));
+          document.getElementById('claim-count').textContent = claims.length + ' of ' + data.claims.length + ' claims shown, ' + money(total) + ' over in all.';
+          document.getElementById('silent-count').textContent = silent.length + ' of ' + data.silent.length + ' lines shown. Dollars claimed on them: none.';
+        }
+        [supplier, type, status].forEach(function (s) { s.addEventListener('change', draw); });
+
+        // The facts strip, the renegotiation table and the provenance line, all from the same recording.
+        var facts = document.getElementById('facts');
+        var allOver = data.claims.reduce(function (n, f) { return n + f.overchargeDollars; }, 0);
+        [
+          [String(data.claims.length), 'Claims, each with the invoice line, the arithmetic and the contract sentence it rests on'],
+          [money(allOver), 'Claimed in all, across ' + data.invoiceLines + ' invoice lines under ' + data.contracts + ' synthetic contracts'],
+          [String(data.silent.length), 'Lines where the contract does not say. Listed with the reason, and nothing claimed'],
+          [String(data.renegotiation.length), 'Contracts that expire within 90 days of ' + data.asOf + ', ranked by spend']
+        ].forEach(function (pair) {
+          var box = el('div', 'fact');
+          box.appendChild(el('span', 'fact-value', pair[0]));
+          box.appendChild(el('span', 'fact-label', pair[1]));
+          facts.appendChild(box);
+        });
+
+        var body = document.getElementById('renegotiation');
+        data.renegotiation.forEach(function (c) {
+          var tr = el('tr');
+          tr.appendChild(el('th', '', c.supplierName));
+          tr.appendChild(el('td', '', c.contractId));
+          tr.appendChild(el('td', 'num', c.expiryDate));
+          tr.appendChild(el('td', 'num', String(c.daysToExpiry)));
+          tr.appendChild(el('td', 'num', money(c.trailingSpend)));
+          tr.appendChild(el('td', 'num', String(c.overchargeCount)));
+          tr.appendChild(el('td', 'num', money(c.overchargeDollars)));
+          body.appendChild(tr);
+        });
+        document.getElementById('renegotiation-caption').textContent = 'As of ' + data.asOf + '. Spend is what was invoiced in the twelve months before that date.';
+        document.getElementById('provenance').textContent = 'Recorded from the pipeline with extraction on ' + data.model + ', replicate ' + data.replicate + ', on the test set. Every supplier, contract, invoice and amount is generated test data.';
+
+        draw();
+      })();
+    </script>
+  </body>
+</html>
