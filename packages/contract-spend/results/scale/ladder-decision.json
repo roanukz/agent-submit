@@ -1,0 +1,6 @@
+{
+ "estimatedOpusPairUsd": 18.35,
+ "limitUsd": 15,
+ "dropOpusWholeContractReader": true,
+ "basis": "Token counts recorded on the Claude Haiku 5.5 cells at L, with output scaled by each model's output relative to Claude Haiku 5.5 on the same arm in experiment 1."
+}
