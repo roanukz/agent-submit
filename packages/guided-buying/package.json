@@ -1,0 +1,22 @@
+{
+  "name": "agent-submit-guided-buying",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Can My Agent Find It? Measures catalog search for a buying assistant before any user sees it: a 400-item synthetic catalog, held-out queries, five search arms, offline ranking metrics with paired tests, and a live task-success run.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "world": "tsx src/catalog.ts",
+    "intents": "tsx src/intents.ts",
+    "write-queries": "tsx src/write-queries.ts",
+    "dev": "tsx src/run.ts --split dev",
+    "prereg": "tsx src/prereg.ts",
+    "test-run": "tsx src/run.ts --split test --declared",
+    "task": "tsx src/task.ts",
+    "report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0"
+  }
+}
