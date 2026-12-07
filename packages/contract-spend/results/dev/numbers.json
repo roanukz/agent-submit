@@ -2009,9 +2009,9 @@
      "gapZeroShare": 1,
      "testOnlyDollarRecall": null,
      "phantomDollars": 0,
-     "costUsd": 0.0277,
-     "costPerContractUsd": 0.00173,
-     "medianSecondsPerContract": 9.2
+     "costUsd": 0.0284,
+     "costPerContractUsd": 0.00178,
+     "medianSecondsPerContract": 9.9
     }
    ],
    "spread": {
@@ -2691,22 +2691,22 @@
   }
  ],
  "spend": {
-  "totalUsd": 0.579548,
+  "totalUsd": 0.607959,
   "capUsd": 30,
   "stopAtUsd": 25,
   "bySet": {
-   "dev": 0.5793
+   "dev": 0.6075
   },
   "byModel": {
-   "claude-haiku-5-5": 0.1841,
+   "claude-haiku-5-5": 0.2123,
    "claude-sonnet-5-5": 0.1246,
    "claude-opus-5-5": 0.2706
   },
   "byArm": {
-   "dev.pipeline": 0.3129,
+   "dev.pipeline": 0.3411,
    "dev.singleshot": 0.2288,
    "dev.agent": 0.0376
   },
-  "calls": 126
+  "calls": 142
  }
 }

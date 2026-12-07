@@ -16,11 +16,11 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import type Anthropic from '@anthropic-ai/sdk'
+import Anthropic from '@anthropic-ai/sdk'
 import { agent } from './arms/agent.js'
 import { extract } from './arms/extract.js'
 import { singleShot } from './arms/singleshot.js'
-import { BudgetStop, EFFORT, HARD_CAP_USD, MAX_TOKENS, MODELS, STOP_AT_USD, makeClient, newMeter, readLedger, recordSpend, spentSoFar, verifyModels, type ModelKey } from './client.js'
+import { BudgetStop, EFFORT, HARD_CAP_USD, MAX_TOKENS, MODELS, STOP_AT_USD, makeClient, newMeter, readLedger, recordSpend, spentSoFar, verifyModels, type Meter, type ModelKey } from './client.js'
 import { PKG_ROOT, loadSet, type DataSet } from './data.js'
 import { MODEL_ARMS, PINNED_FILES, PROMPT_FILES, declaredCells, type Cell, type ModelArm } from './plan.js'
 import { covered, loadRun, outcomeOf, runPath, type ContractRun, type RunFile } from './results.js'
@@ -32,10 +32,14 @@ export const sha256 = (path: string) => createHash('sha256').update(readFileSync
 
 const pct = (x: number | null) => (x === null ? 'n/a' : `${(100 * x).toFixed(1)}%`)
 
-/** One contract through one arm, with one retry if the call or its answer fails. */
-async function runContract(client: Anthropic, arm: ModelArm, model: string, system: string, input: ArmInput): Promise<ContractRun> {
-  // The meter sees every call made for this contract, so a failed attempt's cost is still counted.
-  const meter = newMeter()
+/**
+ * One contract through one arm. An unusable answer (a refusal, a reply cut
+ * off at the token limit, invalid JSON, an agent with no answer in its turns)
+ * is tried once more and then recorded as a failure of the arm. An API or
+ * network error is not an answer at all: it is thrown, the cell stops, and
+ * the contract is run when the cell resumes.
+ */
+async function runContract(client: Anthropic, arm: ModelArm, model: string, system: string, input: ArmInput, meter: Meter): Promise<ContractRun> {
   let error = ''
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
@@ -46,7 +50,7 @@ async function runContract(client: Anthropic, arm: ModelArm, model: string, syst
       const raw = arm === 'pipeline' ? await extract(client, model, system, input, meter) : await singleShot(client, model, system, input, meter)
       return { contractId: input.contractId, ok: true, attempts: attempt, usage: meter.usage, raw }
     } catch (failure) {
-      if (failure instanceof BudgetStop) throw failure
+      if (failure instanceof BudgetStop || failure instanceof Anthropic.APIError) throw failure
       error = failure instanceof Error ? failure.message : String(failure)
     }
   }
@@ -70,20 +74,24 @@ async function runCell(client: Anthropic, data: DataSet, cell: Cell, inputs: Arm
   const queue = inputs.filter((i) => !done.has(i.contractId))
   console.log(`\n${cell.arm} on ${MODELS[cell.model]}, replicate ${cell.replicate}, ${set} set: ${queue.length} contract(s) to run, ${done.size} already recorded`)
 
-  let stop: BudgetStop | null = null
+  let stop: Error | null = null
   const worker = async () => {
     for (;;) {
-      const input = queue.shift()
-      if (!input || stop) return
+      const input = stop ? undefined : queue.shift()
+      if (!input) return
+      // The meter sees every call made for this contract, so the ledger gets its cost whatever happens next.
+      const meter = newMeter()
+      const spend = () => recordSpend({ at: new Date().toISOString(), set, arm: cell.arm, model: MODELS[cell.model], replicate: cell.replicate, contractId: input.contractId, calls: meter.usage.calls, inputTokens: meter.usage.inputTokens, outputTokens: meter.usage.outputTokens, costUsd: meter.usage.costUsd })
       try {
-        const result = await runContract(client, cell.arm, MODELS[cell.model], system, input)
+        const result = await runContract(client, cell.arm, MODELS[cell.model], system, input, meter)
         run.contracts.push(result)
-        const ledger = recordSpend({ at: new Date().toISOString(), set, arm: cell.arm, model: MODELS[cell.model], replicate: cell.replicate, contractId: input.contractId, calls: result.usage.calls, inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens, costUsd: result.usage.costUsd })
+        const ledger = spend()
         save(path, run)
         console.log(`  ${input.contractId} ${result.ok ? 'ok' : `FAILED ${result.error}`}  in ${result.usage.inputTokens} out ${result.usage.outputTokens}  $${result.usage.costUsd.toFixed(4)}  ${(result.usage.ms / 1000).toFixed(1)}s${result.turns ? `  ${result.turns} turns` : ''}  ledger $${ledger.totalUsd.toFixed(3)}`)
       } catch (failure) {
-        if (failure instanceof BudgetStop) stop = failure
-        else throw failure
+        // Not recorded as a run of this contract: the cell stops here and picks the contract up when it resumes.
+        if (meter.usage.calls > 0) spend()
+        stop = failure instanceof Error ? failure : new Error(String(failure))
       }
     }
   }

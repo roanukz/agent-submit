@@ -1,7 +1,7 @@
 {
  "capUsd": 30,
  "stopAtUsd": 25,
- "totalUsd": 0.579548,
+ "totalUsd": 0.607959,
  "entries": [
   {
    "at": "2026-12-07T16:12:36.072Z",
@@ -1322,6 +1322,198 @@
    "inputTokens": 6126,
    "outputTokens": 1637,
    "costUsd": 0.057244
+  },
+  {
+   "at": "2026-12-07T16:26:36.468Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-002",
+   "calls": 1,
+   "inputTokens": 4433,
+   "outputTokens": 2080,
+   "costUsd": 0.001483
+  },
+  {
+   "at": "2026-12-07T16:26:38.230Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-001",
+   "calls": 1,
+   "inputTokens": 4422,
+   "outputTokens": 2522,
+   "costUsd": 0.001703
+  },
+  {
+   "at": "2026-12-07T16:26:38.753Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-004",
+   "calls": 1,
+   "inputTokens": 4331,
+   "outputTokens": 2707,
+   "costUsd": 0.001787
+  },
+  {
+   "at": "2026-12-07T16:26:39.253Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-003",
+   "calls": 1,
+   "inputTokens": 4778,
+   "outputTokens": 2854,
+   "costUsd": 0.001905
+  },
+  {
+   "at": "2026-12-07T16:26:40.132Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-005",
+   "calls": 1,
+   "inputTokens": 4912,
+   "outputTokens": 3243,
+   "costUsd": 0.002113
+  },
+  {
+   "at": "2026-12-07T16:26:40.139Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-006",
+   "calls": 1,
+   "inputTokens": 4634,
+   "outputTokens": 3235,
+   "costUsd": 0.002081
+  },
+  {
+   "at": "2026-12-07T16:26:43.961Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-007",
+   "calls": 1,
+   "inputTokens": 4182,
+   "outputTokens": 1852,
+   "costUsd": 0.001344
+  },
+  {
+   "at": "2026-12-07T16:26:46.951Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-010",
+   "calls": 1,
+   "inputTokens": 4091,
+   "outputTokens": 1801,
+   "costUsd": 0.00131
+  },
+  {
+   "at": "2026-12-07T16:26:47.667Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-009",
+   "calls": 1,
+   "inputTokens": 4486,
+   "outputTokens": 2571,
+   "costUsd": 0.001734
+  },
+  {
+   "at": "2026-12-07T16:26:48.134Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-008",
+   "calls": 1,
+   "inputTokens": 4304,
+   "outputTokens": 2638,
+   "costUsd": 0.001749
+  },
+  {
+   "at": "2026-12-07T16:26:48.795Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-011",
+   "calls": 1,
+   "inputTokens": 4464,
+   "outputTokens": 2388,
+   "costUsd": 0.00164
+  },
+  {
+   "at": "2026-12-07T16:26:49.047Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-012",
+   "calls": 1,
+   "inputTokens": 4314,
+   "outputTokens": 2494,
+   "costUsd": 0.001678
+  },
+  {
+   "at": "2026-12-07T16:26:53.996Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-013",
+   "calls": 1,
+   "inputTokens": 4739,
+   "outputTokens": 2746,
+   "costUsd": 0.001847
+  },
+  {
+   "at": "2026-12-07T16:26:57.446Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-016",
+   "calls": 1,
+   "inputTokens": 4227,
+   "outputTokens": 2423,
+   "costUsd": 0.001634
+  },
+  {
+   "at": "2026-12-07T16:26:59.528Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-015",
+   "calls": 1,
+   "inputTokens": 4582,
+   "outputTokens": 3260,
+   "costUsd": 0.002088
+  },
+  {
+   "at": "2026-12-07T16:26:59.794Z",
+   "set": "dev",
+   "arm": "pipeline",
+   "model": "claude-haiku-5-5",
+   "replicate": 2,
+   "contractId": "CT-D-014",
+   "calls": 1,
+   "inputTokens": 4985,
+   "outputTokens": 3632,
+   "costUsd": 0.002315
   }
  ]
 }

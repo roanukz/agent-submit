@@ -94,7 +94,7 @@ export function preregText(): string {
     '  thinking: left at each model\'s default, which is adaptive',
     '  structured_outputs: every answer is constrained by a JSON schema from src/arms/schemas.ts',
     '  fallback_model: none. A refusal is a failed call. Swapping models inside a model comparison would spoil it.',
-    '  failure_rule: A contract whose call or answer fails is tried once more. If it fails again it scores as no findings for that arm.',
+    '  failure_rule: A contract whose answer is unusable (a refusal, a reply cut off at the token limit, invalid JSON, or an agent with no answer in its turns) is tried once more. If it fails again it scores as no findings for that arm. An API or network error is not an answer. The cell stops and runs that contract when it resumes.',
     '',
     'runs:',
     `  replicates: Each model arm (${MODEL_ARMS.join(', ')}) runs ${REPLICATES.length} times on the test set on ${MODELS[JUDGED_MODEL]}. The hypotheses are judged on replicate ${JUDGED_REPLICATE} alone. Replicates 2 and 3 are reported beside it as the run-to-run spread, lowest and highest, and never replace it.`,

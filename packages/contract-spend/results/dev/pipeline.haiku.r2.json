@@ -16,12 +16,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4422,
-    "outputTokens": 2313,
-    "thinkingTokens": 1287,
+    "outputTokens": 2522,
+    "thinkingTokens": 1516,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0015987,
-    "ms": 8951
+    "costUsd": 0.0017032,
+    "ms": 9866
    },
    "raw": {
     "documents": [
@@ -29,15 +29,15 @@
       "docId": "CT-D-001",
       "role": "contract",
       "effectiveDate": "2026-02-25",
-      "effectiveDateQuote": "1.1 This Agreement takes effect on February 25, 2026 (the \"Effective Date\").",
+      "effectiveDateQuote": "This Agreement takes effect on February 25, 2026 (the \"Effective Date\").",
       "expiryDate": "2029-02-24",
-      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on February 24, 2029."
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on February 24, 2029."
      },
      {
       "docId": "CT-D-001-A1",
       "role": "amendment",
       "effectiveDate": "2026-09-10",
-      "effectiveDateQuote": "1.1 This Amendment takes effect on September 10, 2026.",
+      "effectiveDateQuote": "This Amendment takes effect on September 10, 2026.",
       "expiryDate": null,
       "expiryDateQuote": null
      }
@@ -102,7 +102,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": 4,
-      "quote": "A.3 The net unit price for ITM-1001 (Flat washer, M10 galvanized) is $2.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%."
+      "quote": "The net unit price for ITM-1001 (Flat washer, M10 galvanized) is $2.20 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 4%."
      },
      {
       "docId": "CT-D-001-A1",
@@ -116,7 +116,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": null,
-      "quote": "2.1 Schedule A entry A.2 of the Agreement is deleted and replaced with the following: ITM-1003 (Flat washer, M6 zinc), net unit price $4.29 per case of 6."
+      "quote": "Schedule A entry A.2 of the Agreement is deleted and replaced with the following: ITM-1003 (Flat washer, M6 zinc), net unit price $4.29 per case of 6."
      }
     ]
    }
@@ -128,12 +128,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4433,
-    "outputTokens": 1882,
-    "thinkingTokens": 874,
+    "outputTokens": 2080,
+    "thinkingTokens": 1072,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0013843,
-    "ms": 7213
+    "costUsd": 0.0014833,
+    "ms": 8101
    },
    "raw": {
     "documents": [
@@ -240,12 +240,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4778,
-    "outputTokens": 2930,
-    "thinkingTokens": 1523,
+    "outputTokens": 2854,
+    "thinkingTokens": 1447,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0019428,
-    "ms": 10882
+    "costUsd": 0.0019048,
+    "ms": 10886
    },
    "raw": {
     "documents": [
@@ -388,12 +388,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4331,
-    "outputTokens": 2703,
-    "thinkingTokens": 1325,
+    "outputTokens": 2707,
+    "thinkingTokens": 1343,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0017846,
-    "ms": 10358
+    "costUsd": 0.0017866,
+    "ms": 10386
    },
    "raw": {
     "documents": [
@@ -410,7 +410,7 @@
      "position": "included",
      "docId": "CT-D-004",
      "clauseRef": "5.1",
-     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock."
     },
     "terms": [
      {
@@ -494,7 +494,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": null,
-      "quote": "The net unit price for ITM-1011 (Footrest, mesh) is $355.61 per each."
+      "quote": "A.5 The net unit price for ITM-1011 (Footrest, mesh) is $355.61 per each."
      },
      {
       "docId": "CT-D-004",
@@ -508,7 +508,7 @@
       "discountPct": 5,
       "tiers": null,
       "capPct": null,
-      "quote": "ITM-1014 (Bookcase, black) is priced at a discount of 5 percent off its list price of $110.87 per each."
+      "quote": "A.6 ITM-1014 (Bookcase, black) is priced at a discount of 5 percent off its list price of $110.87 per each."
      },
      {
       "docId": "CT-D-004",
@@ -535,7 +535,7 @@
        }
       ],
       "capPct": null,
-      "quote": "The net unit price for ITM-1016 (Coat rack, tall) depends on the quantity on the order: $471.93 per each for 1 to 9; $440.12 per each for 10 to 49; $414.37 per each for 50 or more."
+      "quote": "A.7 The net unit price for ITM-1016 (Coat rack, tall) depends on the quantity on the order: $471.93 per each for 1 to 9; $440.12 per each for 10 to 49; $414.37 per each for 50 or more."
      }
     ]
    }
@@ -547,12 +547,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4912,
-    "outputTokens": 3320,
-    "thinkingTokens": 1477,
+    "outputTokens": 3243,
+    "thinkingTokens": 1404,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0021512,
-    "ms": 11965
+    "costUsd": 0.0021127,
+    "ms": 11764
    },
    "raw": {
     "documents": [
@@ -697,7 +697,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": 3.5,
-      "quote": "A.7 The net unit price for ITM-1020 (Tube rack, clear) is US$6.17 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%."
+      "quote": "The net unit price for ITM-1020 (Tube rack, clear) is US$6.17 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 3.5%."
      },
      {
       "docId": "CT-D-005-A1",
@@ -737,12 +737,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4634,
-    "outputTokens": 3080,
-    "thinkingTokens": 1413,
+    "outputTokens": 3235,
+    "thinkingTokens": 1568,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0020034000000000002,
-    "ms": 11598
+    "costUsd": 0.0020809,
+    "ms": 11771
    },
    "raw": {
     "documents": [
@@ -918,12 +918,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4182,
-    "outputTokens": 1980,
-    "thinkingTokens": 1047,
+    "outputTokens": 1852,
+    "thinkingTokens": 919,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0014082,
-    "ms": 7728
+    "costUsd": 0.0013442,
+    "ms": 7489
    },
    "raw": {
     "documents": [
@@ -1022,12 +1022,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4304,
-    "outputTokens": 2522,
-    "thinkingTokens": 1272,
+    "outputTokens": 2638,
+    "thinkingTokens": 1372,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0016914,
-    "ms": 9279
+    "costUsd": 0.0017494000000000001,
+    "ms": 9900
    },
    "raw": {
     "documents": [
@@ -1100,7 +1100,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": null,
-      "quote": "The net unit price for ITM-1039 (Terminal block, long) is US$14.04 per each."
+      "quote": "A.3 The net unit price for ITM-1039 (Terminal block, long) is US$14.04 per each."
      },
      {
       "docId": "CT-D-008",
@@ -1114,7 +1114,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": 2,
-      "quote": "The net unit price for ITM-1040 (Wire nut bag, white) is US$29.69 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent."
+      "quote": "A.4 The net unit price for ITM-1040 (Wire nut bag, white) is US$29.69 per each. On each anniversary of the Effective Date, Supplier may increase this price by no more than 2 percent."
      },
      {
       "docId": "CT-D-008",
@@ -1141,7 +1141,7 @@
        }
       ],
       "capPct": null,
-      "quote": "The net unit price for ITM-1041 (Wire nut bag, long) depends on the quantity on the order: US$69.75 per each for 1 to 9; US$66.29 per each for 10 to 49; US$62.06 per each for 50 or more."
+      "quote": "A.5 The net unit price for ITM-1041 (Wire nut bag, long) depends on the quantity on the order: US$69.75 per each for 1 to 9; US$66.29 per each for 10 to 49; US$62.06 per each for 50 or more."
      },
      {
       "docId": "CT-D-008",
@@ -1155,7 +1155,7 @@
       "discountPct": 5,
       "tiers": null,
       "capPct": null,
-      "quote": "ITM-1042 (Cable tie bag, long) is priced at a discount of 5 percent off its list price of US$7.58 per each."
+      "quote": "A.6 ITM-1042 (Cable tie bag, long) is priced at a discount of 5 percent off its list price of US$7.58 per each."
      }
     ]
    }
@@ -1167,12 +1167,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4486,
-    "outputTokens": 2344,
-    "thinkingTokens": 1181,
+    "outputTokens": 2571,
+    "thinkingTokens": 1408,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0016205999999999998,
-    "ms": 8779
+    "costUsd": 0.0017341,
+    "ms": 8912
    },
    "raw": {
     "documents": [
@@ -1242,6 +1242,20 @@
       "quote": "A.2 | ITM-1044 | Cotter pin, M16 zinc | Unit: case of 6 | Net unit price: USD 6.52"
      },
      {
+      "docId": "CT-D-009-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-1044",
+      "kind": "fixed",
+      "uom": "case",
+      "caseSize": 6,
+      "price": 6.93,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-1044 (Cotter pin, M16 zinc) is changed to USD 6.93 per case of 6."
+     },
+     {
       "docId": "CT-D-009",
       "clauseRef": "A.3",
       "itemId": "ITM-1045",
@@ -1268,20 +1282,6 @@
       "tiers": null,
       "capPct": null,
       "quote": "A.4 | ITM-1046 | Anchor sleeve, M10 stainless | Unit: case of 6 | List price: USD 3.90 | Discount: 5%"
-     },
-     {
-      "docId": "CT-D-009-A1",
-      "clauseRef": "2.1",
-      "itemId": "ITM-1044",
-      "kind": "fixed",
-      "uom": "case",
-      "caseSize": 6,
-      "price": 6.93,
-      "listPrice": null,
-      "discountPct": null,
-      "tiers": null,
-      "capPct": null,
-      "quote": "2.1 With effect from the effective date of this Amendment, the net unit price for ITM-1044 (Cotter pin, M16 zinc) is changed to USD 6.93 per case of 6."
      }
     ]
    }
@@ -1293,12 +1293,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4091,
-    "outputTokens": 1859,
-    "thinkingTokens": 1113,
+    "outputTokens": 1801,
+    "thinkingTokens": 1047,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0013386,
-    "ms": 8055
+    "costUsd": 0.0013096,
+    "ms": 7695
    },
    "raw": {
     "documents": [
@@ -1306,9 +1306,9 @@
       "docId": "CT-D-010",
       "role": "contract",
       "effectiveDate": "2025-04-12",
-      "effectiveDateQuote": "This Agreement takes effect on 12 April 2025 (the \"Effective Date\").",
+      "effectiveDateQuote": "1.1 This Agreement takes effect on 12 April 2025 (the \"Effective Date\").",
       "expiryDate": "2026-04-11",
-      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 11 April 2026."
+      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 11 April 2026."
      }
     ],
     "freight": {
@@ -1383,12 +1383,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4464,
-    "outputTokens": 2202,
-    "thinkingTokens": 1076,
+    "outputTokens": 2388,
+    "thinkingTokens": 1262,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0015474,
-    "ms": 8369
+    "costUsd": 0.0016404000000000002,
+    "ms": 8657
    },
    "raw": {
     "documents": [
@@ -1509,12 +1509,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4314,
-    "outputTokens": 2477,
-    "thinkingTokens": 1203,
+    "outputTokens": 2494,
+    "thinkingTokens": 1246,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0016699,
-    "ms": 8218
+    "costUsd": 0.0016784,
+    "ms": 8906
    },
    "raw": {
     "documents": [
@@ -1531,7 +1531,7 @@
      "position": "included",
      "docId": "CT-D-012",
      "clauseRef": "5.1",
-     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock. Supplier shall not invoice freight, shipping or handling as a separate charge."
+     "quote": "The prices in Schedule A include delivery to Buyer's receiving dock."
     },
     "terms": [
      {
@@ -1654,12 +1654,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4739,
-    "outputTokens": 2540,
-    "thinkingTokens": 1298,
+    "outputTokens": 2746,
+    "thinkingTokens": 1350,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0017439,
-    "ms": 9797
+    "costUsd": 0.0018469,
+    "ms": 10028
    },
    "raw": {
     "documents": [
@@ -1708,6 +1708,20 @@
       "tiers": null,
       "capPct": null,
       "quote": "A.1 | ITM-1060 | Safety goggles, sterile | Unit: case of 10 | List price: $30.20 | Discount: 20%"
+     },
+     {
+      "docId": "CT-D-013",
+      "clauseRef": "A.2",
+      "itemId": "ITM-1061",
+      "kind": "fixed",
+      "uom": "each",
+      "caseSize": null,
+      "price": 21.72,
+      "listPrice": null,
+      "discountPct": null,
+      "tiers": null,
+      "capPct": null,
+      "quote": "A.2 | ITM-1061 | Weigh boat pack, small | Unit: each | Net unit price: $21.72 | Annual increase cap: 3%"
      },
      {
       "docId": "CT-D-013",
@@ -1788,12 +1802,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4985,
-    "outputTokens": 3253,
-    "thinkingTokens": 1309,
+    "outputTokens": 3632,
+    "thinkingTokens": 1672,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.002125,
-    "ms": 11055
+    "costUsd": 0.0023145,
+    "ms": 12835
    },
    "raw": {
     "documents": [
@@ -1924,7 +1938,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": null,
-      "quote": "The net unit price for ITM-1064 (Corner protector, light duty) is USD 23.42 per each."
+      "quote": "A.6 The net unit price for ITM-1064 (Corner protector, light duty) is USD 23.42 per each."
      },
      {
       "docId": "CT-D-014",
@@ -1951,7 +1965,7 @@
        }
       ],
       "capPct": null,
-      "quote": "The net unit price for ITM-1065 (Pallet strap coil, white) depends on the quantity on the order: USD 2.13 per each for 1 to 49; USD 1.99 per each for 50 to 199; USD 1.84 per each for 200 or more."
+      "quote": "A.7 The net unit price for ITM-1065 (Pallet strap coil, white) depends on the quantity on the order: USD 2.13 per each for 1 to 49; USD 1.99 per each for 50 to 199; USD 1.84 per each for 200 or more."
      },
      {
       "docId": "CT-D-014",
@@ -1965,7 +1979,7 @@
       "discountPct": 25,
       "tiers": null,
       "capPct": null,
-      "quote": "ITM-1070 (Packing peanuts bag, medium) is priced at a discount of 25% off its list price of USD 0.88 per each."
+      "quote": "A.8 ITM-1070 (Packing peanuts bag, medium) is priced at a discount of 25% off its list price of USD 0.88 per each."
      },
      {
       "docId": "CT-D-014-A2",
@@ -1979,7 +1993,7 @@
       "discountPct": 22.5,
       "tiers": null,
       "capPct": null,
-      "quote": "With effect from the effective date of this Amendment, the discount for ITM-1070 (Packing peanuts bag, medium) is changed to 22.5% off its list price of USD 0.88 per each."
+      "quote": "2.1 With effect from the effective date of this Amendment, the discount for ITM-1070 (Packing peanuts bag, medium) is changed to 22.5% off its list price of USD 0.88 per each."
      }
     ]
    }
@@ -1991,12 +2005,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4582,
-    "outputTokens": 3106,
-    "thinkingTokens": 1631,
+    "outputTokens": 3260,
+    "thinkingTokens": 1809,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0020112,
-    "ms": 11066
+    "costUsd": 0.0020881999999999997,
+    "ms": 11858
    },
    "raw": {
     "documents": [
@@ -2004,15 +2018,15 @@
       "docId": "CT-D-015",
       "role": "contract",
       "effectiveDate": "2024-10-27",
-      "effectiveDateQuote": "1.1 This Agreement takes effect on 2024-10-27 (the \"Effective Date\").",
+      "effectiveDateQuote": "This Agreement takes effect on 2024-10-27 (the \"Effective Date\").",
       "expiryDate": "2026-10-26",
-      "expiryDateQuote": "1.2 Unless extended by a written amendment signed by both parties, this Agreement expires on 2026-10-26."
+      "expiryDateQuote": "Unless extended by a written amendment signed by both parties, this Agreement expires on 2026-10-26."
      },
      {
       "docId": "CT-D-015-A1",
       "role": "amendment",
       "effectiveDate": "2025-02-08",
-      "effectiveDateQuote": "1.1 This Amendment takes effect on 2025-02-08.",
+      "effectiveDateQuote": "This Amendment takes effect on 2025-02-08.",
       "expiryDate": null,
       "expiryDateQuote": null
      }
@@ -2021,7 +2035,7 @@
      "position": "billable",
      "docId": "CT-D-015",
      "clauseRef": "5.1",
-     "quote": "5.1 Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
+     "quote": "Delivery is charged in addition to the prices in Schedule A and appears as a separate line on the invoice."
     },
     "terms": [
      {
@@ -2036,7 +2050,7 @@
       "discountPct": null,
       "tiers": null,
       "capPct": null,
-      "quote": "4.6 Agreed price. ITM-1071 (Glass cleaner bottle, large) is supplied at US$19.56 per each."
+      "quote": "Agreed price. ITM-1071 (Glass cleaner bottle, large) is supplied at US$19.56 per each."
      },
      {
       "docId": "CT-D-015",
@@ -2081,6 +2095,20 @@
       "quote": "A.3 ITM-1073 (Glass cleaner bottle, medium) is priced at a discount of 5 percent off its list price of US$55.89 per each."
      },
      {
+      "docId": "CT-D-015-A1",
+      "clauseRef": "2.1",
+      "itemId": "ITM-1073",
+      "kind": "discount",
+      "uom": "each",
+      "caseSize": null,
+      "price": null,
+      "listPrice": 55.89,
+      "discountPct": 2,
+      "tiers": null,
+      "capPct": null,
+      "quote": "Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-1073 (Glass cleaner bottle, medium), list price US$55.89 per each, discount 2 percent."
+     },
+     {
       "docId": "CT-D-015",
       "clauseRef": "A.4",
       "itemId": "ITM-1074",
@@ -2120,20 +2148,6 @@
       "tiers": null,
       "capPct": null,
       "quote": "A.5 The net unit price for ITM-1075 (Dust pan set, medium) is US$9.26 per each."
-     },
-     {
-      "docId": "CT-D-015-A1",
-      "clauseRef": "2.1",
-      "itemId": "ITM-1073",
-      "kind": "discount",
-      "uom": "each",
-      "caseSize": null,
-      "price": null,
-      "listPrice": 55.89,
-      "discountPct": 2,
-      "tiers": null,
-      "capPct": null,
-      "quote": "2.1 Schedule A entry A.3 of the Agreement is deleted and replaced with the following: ITM-1073 (Glass cleaner bottle, medium), list price US$55.89 per each, discount 2 percent."
      }
     ]
    }
@@ -2145,12 +2159,12 @@
    "usage": {
     "calls": 1,
     "inputTokens": 4227,
-    "outputTokens": 2516,
-    "thinkingTokens": 1358,
+    "outputTokens": 2423,
+    "thinkingTokens": 1287,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
-    "costUsd": 0.0016807,
-    "ms": 9040
+    "costUsd": 0.0016342000000000001,
+    "ms": 9310
    },
    "raw": {
     "documents": [
@@ -2167,7 +2181,7 @@
      "position": "billable",
      "docId": "CT-D-016",
      "clauseRef": "5.1",
-     "quote": "Freight is not included in the prices. Supplier may invoice the actual cost of freight as a separate line."
+     "quote": "Freight is not included in the prices."
     },
     "terms": [
      {

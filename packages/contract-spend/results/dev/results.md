@@ -123,5 +123,5 @@ Replicates 2 and 3 are reported as spread and never replace replicate 1. Had eac
 
 ## Spend
 
-$0.58 at list price across 126 model calls, against a cap of $30 and a stop line of $25. By set: dev $0.58. By model: claude-haiku-5-5 $0.18, claude-sonnet-5-5 $0.12, claude-opus-5-5 $0.27.
+$0.61 at list price across 142 model calls, against a cap of $30 and a stop line of $25. By set: dev $0.61. By model: claude-haiku-5-5 $0.21, claude-sonnet-5-5 $0.12, claude-opus-5-5 $0.27.
 

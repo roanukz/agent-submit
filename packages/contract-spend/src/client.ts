@@ -40,7 +40,8 @@ export const PRICES: Record<string, { input: number; output: number; cacheRead: 
 export function makeClient(): Anthropic {
   const apiKey = runtimeEnv().ANTHROPIC_API_KEY
   if (!apiKey) throw new Error('No ANTHROPIC_API_KEY in the environment or in .env.local. Run scripts/set-key.command at the repo root.')
-  return new Anthropic({ apiKey })
+  // The SDK retries rate limits, overloads and dropped connections itself; a few more tries than its default of two.
+  return new Anthropic({ apiKey, maxRetries: 4 })
 }
 
 /** Confirm the model ids exist on this key before spending anything. */
