@@ -12,7 +12,9 @@
     "prereg": "tsx src/prereg.ts",
     "test-run": "tsx src/run.ts --set test",
     "report": "tsx src/report.ts",
-    "review": "tsx src/review.ts"
+    "review": "tsx src/review.ts",
+    "scale-prereg": "tsx src/scale/prereg.ts",
+    "scale-run": "tsx src/scale/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.124.0"

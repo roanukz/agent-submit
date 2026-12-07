@@ -27,7 +27,7 @@ describe('the action end: what the package can and cannot do', () => {
     const banned = /send|pay|remit|memo|debit|submit|email|post/i
     const scripts = Object.keys((JSON.parse(readFileSync(join(PKG_ROOT, 'package.json'), 'utf8')) as { scripts: Record<string, string> }).scripts)
     expect(scripts.filter((s) => banned.test(s))).toEqual([])
-    const sources = [...readdirSync(join(PKG_ROOT, 'src')).filter((f) => f.endsWith('.ts')).map((f) => join(PKG_ROOT, 'src', f)), ...readdirSync(join(PKG_ROOT, 'src', 'arms')).map((f) => join(PKG_ROOT, 'src', 'arms', f))]
+    const sources = [...readdirSync(join(PKG_ROOT, 'src')).filter((f) => f.endsWith('.ts')).map((f) => join(PKG_ROOT, 'src', f)), ...['arms', 'scale'].flatMap((dir) => readdirSync(join(PKG_ROOT, 'src', dir)).map((f) => join(PKG_ROOT, 'src', dir, f)))]
     const exported = sources.flatMap((path) => [...readFileSync(path, 'utf8').matchAll(/export (?:async )?(?:function|const|class) (\w+)/g)].map((m) => m[1] as string))
     expect(exported.length).toBeGreaterThan(40)
     expect(exported.filter((name) => banned.test(name))).toEqual([])
