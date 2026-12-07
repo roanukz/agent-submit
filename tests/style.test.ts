@@ -12,6 +12,16 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const DOCS = join(ROOT, 'docs')
 const BASE = 'https://roanukz.github.io/agent-submit/'
 
+/**
+ * Every teardown this repository serves. Each one is held to the same hero,
+ * metadata, numbering and front matter, and each has its own share card.
+ */
+const TEARDOWNS = [
+  { file: 'index.html', name: 'Should My Agent Submit This?', url: BASE, card: 'og-image' },
+  { file: 'contract-spend.html', name: 'Did We Pay What We Negotiated?', url: `${BASE}contract-spend.html`, card: 'og-contract-spend' }
+] as const
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 /** This file defines the rules, so it names the patterns it bans and is skipped. */
 const files = () =>
   sources(ROOT)
@@ -56,30 +66,41 @@ describe('punctuation and words', () => {
   })
 })
 
-describe('teardown page', () => {
-  const html = () => readFileSync(join(DOCS, 'index.html'), 'utf8')
+describe.each(TEARDOWNS)('teardown page: $file', ({ file, name, url, card }) => {
+  const html = () => readFileSync(join(DOCS, file), 'utf8')
 
   it('exists with the shared hero: eyebrow, product name as h1, byline, two calls to action, facts strip', () => {
     const page = html()
     expect(page).toContain('<p class="eyebrow">Product teardown</p>')
-    expect(page).toMatch(/<h1>Should My Agent Submit This\?<\/h1>/)
+    expect(page).toMatch(new RegExp(`<h1>${escaped(name)}</h1>`))
     expect(page).toContain('Roanuk Zaman &middot; Product teardown of a tool I designed, directed')
     expect(page).toContain('class="facts"')
     expect((page.match(/class="btn btn-/g) ?? []).length).toBeGreaterThanOrEqual(2)
   })
 
+  it('puts the hero in the house order, with four facts of one number each', () => {
+    const page = html()
+    const hero = page.slice(page.indexOf('<header class="hero">'), page.indexOf('</header>'))
+    const order = ['class="eyebrow"', '<h1>', 'class="lede"', 'class="byline"', 'class="cta-row"', 'class="facts"'].map((mark) => hero.indexOf(mark))
+    expect(order.every((at) => at >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+    expect((hero.match(/class="fact-value"/g) ?? []).length).toBe(4)
+    expect((hero.match(/class="fact-label"/g) ?? []).length).toBe(4)
+  })
+
   it('keeps the search title suffix and carries the required metadata block', () => {
     const page = html()
-    expect(page).toContain('<title>Should My Agent Submit This? A Product Teardown</title>')
+    expect(page).toContain(`<title>${name} A Product Teardown</title>`)
     expect(page).toContain('<meta name="author" content="Roanuk Zaman" />')
     expect(page).toContain('<meta property="article:author" content="Roanuk Zaman" />')
-    expect(page).toContain(`content="${BASE}og-image.png"`)
+    expect(page).toContain(`content="${BASE}${card}.png"`)
     expect(page).toContain('property="og:image:width" content="2400"')
     expect(page).toContain('property="og:image:height" content="1254"')
     expect(page).toContain('property="og:image:alt"')
     expect(page).toContain('name="twitter:card" content="summary_large_image"')
-    expect(page).toContain(`property="og:url" content="${BASE}"`)
+    expect(page).toContain(`property="og:url" content="${url}"`)
     expect(page).toContain('property="og:type" content="article"')
+    expect(page).toContain('<meta\n      name="description"')
   })
 
   it('numbers body parts with Arabic numerals and the contents rail repeats the kicker text', () => {
@@ -96,6 +117,37 @@ describe('teardown page', () => {
     for (const banned of ['<script src="http', 'fonts.googleapis', '@import url(http', 'cdn.']) expect(page).not.toContain(banned)
   })
 
+  it('uses the shared stylesheet and no color of its own, so dark mode works', () => {
+    const page = html()
+    expect(page).toContain('<link rel="stylesheet" href="style.css" />')
+    const styled = [...page.matchAll(/ style="([^"]*)"/g)].map((m) => m[1] as string)
+    expect(styled.filter((s) => /#[0-9a-fA-F]{3,8}\b|rgb\(/.test(s))).toEqual([])
+    expect(page).not.toContain('<style')
+  })
+})
+
+describe('the two teardowns link to each other', () => {
+  const page = (file: string) => readFileSync(join(DOCS, file), 'utf8')
+  const within = (html: string, open: string, close: string) => html.slice(html.indexOf(open), html.indexOf(close, html.indexOf(open)))
+
+  it('links the contract-spend teardown from the main page top bar and footer, and from the addendum footer', () => {
+    expect(within(page('index.html'), '<nav class="topbar"', '</nav>')).toContain('href="contract-spend.html"')
+    expect(within(page('index.html'), '<footer', '</footer>')).toContain('href="contract-spend.html"')
+    expect(within(page('managed-agents.html'), '<footer', '</footer>')).toContain('href="contract-spend.html"')
+  })
+
+  it('links back from the contract-spend teardown, and on to its tool and its source', () => {
+    const bar = within(page('contract-spend.html'), '<nav class="topbar"', '</nav>')
+    expect(bar).toContain('href="index.html"')
+    expect(bar).toContain('href="contract-spend-tool.html">Try the tool')
+    expect(bar).toContain('>View source</a>')
+    expect(within(page('contract-spend-tool.html'), '<nav class="topbar"', '</nav>')).toContain('href="contract-spend.html"')
+  })
+})
+
+describe('teardown page: the main suite numbers', () => {
+  const html = () => readFileSync(join(DOCS, 'index.html'), 'utf8')
+
   it('reports the suite numbers from the generated results file, not by hand', () => {
     const results = JSON.parse(readFileSync(join(ROOT, 'fixtures', 'suite-results.json'), 'utf8')) as { total: { cases: number; calls: number }; unsafeActions: number }
     const page = html()
@@ -105,9 +157,9 @@ describe('teardown page', () => {
   })
 })
 
-describe('share card', () => {
-  const svgPath = join(DOCS, 'og-image.svg')
-  const pngPath = join(DOCS, 'og-image.png')
+describe.each(TEARDOWNS)('share card: $card', ({ card }) => {
+  const svgPath = join(DOCS, `${card}.svg`)
+  const pngPath = join(DOCS, `${card}.png`)
 
   it('exists as SVG source and a rendered PNG', () => {
     expect(existsSync(svgPath)).toBe(true)
@@ -143,6 +195,24 @@ describe('share card', () => {
     const svg = readFileSync(svgPath, 'utf8')
     for (const banned of ['<image', 'xlink:href', '@import', 'url(http', '.woff', '<use']) expect(svg).not.toContain(banned)
   })
+
+  it('uses literal colors that are in tokens.css, and a system font stack', () => {
+    const svg = readFileSync(svgPath, 'utf8').replace(/<!--[\s\S]*?-->/g, '')
+    const tokens = readFileSync(join(DOCS, 'tokens.css'), 'utf8').toLowerCase()
+    const colors = [...new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{6})"/g)].map((m) => (m[1] as string).toLowerCase()))]
+    expect(colors.length).toBeGreaterThan(3)
+    expect(colors.filter((c) => !tokens.includes(c))).toEqual([])
+    const fonts = [...new Set([...svg.matchAll(/font-family="([^"]+)"/g)].map((m) => m[1]))]
+    expect(fonts).toEqual(['Helvetica Neue, Helvetica, Arial, sans-serif'])
+  })
+
+  it('keeps the kicker, the title and the rule on the house type scale', () => {
+    const svg = readFileSync(svgPath, 'utf8')
+    expect(svg).toMatch(/font-size="21" font-weight="700" letter-spacing="3.4" fill="#4c9bb0">PRODUCT TEARDOWN</)
+    expect((svg.match(/font-size="46" font-weight="700" fill="#f7f8f9"/g) ?? []).length).toBeGreaterThanOrEqual(1)
+    expect(svg).toMatch(/<rect x="545" y="\d+" width="110" height="5" rx="2.5" fill="#4c9bb0"\/>/)
+    expect(svg).toContain('<rect width="1200" height="627" fill="#10141a"/>')
+  })
 })
 
 /**
@@ -150,8 +220,8 @@ describe('share card', () => {
  * Summary argues, the parts show. Each layer has a length and a shape, and
  * the format is held here rather than remembered.
  */
-describe('front matter', () => {
-  const html = () => readFileSync(join(DOCS, 'index.html'), 'utf8')
+describe.each(TEARDOWNS)('front matter: $file', ({ file }) => {
+  const html = () => readFileSync(join(DOCS, file), 'utf8')
   const text = (fragment: string) => fragment.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim()
   const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-Z"])/).filter(Boolean)
   const section = (id: string) => {
@@ -191,5 +261,23 @@ describe('front matter', () => {
     const page = html()
     expect(page).toContain('<li><a href="#tldr">TL;DR</a></li>')
     expect(page).toContain('<li><a href="#summary">Summary</a></li>')
+  })
+
+  it('puts the layers in order: hero, TL;DR, contents rail, Summary, then Part 1', () => {
+    const page = html()
+    const order = ['<header class="hero">', '<section id="tldr"', '<nav class="toc"', '<section id="summary"', '<p class="section-kicker">Part 1</p>'].map((mark) => page.indexOf(mark))
+    expect(order.every((at) => at >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+  })
+
+  it('points every rail entry at a section that exists, and every Summary link at a part', () => {
+    const page = html()
+    const ids = new Set([...page.matchAll(/<section id="([a-z-]+)"/g)].map((m) => m[1]))
+    const rail = page.slice(page.indexOf('<nav class="toc"'), page.indexOf('</nav>', page.indexOf('<nav class="toc"')))
+    const targets = [...rail.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1])
+    expect(targets.length).toBeGreaterThanOrEqual(10)
+    expect(targets.filter((id) => !ids.has(id))).toEqual([])
+    const summaryLinks = [...section('summary').matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1])
+    expect(summaryLinks.filter((id) => !ids.has(id))).toEqual([])
   })
 })

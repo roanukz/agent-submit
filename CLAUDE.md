@@ -95,6 +95,35 @@ there; a custom tool call parks the session until the client answers, so the
 interrupt is native; and Claude Haiku 4.5 needs to be told the requester cannot
 answer questions.
 
+## The contract-spend package
+`packages/contract-spend/` is a second tool with its own teardown, "Did We Pay
+What We Negotiated?". It checks synthetic invoices against synthetic contract
+prices. A model has one job, reading: it turns contract prose into price terms,
+each with a verbatim quote. Code validates the quote, builds a graph, and
+computes every overcharge. The page is `docs/contract-spend.html` and the
+recorded explorer is `docs/contract-spend-tool.html`.
+
+What holds there, each by a test:
+- **The truth never touches the engine.** `src/world.ts` and `src/prose.ts`
+  import nothing from `reconcile.ts`, `graph.ts`, `evidence.ts` or the arms.
+  Given the true terms, the engine must reproduce the truth on every set.
+- **No near match in `src/evidence.ts`.** Four normalizations and no others. A
+  term whose quote is not found is dropped and counted, never repaired.
+- **Two preregistrations pin files by hash**, `eval/prereg.yaml` and
+  `eval/prereg-scale.yaml`. Do not edit a pinned file. Experiment 2's code sits
+  beside experiment 1's in `src/scale/` for exactly that reason.
+- **A recorded cell is never run again.** `report.ts` builds
+  `results/numbers.json` from the recorded runs, and `pages.ts` fills
+  `docs/contract-spend.html`, the explorer data and the README results block
+  from it. Edit `pages/contract-spend.template.html`, never the built page.
+- **Nothing sends, pays or issues anything.** `review.ts` has list, approve,
+  reject and draft.
+
+Experiment 2 was chosen after seeing experiment 1's results, and anything
+written about it has to say so. The scripts that call a model need the API key
+and spend money; the root `npm test` runs none of them. The ledger is
+`results/spend.json`.
+
 ## Rules for you
 - Ask before adding a dependency. The list is the Agent SDK, zod, and dev tooling.
 - Verify SDK option and hook names against the current docs; the SDK moves.
