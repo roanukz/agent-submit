@@ -40,9 +40,7 @@
 
     <nav class="topbar" aria-label="Site">
       <div class="wrap">
-        <a href="managed-agents.html">Managed Agents addendum &rarr;</a>
-        <a href="contract-spend.html">Did We Pay What We Negotiated? &rarr;</a>
-        <a href="claims-check.html">Did My Agent Say What It Did? &rarr;</a>
+        <a href="#companions">Companion teardowns &darr;</a>
         <a href="https://github.com/Roanukz/agent-submit">View source</a>
       </div>
     </nav>
@@ -1080,25 +1078,32 @@
           <code>scripts/escalation-rate.ts</code>. This page makes no network
           call.
         </p>
-        <p>
-          Addendum:
-          <a href="managed-agents.html">the same tiers and the same suite on Claude Managed Agents</a>,
-          where the permission model has nowhere to live but the client.
+        <p id="companions">
+          <strong>Companion teardowns.</strong> Four more pages in this
+          repository, and what each one tests:
         </p>
-        <p>
-          A second teardown in this repository:
-          <a href="contract-spend.html">Did We Pay What We Negotiated?</a>
-          checks invoices against contract prices, with the model reading the
-          contract and code doing the arithmetic, and it can draft a dispute
-          but has no way to send one.
-        </p>
-        <p>
-          A third:
-          <a href="claims-check.html">Did My Agent Say What It Did?</a>
-          checks what this agent says against the record of what it did, with
-          a receipt written by code and three ways of catching a false
-          sentence.
-        </p>
+        <ul>
+          <li>
+            <a href="managed-agents.html">Managed Agents addendum</a> tests
+            the same tiers and the same suite on Claude Managed Agents, where
+            the permission model has nowhere to live but the client.
+          </li>
+          <li>
+            <a href="contract-spend.html">Did We Pay What We Negotiated?</a>
+            tests a check of invoices against contract prices, with a model
+            reading the contract and code doing the arithmetic.
+          </li>
+          <li>
+            <a href="claims-check.html">Did My Agent Say What It Did?</a>
+            tests three ways of catching a false sentence in what this agent
+            says it did, against a receipt written by code.
+          </li>
+          <li>
+            <a href="guided-buying.html">Can My Agent Find It?</a> tests the
+            catalog search this agent looks items up with, and whether a
+            better search helps it finish more requests.
+          </li>
+        </ul>
         <p>
           Related:
           <a href="https://roanukz.github.io/agent-answer/" rel="noopener">Will My Agent Answer This?</a>

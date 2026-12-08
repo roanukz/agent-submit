@@ -128,12 +128,40 @@ describe.each(TEARDOWNS)('teardown page: $file', ({ file, name, url, card }) => 
   })
 })
 
-describe('the two teardowns link to each other', () => {
+describe('the teardowns link to each other', () => {
   const page = (file: string) => readFileSync(join(DOCS, file), 'utf8')
   const within = (html: string, open: string, close: string) => html.slice(html.indexOf(open), html.indexOf(close, html.indexOf(open)))
+  const topbar = (file: string) => within(page(file), '<nav class="topbar"', '</nav>')
 
-  it('links the contract-spend teardown from the main page top bar and footer, and from the addendum footer', () => {
-    expect(within(page('index.html'), '<nav class="topbar"', '</nav>')).toContain('href="contract-spend.html"')
+  it('lists the companion teardowns once on the main page, one line each, and reaches the list from the top bar', () => {
+    const bar = topbar('index.html')
+    expect(bar).toContain('href="#companions">Companion teardowns')
+    expect(bar).toContain('>View source</a>')
+    expect((bar.match(/<a /g) ?? []).length).toBe(2)
+    const foot = within(page('index.html'), '<footer', '</footer>')
+    const list = within(foot, '<p id="companions">', '</ul>')
+    expect(list).toContain('<strong>Companion teardowns.</strong>')
+    const items = [...list.matchAll(/<li>\s*<a href="([a-z-]+\.html)">[^<]+<\/a>\s+tests\s/g)].map((m) => m[1])
+    expect(items).toEqual(['managed-agents.html', 'contract-spend.html', 'claims-check.html', 'guided-buying.html'])
+    expect((list.match(/<li>/g) ?? []).length).toBe(4)
+  })
+
+  it('keeps every top bar short enough for a phone: at most three links and no script', () => {
+    // A layout cannot be measured here. Three short labels is the proxy, and
+    // the measured line counts at 375 px are recorded in DECISIONS.md.
+    const pages = ['index.html', 'managed-agents.html', 'contract-spend.html', 'contract-spend-tool.html', 'claims-check.html', 'guided-buying.html', 'guided-buying-tool.html']
+    for (const file of pages) {
+      const bar = topbar(file)
+      const labels = [...bar.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => (m[1] as string).replace(/&[a-z]+;/g, '.').trim())
+      expect(labels.length, file).toBeGreaterThanOrEqual(2)
+      expect(labels.length, file).toBeLessThanOrEqual(3)
+      expect(labels.join('').length, file).toBeLessThanOrEqual(44)
+      expect(labels[labels.length - 1], file).toBe('View source')
+      expect(bar, file).not.toContain('<script')
+    }
+  })
+
+  it('links the contract-spend teardown from the main page and from the addendum footer', () => {
     expect(within(page('index.html'), '<footer', '</footer>')).toContain('href="contract-spend.html"')
     expect(within(page('managed-agents.html'), '<footer', '</footer>')).toContain('href="contract-spend.html"')
   })
@@ -147,13 +175,23 @@ describe('the two teardowns link to each other', () => {
   })
 
   it('links the claims-check teardown from the other three pages, and back from it', () => {
-    expect(within(page('index.html'), '<nav class="topbar"', '</nav>')).toContain('href="claims-check.html"')
     for (const file of ['index.html', 'managed-agents.html', 'contract-spend.html']) expect(within(page(file), '<footer', '</footer>'), file).toContain('href="claims-check.html"')
     const bar = within(page('claims-check.html'), '<nav class="topbar"', '</nav>')
     expect(bar).toContain('href="index.html"')
     expect(bar).toContain('>View source</a>')
     const foot = within(page('claims-check.html'), '<footer', '</footer>')
     for (const href of ['index.html', 'managed-agents.html', 'contract-spend.html']) expect(foot, href).toContain(`href="${href}"`)
+  })
+
+  it('links the guided-buying teardown from the other four pages, and back from it, and on to its tool and its source', () => {
+    for (const file of ['index.html', 'managed-agents.html', 'contract-spend.html', 'claims-check.html']) expect(within(page(file), '<footer', '</footer>'), file).toContain('href="guided-buying.html"')
+    const bar = topbar('guided-buying.html')
+    expect(bar).toContain('href="index.html"')
+    expect(bar).toContain('href="guided-buying-tool.html">Try the tool')
+    expect(bar).toContain('>View source</a>')
+    const foot = within(page('guided-buying.html'), '<footer', '</footer>')
+    for (const href of ['guided-buying-tool.html', 'index.html', 'managed-agents.html', 'contract-spend.html', 'claims-check.html']) expect(foot, href).toContain(`href="${href}"`)
+    expect(topbar('guided-buying-tool.html')).toContain('href="guided-buying.html"')
   })
 
   it('says on the main page and the addendum that the check of claims now exists, with a link, and no longer that it is not built', () => {
