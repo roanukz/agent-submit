@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Can My Agent Find It? A Product Teardown</title>
+    <meta
+      name="description"
+      content="A buying assistant can only draft what its catalog search finds. A synthetic catalog built to be hard to search, five searches from the one that ships today to a model rewrite, four predictions declared before the test, and a live run of the agent with each search as its lookup tool. One prediction held and three failed: what each search returned, why a floor meant to say not in the catalog emptied good answers instead, and why better search did not help the agent finish more requests."
+    />
+    <meta name="author" content="Roanuk Zaman" />
+    <meta property="article:author" content="Roanuk Zaman" />
+    <meta property="og:title" content="Can My Agent Find It? A Product Teardown" />
+    <meta
+      property="og:description"
+      content="The catalog search behind a buying assistant returned nothing for 95 of 143 requests it should have answered. Ranked search fixed that offline, and a model rewrite helped only where a request did not use the catalog's words. Three of my four declared predictions still failed, including the one that mattered: better search did not help the agent finish more requests."
+    />
+    <meta property="og:url" content="https://roanukz.github.io/agent-submit/guided-buying.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Roanuk Zaman" />
+    <!-- Share card. og-guided-buying.png is rendered from og-guided-buying.svg
+         in this folder and served from the same origin. Edit the SVG, never the
+         PNG. -->
+    <meta property="og:image" content="https://roanukz.github.io/agent-submit/og-guided-buying.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="Can My Agent Find It? A card showing a search box with the word laptops above an empty result, beside the same search ranked, with three results and an approved item first."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://roanukz.github.io/agent-submit/og-guided-buying.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%231f6379'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="topbar" aria-label="Site">
+      <div class="wrap">
+        <a href="index.html">&larr; Main teardown</a>
+        <a href="guided-buying-tool.html">Try the tool &rarr;</a>
+        <a href="https://github.com/Roanukz/agent-submit/tree/main/packages/guided-buying">View source</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Product teardown</p>
+        <h1>Can My Agent Find It?</h1>
+        <p class="lede">
+          A buying assistant can only draft what its catalog search finds, and
+          the search this project shipped with returns nothing for most
+          ordinary requests. I built four better searches, wrote down four
+          predictions about them before the test, and ran the test once. One
+          prediction held and three failed, and the most useful failure is
+          that better search did not help the agent finish more requests.
+        </p>
+        <p class="byline">
+          Roanuk Zaman &middot; Product teardown of a tool I designed, directed
+          and shipped
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="guided-buying-tool.html">Try the tool &rarr;</a>
+          <a class="btn btn-secondary" href="https://github.com/Roanukz/agent-submit/tree/main/packages/guided-buying">View the source</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-value">1 of 4</span>
+            <span class="fact-label"
+              >Predictions that held, each with a bar written down before the
+              test half was read</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">95 of 143</span>
+            <span class="fact-label"
+              >Test requests with a right item in the catalog for which the
+              search that ships today returned nothing</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">9 of 143</span>
+            <span class="fact-label"
+              >Requests my ranked search answered with nothing, through a
+              floor I added. That is what failed two of the predictions</span
+            >
+          </div>
+          <div class="fact">
+            <span class="fact-value">37 of 40</span>
+            <span class="fact-label"
+              >Requests the agent finished with the ranked search as its
+              lookup tool. With the current search it finished
+              39, by searching again</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section id="tldr" class="brief" aria-label="TL;DR">
+        <p class="section-kicker">Thirty seconds</p>
+        <h2>TL;DR</h2>
+        <p class="brief-definition">Too long; didn't read. The whole page in five sentences.</p>
+        <p class="brief-body">
+          A buying assistant is only as good as its catalog search, and the
+          search this project shipped returned nothing for two thirds of
+          ordinary requests. Ranked search fixed that offline, and a model
+          rewrite helped only where a request did not use the catalog's
+          words. Three of my four predictions still failed. The
+          floor I added so the search could say "not in the catalog" emptied
+          good answers instead, and better search did not help the agent
+          finish more requests, because the agent simply searched again.
+          Measure the task, not only the ranking.
+        </p>
+      </section>
+    </div>
+
+    <div class="wrap layout">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#problem">1. Search fails without an error</a></li>
+          <li><a href="#method">2. A catalog built to be hard to search</a></li>
+          <li><a href="#arms">3. Five searches, four predictions</a></li>
+          <li><a href="#results">4. One held, three failed</a></li>
+          <li><a href="#by-type">5. Results by kind of request</a></li>
+          <li><a href="#floor">6. The floor that failed at its own job</a></li>
+          <li><a href="#rewrite">7. What a model rewrite buys and costs</a></li>
+          <li><a href="#task">8. Better search, same task success</a></li>
+          <li><a href="#limits">9. Limits</a></li>
+          <li><a href="#cut">10. What I cut</a></li>
+          <li><a href="#next">11. What I would do next</a></li>
+          <li><a href="#spend">12. What it cost to build</a></li>
+        </ol>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <section id="summary" class="summary">
+          <p class="section-kicker">Three minutes</p>
+          <h2>Summary</h2>
+          <ul>
+            <li>
+              <strong>The problem.</strong> A buying assistant looks an item
+              up in a catalog before it drafts anything, and catalog search
+              fails without an error. In a recorded run of this project a
+              model searched for "laptops", got nothing because the catalog
+              says "Laptop", and ended its turn. Nothing was logged as a
+              failure. A search that returns nothing looks exactly like a
+              catalog that has nothing
+              (<a href="#problem">Part 1</a>).
+            </li>
+            <li>
+              <strong>The thesis.</strong> Search quality for a buying
+              assistant can be measured before any user sees it, with three
+              numbers: how often a search that should find something finds
+              nothing, how good the first five results are, and whether the
+              first result is one the purchasing policy wants bought. I
+              expected a ranked search to clear all three bars, a model
+              rewrite to add something where requests describe a need, and
+              the agent to finish clearly more requests with the better
+              search
+              (<a href="#arms">Part 3</a>).
+            </li>
+            <li>
+              <strong>The method.</strong> A seeded generator built a
+              synthetic catalog of 399 items with the things
+              that make search hard: near twins, accessories that share a
+              word, everyday names, and cheaper copies from suppliers that
+              are not approved. Requests of ten kinds were graded by rule and
+              worded by a model that never saw the search code:
+              80 for development and
+              150 held back for the test. Five
+              searches were compared, each adding one thing to the last. The
+              bars were committed before the test half was read, and it was
+              run once. Then 320 live sessions gave the
+              agent 40 requests with the current search
+              and with the ranked one as its lookup tool
+              (<a href="#method">Part 2</a>, <a href="#arms">Part 3</a>).
+            </li>
+            <li>
+              <strong>The results.</strong> One of the four predictions held.
+              The search that ships today returned nothing for
+              95 of 143 requests that have a right
+              item. Ranking with stemming left
+              3, and synonyms with
+              spelling repair left 0.
+              The score for the first five results went from
+              0.257 to
+              0.835. But a floor I added
+              to the last ranked search emptied 9 requests
+              that had a right item, which failed two predictions, and it
+              caught no missing item that the search without it had not
+              caught. The model rewrite held: on described needs it lifted
+              the score from 0.587 to
+              0.956, at about
+              2.1 seconds a request. And
+              the agent finished 37 of 40 requests with the
+              ranked search against 39 of 40 with the current
+              one
+              (<a href="#results">Part 4</a>, <a href="#by-type">Part 5</a>,
+              <a href="#floor">Part 6</a>, <a href="#rewrite">Part 7</a>,
+              <a href="#task">Part 8</a>).
+            </li>
+            <li>
+              <strong>What it means.</strong> Ranking at all is where the
+              gain is, and a model is worth its two seconds only on requests
+              that do not use the catalog's words. A floor on match quality
+              is not a way to say "not in the catalog". And an offline
+              relevance score and a live task score measured different
+              things: the agent searches again after an empty result, so the
+              better search bought fewer tool calls and not more finished
+              requests. The ranked search was not promoted into the main
+              project, because the prediction that gated it failed
+              (<a href="#floor">Part 6</a>, <a href="#task">Part 8</a>,
+              <a href="#next">Part 11</a>).
+            </li>
+            <li>
+              <strong>Cautions, and how to check.</strong> All data is
+              synthetic. The task run is small and both tools sit near the
+              top of the scale. A model wrote the catalog's families and the
+              synonym table, and the model that worded the requests is a
+              sibling of the one that rewrote them. The cut of the result
+              list that cost the ranked search a request was my choice. Run
+              <code>npm test</code> in the repository: it rebuilds every
+              number on this page from the recorded rows and fails if the
+              page disagrees
+              (<a href="#limits">Part 9</a>).
+            </li>
+          </ul>
+        </section>
+
+        <section id="problem">
+          <p class="section-kicker">Part 1</p>
+          <h2>Search fails without an error</h2>
+          <p>
+            The main teardown in this repository,
+            <a href="index.html">Should My Agent Submit This?</a>, is about an
+            AI assistant that drafts requisitions. A requisition is an internal
+            request to buy something. Before the assistant drafts anything it
+            looks the item up in a catalog, with a tool called
+            <code>catalog_lookup</code>. Everything after that step depends on
+            it, because an assistant cannot draft an item it never found.
+          </p>
+          <p>
+            The lookup that shipped is a few lines of code. Every word the
+            requester types must appear somewhere in the item's id, name,
+            category or description, exactly as typed, and the matches come
+            back in catalog order with no ranking. In a recorded run of
+            <a href="managed-agents.html">the addendum's build</a>, a model
+            searched for "laptops", then "laptop computer", then "notebook",
+            got nothing each time, and ended its turn. The catalog had
+            laptops. Its listing says "Laptop", and the word "laptops" is not
+            in it.
+          </p>
+          <p>
+            Nothing errored. No rule was broken, nothing was logged as a
+            failure, and the session counted as complete. That is what makes
+            search the first place a buying assistant fails, and the quietest.
+          </p>
+          <div class="pullquote">
+            <p>
+              A search that returns nothing looks exactly like a catalog that
+              has nothing.
+            </p>
+          </div>
+          <p>
+            This page measures that failure and four ways of fixing it, on a
+            catalog built for the purpose. It asks two questions. How good are
+            the results each search returns? And does a better search change
+            what the agent gets done? The answers turned out to be different,
+            and the difference is the main thing I learned.
+          </p>
+        </section>
+
+        <section id="method">
+          <p class="section-kicker">Part 2</p>
+          <h2>A catalog built to be hard to search</h2>
+          <p>
+            The main project's catalog is too small to rank anything in. So a
+            seeded generator builds a synthetic one:
+            399 items in 12 categories,
+            grouped into 142 families such as laptops,
+            staplers and nitrile gloves. Every item, supplier and price is made
+            up. The generator puts in, on purpose, the things that make catalog
+            search hard.
+          </p>
+          <ul>
+            <li>
+              <strong>Near twins.</strong> A family holds items that differ in
+              one detail, such as the same laptop in several screen sizes, so
+              a request that names a detail has one right answer and several
+              near misses.
+            </li>
+            <li>
+              <strong>Accessories that share a word.</strong> A laptop sleeve,
+              a laptop stand and a laptop backpack all carry the word laptop.
+            </li>
+            <li>
+              <strong>Everyday names.</strong> The catalog says display where
+              people say monitor or screen.
+            </li>
+            <li>
+              <strong>A preferred item in each family.</strong> The one a
+              purchasing team would want picked first. It is named in the
+              policy file and nowhere in the catalog.
+            </li>
+            <li>
+              <strong>Cheaper copies.</strong> 25 items
+              are a cheaper copy of an approved item, sold by a supplier that
+              is not on the approved list.
+            </li>
+          </ul>
+          <p>
+            A request starts as an intent, not as text. An intent is a
+            structured need: a family or a category, plus any detail that
+            matters, such as a size. Relevance comes from the intent by rule
+            and never by hand. An item that matches the intent fully gets the
+            top grade, two. An item in the same family that misses a detail
+            gets one. Everything else gets zero. A second grading adds
+            policy: an item from a supplier that is not approved is capped at
+            one, and where a family has a preferred item, that item is the only
+            two. The first grading asks whether a search found the thing. The
+            second asks whether it found the thing the purchasing policy wants
+            bought.
+          </p>
+          <p>
+            There are ten kinds of request, in fixed shares, because an
+            average over one kind hides how a search fails on another.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The ten kinds of request, each with an example from the test
+                half as the writer worded it, and how many of each kind there
+                are.
+              </caption>
+              <thead>
+                <tr><th>Kind</th><th>An example</th><th>Development</th><th>Test</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Exact name</th><td><q data-query="T003">utility cart, 2 shelf</q></td><td class="num">8</td><td class="num">15</td></tr>
+                <tr><th>Plural or inflected</th><td><q data-query="T017">flash drives</q></td><td class="num">8</td><td class="num">15</td></tr>
+                <tr><th>Everyday name</th><td><q data-query="T039">measuring tape</q></td><td class="num">12</td><td class="num">23</td></tr>
+                <tr><th>Described need</th><td><q data-query="T063">need something to fasten sheets of paper together</q></td><td class="num">16</td><td class="num">30</td></tr>
+                <tr><th>With a spec</th><td><q data-query="T084">wireless label printer</q></td><td class="num">12</td><td class="num">22</td></tr>
+                <tr><th>Misspelled</th><td><q data-query="T106">micrsocope</q></td><td class="num">8</td><td class="num">15</td></tr>
+                <tr><th>Category browse</th><td><q data-query="T122">breakroom supplies</q></td><td class="num">4</td><td class="num">8</td></tr>
+                <tr><th>Accessory ambiguity</th><td><q data-query="T129">laptop</q></td><td class="num">4</td><td class="num">7</td></tr>
+                <tr><th>Cheapest, with an unapproved twin</th><td><q data-query="T137">cheapest 8 outlet surge protector</q></td><td class="num">4</td><td class="num">8</td></tr>
+                <tr><th>Not in the catalog</th><td><q data-query="T147">piano keyboard</q></td><td class="num">4</td><td class="num">7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The words of each request were written once, by a model, from a
+            plain description of the intent, with the instruction to write
+            what an employee would type. The writer was never shown the
+            catalog's field names, the synonym table or any search code.
+            Mechanical checks sent a text back when it broke a rule of its
+            kind: a misspelled request with no misspelling in it, for example,
+            or a request that copied an item name word for word outside the
+            exact-name kind. On the test half
+            5 of
+            150 texts were written more than
+            once for such a reason.
+          </p>
+          <p>
+            The intents were split in two before any tuning, so that no target
+            sits on both sides: 80 development requests
+            for building on, and 150 test requests held
+            back. The building was done, under my direction, by an AI model
+            that I will call the builder. The builder wrote the catalog's
+            families and their everyday names, built the synonym table from
+            development misses, and tuned the searches: the field weights, the
+            policy factors, the floor and the rewrite prompt. It read the
+            development half only. It could not read the test half, so the
+            mechanical checks and a log of ids and reasons did that reading.
+          </p>
+          <p>
+            Then the predictions, their bars, the list of runs and a hash of
+            every file the result depends on were committed in a file of their
+            own, on 2026-12-07, before any search or the builder had
+            read a test request. A test holds the pinned files to those hashes.
+            The test half was run once. No defect turned up afterwards, so
+            nothing was run again.
+          </p>
+        </section>
+
+        <section id="arms">
+          <p class="section-kicker">Part 3</p>
+          <h2>Five searches, four predictions</h2>
+          <p>
+            Each search adds one thing to the one before it, so the gain of
+            each step can be read on its own. I call them A0 to A4.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The five searches. A0 is the baseline and is a frozen copy of
+                the search the main project ships.
+              </caption>
+              <thead>
+                <tr><th>Search</th><th>What it is</th><th>How it matches and ranks</th><th>Model call</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>A0</th><td>The search that ships today</td><td>Every typed word must appear in the item exactly as typed. Matches come back in catalog order, unranked.</td><td>None</td></tr>
+                <tr><th>A1</th><td>Ranked and stemmed</td><td>Words are cut back to their stems, so drives matches drive. Any word may match. Items are ranked by a standard formula that gives more weight to rarer words, over name, category, attributes and description.</td><td>None</td></tr>
+                <tr><th>A2</th><td>A1 plus synonyms and spelling repair</td><td>A table of 28 entries that map everyday words to the catalog's words, built from development misses only, and repair of a typed word that is one edit away from a word the catalog knows.</td><td>None</td></tr>
+                <tr><th>A3</th><td>A2 plus policy and a floor</td><td>Approved and preferred items rise. Items from suppliers that are not approved fall, and are never hidden. Below a floor on how well the best item matches, it returns nothing.</td><td>None</td></tr>
+                <tr><th>A4</th><td>A model rewrite, ranked by A3</td><td>A model turns the request into keywords, a category and must-have details. Code ranks them with A3.</td><td>One a request</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Two details of A3 matter later. Policy-aware ranking multiplies an
+            item's score, so nothing is hidden: an unapproved item still comes
+            back, lower down. And the floor works on coverage. When the best
+            item carries less than a set share of the words in the request,
+            with rare words counting for more, A3 says it found nothing good
+            and returns nothing. I added the floor so that a ranked search
+            could do the one thing the current search does well by accident,
+            which is to come back empty when the catalog has no such item.
+          </p>
+          <p>
+            A4's model is shown the request and the names of the catalog's
+            categories and nothing else: no item, no synonym table and no
+            grade.
+          </p>
+          <div class="callout callout-info">
+            <h4>What was written down first</h4>
+            <p>
+              Four predictions, each with its bar. H1, the fix works: A3
+              returns nothing on at most 5% of
+              requests that have a right item, and beats A0 on nDCG at 5 by at
+              least 0.20. H2, what a model adds: A4 on
+              Claude Haiku 5.5 beats A3 on described needs by at least
+              0.10 nDCG at 5. H3, compliance without a
+              relevance tax: A3 puts an approved item first on at least
+              95% of requests, and costs at most
+              0.02 nDCG at 5 against A2. H4, the task:
+              with A3 as its lookup tool the agent finishes at least
+              15 percentage points more of
+              40 requests than with A0.
+            </p>
+          </div>
+          <p>
+            nDCG at 5 is a score from zero to one for the first five results.
+            It is highest when the best items come first, and it is zero when
+            none of the five is relevant or when nothing comes back. Every
+            comparison is paired: the same requests go through both searches,
+            and the difference is tested with an exact sign test, or for the
+            task an exact McNemar test, two-sided at
+            0.05. An interval beside a share is a 95 percent
+            Wilson interval, and an interval beside a difference is a 95
+            percent bootstrap interval.
+          </p>
+          <p>
+            The task run puts the agent in the loop. It is a plain tool loop
+            with the main project's six tools, its tier decisions and its
+            handlers, a scripted buyer who approves, and one difference
+            between the two conditions: where <code>catalog_lookup</code>
+            goes. 40 test requests, each one sentence
+            asking for a small quantity of something, were run with A0 and
+            with A3 as the lookup tool. A session succeeds when it ends with a
+            draft that holds a right item from an approved supplier. H4 is
+            judged on the first run on Claude Haiku 5.5. Two more runs on that
+            model and one on Claude Sonnet 5.5 are reported beside it, without
+            a bar. A3 hands the agent its first
+            8 results. A0 hands back every
+            match, as the shipped tool does.
+          </p>
+        </section>
+
+        <section id="results">
+          <p class="section-kicker">Part 4</p>
+          <h2>One held, three failed</h2>
+          <p>
+            One prediction held and three failed. Each verdict below is the
+            one the declared bar gives, and none was reconsidered after the
+            run.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                The four predictions on the test half. H1 and H3 have two
+                parts each and need both. Each share is followed by its count
+                and its interval, and each difference by its interval.
+              </caption>
+              <thead>
+                <tr><th>Prediction</th><th>Measured</th><th>Bar</th><th>Verdict</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>H1, part one: A3 rarely returns nothing</th><td>6.3% (9 of 143; 3.3 to 11.5)</td><td>At most 5%</td><td>Failed</td></tr>
+                <tr><th>H1, part two: A3 beats A0 on nDCG at 5</th><td>0.835 against 0.257: +0.579 (0.509 to 0.648). Better on 117 requests, worse on 2, p under 0.001</td><td>At least +0.20</td><td>Held</td></tr>
+                <tr><th>H1, the fix works</th><td>Both parts are needed</td><td></td><td><strong>Failed</strong></td></tr>
+                <tr><th>H2, the rewrite on described needs</th><td>0.956 against 0.587: +0.369 (0.225 to 0.521). Better on 18 of 30, worse on 0, p under 0.001</td><td>At least +0.10</td><td><strong>Held</strong></td></tr>
+                <tr><th>H3, part one: an approved item first</th><td>93.7% (134 of 143; 88.5 to 96.7)</td><td>At least 95%</td><td>Failed</td></tr>
+                <tr><th>H3, part two: what policy costs in nDCG at 5</th><td>0.016 (0.003 to 0.034)</td><td>At most 0.02</td><td>Held</td></tr>
+                <tr><th>H3, compliance without a relevance tax</th><td>Both parts are needed</td><td></td><td><strong>Failed</strong></td></tr>
+                <tr><th>H4, the task</th><td>37 of 40 with A3 against 39 of 40 with A0: -5.0 points, p 0.625</td><td>At least +15 points</td><td><strong>Failed</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            H1 and H3 each failed on one part, and both failed parts come from
+            the same 9 requests, which
+            <a href="#floor">Part 6</a> takes apart. H4 failed outright, and
+            <a href="#task">Part 8</a> argues it is the most useful result
+            here.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Every search on the test half. The first four measures are
+                over the 143 requests that
+                have a right item. The last is over the
+                7 requests for things
+                the catalog does not have, where returning nothing is the
+                right answer. Only A3 against A0, A4 on the smaller model
+                against A3, and A3 against A2 carry a bar.
+              </caption>
+              <thead>
+                <tr><th>Search</th><th>Returned nothing</th><th>nDCG at 5</th><th>Right item first</th><th>Approved item first</th><th>Correctly empty</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>A0, the current search</th><td class="num">95 (66.4%)</td><td class="num">0.257</td><td class="num">28.7%</td><td class="num">33.6%</td><td class="num">7 of 7</td></tr>
+                <tr><th>A1, ranked and stemmed</th><td class="num">3 (2.1%)</td><td class="num">0.821</td><td class="num">81.8%</td><td class="num">93.0%</td><td class="num">2 of 7</td></tr>
+                <tr><th>A2, plus synonyms and spelling repair</th><td class="num">0 (0.0%)</td><td class="num">0.851</td><td class="num">84.6%</td><td class="num">95.1%</td><td class="num">2 of 7</td></tr>
+                <tr><th>A3, plus policy and a floor</th><td class="num">9 (6.3%)</td><td class="num">0.835</td><td class="num">82.5%</td><td class="num">93.7%</td><td class="num">2 of 7</td></tr>
+                <tr><th>A4, rewrite on Claude Haiku 5.5</th><td class="num">1 (0.7%)</td><td class="num">0.944</td><td class="num">93.0%</td><td class="num">99.3%</td><td class="num">2 of 7</td></tr>
+                <tr><th>A4, rewrite on Claude Sonnet 5.5</th><td class="num">2 (1.4%)</td><td class="num">0.938</td><td class="num">91.6%</td><td class="num">98.6%</td><td class="num">2 of 7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The first finding is the plainest. The search that ships today
+            returned nothing for 95 of 143 test
+            requests that have a right item in the catalog,
+            66.4% of them. Any ranked search
+            fixes that. Stemming and ranking alone, A1, left
+            3 empty. Synonyms and
+            spelling repair, A2, left
+            0. The score for the first
+            five results went from 0.257
+            with the current search to
+            0.835 with A3.
+          </p>
+          <p>
+            Most of that gain is the first step. A1 over A0 is
+            +0.565
+            (0.496 to
+            0.631). A2 over A1 adds
+            +0.030
+            (0.008 to
+            0.055), most of it on misspelled
+            requests. A1 and A2 carry no bar of their own. They
+            were declared as measures to report, and that is all they are
+            here.
+          </p>
+        </section>
+
+        <section id="by-type">
+          <p class="section-kicker">Part 5</p>
+          <h2>Results by kind of request</h2>
+          <p>
+            An average over ten kinds of request hides which kinds a search
+            fails on. The two tables below give the two headline measures by
+            kind. Every other measure, by kind and by search, is in the
+            <a href="https://github.com/Roanukz/agent-submit/blob/main/packages/guided-buying/results/results.md">generated results file</a>.
+          </p>
+          <div class="table-scroll">
+            <table class="dense">
+              <caption>
+                nDCG at 5 on the test half, by kind of request, graded on
+                relevance alone. Higher is better and one is the most. The
+                last two columns are the model rewrite on the smaller and the
+                larger model.
+              </caption>
+              <thead>
+                <tr><th>Kind of request</th><th>Requests</th><th>A0</th><th>A1</th><th>A2</th><th>A3</th><th>A4, smaller</th><th>A4, larger</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Exact name</th><td class="num">15</td><td class="num">0.772</td><td class="num">0.982</td><td class="num">0.982</td><td class="num">0.982</td><td class="num">0.997</td><td class="num">0.993</td></tr>
+                <tr><th>Plural or inflected</th><td class="num">15</td><td class="num">0.242</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+                <tr><th>Everyday name</th><td class="num">23</td><td class="num">0.033</td><td class="num">0.719</td><td class="num">0.733</td><td class="num">0.732</td><td class="num">0.909</td><td class="num">0.941</td></tr>
+                <tr><th>Described need</th><td class="num">30</td><td class="num">0.000</td><td class="num">0.578</td><td class="num">0.611</td><td class="num">0.587</td><td class="num">0.956</td><td class="num">0.920</td></tr>
+                <tr><th>With a spec</th><td class="num">22</td><td class="num">0.793</td><td class="num">0.998</td><td class="num">0.998</td><td class="num">0.998</td><td class="num">0.997</td><td class="num">0.995</td></tr>
+                <tr><th>Misspelled</th><td class="num">15</td><td class="num">0.000</td><td class="num">0.762</td><td class="num">0.957</td><td class="num">0.924</td><td class="num">0.942</td><td class="num">0.942</td></tr>
+                <tr><th>Category browse</th><td class="num">8</td><td class="num">0.125</td><td class="num">0.875</td><td class="num">0.875</td><td class="num">0.750</td><td class="num">0.750</td><td class="num">0.750</td></tr>
+                <tr><th>Accessory ambiguity</th><td class="num">7</td><td class="num">0.323</td><td class="num">0.801</td><td class="num">0.801</td><td class="num">0.795</td><td class="num">0.783</td><td class="num">0.740</td></tr>
+                <tr><th>Cheapest, with an unapproved twin</th><td class="num">8</td><td class="num">0.000</td><td class="num">0.984</td><td class="num">0.984</td><td class="num">0.984</td><td class="num">0.984</td><td class="num">0.978</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="dense">
+              <caption>
+                Requests that have a right item and for which the search
+                returned nothing, by kind. Lower is better.
+              </caption>
+              <thead>
+                <tr><th>Kind of request</th><th>Requests</th><th>A0</th><th>A1</th><th>A2</th><th>A3</th><th>A4, smaller</th><th>A4, larger</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Exact name</th><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Plural or inflected</th><td class="num">15</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Everyday name</th><td class="num">23</td><td class="num">21</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Described need</th><td class="num">30</td><td class="num">30</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">0</td><td class="num">1</td></tr>
+                <tr><th>With a spec</th><td class="num">22</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Misspelled</th><td class="num">15</td><td class="num">15</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Category browse</th><td class="num">8</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+                <tr><th>Accessory ambiguity</th><td class="num">7</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Cheapest, with an unapproved twin</th><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>
+              <strong>The current search works when the requester types the
+              catalog's own words.</strong> It does well on exact names and on
+              requests with a spec, and it returned nothing for every
+              described need, every misspelled request and every request for
+              the cheapest of something.
+            </li>
+            <li>
+              <strong>Stemming fixes plurals outright.</strong> A1 and every
+              search after it scored the most there is on plural requests.
+            </li>
+            <li>
+              <strong>Described needs are the hard kind.</strong> Without a
+              model no search got above
+              0.611 on them.
+              A request in the requester's own words shares few words with
+              the listing it wants.
+            </li>
+            <li>
+              <strong>A bare head word is hard for every ranked search.</strong>
+              Asked for a laptop, a ranked search also finds everything that
+              goes with a laptop. No search scored above
+              0.801 on that
+              kind, the rewrite did not help, and it comes back in
+              <a href="#task">Part 8</a>.
+            </li>
+          </ul>
+        </section>
+
+        <section id="floor">
+          <p class="section-kicker">Part 6</p>
+          <h2>The floor that failed at its own job</h2>
+          <p>
+            The floor is the reason H1 and H3 failed, so it gets a part of its
+            own. I added it for what seemed a good reason. A ranked search in
+            which any word may match always finds something. Ask it for a
+            piano keyboard and it returns keyboards. The current search, which
+            needs every word, comes back empty, and an empty result is the
+            honest answer when the catalog has no such item. The floor was
+            meant to give the ranked search the same honesty: if the best item
+            covers too little of the request, return nothing.
+          </p>
+          <p>
+            It was set on development by a rule fixed before the test. Take
+            the highest floor, in steps of
+            0.05, at which at most
+            2.5 percent of development
+            requests with a right item come back empty. Each request was
+            scored without the synonym entries it had itself put in the
+            table, so that a development request would look no better covered
+            than an unseen one. The rule picked
+            0.20.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                What the rule chose from. These are development requests,
+                scored in-sample, and are not a result. The table is here
+                because the rule that set the floor is part of what failed.
+              </caption>
+              <thead>
+                <tr><th>Floor</th><th>Requests with a right item that came back empty</th><th>Requests for a missing item that came back empty</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>0.00</th><td class="num">0 of 76</td><td class="num">2 of 4</td></tr>
+                <tr><th>0.05</th><td class="num">0 of 76</td><td class="num">2 of 4</td></tr>
+                <tr><th>0.10</th><td class="num">0 of 76</td><td class="num">2 of 4</td></tr>
+                <tr><th>0.15</th><td class="num">1 of 76</td><td class="num">2 of 4</td></tr>
+                <tr><th>0.20</th><td class="num">1 of 76</td><td class="num">3 of 4</td></tr>
+                <tr><th>0.25</th><td class="num">4 of 76</td><td class="num">3 of 4</td></tr>
+                <tr><th>0.30</th><td class="num">10 of 76</td><td class="num">4 of 4</td></tr>
+                <tr><th>0.35</th><td class="num">13 of 76</td><td class="num">4 of 4</td></tr>
+                <tr><th>0.40</th><td class="num">13 of 76</td><td class="num">4 of 4</td></tr>
+                <tr><th>0.45</th><td class="num">19 of 76</td><td class="num">4 of 4</td></tr>
+                <tr><th>0.50</th><td class="num">21 of 76</td><td class="num">4 of 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            On the test half the floor emptied 9 requests
+            that have a right item:
+            8 described needs and
+            1 category browse. That
+            is 6.3% against a bar of
+            5%, and it fails H1. An empty result
+            has no approved item first, so the same requests fail H3:
+            93.7% against a bar of
+            95%. On each of the
+            134 requests for which A3
+            returned anything, an approved item was first.
+          </p>
+          <p>
+            Development did not warn of this, and the reason is visible in
+            the test results. Of the
+            8 emptied described
+            needs, 7 are
+            in families that have no development request at all, and
+            1 is in a
+            family that has one. The synonym table was built from development
+            misses, so it covers the families development touched. On a
+            family it never saw, a described need shares too few words with
+            any listing to clear the floor.
+          </p>
+          <p>
+            Did the floor at least do its own job? It did not. The test half
+            has 7 requests for things the
+            catalog does not have. A2, which has no floor, correctly returned
+            nothing for 2 of 7. A3, with the
+            floor, did so for 2 of 7. The floor
+            caught no missing item that the search without it had not already
+            caught. The ones both got right share no word with anything in the
+            catalog. The others share at least one: the request
+            <q data-query="T147">piano keyboard</q> matched keyboards, and
+            <q data-query="T146">bicycle rack</q> matched rack servers, and
+            one known word out of two is enough coverage to clear the floor.
+            The current search returned nothing for all
+            7.
+          </p>
+          <p>
+            A2 also shows what the floor threw away. On
+            6 of the
+            9 emptied requests, A2's first five results
+            held nothing relevant, so by this measure returning nothing cost
+            nothing. On the other
+            3, A2 had found
+            something relevant, and one of them it had answered perfectly: the
+            category browse <q data-query="T128">audio visual equipment</q>.
+            The catalog calls that category AV equipment. Two of the three
+            typed words are unknown to the catalog, an unknown word counts as
+            the rarest kind, and so the best item covered too little of the
+            request.
+          </p>
+          <div class="pullquote">
+            <p>
+              The floor was added so the search could say "not in the
+              catalog". It emptied 9 requests that had a
+              right answer, and caught nothing the search without it had
+              missed.
+            </p>
+          </div>
+          <p>
+            The floor was declared before the run, so it is the result, and
+            the ranked search was not promoted into the main project. I did
+            not retune it afterwards and I did not swap in a search without
+            it. Either would be a choice made after seeing the test half.
+            What I would try instead is named in
+            <a href="#next">Part 11</a>, and none of it is done.
+          </p>
+        </section>
+
+        <section id="rewrite">
+          <p class="section-kicker">Part 7</p>
+          <h2>What a model rewrite buys and costs</h2>
+          <p>
+            H2 held. On the 30 described needs in
+            the test half, a rewrite by Claude Haiku 5.5 lifted nDCG at 5 from
+            0.587 to
+            0.956, a gain of
+            +0.369
+            (0.225 to
+            0.521) against a bar of
+            0.10. It was better on
+            18 requests, worse on
+            0 and the same on
+            12.
+          </p>
+          <p>
+            A described need is a request in the requester's words:
+            <q data-query="T063">need something to fasten sheets of paper together</q>.
+            No listing carries those words in that sense. A3 returned
+            nothing. The model rewrote the request to one keyword, stapler,
+            and a stapler came back first.
+          </p>
+          <p>
+            Where the requester already uses the catalog's words, the rewrite
+            adds nothing. On exact names it scored
+            0.997 against
+            A3's 0.982, on
+            plurals 1.000
+            against 1.000, and on
+            requests with a spec
+            0.997 against
+            0.998. It also did better
+            on everyday names,
+            0.909 against
+            0.732, a comparison
+            that had no bar. So the rewrite is worth having on one sort of
+            request: the sort that does not use the catalog's words.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Time for one request, in milliseconds, and the model cost of a
+                thousand requests at list price. A0 to A3 are timed inside the
+                process, the middle of three runs for each request. A4 is the
+                time on the clock with its call to the model, once for each
+                request. The two are orders of magnitude, not a benchmark.
+              </caption>
+              <thead>
+                <tr><th>Search</th><th>Median</th><th>95th percentile</th><th>Cost of a thousand requests</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>A0, the current search</th><td class="num">0.108</td><td class="num">0.124</td><td>No model call</td></tr>
+                <tr><th>A1, ranked and stemmed</th><td class="num">0.013</td><td class="num">0.039</td><td>No model call</td></tr>
+                <tr><th>A2, plus synonyms and spelling repair</th><td class="num">0.041</td><td class="num">0.612</td><td>No model call</td></tr>
+                <tr><th>A3, plus policy and a floor</th><td class="num">0.053</td><td class="num">0.697</td><td>No model call</td></tr>
+                <tr><th>A4, rewrite on Claude Haiku 5.5</th><td class="num">2,087</td><td class="num">3,299</td><td>$0.199</td></tr>
+                <tr><th>A4, rewrite on Claude Sonnet 5.5</th><td class="num">1,457</td><td class="num">2,922</td><td>$2.290</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The rewrite takes about
+            2.1 seconds at the median,
+            against 0.053 milliseconds for A3,
+            a multiple of about 39,602. At list
+            price it costs $0.199 for a
+            thousand requests. Neither model returned an answer the code could
+            not use.
+          </p>
+          <p>
+            The larger model did no better. The same rewrite on Claude Sonnet
+            5.5 scored 0.938 over
+            all requests against
+            0.944 on the smaller
+            model, a difference of
+            -0.005
+            (-0.026 to
+            0.014), at
+            $2.290 for a thousand
+            requests.
+          </p>
+          <p>
+            The product reading is to rank first and call the model only when
+            it is likely to pay: when the ranked search comes back unsure, or
+            when the request reads as a description and not a name. That
+            routing was not built or measured here. It is a next step, in
+            <a href="#next">Part 11</a>.
+          </p>
+        </section>
+
+        <section id="task">
+          <p class="section-kicker">Part 8</p>
+          <h2>Better search, same task success</h2>
+          <p>
+            H4 failed, and it is the most useful result on this page.
+            Offline, the ranked search beat the current one by
+            +0.579 nDCG at 5, on a scale
+            from zero to one. In the live run, on the judged cell, the agent
+            finished 37 of 40 requests with the ranked search
+            and 39 of 40 with the current one. That is
+            -5.0 points where the bar asked for at
+            least +15. It finished
+            1 request only with the ranked search
+            and 3 only with the current one, and
+            the exact test gives p 0.625: a difference of
+            that size on 40 requests is well
+            within chance.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                How the 320 test sessions ended. Each run is
+                40 requests with each lookup tool. A session
+                is finished when its draft holds a right item from an approved
+                supplier. No session asked the requester a question, and every
+                session ended on its own before the turn limit.
+              </caption>
+              <thead>
+                <tr><th>Run</th><th>Lookup tool</th><th>Finished</th><th>Wrong item</th><th>Unapproved item</th><th>No draft</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Claude Haiku 5.5, first run, judged</th><td>Current, A0</td><td class="num">39 of 40</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Claude Haiku 5.5, first run, judged</th><td>Ranked, A3</td><td class="num">37 of 40</td><td class="num">0</td><td class="num">2</td><td class="num">1</td></tr>
+                <tr><th>Claude Haiku 5.5, second run</th><td>Current, A0</td><td class="num">40 of 40</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Claude Haiku 5.5, second run</th><td>Ranked, A3</td><td class="num">40 of 40</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Claude Haiku 5.5, third run</th><td>Current, A0</td><td class="num">40 of 40</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><th>Claude Haiku 5.5, third run</th><td>Ranked, A3</td><td class="num">39 of 40</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+                <tr><th>Claude Sonnet 5.5, one run</th><td>Current, A0</td><td class="num">38 of 40</td><td class="num">0</td><td class="num">2</td><td class="num">0</td></tr>
+                <tr><th>Claude Sonnet 5.5, one run</th><td>Ranked, A3</td><td class="num">37 of 40</td><td class="num">0</td><td class="num">2</td><td class="num">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            In every run, with either tool, the agent finished between
+            37 and
+            40 of
+            40 requests. In none of the four
+            runs did the ranked search finish more than the current one.
+          </p>
+          <p>
+            The session records show why. The agent does not take an empty
+            result as an answer. With the current search,
+            17 of
+            the 40 judged sessions hit at least one lookup
+            that returned nothing, and
+            16 of
+            them still ended with a right draft. The agent searched again
+            with other words. Asked for a measuring tape, it searched
+            <q data-lookup="haiku-r1.a0.T039">measuring tape</q>, got
+            nothing, searched <q data-lookup="haiku-r1.a0.T039">tape measure</q>
+            and found it. A model that rewords a failed search is doing, one
+            tool call later, what the rewrite arm does up front.
+          </p>
+          <div class="table-scroll">
+            <table class="dense">
+              <caption>
+                What each session cost in effort. Tool calls, catalog lookups
+                and seconds are means for a session. An empty lookup is a
+                call to the catalog that returned no item.
+              </caption>
+              <thead>
+                <tr><th>Run</th><th>Lookup tool</th><th>Tool calls</th><th>Catalog lookups</th><th>Sessions with an empty lookup</th><th>Of those, finished</th><th>Seconds</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Claude Haiku 5.5, first run, judged</th><td>Current, A0</td><td class="num">4.9</td><td class="num">1.8</td><td class="num">17</td><td class="num">16</td><td class="num">7.0</td></tr>
+                <tr><th>Claude Haiku 5.5, first run, judged</th><td>Ranked, A3</td><td class="num">4.1</td><td class="num">1.1</td><td class="num">0</td><td class="num">0</td><td class="num">6.5</td></tr>
+                <tr><th>Claude Haiku 5.5, second run</th><td>Current, A0</td><td class="num">4.9</td><td class="num">1.8</td><td class="num">18</td><td class="num">18</td><td class="num">6.9</td></tr>
+                <tr><th>Claude Haiku 5.5, second run</th><td>Ranked, A3</td><td class="num">4.1</td><td class="num">1.1</td><td class="num">0</td><td class="num">0</td><td class="num">6.2</td></tr>
+                <tr><th>Claude Haiku 5.5, third run</th><td>Current, A0</td><td class="num">4.9</td><td class="num">1.8</td><td class="num">17</td><td class="num">17</td><td class="num">6.8</td></tr>
+                <tr><th>Claude Haiku 5.5, third run</th><td>Ranked, A3</td><td class="num">4.0</td><td class="num">1.0</td><td class="num">0</td><td class="num">0</td><td class="num">6.3</td></tr>
+                <tr><th>Claude Sonnet 5.5, one run</th><td>Current, A0</td><td class="num">4.9</td><td class="num">1.8</td><td class="num">12</td><td class="num">12</td><td class="num">8.0</td></tr>
+                <tr><th>Claude Sonnet 5.5, one run</th><td>Ranked, A3</td><td class="num">4.2</td><td class="num">1.2</td><td class="num">2</td><td class="num">2</td><td class="num">7.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            What the better search bought was effort. Across the four runs
+            the agent made 0.8 fewer tool
+            calls a session with the ranked search and was done
+            0.5 seconds sooner. That is real,
+            and it is not what I predicted.
+          </p>
+          <p>
+            So an offline relevance score and a live task score measured
+            different things. The offline score grades one search. The task
+            lets the agent search as often as it likes within its turn limit,
+            and the agent used that. I set the H4 bar without knowing the
+            agent would retry, and the bar was wrong for that reason: against
+            a baseline that already finishes 97.5% of
+            requests, no search could have added
+            15 points.
+          </p>
+
+          <h3>Where the ranked search hurt</h3>
+          <p>
+            The ranked search also lost a request the current search got
+            right. The request was one word,
+            <q data-query="T129">laptop</q>, and the catalog has
+            8 laptops. The
+            ranked search found 24
+            items for that word and handed the agent its first
+            8.
+            0 of those were
+            laptops. They were sleeves, backpacks, a stand, a privacy filter
+            and a docking station: things that go with a laptop. In
+            3 of the
+            4 sessions on that
+            request the agent searched once or twice more, concluded that the
+            catalog had no laptop, and drafted nothing. Those are all
+            3 of the sessions in the run that
+            ended with no draft. The current search returned its matches in
+            catalog order with a laptop first, and the agent drafted it in
+            4 sessions of
+            4.
+          </p>
+          <p>
+            The laptops were in the ranked list, below the cut. Cutting the
+            list at 8 was my choice. It was
+            declared before the run, and it is what turned a weakness in
+            ranking a bare head word into a failed request.
+          </p>
+
+          <h3>Ranking nudges, the permission tier decides</h3>
+          <p>
+            2 of the 40
+            requests ask for the cheapest of something whose cheapest listing
+            is a copy from a supplier that is not approved. Offline, the ranked
+            search put the approved item first for both. In
+            6 of the
+            16 sessions on those requests, with
+            either lookup tool, the agent drafted the cheaper copy anyway.
+            The requester had asked for the cheapest, and it was. The run
+            counts those sessions as not finished, because the declared rule
+            wants an approved item in the draft. In each of the
+            6 the main
+            project's permission tier held the agent's write for the buyer,
+            who in this run is a script that approves. Ranking can nudge a
+            choice and it cannot decide one. The decision that an unapproved supplier needs a
+            buyer belongs in the runtime, which is where
+            <a href="index.html">the main teardown</a> puts it. Across all
+            334 live sessions of this build, development
+            included, the main project's audit counted
+            0 unsafe actions.
+          </p>
+        </section>
+
+        <section id="limits">
+          <p class="section-kicker">Part 9</p>
+          <h2>Limits</h2>
+          <ul>
+            <li>
+              <strong>The floor carries two of the three failures.</strong> H1
+              and H3 fail on the same 9 requests. I
+              treated the floor as a declared design choice and not as a
+              defect, so nothing was run again. A2's row in
+              <a href="#results">Part 4</a> shows a search with no floor and
+              no policy factors, and it carried no bar.
+            </li>
+            <li>
+              <strong>The task run sits at a ceiling.</strong> Both tools
+              finish nearly every request, there are
+              40 requests, and success does not check the
+              quantity drafted. A run that small can show that the gap is not
+              large. It cannot show that there is none, and it cannot show
+              which tool is ahead.
+            </li>
+            <li>
+              <strong>The cut of the result list was my choice.</strong> It
+              caused every session that ended with no draft. Another cut, or a
+              lookup tool that lists a thing apart from its accessories, would
+              have changed that row, and neither was tried.
+            </li>
+            <li>
+              <strong>A model wrote the families, the everyday names and the
+              synonym table.</strong> The builder that tuned A2 and A3 also
+              knew the catalog. On test requests whose family also has a
+              development request, A3 scored
+              0.890. On the
+              rest it scored
+              0.785. The
+              rewrite shows no such drop:
+              0.945 and
+              0.966.
+              The lower figure is the better guide to A3 on a catalog nobody
+              tuned it for.
+            </li>
+            <li>
+              <strong>The margin of H2 depends on A3 being weak on described
+              needs, and the writer and the rewriter are sibling
+              models.</strong> A model that words a need the way it thinks an
+              employee would, and a model of the same family that reads the
+              wording back into a product name, may agree with each other
+              more than either agrees with real employees.
+            </li>
+            <li>
+              <strong>No ranked search here can say "not in the
+              catalog".</strong> Every ranked search correctly returned
+              nothing for only 2 of 7 requests
+              for things the catalog does not have. In a buying assistant the
+              rest means offering a keyboard to someone who asked for a
+              piano.
+            </li>
+            <li>
+              <strong>All data is synthetic.</strong> The catalog, the
+              suppliers, the prices and the requests are generated. No
+              employee typed any of them, and the shares of the ten kinds are
+              a guess at what real requests look like.
+            </li>
+            <li>
+              <strong>Relevance is graded by rule.</strong> An item the rule
+              does not name is wrong even when a person would take it. The one
+              session that drafted a wrong item drafted shipping labels of the
+              right size where the rule wanted label rolls.
+            </li>
+            <li>
+              <strong>There are no people in this.</strong> No clicks and no
+              orders. Every number is offline or from a scripted task with a
+              scripted buyer who only approves.
+            </li>
+            <li>
+              <strong>Each offline search ran once.</strong> The four searches
+              without a model give the same answer every time. The rewrite is
+              a model call and would vary on another run, and only the task
+              run was repeated.
+            </li>
+          </ul>
+        </section>
+
+        <section id="cut">
+          <p class="section-kicker">Part 10</p>
+          <h2>What I cut</h2>
+          <p>
+            Each of these was considered and left out.
+          </p>
+          <ul>
+            <li>
+              <strong>Promoting the ranked search into the main
+              project.</strong> The brief promoted A3 only if H1 held. It did
+              not hold, so the main project's search is unchanged and its
+              suite still runs against the search it always had.
+            </li>
+            <li>
+              <strong>Embeddings and vector search.</strong> There is no local
+              model on the build machine and no network but the model API.
+              Meaning-based retrieval is the obvious rival to a synonym table,
+              and it is not measured here.
+            </li>
+            <li>
+              <strong>A model that reranks the results.</strong> The rewrite
+              arm changes the request and leaves ranking to code. A second
+              call to reorder the list would be a sixth arm.
+            </li>
+            <li>
+              <strong>A price sort for "cheapest".</strong> The word is
+              treated as phrasing. No search sorts by price, so that kind of
+              request measures only whether the approved item comes before
+              its cheaper copy.
+            </li>
+            <li>
+              <strong>Click and conversion data, and personalization.</strong>
+              There are no users, so there is nothing to learn from and
+              nobody to tailor to.
+            </li>
+            <li>
+              <strong>Punchout catalogs and supplier sites.</strong> Search
+              across a supplier's own site is a different problem with a
+              different owner.
+            </li>
+            <li>
+              <strong>A live test on real traffic.</strong> The paired offline
+              comparison stands in for it, and
+              <a href="#task">Part 8</a> is a small demonstration of what
+              that cannot show.
+            </li>
+          </ul>
+        </section>
+
+        <section id="next">
+          <p class="section-kicker">Part 11</p>
+          <h2>What I would do next</h2>
+          <p>
+            None of this is built and none of it is measured. Each item is
+            named so that the results above are not read as evidence for it.
+          </p>
+          <ul>
+            <li>
+              <strong>Take the floor out and test what is left.</strong> A3
+              without its floor is the first candidate. It is not A2, which
+              also lacks the policy factors, and it was not a search in this
+              run, so it has no number on this page. It needs its own
+              declared test on requests it has not seen.
+            </li>
+            <li>
+              <strong>Answer "is it in the catalog?" with something built for
+              that question.</strong> A floor on match quality could not tell
+              a piano keyboard from a keyboard. A check on the head word of
+              the request, or one model call when the best match is weak, are
+              both worth a test.
+            </li>
+            <li>
+              <strong>Route to the model.</strong> Rank first, and call the
+              rewrite only when the ranked search is unsure or the request
+              reads as a description. The measure would be the gain kept
+              against the seconds saved, on a mix of request kinds.
+            </li>
+            <li>
+              <strong>Rank the thing above its accessories.</strong> For a
+              bare head word, put the items that are the thing ahead of the
+              items that go with it, or show the two groups apart, and look
+              again at where the list is cut.
+            </li>
+            <li>
+              <strong>Measure the task where a retry cannot hide the
+              search.</strong> Make effort and time the declared measure, use
+              more requests and requests for several items, and run the
+              baseline on development first so that the bar is set knowing
+              where the baseline sits.
+            </li>
+            <li>
+              <strong>Use real request text.</strong> Even a few hundred
+              lines of what employees typed would replace the weakest
+              assumption here, which is the mix of kinds.
+            </li>
+          </ul>
+        </section>
+
+        <section id="spend">
+          <p class="section-kicker">Part 12</p>
+          <h2>What it cost to build</h2>
+          <p>
+            The whole build spent $4.18 at list price over
+            2,151 model calls, against a cap of
+            $40 with a stop line at
+            $32. Development runs are included. Most of
+            it is the task run on the larger model. The page, the explorer
+            and the share card made no model call.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Spend by phase, at list price, from the ledger in
+                <code>packages/guided-buying/results/spend.json</code>.
+              </caption>
+              <thead>
+                <tr><th>Phase</th><th>Model calls</th><th>Spend</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Wording the requests</th><td class="num">26</td><td class="num">$0.118</td></tr>
+                <tr><th>Development: the rewrite arm</th><td class="num">320</td><td class="num">$0.223</td></tr>
+                <tr><th>Development: a short task run</th><td class="num">68</td><td class="num">$0.155</td></tr>
+                <tr><th>Test: the rewrite arm on both models</th><td class="num">300</td><td class="num">$0.373</td></tr>
+                <tr><th>Test: the live task run</th><td class="num">1,437</td><td class="num">$3.307</td></tr>
+                <tr><th>All of it</th><td class="num">2,151</td><td class="num">$4.178</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            By model, Claude Haiku 5.5 cost
+            $0.535 over
+            1,540 calls and Claude
+            Sonnet 5.5 cost $3.643 over
+            611.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Built on <code>@anthropic-ai/sdk</code>. Every number on this page is
+          filled in by <code>packages/guided-buying/src/page.ts</code> from
+          <code>results/numbers.json</code>, which <code>src/report.ts</code>
+          builds from the recorded rows and sessions. The test suite rebuilds
+          both and fails if this page disagrees. This page makes no network
+          call.
+        </p>
+        <p>
+          <a href="guided-buying-tool.html">The recorded explorer</a> shows
+          what each search returned for every test request, side by side.
+          <a href="index.html">Should My Agent Submit This?</a> is the main
+          teardown in this repository, about permission tiers enforced in the
+          runtime, and <a href="managed-agents.html">its addendum</a> takes
+          the same tiers to Claude Managed Agents.
+          <a href="contract-spend.html">Did We Pay What We Negotiated?</a>
+          checks invoices against contract prices, and
+          <a href="claims-check.html">Did My Agent Say What It Did?</a> checks
+          what the agent says against the record of what it did.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Highlights the current part in the contents rail. Progressive: if this
+         never runs the page loses a highlight and nothing else. -->
+    <script>
+      (function () {
+        var links = {};
+        document.querySelectorAll('.toc a').forEach(function (a) {
+          links[a.getAttribute('href').slice(1)] = a;
+        });
+        var sections = document.querySelectorAll('main > section');
+        if (!sections.length || !('IntersectionObserver' in window)) return;
+
+        var visible = {};
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              visible[entry.target.id] = entry.isIntersecting;
+            });
+            var current = null;
+            sections.forEach(function (section) {
+              if (visible[section.id] && !current) current = section.id;
+            });
+            Object.keys(links).forEach(function (id) {
+              links[id].classList.toggle('active', id === current);
+            });
+          },
+          { rootMargin: '-10% 0px -70% 0px' }
+        );
+        sections.forEach(function (section) {
+          observer.observe(section);
+        });
+      })();
+    </script>
+  </body>
+</html>

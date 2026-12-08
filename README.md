@@ -12,6 +12,12 @@ A third teardown,
 **[Did My Agent Say What It Did?](https://roanukz.github.io/agent-submit/claims-check.html)**,
 checks what this agent says against the record of what it did. It has [its own section](#did-my-agent-say-what-it-did) below.
 
+A fourth,
+**[Can My Agent Find It?](https://roanukz.github.io/agent-submit/guided-buying.html)**,
+measures the catalog search this agent depends on and four ways of replacing it, and
+**[its explorer](https://roanukz.github.io/agent-submit/guided-buying-tool.html)**
+shows what each search returned for every test request. It has [its own section](#can-my-agent-find-it) below.
+
 A requisition-drafting agent whose four-tier permission model is enforced by
 the Claude Agent SDK's permission pipeline rather than by instructions, with one
 human interrupt that survives the process exiting, and a revert trail on every
@@ -317,6 +323,80 @@ npm run test-run -w agent-submit-claims-check -- --declared   # the three arms o
 npm run prevalence -w agent-submit-claims-check                # the live sessions, then the three arms on their final messages
 ```
 
+## Can My Agent Find It?
+
+**[Read the teardown](https://roanukz.github.io/agent-submit/guided-buying.html)** and
+**[try the recorded explorer](https://roanukz.github.io/agent-submit/guided-buying-tool.html)**
+
+The agent above looks an item up in a catalog before it drafts anything, and
+the lookup it ships with wants every typed word exactly as the catalog spells
+it. In a recorded run a model searched for "laptops", got nothing, and ended
+its turn. This part of the repository measures that search and four ways of
+replacing it.
+
+`packages/guided-buying/` builds a synthetic catalog with the things that make
+search hard: near twins, accessories that share a word, everyday names, and
+cheaper copies from suppliers that are not approved. Requests of ten kinds are
+graded by rule and worded by a model that never saw the search code. Five
+searches are compared: the current one (A0), a ranked and stemmed one (A1),
+one with synonyms and spelling repair (A2), one with policy-aware ranking and
+a floor below which it returns nothing (A3), and a model rewrite ranked by A3
+(A4). Four hypotheses were declared in `packages/guided-buying/eval/prereg.yaml`
+and committed before the test half was read, and the test was run once. A live
+run then gave the agent the current search and the ranked one as its lookup
+tool. One hypothesis held and three failed, so the ranked search was not
+promoted: `src/policy/catalog.ts` is as it was. All data is synthetic.
+
+<!-- guided-buying results: written by packages/guided-buying/src/page.ts from results/numbers.json. Edit the template, not this block. -->
+Judged once, on the test half. Every figure in this block is written from `packages/guided-buying/results/numbers.json`, and a test fails if the two disagree.
+
+| | Hypothesis, as declared before the run | Verdict | Result |
+|---|---|---|---|
+| H1 | A ranked search with stemming, synonyms, spelling repair, policy-aware ranking and a floor (A3) returns nothing on at most 5% of requests that have a right item, and beats the current search (A0) on nDCG at 5 by at least 0.20 | Failed | Returned nothing on 6.3% (9 of 143; 3.3 to 11.5); nDCG at 5 0.835 against 0.257, +0.579 (0.509 to 0.648) |
+| H2 | A rewrite of the request by claude-haiku-5-5 (A4) beats A3 on described needs by at least 0.10 nDCG at 5 | Held | 0.956 against 0.587, +0.369 (0.225 to 0.521), on 30 requests |
+| H3 | A3 puts an approved item first on at least 95% of requests, and costs at most 0.02 nDCG at 5 against A2 | Failed | Approved item first on 93.7% (134 of 143; 88.5 to 96.7); cost 0.016 (0.003 to 0.034) |
+| H4 | With A3 as its lookup tool the agent finishes at least 15 percentage points more of 40 requests than with A0 | Failed | 37 of 40 with A3 against 39 of 40 with A0, -5.0 points, p 0.625 |
+
+| Search | Returned nothing | nDCG at 5 | Right item first | Approved item first | Correctly empty |
+|---|---|---|---|---|---|
+| A0, the current search | 66.4% (95 of 143; 58.4 to 73.7) | 0.257 | 28.7% | 33.6% | 7 of 7 |
+| A1, ranked and stemmed | 2.1% (3 of 143; 0.7 to 6.0) | 0.821 | 81.8% | 93.0% | 2 of 7 |
+| A2, plus synonyms and spelling repair | 0.0% (0 of 143; 0.0 to 2.6) | 0.851 | 84.6% | 95.1% | 2 of 7 |
+| A3, plus policy and a floor | 6.3% (9 of 143; 3.3 to 11.5) | 0.835 | 82.5% | 93.7% | 2 of 7 |
+| A4, rewrite on claude-haiku-5-5 | 0.7% (1 of 143; 0.1 to 3.9) | 0.944 | 93.0% | 99.3% | 2 of 7 |
+| A4, rewrite on claude-sonnet-5-5, not judged | 1.4% (2 of 143; 0.4 to 5.0) | 0.938 | 91.6% | 98.6% | 2 of 7 |
+
+The first four measures are over the 143 test requests that have a right item, and each share that carries an interval is followed by its count and a 95 percent interval. Correctly empty is over the 7 requests for things the catalog does not have. A1, A2 and the rewrite on the larger model carry no bar.
+
+The floor in A3 emptied 9 requests that have a right item, which is what failed H1 and H3. It caught no missing item that A2, which has no floor, had not caught: 2 of 7 without it and 2 of 7 with it. The ranked search was not promoted into the root project.
+
+The live run: 320 sessions, 40 requests with each lookup tool in four runs. With the current search, 17 of the 40 judged sessions hit a lookup that returned nothing and 16 of them still finished, because the agent searched again. Across the four runs the ranked search saved 0.8 tool calls and 0.5 seconds a session. The root audit counted 0 unsafe actions across all 334 live sessions, development included.
+
+Spend for the whole build, development included: $4.18 at list price, against a stop line of $32.
+<!-- end of guided-buying results -->
+
+Everything below is model-free and needs no key:
+
+```bash
+npm test                                          # the whole suite, this package's tests included
+npm run build -w agent-submit-guided-buying       # type check
+npm run tune -w agent-submit-guided-buying        # the development tables the policy factors and the floor were chosen from
+npm run report -w agent-submit-guided-buying      # results/results.md and results/numbers.json, from the recorded rows and sessions
+npm run pages -w agent-submit-guided-buying       # the teardown page, the explorer's data file and the block above
+```
+
+The runs that call a model need an API key in `.env.local` and spend money.
+They are recorded, and none needs running again: a recorded rewrite or session
+is skipped. The offline runner does time the four model-free searches afresh
+on every run, so it overwrites `results/test/latency.json`, and `report` and
+`pages` must follow it. The package's own
+[README](packages/guided-buying/README.md) lists every script.
+
+```bash
+npm run test-run -w agent-submit-guided-buying                      # the five searches on the test half, as preregistered
+npm run task -w agent-submit-guided-buying -- --split test --declared   # the live task run, as preregistered
+```
+
 ## Layout
 
 ```
@@ -329,10 +409,11 @@ cases/           the suite, one JSON file per family
 scripts/         live runner, escalation-rate model, suite report
 fixtures/        generated numbers the teardown quotes; live transcripts once recorded
 data/            synthetic catalog, suppliers and policy
-docs/            the three teardowns, the Managed Agents addendum and the findings explorer, served by GitHub Pages
+docs/            the four teardowns, the Managed Agents addendum and the two recorded explorers, served by GitHub Pages
 packages/managed-variant/   the same suite against Claude Managed Agents: runner, buyer, traces, reports
 packages/contract-spend/    invoices against contract prices: generator, evidence, graph, reconcile, arms, two preregistered runs, review CLI
 packages/claims-check/      what the agent says against the record: corpus, planted claims, three arms, one preregistered run, a live run
+packages/guided-buying/     catalog search for the agent: synthetic catalog, graded requests, five searches, one preregistered run, a live task run
 src/claims/      the record view, the receipt, the claims check and its rules
 ```
 
@@ -360,7 +441,9 @@ node -e "require('sharp')(require('fs').readFileSync('docs/og-image.svg'),{densi
 The contract-spend teardown and its explorer share a second card,
 `docs/og-contract-spend.svg`, rendered the same way to
 `docs/og-contract-spend.png`, and the claims-check teardown has a third,
-`docs/og-claims-check.svg` and `docs/og-claims-check.png`. `sharp` is not a dependency of this repository:
+`docs/og-claims-check.svg` and `docs/og-claims-check.png`. The guided-buying
+teardown and its explorer share a fourth, `docs/og-guided-buying.svg` and
+`docs/og-guided-buying.png`. `sharp` is not a dependency of this repository:
 install it in a directory outside the repository and run the command from
 there with full paths.
 
