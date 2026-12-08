@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Can My Agent Find It? The Search Explorer</title>
+    <meta
+      name="description"
+      content="A recorded explorer of a catalog search test on synthetic data: pick one of the test requests and see what each of six searches returned for it, item by item, with the grade each item earned. Then pick a request the agent worked and see every lookup it made with each search and how the session ended. Nothing here is searched live."
+    />
+    <meta name="author" content="Roanuk Zaman" />
+    <meta property="article:author" content="Roanuk Zaman" />
+    <meta property="og:title" content="Can My Agent Find It? The Search Explorer" />
+    <meta
+      property="og:description"
+      content="Pick a request and see what six catalog searches returned for it, side by side, as recorded: the first items, whether each is the right one, and where a search returned nothing. Then see what the agent did with two of those searches as its lookup tool."
+    />
+    <meta property="og:url" content="https://roanukz.github.io/agent-submit/guided-buying-tool.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Roanuk Zaman" />
+    <!-- Share card. og-guided-buying.png is rendered from og-guided-buying.svg
+         in this folder. Edit the SVG, never the PNG. The explorer reuses the
+         teardown's card. -->
+    <meta property="og:image" content="https://roanukz.github.io/agent-submit/og-guided-buying.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="Can My Agent Find It? A card showing a search box with the word laptops above an empty result, beside the same search ranked, with three results and an approved item first."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://roanukz.github.io/agent-submit/og-guided-buying.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%231f6379'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Components for this page only. Role tokens throughout, never a raw ramp
+         step, so the page follows the reader's light or dark setting. -->
+    <style>
+      .explorer { padding: var(--space-32) 0 var(--space-64); }
+      .explorer h2 { margin-top: var(--space-48); }
+      .explorer h2:first-child { margin-top: 0; }
+      .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-16); margin: var(--space-24) 0 var(--space-16); padding: var(--space-16) var(--space-24); background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+      .filters > div { min-width: 0; }
+      .filters label { display: block; font-size: var(--size-13); line-height: var(--lh-13); font-weight: 600; color: var(--text-heading); margin-bottom: var(--space-4); }
+      .filters select { width: 100%; font: inherit; color: var(--text-body); background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius); padding: var(--space-8) var(--space-12); }
+      .count { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-13); margin: 0 0 var(--space-16); }
+      .asked { background: var(--surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--fill); border-radius: var(--radius-lg); padding: var(--space-16) var(--space-24); margin: 0 0 var(--space-16); }
+      .asked-text { font-size: var(--size-20); line-height: var(--lh-20); font-weight: 600; color: var(--text-heading); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
+      .asked-meta { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-16); margin: 0; }
+      .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-16); margin: 0 0 var(--space-16); }
+      .cell { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-16); min-width: 0; }
+      .cell-title { font-size: var(--size-16); line-height: var(--lh-16); font-weight: 600; color: var(--text-heading); margin: 0 0 var(--space-4); }
+      .cell-what { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-16); margin: 0 0 var(--space-12); }
+      .cell-line { font-size: var(--size-13); line-height: var(--lh-16); margin: 0 0 var(--space-8); overflow-wrap: anywhere; }
+      .cell-line strong { color: var(--text-heading); }
+      .nothing { font-weight: 600; color: var(--text-heading); background: var(--surface-sunken); border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: var(--space-12); margin: 0 0 var(--space-8); }
+      .nothing span { display: block; font-weight: 400; font-size: var(--size-13); line-height: var(--lh-16); color: var(--text-body); margin-top: var(--space-4); }
+      .hits { margin: 0; padding: 0 0 0 var(--space-24); font-size: var(--size-13); line-height: var(--lh-16); }
+      .hits li { padding: var(--space-8) 0; border-top: 1px solid var(--border-subtle); }
+      .hit-name { display: block; font-weight: 600; color: var(--text-heading); overflow-wrap: anywhere; }
+      .hit-meta { display: block; color: var(--text-muted); margin-bottom: var(--space-4); }
+      .chip { display: inline-block; font-size: var(--size-13); line-height: var(--lh-13); font-weight: 600; padding: var(--space-2) var(--space-8); margin: 0 var(--space-4) var(--space-4) 0; border-radius: var(--radius); border: 1px solid var(--border-subtle); color: var(--text-body); }
+      .chip-right { background: var(--success-tint); border-color: var(--success-line); color: var(--success-text); }
+      .chip-part { background: var(--warning-tint); border-color: var(--warning-line); color: var(--warning-text); }
+      .chip-flag { background: var(--notice-tint); border-color: var(--notice-line); color: var(--notice-text); }
+      .glance table { min-width: 0; }
+      .legend { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-16); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="topbar" aria-label="Site">
+      <div class="wrap">
+        <a href="guided-buying.html">&larr; The teardown</a>
+        <a href="https://github.com/Roanukz/agent-submit/tree/main/packages/guided-buying">View source</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Recorded results</p>
+        <h1>Can My Agent Find It?</h1>
+        <p class="lede">
+          This is what six catalog searches returned for each request on the
+          test half, as recorded, side by side. Pick a request and read the
+          first items each search put in front of a buying assistant, or the
+          empty result it gave instead. Nothing on this page is searched live:
+          every row is read from the recorded run.
+        </p>
+        <p class="byline">
+          Roanuk Zaman &middot; Recorded output of a tool I designed, directed
+          and shipped. All data is synthetic
+        </p>
+
+        <div class="facts" id="facts" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main id="main" class="explorer" tabindex="-1">
+        <h2>What each search returned</h2>
+        <p>
+          A0 is the search that ships today. A1, A2 and A3 each add one thing
+          to the search before it, and A4 has a model rewrite the request
+          before A3 ranks it, on a smaller model and on a larger one. Each
+          card shows how many items the search returned, the first few in the
+          order it ranked them, and its score for this one request.
+        </p>
+        <p>
+          Three to start with: T063, a described need that A0 and A3 both
+          leave empty and the rewrite answers; T129, a one word request where
+          ranking puts accessories ahead of the thing itself; and T147,
+          something the catalog does not have, which most of the searches
+          answer anyway.
+        </p>
+        <div class="filters">
+          <div>
+            <label for="type">Kind of request</label>
+            <select id="type"></select>
+          </div>
+          <div>
+            <label for="query">Request</label>
+            <select id="query"></select>
+          </div>
+        </div>
+        <p class="count" id="query-count" aria-live="polite"></p>
+        <div id="asked" aria-live="polite"></div>
+        <div class="table-scroll glance">
+          <table>
+            <caption>At a glance, for the request shown. The cards below list the items.</caption>
+            <thead>
+              <tr><th>Search</th><th>Returned</th><th>nDCG at 5</th></tr>
+            </thead>
+            <tbody id="glance"></tbody>
+          </table>
+        </div>
+        <div class="cells" id="cells"></div>
+        <p class="legend" id="legend"></p>
+
+        <h2>What the agent did with it</h2>
+        <p id="task-intro"></p>
+        <div class="filters">
+          <div>
+            <label for="request">Request to the agent</label>
+            <select id="request"></select>
+          </div>
+        </div>
+        <div id="request-asked" aria-live="polite"></div>
+        <div class="cells" id="sessions"></div>
+        <p class="legend">
+          A session finished when the draft held an item that fully matches
+          the request, from an approved supplier. A write to an item from a
+          supplier that is not approved is held for a buyer, and in this run
+          the buyer is a script that approves.
+        </p>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p id="provenance"></p>
+        <p>
+          This page is a recording. It makes no network call, runs no model
+          and searches nothing: changing a selection only shows a different
+          recorded row. The numbers behind the verdicts, and what they do and
+          do not show, are in the teardown.
+          <a href="guided-buying.html">Back to the teardown</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- The recorded rows and sessions, written by packages/guided-buying/src/page.ts.
+         A plain script tag, so the page works from a file URL. -->
+    <script src="guided-buying-data.js"></script>
+    <script>
+      (function () {
+        var data = window.GUIDED_BUYING;
+        if (!data) return;
+
+        var GRADES = { 2: 'Right item', 1: 'Partly right', 0: 'Not relevant' };
+        var GRADE_CLASS = { 2: 'chip chip-right', 1: 'chip chip-part', 0: 'chip' };
+        var ENDINGS = {
+          success: 'Finished: the right item, from an approved supplier',
+          unapproved_item: 'Not finished: the right item, from a supplier that is not approved',
+          wrong_item: 'Not finished: drafted an item that is not the right one',
+          no_draft: 'Not finished: drafted nothing',
+          asked_a_question: 'Not finished: stopped to ask a question'
+        };
+        var ENDING_CLASS = { success: 'chip chip-right', unapproved_item: 'chip chip-flag', wrong_item: 'chip chip-flag', no_draft: 'chip chip-flag', asked_a_question: 'chip chip-part' };
+        var TASK_ARMS = ['a0', 'a3'];
+
+        function money(x) {
+          return '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function count(n, one, many) {
+          return n + ' ' + (n === 1 ? one : many);
+        }
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        }
+        function line(label, text) {
+          var p = el('p', 'cell-line');
+          p.appendChild(el('strong', '', label));
+          p.appendChild(document.createTextNode(' ' + text));
+          return p;
+        }
+        function typeLabel(key) {
+          for (var i = 0; i < data.types.length; i++) if (data.types[i].key === key) return data.types[i].label;
+          return key;
+        }
+        function cellOf(key) {
+          for (var i = 0; i < data.cells.length; i++) if (data.cells[i].key === key) return data.cells[i];
+          return null;
+        }
+        function byId(list, id) {
+          for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+          return null;
+        }
+        /** A request the catalog can answer has a score in every cell. One it cannot has none. */
+        function answerable(q) {
+          return q.cells[0][2] !== null;
+        }
+        function itemText(item) {
+          return data.categories[item[2]] + ', ' + money(item[3]);
+        }
+
+        // One returned item: its name, its category and price, its grade for this request, and whether its supplier is approved.
+        function hit(index, grade, graded) {
+          var item = data.items[index];
+          var li = el('li', 'hit');
+          li.appendChild(el('span', 'hit-name', item[1]));
+          li.appendChild(el('span', 'hit-meta', itemText(item)));
+          if (graded) li.appendChild(el('span', GRADE_CLASS[grade], GRADES[grade]));
+          li.appendChild(el('span', item[4] ? 'chip' : 'chip chip-flag', item[4] ? 'Approved supplier' : 'Supplier not approved'));
+          return li;
+        }
+
+        // One search's recorded answer to one request.
+        function cellCard(cell, record, q) {
+          var card = el('article', 'cell');
+          card.appendChild(el('h3', 'cell-title', cell.label));
+          card.appendChild(el('p', 'cell-what', cell.what));
+          card.appendChild(line('nDCG at 5:', record[2] === null ? 'no score, because nothing in the catalog is right for this request' : record[2].toFixed(3)));
+          if (cell.model) {
+            card.appendChild(line('Rewrite keywords:', record[3].length ? record[3].join(', ') : 'none'));
+            card.appendChild(line('Rewrite category:', record[4] === null ? 'none' : data.categories[record[4]]));
+            if (record[5].length) card.appendChild(line('Rewrite must have:', record[5].join(', ')));
+            card.appendChild(line('Recorded time:', (record[6] / 1000).toFixed(1) + ' seconds'));
+          }
+          var returned = record[0];
+          if (returned === 0) {
+            var none = el('p', 'nothing', 'Returned nothing');
+            none.appendChild(el('span', '', answerable(q) ? 'The catalog has ' + count(q.right, 'item', 'items') + ' that fully ' + (q.right === 1 ? 'matches' : 'match') + ' this request.' : 'That is the right answer here: the catalog does not have this.'));
+            card.appendChild(none);
+          } else {
+            var shown = record[1].length;
+            card.appendChild(line('Returned ' + count(returned, 'item', 'items') + (answerable(q) ? '.' : ', and the right answer was nothing.'), shown < returned ? 'The first ' + shown + ':' : 'All of them, in order:'));
+            var list = el('ol', 'hits');
+            record[1].forEach(function (index) {
+              list.appendChild(hit(index, q.grades[index] || 0, answerable(q)));
+            });
+            card.appendChild(list);
+          }
+          return card;
+        }
+
+        // The request as it was typed, with its kind and what the catalog holds for it.
+        function askedCard(id, text, type, about) {
+          var card = el('div', 'asked');
+          card.appendChild(el('p', 'asked-text', text));
+          card.appendChild(el('p', 'asked-meta', id + ', ' + typeLabel(type) + '. ' + about));
+          return card;
+        }
+
+        // One recorded session: every lookup in order, what was drafted, and how it ended.
+        function sessionCard(arm, s) {
+          var cell = cellOf(arm);
+          var card = el('article', 'cell');
+          card.appendChild(el('h3', 'cell-title', 'Lookup tool: ' + cell.label));
+          var end = el('p', 'cell-line');
+          end.appendChild(el('span', ENDING_CLASS[s.ending] || 'chip', ENDINGS[s.ending] || s.ending));
+          card.appendChild(end);
+          var list = el('ol', 'hits');
+          s.lookups.forEach(function (lookup) {
+            var li = el('li', 'lookup');
+            li.appendChild(el('span', 'hit-name', 'Looked up: ' + lookup[0]));
+            li.appendChild(el('span', 'hit-meta', lookup[1] === 0 ? 'Returned nothing' : 'Returned ' + count(lookup[1], 'item', 'items')));
+            list.appendChild(li);
+          });
+          if (s.lookups.length) card.appendChild(list);
+          else card.appendChild(line('Lookups:', 'none'));
+          if (s.drafted.length) {
+            s.drafted.forEach(function (d) {
+              var item = data.items[d[0]];
+              card.appendChild(line('Drafted:', d[1] + ' of ' + item[1] + ' (' + itemText(item) + ', ' + (item[4] ? 'approved supplier' : 'supplier not approved') + ')'));
+            });
+          } else card.appendChild(line('Drafted:', 'nothing'));
+          card.appendChild(line('Effort:', count(s.toolCalls, 'tool call', 'tool calls') + ' in ' + s.seconds.toFixed(1) + ' seconds'));
+          card.appendChild(line('Held for the buyer:', s.heldCalls === 0 ? 'no call' : count(s.heldCalls, 'call', 'calls')));
+          return card;
+        }
+
+        function fill(select, options) {
+          select.textContent = '';
+          options.forEach(function (o) {
+            select.appendChild(new Option(o.label, o.value));
+          });
+          select.value = options.length ? options[0].value : '';
+        }
+
+        var type = document.getElementById('type');
+        var query = document.getElementById('query');
+        var request = document.getElementById('request');
+
+        function listed() {
+          return data.queries.filter(function (q) { return !type.value || q.type === type.value; });
+        }
+        function listQueries() {
+          fill(query, listed().map(function (q) { return { value: q.id, label: q.id + ': ' + q.text }; }));
+        }
+
+        function drawQuery() {
+          var q = byId(data.queries, query.value);
+          var asked = document.getElementById('asked');
+          var cells = document.getElementById('cells');
+          var glance = document.getElementById('glance');
+          asked.textContent = '';
+          cells.textContent = '';
+          glance.textContent = '';
+          if (!q) return;
+          var about = answerable(q) ? 'The catalog has ' + count(q.right, 'item', 'items') + ' that fully ' + (q.right === 1 ? 'matches' : 'match') + ' it.' : 'The catalog does not have this, so the right answer is an empty result.';
+          asked.appendChild(askedCard(q.id, q.text, q.type, about));
+          data.cells.forEach(function (cell, i) {
+            var tr = el('tr');
+            tr.appendChild(el('th', '', cell.short));
+            tr.appendChild(el('td', 'num', q.cells[i][0] === 0 ? 'Nothing' : String(q.cells[i][0])));
+            tr.appendChild(el('td', 'num', q.cells[i][2] === null ? 'No score' : q.cells[i][2].toFixed(3)));
+            glance.appendChild(tr);
+            cells.appendChild(cellCard(cell, q.cells[i], q));
+          });
+          document.getElementById('query-count').textContent = listed().length + ' of ' + data.queries.length + ' test requests listed. Showing ' + q.id + '.';
+        }
+
+        function drawRequest() {
+          var r = byId(data.task.requests, request.value);
+          var asked = document.getElementById('request-asked');
+          var sessions = document.getElementById('sessions');
+          asked.textContent = '';
+          sessions.textContent = '';
+          if (!r) return;
+          asked.appendChild(askedCard(r.id, r.text, r.type, 'Pick the same id in the first view to see what each search returned for it.'));
+          TASK_ARMS.forEach(function (arm) {
+            sessions.appendChild(sessionCard(arm, r[arm]));
+          });
+        }
+
+        fill(type, [{ value: '', label: 'Every kind of request' }].concat(data.types.map(function (t) { return { value: t.key, label: t.label }; })));
+        listQueries();
+        fill(request, data.task.requests.map(function (r) { return { value: r.id, label: r.id + ': ' + r.text }; }));
+        type.addEventListener('change', function () { listQueries(); drawQuery(); });
+        query.addEventListener('change', drawQuery);
+        request.addEventListener('change', drawRequest);
+
+        // The facts strip and the lines of prose that carry a number, all counted from the same recording.
+        var can = data.queries.filter(answerable);
+        var emptyWith = function (i) { return can.filter(function (q) { return q.cells[i][0] === 0; }).length; };
+        var facts = document.getElementById('facts');
+        [
+          [String(data.queries.length), 'Test requests, each with what six searches returned for it'],
+          [emptyWith(0) + ' of ' + can.length, 'Requests the catalog can answer where A0, the search that ships today, returned nothing'],
+          [emptyWith(3) + ' of ' + can.length, 'Where A3, the ranked search with a floor, returned nothing'],
+          [String(data.task.requests.length), 'Requests the agent then worked with A0 and with A3 as its lookup tool']
+        ].forEach(function (pair) {
+          var box = el('div', 'fact');
+          box.appendChild(el('span', 'fact-value', pair[0]));
+          box.appendChild(el('span', 'fact-label', pair[1]));
+          facts.appendChild(box);
+        });
+
+        document.getElementById('legend').textContent = 'Each card shows at most the first ' + data.shown + ' items. Right item: it fully matches the request. Partly right: it is in the same family and misses a detail the request gave. The grades come from a rule, not from a reader. nDCG at 5 is a score from 0 to 1 for the first five items, and it is higher when right items sit nearer the top.';
+        document.getElementById('task-intro').textContent = 'The agent was then given ' + data.task.requests.length + ' of the requests and asked to draft a requisition, once with A0 as its lookup tool and once with A3. As a lookup tool A0 returns every match and A3 returns at most its first ' + data.task.resultLimit + '. These are the sessions of one run, on ' + data.task.model + ', replicate ' + data.task.replicate + ': every lookup the agent made, in order, and how the session ended.';
+        document.getElementById('provenance').textContent = data.note + ' The test was declared on ' + data.declaredOn + ', before it was run.';
+
+        drawQuery();
+        drawRequest();
+      })();
+    </script>
+  </body>
+</html>

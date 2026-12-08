@@ -24,6 +24,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { FORMATS as SHARED_FORMATS, at, tokensIn } from '../../contract-spend/src/pages.js'
+import { RESULT_LIMIT } from './arms/a3-policy.js'
 import { MODELS } from './client.js'
 import { QUERY_TYPES, TYPE_LABELS } from './intents.js'
 import type { QueryScore } from './metrics.js'
@@ -204,7 +205,7 @@ export function explorerData() {
     categories,
     items,
     queries,
-    task: { cell: judged, model: MODELS[JUDGED_MODEL], replicate: TASK.judgedReplicate, requests }
+    task: { cell: judged, model: MODELS[JUDGED_MODEL], replicate: TASK.judgedReplicate, resultLimit: RESULT_LIMIT, requests }
   }
 }
 
