@@ -11,6 +11,7 @@
     "intents": "tsx src/intents.ts",
     "write-queries": "tsx src/write-queries.ts",
     "dev": "tsx src/run.ts --split dev",
+    "tune": "tsx src/tune.ts",
     "prereg": "tsx src/prereg.ts",
     "test-run": "tsx src/run.ts --split test --declared",
     "task": "tsx src/task.ts",

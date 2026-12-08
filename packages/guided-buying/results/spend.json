@@ -1,7 +1,7 @@
 {
  "capUsd": 40,
  "stopAtUsd": 32,
- "totalUsd": 0.118498,
+ "totalUsd": 0.497008,
  "entries": [
   {
    "at": "2026-12-07T23:40:33.941Z",
@@ -262,6 +262,3886 @@
    "cachedInputTokens": 0,
    "outputTokens": 11,
    "costUsd": 0.000936
+  },
+  {
+   "at": "2026-12-07T23:56:24.735Z",
+   "phase": "dev",
+   "what": "a4-haiku D001",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:56:26.312Z",
+   "phase": "dev",
+   "what": "a4-haiku D002",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 50,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:56:28.079Z",
+   "phase": "dev",
+   "what": "a4-haiku D003",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 808,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:56:29.611Z",
+   "phase": "dev",
+   "what": "a4-haiku D004",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 814,
+   "cachedInputTokens": 0,
+   "outputTokens": 60,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-07T23:56:31.081Z",
+   "phase": "dev",
+   "what": "a4-haiku D005",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:56:32.601Z",
+   "phase": "dev",
+   "what": "a4-haiku D006",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 809,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.000106
+  },
+  {
+   "at": "2026-12-07T23:56:34.174Z",
+   "phase": "dev",
+   "what": "a4-haiku D007",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 805,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:56:35.615Z",
+   "phase": "dev",
+   "what": "a4-haiku D008",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:56:37.515Z",
+   "phase": "dev",
+   "what": "a4-haiku D009",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:56:39.097Z",
+   "phase": "dev",
+   "what": "a4-haiku D010",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 800,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.000104
+  },
+  {
+   "at": "2026-12-07T23:56:39.810Z",
+   "phase": "dev",
+   "what": "a4-haiku D011",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:56:41.513Z",
+   "phase": "dev",
+   "what": "a4-haiku D012",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:56:43.610Z",
+   "phase": "dev",
+   "what": "a4-haiku D013",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 801,
+   "cachedInputTokens": 0,
+   "outputTokens": 152,
+   "costUsd": 0.000156
+  },
+  {
+   "at": "2026-12-07T23:56:45.184Z",
+   "phase": "dev",
+   "what": "a4-haiku D014",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 798,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:56:46.915Z",
+   "phase": "dev",
+   "what": "a4-haiku D015",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:56:48.351Z",
+   "phase": "dev",
+   "what": "a4-haiku D016",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 798,
+   "cachedInputTokens": 0,
+   "outputTokens": 39,
+   "costUsd": 0.000099
+  },
+  {
+   "at": "2026-12-07T23:56:50.294Z",
+   "phase": "dev",
+   "what": "a4-haiku D017",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 153,
+   "costUsd": 0.000157
+  },
+  {
+   "at": "2026-12-07T23:56:51.732Z",
+   "phase": "dev",
+   "what": "a4-haiku D018",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 803,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:56:53.243Z",
+   "phase": "dev",
+   "what": "a4-haiku D019",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000106
+  },
+  {
+   "at": "2026-12-07T23:56:55.342Z",
+   "phase": "dev",
+   "what": "a4-haiku D020",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 153,
+   "costUsd": 0.000156
+  },
+  {
+   "at": "2026-12-07T23:56:57.242Z",
+   "phase": "dev",
+   "what": "a4-haiku D021",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:56:58.728Z",
+   "phase": "dev",
+   "what": "a4-haiku D022",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 800,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:57:00.386Z",
+   "phase": "dev",
+   "what": "a4-haiku D023",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 800,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:57:01.434Z",
+   "phase": "dev",
+   "what": "a4-haiku D024",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 803,
+   "cachedInputTokens": 0,
+   "outputTokens": 54,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:03.532Z",
+   "phase": "dev",
+   "what": "a4-haiku D025",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 150,
+   "costUsd": 0.000155
+  },
+  {
+   "at": "2026-12-07T23:57:05.010Z",
+   "phase": "dev",
+   "what": "a4-haiku D026",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:57:06.678Z",
+   "phase": "dev",
+   "what": "a4-haiku D027",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 805,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.000104
+  },
+  {
+   "at": "2026-12-07T23:57:08.153Z",
+   "phase": "dev",
+   "what": "a4-haiku D028",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:57:09.823Z",
+   "phase": "dev",
+   "what": "a4-haiku D029",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 60,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-07T23:57:11.975Z",
+   "phase": "dev",
+   "what": "a4-haiku D030",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 813,
+   "cachedInputTokens": 0,
+   "outputTokens": 209,
+   "costUsd": 0.000186
+  },
+  {
+   "at": "2026-12-07T23:57:14.254Z",
+   "phase": "dev",
+   "what": "a4-haiku D031",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 236,
+   "costUsd": 0.000199
+  },
+  {
+   "at": "2026-12-07T23:57:15.765Z",
+   "phase": "dev",
+   "what": "a4-haiku D032",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 58,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-07T23:57:17.559Z",
+   "phase": "dev",
+   "what": "a4-haiku D033",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 815,
+   "cachedInputTokens": 0,
+   "outputTokens": 56,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-07T23:57:19.262Z",
+   "phase": "dev",
+   "what": "a4-haiku D034",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 228,
+   "costUsd": 0.000195
+  },
+  {
+   "at": "2026-12-07T23:57:21.359Z",
+   "phase": "dev",
+   "what": "a4-haiku D035",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 161,
+   "costUsd": 0.000162
+  },
+  {
+   "at": "2026-12-07T23:57:23.983Z",
+   "phase": "dev",
+   "what": "a4-haiku D036",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 295,
+   "costUsd": 0.000229
+  },
+  {
+   "at": "2026-12-07T23:57:25.552Z",
+   "phase": "dev",
+   "what": "a4-haiku D037",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 809,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:57:28.303Z",
+   "phase": "dev",
+   "what": "a4-haiku D038",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 814,
+   "cachedInputTokens": 0,
+   "outputTokens": 320,
+   "costUsd": 0.000241
+  },
+  {
+   "at": "2026-12-07T23:57:30.041Z",
+   "phase": "dev",
+   "what": "a4-haiku D039",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:32.369Z",
+   "phase": "dev",
+   "what": "a4-haiku D040",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 173,
+   "costUsd": 0.000167
+  },
+  {
+   "at": "2026-12-07T23:57:34.991Z",
+   "phase": "dev",
+   "what": "a4-haiku D041",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 252,
+   "costUsd": 0.000207
+  },
+  {
+   "at": "2026-12-07T23:57:36.431Z",
+   "phase": "dev",
+   "what": "a4-haiku D042",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:57:38.137Z",
+   "phase": "dev",
+   "what": "a4-haiku D043",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 812,
+   "cachedInputTokens": 0,
+   "outputTokens": 60,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-07T23:57:39.905Z",
+   "phase": "dev",
+   "what": "a4-haiku D044",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 55,
+   "costUsd": 0.000108
+  },
+  {
+   "at": "2026-12-07T23:57:40.526Z",
+   "phase": "dev",
+   "what": "a4-haiku D045",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 800,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.0001
+  },
+  {
+   "at": "2026-12-07T23:57:42.038Z",
+   "phase": "dev",
+   "what": "a4-haiku D046",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 806,
+   "cachedInputTokens": 0,
+   "outputTokens": 53,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:43.549Z",
+   "phase": "dev",
+   "what": "a4-haiku D047",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:45.026Z",
+   "phase": "dev",
+   "what": "a4-haiku D048",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 809,
+   "cachedInputTokens": 0,
+   "outputTokens": 59,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-07T23:57:46.540Z",
+   "phase": "dev",
+   "what": "a4-haiku D049",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:57:48.150Z",
+   "phase": "dev",
+   "what": "a4-haiku D050",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:50.062Z",
+   "phase": "dev",
+   "what": "a4-haiku D051",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 130,
+   "costUsd": 0.000146
+  },
+  {
+   "at": "2026-12-07T23:57:51.767Z",
+   "phase": "dev",
+   "what": "a4-haiku D052",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 803,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:57:53.228Z",
+   "phase": "dev",
+   "what": "a4-haiku D053",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 805,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.000104
+  },
+  {
+   "at": "2026-12-07T23:57:55.052Z",
+   "phase": "dev",
+   "what": "a4-haiku D054",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 53,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:57:55.706Z",
+   "phase": "dev",
+   "what": "a4-haiku D055",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.000106
+  },
+  {
+   "at": "2026-12-07T23:57:57.145Z",
+   "phase": "dev",
+   "what": "a4-haiku D056",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 810,
+   "cachedInputTokens": 0,
+   "outputTokens": 60,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-07T23:57:58.731Z",
+   "phase": "dev",
+   "what": "a4-haiku D057",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-07T23:58:00.682Z",
+   "phase": "dev",
+   "what": "a4-haiku D058",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 803,
+   "cachedInputTokens": 0,
+   "outputTokens": 147,
+   "costUsd": 0.000154
+  },
+  {
+   "at": "2026-12-07T23:58:02.778Z",
+   "phase": "dev",
+   "what": "a4-haiku D059",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 803,
+   "cachedInputTokens": 0,
+   "outputTokens": 168,
+   "costUsd": 0.000164
+  },
+  {
+   "at": "2026-12-07T23:58:04.993Z",
+   "phase": "dev",
+   "what": "a4-haiku D060",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 812,
+   "cachedInputTokens": 0,
+   "outputTokens": 177,
+   "costUsd": 0.00017
+  },
+  {
+   "at": "2026-12-07T23:58:06.745Z",
+   "phase": "dev",
+   "what": "a4-haiku D061",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 133,
+   "costUsd": 0.000146
+  },
+  {
+   "at": "2026-12-07T23:58:09.117Z",
+   "phase": "dev",
+   "what": "a4-haiku D062",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 804,
+   "cachedInputTokens": 0,
+   "outputTokens": 169,
+   "costUsd": 0.000165
+  },
+  {
+   "at": "2026-12-07T23:58:11.276Z",
+   "phase": "dev",
+   "what": "a4-haiku D063",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 801,
+   "cachedInputTokens": 0,
+   "outputTokens": 198,
+   "costUsd": 0.000179
+  },
+  {
+   "at": "2026-12-07T23:58:13.787Z",
+   "phase": "dev",
+   "what": "a4-haiku D064",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 222,
+   "costUsd": 0.000191
+  },
+  {
+   "at": "2026-12-07T23:58:14.481Z",
+   "phase": "dev",
+   "what": "a4-haiku D065",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:58:16.607Z",
+   "phase": "dev",
+   "what": "a4-haiku D066",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 120,
+   "costUsd": 0.00014
+  },
+  {
+   "at": "2026-12-07T23:58:18.038Z",
+   "phase": "dev",
+   "what": "a4-haiku D067",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000102
+  },
+  {
+   "at": "2026-12-07T23:58:19.425Z",
+   "phase": "dev",
+   "what": "a4-haiku D068",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.000098
+  },
+  {
+   "at": "2026-12-07T23:58:20.779Z",
+   "phase": "dev",
+   "what": "a4-haiku D069",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 799,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:58:23.265Z",
+   "phase": "dev",
+   "what": "a4-haiku D070",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 801,
+   "cachedInputTokens": 0,
+   "outputTokens": 152,
+   "costUsd": 0.000156
+  },
+  {
+   "at": "2026-12-07T23:58:24.993Z",
+   "phase": "dev",
+   "what": "a4-haiku D071",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 805,
+   "cachedInputTokens": 0,
+   "outputTokens": 223,
+   "costUsd": 0.000192
+  },
+  {
+   "at": "2026-12-07T23:58:26.591Z",
+   "phase": "dev",
+   "what": "a4-haiku D072",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 805,
+   "cachedInputTokens": 0,
+   "outputTokens": 56,
+   "costUsd": 0.000109
+  },
+  {
+   "at": "2026-12-07T23:58:27.957Z",
+   "phase": "dev",
+   "what": "a4-haiku D073",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 816,
+   "cachedInputTokens": 0,
+   "outputTokens": 58,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-07T23:58:29.517Z",
+   "phase": "dev",
+   "what": "a4-haiku D074",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 808,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:58:30.564Z",
+   "phase": "dev",
+   "what": "a4-haiku D075",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 808,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:58:32.019Z",
+   "phase": "dev",
+   "what": "a4-haiku D076",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 807,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.000105
+  },
+  {
+   "at": "2026-12-07T23:58:34.759Z",
+   "phase": "dev",
+   "what": "a4-haiku D077",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 801,
+   "cachedInputTokens": 0,
+   "outputTokens": 287,
+   "costUsd": 0.000224
+  },
+  {
+   "at": "2026-12-07T23:58:36.212Z",
+   "phase": "dev",
+   "what": "a4-haiku D078",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.000103
+  },
+  {
+   "at": "2026-12-07T23:58:37.129Z",
+   "phase": "dev",
+   "what": "a4-haiku D079",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000101
+  },
+  {
+   "at": "2026-12-07T23:58:38.951Z",
+   "phase": "dev",
+   "what": "a4-haiku D080",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 802,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.000104
+  },
+  {
+   "at": "2026-12-08T00:00:36.066Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D001",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 354,
+   "costUsd": 0.00027
+  },
+  {
+   "at": "2026-12-08T00:00:37.550Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D002",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.000113
+  },
+  {
+   "at": "2026-12-08T00:00:39.052Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D003",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000118
+  },
+  {
+   "at": "2026-12-08T00:00:40.789Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D004",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000119
+  },
+  {
+   "at": "2026-12-08T00:00:43.074Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D005",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 181,
+   "costUsd": 0.000184
+  },
+  {
+   "at": "2026-12-08T00:00:44.476Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D006",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000115
+  },
+  {
+   "at": "2026-12-08T00:00:46.090Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D007",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.000114
+  },
+  {
+   "at": "2026-12-08T00:00:47.576Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D008",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.000113
+  },
+  {
+   "at": "2026-12-08T00:00:49.699Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D009",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 318,
+   "costUsd": 0.000252
+  },
+  {
+   "at": "2026-12-08T00:00:51.599Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D010",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 138,
+   "costUsd": 0.000162
+  },
+  {
+   "at": "2026-12-08T00:00:53.172Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D011",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-08T00:00:55.857Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D012",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 287,
+   "costUsd": 0.000236
+  },
+  {
+   "at": "2026-12-08T00:00:57.758Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D013",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 149,
+   "costUsd": 0.000167
+  },
+  {
+   "at": "2026-12-08T00:00:59.189Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D014",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-08T00:00:59.988Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D015",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 30,
+   "costUsd": 0.000108
+  },
+  {
+   "at": "2026-12-08T00:01:01.952Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D016",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 141,
+   "costUsd": 0.000163
+  },
+  {
+   "at": "2026-12-08T00:01:04.050Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D017",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 174,
+   "costUsd": 0.00018
+  },
+  {
+   "at": "2026-12-08T00:01:05.429Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D018",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:01:07.558Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D019",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 189,
+   "costUsd": 0.000188
+  },
+  {
+   "at": "2026-12-08T00:01:10.341Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D020",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 346,
+   "costUsd": 0.000266
+  },
+  {
+   "at": "2026-12-08T00:01:12.046Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D021",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-08T00:01:13.488Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D022",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 39,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:01:15.711Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D023",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 191,
+   "costUsd": 0.000188
+  },
+  {
+   "at": "2026-12-08T00:01:17.334Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D024",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000114
+  },
+  {
+   "at": "2026-12-08T00:01:19.488Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D025",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 215,
+   "costUsd": 0.000201
+  },
+  {
+   "at": "2026-12-08T00:01:22.664Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D026",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 307,
+   "costUsd": 0.000246
+  },
+  {
+   "at": "2026-12-08T00:01:24.105Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D027",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.000114
+  },
+  {
+   "at": "2026-12-08T00:01:25.874Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D028",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 105,
+   "costUsd": 0.000146
+  },
+  {
+   "at": "2026-12-08T00:01:29.006Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D029",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 414,
+   "costUsd": 0.0003
+  },
+  {
+   "at": "2026-12-08T00:01:30.919Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D030",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 939,
+   "cachedInputTokens": 0,
+   "outputTokens": 241,
+   "costUsd": 0.000214
+  },
+  {
+   "at": "2026-12-08T00:01:35.114Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D031",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 682,
+   "costUsd": 0.000435
+  },
+  {
+   "at": "2026-12-08T00:01:37.212Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D032",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 152,
+   "costUsd": 0.00017
+  },
+  {
+   "at": "2026-12-08T00:01:40.077Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D033",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 941,
+   "cachedInputTokens": 0,
+   "outputTokens": 256,
+   "costUsd": 0.000222
+  },
+  {
+   "at": "2026-12-08T00:01:42.454Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D034",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 232,
+   "costUsd": 0.000209
+  },
+  {
+   "at": "2026-12-08T00:01:44.803Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D035",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 244,
+   "costUsd": 0.000216
+  },
+  {
+   "at": "2026-12-08T00:01:47.415Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D036",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 326,
+   "costUsd": 0.000257
+  },
+  {
+   "at": "2026-12-08T00:01:49.894Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D037",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 279,
+   "costUsd": 0.000233
+  },
+  {
+   "at": "2026-12-08T00:01:53.070Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D038",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 423,
+   "costUsd": 0.000306
+  },
+  {
+   "at": "2026-12-08T00:01:56.181Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D039",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 440,
+   "costUsd": 0.000313
+  },
+  {
+   "at": "2026-12-08T00:01:58.243Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D040",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 187,
+   "costUsd": 0.000187
+  },
+  {
+   "at": "2026-12-08T00:02:00.541Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D041",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 300,
+   "costUsd": 0.000244
+  },
+  {
+   "at": "2026-12-08T00:02:02.785Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D042",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 219,
+   "costUsd": 0.000203
+  },
+  {
+   "at": "2026-12-08T00:02:04.717Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D043",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 340,
+   "costUsd": 0.000264
+  },
+  {
+   "at": "2026-12-08T00:02:07.872Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D044",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 398,
+   "costUsd": 0.000292
+  },
+  {
+   "at": "2026-12-08T00:02:09.267Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D045",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 34,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-08T00:02:10.963Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D046",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:02:12.863Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D047",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 179,
+   "costUsd": 0.000183
+  },
+  {
+   "at": "2026-12-08T00:02:14.306Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D048",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.000119
+  },
+  {
+   "at": "2026-12-08T00:02:17.057Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D049",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 294,
+   "costUsd": 0.00024
+  },
+  {
+   "at": "2026-12-08T00:02:18.514Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D050",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000119
+  },
+  {
+   "at": "2026-12-08T00:02:20.204Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D051",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000118
+  },
+  {
+   "at": "2026-12-08T00:02:22.300Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D052",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 167,
+   "costUsd": 0.000176
+  },
+  {
+   "at": "2026-12-08T00:02:24.560Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D053",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 235,
+   "costUsd": 0.000211
+  },
+  {
+   "at": "2026-12-08T00:02:26.012Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D054",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.000116
+  },
+  {
+   "at": "2026-12-08T00:02:28.263Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D055",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 186,
+   "costUsd": 0.000186
+  },
+  {
+   "at": "2026-12-08T00:02:29.743Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D056",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 228,
+   "costUsd": 0.000208
+  },
+  {
+   "at": "2026-12-08T00:02:32.515Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D057",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 332,
+   "costUsd": 0.000259
+  },
+  {
+   "at": "2026-12-08T00:02:35.532Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D058",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 361,
+   "costUsd": 0.000273
+  },
+  {
+   "at": "2026-12-08T00:02:38.437Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D059",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 373,
+   "costUsd": 0.000279
+  },
+  {
+   "at": "2026-12-08T00:02:40.649Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D060",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 241,
+   "costUsd": 0.000214
+  },
+  {
+   "at": "2026-12-08T00:02:42.747Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D061",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 179,
+   "costUsd": 0.000182
+  },
+  {
+   "at": "2026-12-08T00:02:45.613Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D062",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 355,
+   "costUsd": 0.000271
+  },
+  {
+   "at": "2026-12-08T00:02:49.264Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D063",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 463,
+   "costUsd": 0.000324
+  },
+  {
+   "at": "2026-12-08T00:02:52.294Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D064",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 409,
+   "costUsd": 0.000297
+  },
+  {
+   "at": "2026-12-08T00:02:53.979Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D065",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 104,
+   "costUsd": 0.000145
+  },
+  {
+   "at": "2026-12-08T00:02:56.052Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D066",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 217,
+   "costUsd": 0.000201
+  },
+  {
+   "at": "2026-12-08T00:02:58.356Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D067",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 184,
+   "costUsd": 0.000185
+  },
+  {
+   "at": "2026-12-08T00:02:59.694Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D068",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 32,
+   "costUsd": 0.000109
+  },
+  {
+   "at": "2026-12-08T00:03:01.104Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D069",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 32,
+   "costUsd": 0.000109
+  },
+  {
+   "at": "2026-12-08T00:03:03.717Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D070",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 277,
+   "costUsd": 0.000231
+  },
+  {
+   "at": "2026-12-08T00:03:06.580Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D071",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 364,
+   "costUsd": 0.000275
+  },
+  {
+   "at": "2026-12-08T00:03:08.831Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D072",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 233,
+   "costUsd": 0.00021
+  },
+  {
+   "at": "2026-12-08T00:03:11.314Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D073",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 942,
+   "cachedInputTokens": 0,
+   "outputTokens": 302,
+   "costUsd": 0.000245
+  },
+  {
+   "at": "2026-12-08T00:03:13.878Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D074",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 174,
+   "costUsd": 0.00018
+  },
+  {
+   "at": "2026-12-08T00:03:16.827Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D075",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 314,
+   "costUsd": 0.00025
+  },
+  {
+   "at": "2026-12-08T00:03:18.565Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D076",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 280,
+   "costUsd": 0.000233
+  },
+  {
+   "at": "2026-12-08T00:03:20.624Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D077",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 148,
+   "costUsd": 0.000167
+  },
+  {
+   "at": "2026-12-08T00:03:22.133Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D078",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 204,
+   "costUsd": 0.000195
+  },
+  {
+   "at": "2026-12-08T00:03:23.736Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D079",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 238,
+   "costUsd": 0.000212
+  },
+  {
+   "at": "2026-12-08T00:03:25.916Z",
+   "phase": "dev",
+   "what": "a4-haiku-v2 D080",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 222,
+   "costUsd": 0.000204
+  },
+  {
+   "at": "2026-12-08T00:04:55.393Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D001",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 287,
+   "costUsd": 0.000237
+  },
+  {
+   "at": "2026-12-08T00:04:56.835Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D002",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.000113
+  },
+  {
+   "at": "2026-12-08T00:04:59.284Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D003",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 252,
+   "costUsd": 0.000219
+  },
+  {
+   "at": "2026-12-08T00:05:00.814Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D004",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.00012
+  },
+  {
+   "at": "2026-12-08T00:05:02.946Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D005",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 208,
+   "costUsd": 0.000197
+  },
+  {
+   "at": "2026-12-08T00:05:05.537Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D006",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 302,
+   "costUsd": 0.000244
+  },
+  {
+   "at": "2026-12-08T00:05:07.607Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D007",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 192,
+   "costUsd": 0.000189
+  },
+  {
+   "at": "2026-12-08T00:05:09.026Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D008",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.000113
+  },
+  {
+   "at": "2026-12-08T00:05:11.319Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D009",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 290,
+   "costUsd": 0.000238
+  },
+  {
+   "at": "2026-12-08T00:05:13.218Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D010",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 125,
+   "costUsd": 0.000155
+  },
+  {
+   "at": "2026-12-08T00:05:14.899Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D011",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.000111
+  },
+  {
+   "at": "2026-12-08T00:05:17.414Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D012",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 242,
+   "costUsd": 0.000214
+  },
+  {
+   "at": "2026-12-08T00:05:19.707Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D013",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 155,
+   "costUsd": 0.00017
+  },
+  {
+   "at": "2026-12-08T00:05:21.122Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D014",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000107
+  },
+  {
+   "at": "2026-12-08T00:05:22.170Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D015",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 115,
+   "costUsd": 0.00015
+  },
+  {
+   "at": "2026-12-08T00:05:23.884Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D016",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 98,
+   "costUsd": 0.000141
+  },
+  {
+   "at": "2026-12-08T00:05:25.937Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D017",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 197,
+   "costUsd": 0.000192
+  },
+  {
+   "at": "2026-12-08T00:05:27.407Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D018",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:05:29.588Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D019",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 227,
+   "costUsd": 0.000207
+  },
+  {
+   "at": "2026-12-08T00:05:31.810Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D020",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 263,
+   "costUsd": 0.000224
+  },
+  {
+   "at": "2026-12-08T00:05:33.701Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D021",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 116,
+   "costUsd": 0.000151
+  },
+  {
+   "at": "2026-12-08T00:05:35.239Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D022",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 39,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:05:36.679Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D023",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000115
+  },
+  {
+   "at": "2026-12-08T00:05:38.513Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D024",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000114
+  },
+  {
+   "at": "2026-12-08T00:05:40.718Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D025",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 221,
+   "costUsd": 0.000204
+  },
+  {
+   "at": "2026-12-08T00:05:43.627Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D026",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 308,
+   "costUsd": 0.000247
+  },
+  {
+   "at": "2026-12-08T00:05:45.288Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D027",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 124,
+   "costUsd": 0.000155
+  },
+  {
+   "at": "2026-12-08T00:05:47.494Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D028",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 143,
+   "costUsd": 0.000165
+  },
+  {
+   "at": "2026-12-08T00:05:50.494Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D029",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 378,
+   "costUsd": 0.000282
+  },
+  {
+   "at": "2026-12-08T00:05:52.092Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D030",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 939,
+   "cachedInputTokens": 0,
+   "outputTokens": 211,
+   "costUsd": 0.000199
+  },
+  {
+   "at": "2026-12-08T00:05:55.202Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D031",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 394,
+   "costUsd": 0.000291
+  },
+  {
+   "at": "2026-12-08T00:05:57.438Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D032",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 208,
+   "costUsd": 0.000198
+  },
+  {
+   "at": "2026-12-08T00:05:59.614Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D033",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 941,
+   "cachedInputTokens": 0,
+   "outputTokens": 190,
+   "costUsd": 0.000189
+  },
+  {
+   "at": "2026-12-08T00:06:02.094Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D034",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 286,
+   "costUsd": 0.000236
+  },
+  {
+   "at": "2026-12-08T00:06:04.244Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D035",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 192,
+   "costUsd": 0.00019
+  },
+  {
+   "at": "2026-12-08T00:06:06.977Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D036",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 319,
+   "costUsd": 0.000253
+  },
+  {
+   "at": "2026-12-08T00:06:09.319Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D037",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 163,
+   "costUsd": 0.000175
+  },
+  {
+   "at": "2026-12-08T00:06:11.937Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D038",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 276,
+   "costUsd": 0.000232
+  },
+  {
+   "at": "2026-12-08T00:06:15.082Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D039",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 351,
+   "costUsd": 0.000269
+  },
+  {
+   "at": "2026-12-08T00:06:17.200Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D040",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 160,
+   "costUsd": 0.000173
+  },
+  {
+   "at": "2026-12-08T00:06:19.803Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D041",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 287,
+   "costUsd": 0.000237
+  },
+  {
+   "at": "2026-12-08T00:06:20.460Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D042",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:06:22.096Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D043",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 264,
+   "costUsd": 0.000226
+  },
+  {
+   "at": "2026-12-08T00:06:25.045Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D044",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 370,
+   "costUsd": 0.000278
+  },
+  {
+   "at": "2026-12-08T00:06:26.619Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D045",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 34,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-08T00:06:27.667Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D046",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.000112
+  },
+  {
+   "at": "2026-12-08T00:06:29.110Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D047",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.000115
+  },
+  {
+   "at": "2026-12-08T00:06:30.934Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D048",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.000119
+  },
+  {
+   "at": "2026-12-08T00:06:33.302Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D049",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 234,
+   "costUsd": 0.00021
+  },
+  {
+   "at": "2026-12-08T00:06:34.736Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D050",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.000119
+  },
+  {
+   "at": "2026-12-08T00:06:36.225Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D051",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.000118
+  },
+  {
+   "at": "2026-12-08T00:06:38.290Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D052",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 160,
+   "costUsd": 0.000173
+  },
+  {
+   "at": "2026-12-08T00:06:40.388Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D053",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 199,
+   "costUsd": 0.000193
+  },
+  {
+   "at": "2026-12-08T00:06:42.485Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D054",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 174,
+   "costUsd": 0.00018
+  },
+  {
+   "at": "2026-12-08T00:06:44.583Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D055",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 128,
+   "costUsd": 0.000157
+  },
+  {
+   "at": "2026-12-08T00:06:46.294Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D056",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 264,
+   "costUsd": 0.000226
+  },
+  {
+   "at": "2026-12-08T00:06:48.785Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D057",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 268,
+   "costUsd": 0.000227
+  },
+  {
+   "at": "2026-12-08T00:06:51.129Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D058",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 231,
+   "costUsd": 0.000208
+  },
+  {
+   "at": "2026-12-08T00:06:53.548Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D059",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 289,
+   "costUsd": 0.000237
+  },
+  {
+   "at": "2026-12-08T00:06:55.978Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D060",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 244,
+   "costUsd": 0.000216
+  },
+  {
+   "at": "2026-12-08T00:06:58.074Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D061",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 165,
+   "costUsd": 0.000175
+  },
+  {
+   "at": "2026-12-08T00:06:59.647Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D062",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.000115
+  },
+  {
+   "at": "2026-12-08T00:07:01.862Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D063",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 226,
+   "costUsd": 0.000206
+  },
+  {
+   "at": "2026-12-08T00:07:04.368Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D064",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 264,
+   "costUsd": 0.000225
+  },
+  {
+   "at": "2026-12-08T00:07:05.962Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D065",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 35,
+   "costUsd": 0.00011
+  },
+  {
+   "at": "2026-12-08T00:07:07.513Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D066",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 253,
+   "costUsd": 0.000219
+  },
+  {
+   "at": "2026-12-08T00:07:08.831Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D067",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 181,
+   "costUsd": 0.000183
+  },
+  {
+   "at": "2026-12-08T00:07:10.658Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D068",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 92,
+   "costUsd": 0.000139
+  },
+  {
+   "at": "2026-12-08T00:07:12.103Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D069",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 32,
+   "costUsd": 0.000109
+  },
+  {
+   "at": "2026-12-08T00:07:14.977Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D070",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 336,
+   "costUsd": 0.000261
+  },
+  {
+   "at": "2026-12-08T00:07:17.674Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D071",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 292,
+   "costUsd": 0.000239
+  },
+  {
+   "at": "2026-12-08T00:07:20.164Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D072",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 259,
+   "costUsd": 0.000223
+  },
+  {
+   "at": "2026-12-08T00:07:23.242Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D073",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 942,
+   "cachedInputTokens": 0,
+   "outputTokens": 354,
+   "costUsd": 0.000271
+  },
+  {
+   "at": "2026-12-08T00:07:25.509Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D074",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 209,
+   "costUsd": 0.000198
+  },
+  {
+   "at": "2026-12-08T00:07:27.502Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D075",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 197,
+   "costUsd": 0.000192
+  },
+  {
+   "at": "2026-12-08T00:07:30.314Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D076",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 318,
+   "costUsd": 0.000252
+  },
+  {
+   "at": "2026-12-08T00:07:31.629Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D077",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 148,
+   "costUsd": 0.000167
+  },
+  {
+   "at": "2026-12-08T00:07:33.729Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D078",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 149,
+   "costUsd": 0.000167
+  },
+  {
+   "at": "2026-12-08T00:07:36.559Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D079",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 353,
+   "costUsd": 0.000269
+  },
+  {
+   "at": "2026-12-08T00:07:38.657Z",
+   "phase": "dev",
+   "what": "a4-haiku-v3 D080",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 170,
+   "costUsd": 0.000178
+  },
+  {
+   "at": "2026-12-08T00:07:42.656Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D001",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 36,
+   "costUsd": 0.00222
+  },
+  {
+   "at": "2026-12-08T00:07:44.470Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D002",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.00226
+  },
+  {
+   "at": "2026-12-08T00:07:45.888Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D003",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.002348
+  },
+  {
+   "at": "2026-12-08T00:07:47.359Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D004",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.00235
+  },
+  {
+   "at": "2026-12-08T00:07:48.538Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D005",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002266
+  },
+  {
+   "at": "2026-12-08T00:07:49.981Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D006",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.00233
+  },
+  {
+   "at": "2026-12-08T00:07:51.554Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D007",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.002342
+  },
+  {
+   "at": "2026-12-08T00:07:53.323Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D008",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.002266
+  },
+  {
+   "at": "2026-12-08T00:07:54.846Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D009",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.002286
+  },
+  {
+   "at": "2026-12-08T00:07:56.338Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D010",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.002232
+  },
+  {
+   "at": "2026-12-08T00:07:57.845Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D011",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.002226
+  },
+  {
+   "at": "2026-12-08T00:07:59.289Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D012",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 36,
+   "costUsd": 0.00221
+  },
+  {
+   "at": "2026-12-08T00:08:00.603Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D013",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.002224
+  },
+  {
+   "at": "2026-12-08T00:08:02.236Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D014",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.002138
+  },
+  {
+   "at": "2026-12-08T00:08:03.787Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D015",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 30,
+   "costUsd": 0.00215
+  },
+  {
+   "at": "2026-12-08T00:08:05.201Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D016",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 924,
+   "cachedInputTokens": 0,
+   "outputTokens": 39,
+   "costUsd": 0.002238
+  },
+  {
+   "at": "2026-12-08T00:08:06.766Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D017",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.002354
+  },
+  {
+   "at": "2026-12-08T00:08:08.331Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D018",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.002238
+  },
+  {
+   "at": "2026-12-08T00:08:09.945Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D019",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.00238
+  },
+  {
+   "at": "2026-12-08T00:08:11.672Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D020",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.00225
+  },
+  {
+   "at": "2026-12-08T00:08:13.228Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D021",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.00228
+  },
+  {
+   "at": "2026-12-08T00:08:14.620Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D022",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.002312
+  },
+  {
+   "at": "2026-12-08T00:08:16.080Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D023",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 35,
+   "costUsd": 0.002202
+  },
+  {
+   "at": "2026-12-08T00:08:17.310Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D024",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 48,
+   "costUsd": 0.002338
+  },
+  {
+   "at": "2026-12-08T00:08:18.815Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D025",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.0023
+  },
+  {
+   "at": "2026-12-08T00:08:20.584Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D026",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.00228
+  },
+  {
+   "at": "2026-12-08T00:08:22.034Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D027",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.002272
+  },
+  {
+   "at": "2026-12-08T00:08:23.535Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D028",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.00232
+  },
+  {
+   "at": "2026-12-08T00:08:25.135Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D029",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.002334
+  },
+  {
+   "at": "2026-12-08T00:08:26.421Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D030",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 939,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.002298
+  },
+  {
+   "at": "2026-12-08T00:08:28.028Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D031",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.002332
+  },
+  {
+   "at": "2026-12-08T00:08:29.892Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D032",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 50,
+   "costUsd": 0.002372
+  },
+  {
+   "at": "2026-12-08T00:08:32.041Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D033",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 941,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002282
+  },
+  {
+   "at": "2026-12-08T00:08:33.496Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D034",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 35,
+   "costUsd": 0.002214
+  },
+  {
+   "at": "2026-12-08T00:08:36.867Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D035",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.002302
+  },
+  {
+   "at": "2026-12-08T00:08:38.936Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D036",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.002282
+  },
+  {
+   "at": "2026-12-08T00:08:40.504Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D037",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.00232
+  },
+  {
+   "at": "2026-12-08T00:08:42.278Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D038",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 940,
+   "cachedInputTokens": 0,
+   "outputTokens": 57,
+   "costUsd": 0.00245
+  },
+  {
+   "at": "2026-12-08T00:08:43.981Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D039",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.002314
+  },
+  {
+   "at": "2026-12-08T00:08:45.553Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D040",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.002286
+  },
+  {
+   "at": "2026-12-08T00:08:46.717Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D041",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 50,
+   "costUsd": 0.002372
+  },
+  {
+   "at": "2026-12-08T00:08:48.176Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D042",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.002244
+  },
+  {
+   "at": "2026-12-08T00:08:49.781Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D043",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.002316
+  },
+  {
+   "at": "2026-12-08T00:08:51.367Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D044",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.002304
+  },
+  {
+   "at": "2026-12-08T00:08:53.156Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D045",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 926,
+   "cachedInputTokens": 0,
+   "outputTokens": 30,
+   "costUsd": 0.002152
+  },
+  {
+   "at": "2026-12-08T00:08:54.569Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D046",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 932,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.002314
+  },
+  {
+   "at": "2026-12-08T00:08:56.238Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D047",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.002306
+  },
+  {
+   "at": "2026-12-08T00:08:57.817Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D048",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 935,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.00238
+  },
+  {
+   "at": "2026-12-08T00:08:59.709Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D049",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.00226
+  },
+  {
+   "at": "2026-12-08T00:09:00.997Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D050",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 52,
+   "costUsd": 0.002386
+  },
+  {
+   "at": "2026-12-08T00:09:02.212Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D051",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.002336
+  },
+  {
+   "at": "2026-12-08T00:09:03.905Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D052",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002258
+  },
+  {
+   "at": "2026-12-08T00:09:05.673Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D053",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 35,
+   "costUsd": 0.002212
+  },
+  {
+   "at": "2026-12-08T00:09:07.149Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D054",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 45,
+   "costUsd": 0.002316
+  },
+  {
+   "at": "2026-12-08T00:09:08.377Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D055",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 41,
+   "costUsd": 0.002266
+  },
+  {
+   "at": "2026-12-08T00:09:09.742Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D056",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 936,
+   "cachedInputTokens": 0,
+   "outputTokens": 57,
+   "costUsd": 0.002442
+  },
+  {
+   "at": "2026-12-08T00:09:11.439Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D057",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 50,
+   "costUsd": 0.002366
+  },
+  {
+   "at": "2026-12-08T00:09:13.348Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D058",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.002228
+  },
+  {
+   "at": "2026-12-08T00:09:15.440Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D059",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 929,
+   "cachedInputTokens": 0,
+   "outputTokens": 36,
+   "costUsd": 0.002218
+  },
+  {
+   "at": "2026-12-08T00:09:16.774Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D060",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 938,
+   "cachedInputTokens": 0,
+   "outputTokens": 53,
+   "costUsd": 0.002406
+  },
+  {
+   "at": "2026-12-08T00:09:19.109Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D061",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 42,
+   "costUsd": 0.00227
+  },
+  {
+   "at": "2026-12-08T00:09:20.680Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D062",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 930,
+   "cachedInputTokens": 0,
+   "outputTokens": 43,
+   "costUsd": 0.00229
+  },
+  {
+   "at": "2026-12-08T00:09:22.151Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D063",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 49,
+   "costUsd": 0.002344
+  },
+  {
+   "at": "2026-12-08T00:09:24.450Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D064",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 47,
+   "costUsd": 0.002326
+  },
+  {
+   "at": "2026-12-08T00:09:25.691Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D065",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 35,
+   "costUsd": 0.002206
+  },
+  {
+   "at": "2026-12-08T00:09:27.497Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D066",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 37,
+   "costUsd": 0.002226
+  },
+  {
+   "at": "2026-12-08T00:09:28.823Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D067",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 31,
+   "costUsd": 0.00216
+  },
+  {
+   "at": "2026-12-08T00:09:30.787Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D068",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 32,
+   "costUsd": 0.00217
+  },
+  {
+   "at": "2026-12-08T00:09:32.412Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D069",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 925,
+   "cachedInputTokens": 0,
+   "outputTokens": 32,
+   "costUsd": 0.00217
+  },
+  {
+   "at": "2026-12-08T00:09:33.824Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D070",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 31,
+   "costUsd": 0.002164
+  },
+  {
+   "at": "2026-12-08T00:09:35.361Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D071",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 46,
+   "costUsd": 0.002322
+  },
+  {
+   "at": "2026-12-08T00:09:36.827Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D072",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 931,
+   "cachedInputTokens": 0,
+   "outputTokens": 38,
+   "costUsd": 0.002242
+  },
+  {
+   "at": "2026-12-08T00:09:38.508Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D073",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 942,
+   "cachedInputTokens": 0,
+   "outputTokens": 51,
+   "costUsd": 0.002394
+  },
+  {
+   "at": "2026-12-08T00:09:40.081Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D074",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 44,
+   "costUsd": 0.002308
+  },
+  {
+   "at": "2026-12-08T00:09:41.850Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D075",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 934,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002268
+  },
+  {
+   "at": "2026-12-08T00:09:44.799Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D076",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 933,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002266
+  },
+  {
+   "at": "2026-12-08T00:09:49.634Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D077",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 927,
+   "cachedInputTokens": 0,
+   "outputTokens": 36,
+   "costUsd": 0.002214
+  },
+  {
+   "at": "2026-12-08T00:09:51.483Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D078",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 40,
+   "costUsd": 0.002256
+  },
+  {
+   "at": "2026-12-08T00:09:53.188Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D079",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 31,
+   "costUsd": 0.002166
+  },
+  {
+   "at": "2026-12-08T00:09:54.628Z",
+   "phase": "dev",
+   "what": "a4-sonnet-v3 D080",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 928,
+   "cachedInputTokens": 0,
+   "outputTokens": 31,
+   "costUsd": 0.002166
+  },
+  {
+   "at": "2026-12-08T00:13:55.969Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D008 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1559,
+   "cachedInputTokens": 0,
+   "outputTokens": 75,
+   "costUsd": 0.000193
+  },
+  {
+   "at": "2026-12-08T00:13:56.004Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D008 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1559,
+   "cachedInputTokens": 0,
+   "outputTokens": 117,
+   "costUsd": 0.000214
+  },
+  {
+   "at": "2026-12-08T00:13:56.064Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D016 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1555,
+   "cachedInputTokens": 0,
+   "outputTokens": 75,
+   "costUsd": 0.000193
+  },
+  {
+   "at": "2026-12-08T00:13:56.458Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D016 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1555,
+   "cachedInputTokens": 0,
+   "outputTokens": 147,
+   "costUsd": 0.000229
+  },
+  {
+   "at": "2026-12-08T00:13:57.056Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D008 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2365,
+   "cachedInputTokens": 0,
+   "outputTokens": 194,
+   "costUsd": 0.000334
+  },
+  {
+   "at": "2026-12-08T00:13:57.231Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D008 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2045,
+   "cachedInputTokens": 0,
+   "outputTokens": 214,
+   "costUsd": 0.000312
+  },
+  {
+   "at": "2026-12-08T00:13:57.937Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D016 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1913,
+   "cachedInputTokens": 0,
+   "outputTokens": 288,
+   "costUsd": 0.000335
+  },
+  {
+   "at": "2026-12-08T00:13:58.077Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D008 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2793,
+   "cachedInputTokens": 0,
+   "outputTokens": 115,
+   "costUsd": 0.000337
+  },
+  {
+   "at": "2026-12-08T00:13:58.727Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D008 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3760,
+   "cachedInputTokens": 0,
+   "outputTokens": 311,
+   "costUsd": 0.000532
+  },
+  {
+   "at": "2026-12-08T00:13:59.083Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D016 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3282,
+   "cachedInputTokens": 0,
+   "outputTokens": 378,
+   "costUsd": 0.000517
+  },
+  {
+   "at": "2026-12-08T00:13:59.277Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D008 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4152,
+   "cachedInputTokens": 0,
+   "outputTokens": 256,
+   "costUsd": 0.000543
+  },
+  {
+   "at": "2026-12-08T00:14:00.165Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D016 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3585,
+   "cachedInputTokens": 0,
+   "outputTokens": 287,
+   "costUsd": 0.000502
+  },
+  {
+   "at": "2026-12-08T00:14:00.318Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D016 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3749,
+   "cachedInputTokens": 0,
+   "outputTokens": 212,
+   "costUsd": 0.000481
+  },
+  {
+   "at": "2026-12-08T00:14:00.652Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D008 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4287,
+   "cachedInputTokens": 0,
+   "outputTokens": 349,
+   "costUsd": 0.000603
+  },
+  {
+   "at": "2026-12-08T00:14:01.407Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D008 call 5",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4628,
+   "cachedInputTokens": 0,
+   "outputTokens": 369,
+   "costUsd": 0.000647
+  },
+  {
+   "at": "2026-12-08T00:14:02.259Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D016 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4136,
+   "cachedInputTokens": 0,
+   "outputTokens": 352,
+   "costUsd": 0.00059
+  },
+  {
+   "at": "2026-12-08T00:14:02.288Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1561,
+   "cachedInputTokens": 0,
+   "outputTokens": 148,
+   "costUsd": 0.00023
+  },
+  {
+   "at": "2026-12-08T00:14:02.457Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D016 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4199,
+   "cachedInputTokens": 0,
+   "outputTokens": 385,
+   "costUsd": 0.000612
+  },
+  {
+   "at": "2026-12-08T00:14:02.946Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D028 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1561,
+   "cachedInputTokens": 0,
+   "outputTokens": 119,
+   "costUsd": 0.000216
+  },
+  {
+   "at": "2026-12-08T00:14:03.470Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1563,
+   "cachedInputTokens": 0,
+   "outputTokens": 104,
+   "costUsd": 0.000208
+  },
+  {
+   "at": "2026-12-08T00:14:03.476Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D042 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1563,
+   "cachedInputTokens": 0,
+   "outputTokens": 101,
+   "costUsd": 0.000207
+  },
+  {
+   "at": "2026-12-08T00:14:03.573Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1721,
+   "cachedInputTokens": 0,
+   "outputTokens": 54,
+   "costUsd": 0.000199
+  },
+  {
+   "at": "2026-12-08T00:14:04.323Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1679,
+   "cachedInputTokens": 0,
+   "outputTokens": 55,
+   "costUsd": 0.000195
+  },
+  {
+   "at": "2026-12-08T00:14:04.363Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D028 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2514,
+   "cachedInputTokens": 0,
+   "outputTokens": 105,
+   "costUsd": 0.000304
+  },
+  {
+   "at": "2026-12-08T00:14:04.545Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1787,
+   "cachedInputTokens": 0,
+   "outputTokens": 53,
+   "costUsd": 0.000205
+  },
+  {
+   "at": "2026-12-08T00:14:05.025Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D028 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2707,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000285
+  },
+  {
+   "at": "2026-12-08T00:14:05.099Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D042 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2479,
+   "cachedInputTokens": 0,
+   "outputTokens": 304,
+   "costUsd": 0.0004
+  },
+  {
+   "at": "2026-12-08T00:14:05.150Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1746,
+   "cachedInputTokens": 0,
+   "outputTokens": 53,
+   "costUsd": 0.000201
+  },
+  {
+   "at": "2026-12-08T00:14:05.370Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1852,
+   "cachedInputTokens": 0,
+   "outputTokens": 58,
+   "costUsd": 0.000214
+  },
+  {
+   "at": "2026-12-08T00:14:06.453Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 5",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1922,
+   "cachedInputTokens": 0,
+   "outputTokens": 83,
+   "costUsd": 0.000234
+  },
+  {
+   "at": "2026-12-08T00:14:06.586Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D042 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4169,
+   "cachedInputTokens": 0,
+   "outputTokens": 301,
+   "costUsd": 0.000567
+  },
+  {
+   "at": "2026-12-08T00:14:06.984Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D028 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3980,
+   "cachedInputTokens": 0,
+   "outputTokens": 376,
+   "costUsd": 0.000586
+  },
+  {
+   "at": "2026-12-08T00:14:07.545Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2158,
+   "cachedInputTokens": 0,
+   "outputTokens": 289,
+   "costUsd": 0.00036
+  },
+  {
+   "at": "2026-12-08T00:14:07.664Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 6",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4699,
+   "cachedInputTokens": 0,
+   "outputTokens": 199,
+   "costUsd": 0.000569
+  },
+  {
+   "at": "2026-12-08T00:14:08.389Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 7",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4986,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000513
+  },
+  {
+   "at": "2026-12-08T00:14:08.782Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D028 call 5",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4653,
+   "cachedInputTokens": 0,
+   "outputTokens": 289,
+   "costUsd": 0.00061
+  },
+  {
+   "at": "2026-12-08T00:14:09.053Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D042 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4719,
+   "cachedInputTokens": 0,
+   "outputTokens": 400,
+   "costUsd": 0.000672
+  },
+  {
+   "at": "2026-12-08T00:14:09.171Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 5",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 8361,
+   "cachedInputTokens": 0,
+   "outputTokens": 255,
+   "costUsd": 0.000964
+  },
+  {
+   "at": "2026-12-08T00:14:09.651Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D049 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1561,
+   "cachedInputTokens": 0,
+   "outputTokens": 77,
+   "costUsd": 0.000195
+  },
+  {
+   "at": "2026-12-08T00:14:09.820Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 6",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 8707,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000885
+  },
+  {
+   "at": "2026-12-08T00:14:10.088Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D049 call 1",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1561,
+   "cachedInputTokens": 0,
+   "outputTokens": 100,
+   "costUsd": 0.000206
+  },
+  {
+   "at": "2026-12-08T00:14:10.482Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D049 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1752,
+   "cachedInputTokens": 0,
+   "outputTokens": 82,
+   "costUsd": 0.000216
+  },
+  {
+   "at": "2026-12-08T00:14:10.492Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 8",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6259,
+   "cachedInputTokens": 0,
+   "outputTokens": 418,
+   "costUsd": 0.000835
+  },
+  {
+   "at": "2026-12-08T00:14:10.806Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D049 call 2",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2453,
+   "cachedInputTokens": 0,
+   "outputTokens": 56,
+   "costUsd": 0.000273
+  },
+  {
+   "at": "2026-12-08T00:14:11.532Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D049 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2592,
+   "cachedInputTokens": 0,
+   "outputTokens": 29,
+   "costUsd": 0.000274
+  },
+  {
+   "at": "2026-12-08T00:14:11.860Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D049 call 3",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3212,
+   "cachedInputTokens": 0,
+   "outputTokens": 226,
+   "costUsd": 0.000434
+  },
+  {
+   "at": "2026-12-08T00:14:11.869Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 7",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 9980,
+   "cachedInputTokens": 0,
+   "outputTokens": 364,
+   "costUsd": 0.00118
+  },
+  {
+   "at": "2026-12-08T00:14:12.772Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D049 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3865,
+   "cachedInputTokens": 0,
+   "outputTokens": 258,
+   "costUsd": 0.000516
+  },
+  {
+   "at": "2026-12-08T00:14:12.964Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D028 call 9",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 7062,
+   "cachedInputTokens": 0,
+   "outputTokens": 362,
+   "costUsd": 0.000887
+  },
+  {
+   "at": "2026-12-08T00:14:13.673Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D049 call 4",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3646,
+   "cachedInputTokens": 0,
+   "outputTokens": 296,
+   "costUsd": 0.000513
+  },
+  {
+   "at": "2026-12-08T00:14:14.591Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a0 D042 call 8",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 10633,
+   "cachedInputTokens": 0,
+   "outputTokens": 437,
+   "costUsd": 0.001282
+  },
+  {
+   "at": "2026-12-08T00:14:14.807Z",
+   "phase": "dev-task",
+   "what": "haiku-r1 a3 D049 call 5",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4377,
+   "cachedInputTokens": 0,
+   "outputTokens": 322,
+   "costUsd": 0.000599
+  },
+  {
+   "at": "2026-12-08T00:14:15.593Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D008 call 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1559,
+   "cachedInputTokens": 0,
+   "outputTokens": 82,
+   "costUsd": 0.003938
+  },
+  {
+   "at": "2026-12-08T00:14:15.726Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D008 call 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1559,
+   "cachedInputTokens": 0,
+   "outputTokens": 82,
+   "costUsd": 0.003938
+  },
+  {
+   "at": "2026-12-08T00:14:16.437Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D016 call 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1555,
+   "cachedInputTokens": 0,
+   "outputTokens": 79,
+   "costUsd": 0.0039
+  },
+  {
+   "at": "2026-12-08T00:14:16.905Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D016 call 1",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1555,
+   "cachedInputTokens": 0,
+   "outputTokens": 79,
+   "costUsd": 0.0039
+  },
+  {
+   "at": "2026-12-08T00:14:16.954Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D008 call 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3307,
+   "cachedInputTokens": 0,
+   "outputTokens": 140,
+   "costUsd": 0.008014
+  },
+  {
+   "at": "2026-12-08T00:14:16.978Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D008 call 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3669,
+   "cachedInputTokens": 0,
+   "outputTokens": 173,
+   "costUsd": 0.009068
+  },
+  {
+   "at": "2026-12-08T00:14:17.986Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D016 call 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3214,
+   "cachedInputTokens": 0,
+   "outputTokens": 95,
+   "costUsd": 0.007378
+  },
+  {
+   "at": "2026-12-08T00:14:18.478Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D016 call 2",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3214,
+   "cachedInputTokens": 0,
+   "outputTokens": 96,
+   "costUsd": 0.007388
+  },
+  {
+   "at": "2026-12-08T00:14:18.596Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D008 call 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4076,
+   "cachedInputTokens": 0,
+   "outputTokens": 229,
+   "costUsd": 0.010442
+  },
+  {
+   "at": "2026-12-08T00:14:18.605Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D008 call 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3681,
+   "cachedInputTokens": 0,
+   "outputTokens": 216,
+   "costUsd": 0.009522
+  },
+  {
+   "at": "2026-12-08T00:14:20.305Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D016 call 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3399,
+   "cachedInputTokens": 0,
+   "outputTokens": 195,
+   "costUsd": 0.008748
+  },
+  {
+   "at": "2026-12-08T00:14:20.574Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D016 call 3",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3398,
+   "cachedInputTokens": 0,
+   "outputTokens": 253,
+   "costUsd": 0.009326
+  },
+  {
+   "at": "2026-12-08T00:14:21.295Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D008 call 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4524,
+   "cachedInputTokens": 0,
+   "outputTokens": 298,
+   "costUsd": 0.012028
+  },
+  {
+   "at": "2026-12-08T00:14:21.298Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D008 call 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4116,
+   "cachedInputTokens": 0,
+   "outputTokens": 319,
+   "costUsd": 0.011422
+  },
+  {
+   "at": "2026-12-08T00:14:23.720Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a0 D016 call 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3818,
+   "cachedInputTokens": 0,
+   "outputTokens": 371,
+   "costUsd": 0.011346
+  },
+  {
+   "at": "2026-12-08T00:14:24.140Z",
+   "phase": "dev-task",
+   "what": "sonnet-r1 a3 D016 call 4",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3916,
+   "cachedInputTokens": 0,
+   "outputTokens": 388,
+   "costUsd": 0.011712
   }
  ]
 }

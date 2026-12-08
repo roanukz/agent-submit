@@ -10,7 +10,7 @@ import { terms } from '../text.js'
 import type { Arm, Hit, SearchItem, SearchWorld } from './types.js'
 
 /** How much one occurrence of a word counts in each field. Set on the development queries. */
-export const FIELD_WEIGHTS = { name: 3, category: 1, attributes: 2, description: 1 } as const
+export const FIELD_WEIGHTS = { name: 3, category: 3, attributes: 2, description: 1 } as const
 export const K1 = 1.2
 export const B = 0.75
 

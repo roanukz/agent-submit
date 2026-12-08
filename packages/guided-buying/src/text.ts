@@ -7,12 +7,16 @@
  * "laptop", "filing" and "file", "batteries" and "battery".
  */
 
-/** Words that carry no product meaning in a search. "by" joins dimensions, as in 4 by 6. */
+/**
+ * Words that carry no product meaning in a search. "by" joins dimensions, as
+ * in 4 by 6. A word that asks for the lowest price is here too: it says how
+ * to choose among the matches, and the policy ranking makes that choice.
+ */
 export const STOPWORDS: ReadonlySet<string> = new Set(
   `a an the of for to with and or in on at by my our your we i me us it is are be that this these those
 need needs needed want wants wanted looking look find get order buy purchase please can could would some any
 something thing things stuff new one ones also so from into about than as up do does have has there here
-when while every each all`.split(/\s+/)
+when while every each all cheap cheaper cheapest inexpensive affordable least expensive lowest price priced`.split(/\s+/)
 )
 
 /** Units as people type them, mapped to the one spelling the index uses. */
@@ -31,6 +35,9 @@ const UNITS: Record<string, string> = {
   ct: 'count', count: 'count',
   va: 'va'
 }
+
+/** Unit spellings that are also a common word or a single letter. They are read as units only straight after a number. */
+const AFTER_NUMBER_ONLY: ReadonlySet<string> = new Set(['in', 'l', 'w', 'v'])
 
 /** Units that may be typed against a number with no space: 27in, 512gb, 20v. */
 const GLUED = /^(\d+(?:\.\d+)?)(in|inch|inches|ft|gb|tb|w|v|oz|lb|lbs|gal|ml|l|qt|pk|ct|va)$/
@@ -65,7 +72,8 @@ export function tokenize(text: string): string[] {
       out.push(glued[1] as string, UNITS[glued[2] as string] as string)
       continue
     }
-    out.push(UNITS[raw] ?? raw)
+    const afterNumber = /^\d+(?:\.\d+)?$/.test(out.at(-1) ?? '')
+    out.push(AFTER_NUMBER_ONLY.has(raw) && !afterNumber ? raw : UNITS[raw] ?? raw)
   }
   return out
 }
@@ -76,6 +84,7 @@ const IRREGULAR: Record<string, string> = {
   bookshelves: 'bookshelf',
   knives: 'knife',
   mice: 'mouse',
+  people: 'person',
   lenses: 'lens',
   lens: 'lens',
   scissors: 'scissors',
