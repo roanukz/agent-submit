@@ -97,8 +97,48 @@ function withAliases(node: Json): Json {
   return out
 }
 
+/** The middle value of a list, or the mean of the two middle values when the list has an even length. */
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b)
+  const upper = sorted[Math.floor(sorted.length / 2)] as number
+  return sorted.length % 2 === 1 ? upper : ((sorted[sorted.length / 2 - 1] as number) + upper) / 2
+}
+
+/**
+ * Figures the page states that numbers.json holds only in parts. Each is
+ * worked out here from what is already recorded, and offered under `page`, so
+ * results/numbers.json stays exactly what report.ts builds. Nothing is run
+ * again: the per-contract counts are the recorded ones, and the line counts
+ * are read from the committed test set.
+ */
+function pageFigures(numbers: Json): Json {
+  // The whole-contract reader on the judged model at 1,000 lines: how its misses fall across the contracts.
+  const contracts = at(numbers, 'experiment2.arms.L.whole.perContract') as unknown as { planted: number; caught: number }[]
+  const missed = contracts.map((c) => c.planted - c.caught)
+  const worst = missed.indexOf(Math.max(...missed))
+  const total = missed.reduce((n, x) => n + x, 0)
+  const planted = contracts.reduce((n, c) => n + c.planted, 0)
+  const worstMissed = missed[worst] as number
+  const othersPlanted = planted - (contracts[worst] as { planted: number }).planted
+  // How many invoice lines a test contract really has. The generator draws from 15 to 30; the set it wrote has a narrower range.
+  const lines = loadSet('test').inputs.map((input) => input.invoices.reduce((n, invoice) => n + invoice.lines.length, 0))
+  return {
+    wholeReaderAtL: {
+      missed: total,
+      worstContractMissed: worstMissed,
+      otherContracts: contracts.length - 1,
+      otherContractsMissed: total - worstMissed,
+      otherContractsPlanted: othersPlanted,
+      otherContractsMissRate: (total - worstMissed) / othersPlanted,
+      medianContractMissRate: median(contracts.map((c) => (c.planted - c.caught) / c.planted))
+    },
+    testSet: { linesPerContract: { min: Math.min(...lines), max: Math.max(...lines) } }
+  }
+}
+
 export function loadNumbers(): Json {
-  return withAliases(JSON.parse(readFileSync(join(RESULTS_DIR, 'numbers.json'), 'utf8')) as Json)
+  const numbers = withAliases(JSON.parse(readFileSync(join(RESULTS_DIR, 'numbers.json'), 'utf8')) as Json) as { [key: string]: Json }
+  return { ...numbers, page: pageFigures(numbers) }
 }
 
 /** What the explorer shows: the judged pipeline run on the test set, one record per finding, joined to its invoice line. */
@@ -114,10 +154,11 @@ export function explorerData() {
     return { lineId: f.lineId, supplierId: item.supplierId, invoiceId: item.invoiceId, date: item.date, itemId: item.line.itemId, description: item.line.description, quantity: item.line.quantity, uom: item.line.uom, unitPrice: item.line.unitPrice, extended: item.line.extended, item }
   }
   const suppliers = data.inputs.map((i) => ({ id: i.supplier.id, name: i.supplier.name, contractId: i.contractId })).filter((s) => items.some((i) => i.supplierId === s.id)).sort((a, b) => a.name.localeCompare(b.name))
+  // Largest amount over first, which is the order the explorer shows them in. Equal amounts keep the order of their line ids.
   const claims = outcome.findings.filter((f) => f.status === 'flag').map((f) => {
     const { item, ...rest } = line(f)
     return { ...rest, status: 'flag', type: f.type, expected: f.expected, overchargeDollars: f.overchargeDollars, arithmetic: arithmetic(item), quote: f.evidence.quote ?? null, docId: f.evidence.docId ?? null, clauseRef: f.evidence.clauseRef ?? null, twinLineId: f.evidence.lineIds?.[0] ?? null }
-  })
+  }).sort((a, b) => b.overchargeDollars - a.overchargeDollars || a.lineId.localeCompare(b.lineId))
   const silent = outcome.findings.filter((f) => f.status !== 'flag').map((f) => {
     const { item: _item, ...rest } = line(f)
     return { ...rest, status: f.status, reason: f.reason ?? null, candidates: f.evidence.candidates ?? [] }

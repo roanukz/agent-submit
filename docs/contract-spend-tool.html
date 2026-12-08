@@ -6,14 +6,14 @@
     <title>Did We Pay What We Negotiated? The Findings Explorer</title>
     <meta
       name="description"
-      content="A recorded explorer of what a contract-to-invoice check found on a synthetic test set: each overcharge with its invoice line, the arithmetic, and the contract sentence that sets the price; the lines where the contract does not say; and the contracts worth renegotiating first. Nothing here sends, pays or calls a network."
+      content="A recorded explorer of what a contract-to-invoice check found on a synthetic test set: each overcharge with its invoice line, the arithmetic, and its evidence, which is the contract sentence that sets the price or the twin of a line billed twice; the lines where the contract does not say; and the contracts worth renegotiating first. Nothing here sends, pays or calls a network."
     />
     <meta name="author" content="Roanuk Zaman" />
     <meta property="article:author" content="Roanuk Zaman" />
     <meta property="og:title" content="Did We Pay What We Negotiated? The Findings Explorer" />
     <meta
       property="og:description"
-      content="Every overcharge the pipeline claimed on the test set, each beside the invoice line, the arithmetic and the contract sentence it rests on. Plus the lines where the contract does not say, and why."
+      content="Every overcharge the pipeline claimed on the test set, each beside the invoice line, the arithmetic and its evidence: the contract sentence it rests on, or the twin line when a line is billed twice. Plus the lines where the contract does not say, and why."
     />
     <meta property="og:url" content="https://roanukz.github.io/agent-submit/contract-spend-tool.html" />
     <meta property="og:type" content="article" />
@@ -83,9 +83,10 @@
         <p class="lede">
           This is what the check found on the test set, as recorded. Every
           claim sits beside the invoice line it is about, the arithmetic, and
-          the contract sentence that sets the price, so a reviewer can check it
-          by eye. Where the contract does not say, the line is listed with the
-          reason and nothing is claimed.
+          its evidence, so a reviewer can check it by eye. The evidence is the
+          contract sentence that sets the price, or the twin line when a line
+          is billed twice. Where the contract does not say, the line is listed
+          with the reason and nothing is claimed.
         </p>
         <p class="byline">
           Roanuk Zaman &middot; Recorded output of a tool I designed, directed
@@ -101,9 +102,11 @@
         <h2>Claims</h2>
         <p>
           A claim is an invoice line charged above the price a single contract
-          term sets for that item on that date. The clause shown is the
-          sentence the term was read from, copied from the contract, with the
-          document and clause it sits in.
+          term sets for that item on that date, or a line billed twice. The
+          clause shown is the sentence the term was read from, copied from the
+          contract, with the document and clause it sits in. A line billed
+          twice needs no clause: its evidence is the twin line on the same
+          invoice. Claims are listed by the amount over, largest first.
         </p>
         <div class="filters">
           <div>
@@ -118,7 +121,7 @@
             <label for="status">Status</label>
             <select id="status">
               <option value="">Every status</option>
-              <option value="flag">Claim: one term governs and the line is over</option>
+              <option value="flag">Claim: above the price one term sets, or billed twice</option>
               <option value="abstain">Abstain: no term governs, nothing claimed</option>
               <option value="review">Review: two terms compete, nothing claimed</option>
             </select>
@@ -170,7 +173,7 @@
 
     <!-- The recorded findings, written by packages/contract-spend/src/pages.ts.
          A plain script tag, so the page works from a file URL. -->
-    <script src="contract-spend-data.js"></script>
+    <script src="contract-spend-data.js?v=2"></script>
     <script>
       (function () {
         var data = window.CONTRACT_SPEND;
@@ -198,6 +201,12 @@
 
         function money(x) {
           return '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        // A unit price: to the cent when it is a whole number of cents, to four
+        // places when a case price was divided. The same rule as the review
+        // commands, so this row agrees with the arithmetic under it.
+        function price(x) {
+          return Math.abs(x * 100 - Math.round(x * 100)) < 1e-7 ? money(x) : '$' + Number(x).toFixed(4);
         }
         function el(tag, className, text) {
           var node = document.createElement(tag);
@@ -238,7 +247,7 @@
           var list = el('dl');
           row(list, 'Supplier', nameOf(f.supplierId) + ' (' + f.supplierId + ')');
           row(list, 'Invoice line', f.lineId + '. ' + lineText(f));
-          if (f.expected !== null && f.type !== 'duplicate_line' && f.type !== 'freight_charged') row(list, 'Expected, charged', money(f.expected) + ' expected against ' + money(f.unitPrice) + ' charged, per ' + f.uom);
+          if (f.expected !== null && f.type !== 'duplicate_line' && f.type !== 'freight_charged') row(list, 'Expected, charged', price(f.expected) + ' expected against ' + price(f.unitPrice) + ' charged, per ' + f.uom);
           row(list, 'Arithmetic', f.arithmetic).className = 'sum';
           if (f.quote) row(list, 'Contract says', clause(f.quote, f.docId, f.clauseRef));
           else row(list, 'Evidence', 'Lines ' + f.twinLineId + ' and ' + f.lineId + ' on the same invoice are identical. No clause is needed.');
@@ -300,7 +309,7 @@
         var facts = document.getElementById('facts');
         var allOver = data.claims.reduce(function (n, f) { return n + f.overchargeDollars; }, 0);
         [
-          [String(data.claims.length), 'Claims, each with the invoice line, the arithmetic and the contract sentence it rests on'],
+          [String(data.claims.length), 'Claims, each with the invoice line, the arithmetic and its evidence: a contract sentence, or the twin line when a line is billed twice'],
           [money(allOver), 'Claimed in all, across ' + data.invoiceLines + ' invoice lines under ' + data.contracts + ' synthetic contracts'],
           [String(data.silent.length), 'Lines where the contract does not say. Listed with the reason, and nothing claimed'],
           [String(data.renegotiation.length), 'Contracts that expire within 90 days of ' + data.asOf + ', ranked by spend']

@@ -148,14 +148,15 @@ describe('the teardowns link to each other', () => {
 
   it('keeps every top bar short enough for a phone: at most three links and no script', () => {
     // A layout cannot be measured here. Three short labels is the proxy, and
-    // the measured line counts at 375 px are recorded in DECISIONS.md.
+    // the measured line counts are recorded in DECISIONS.md: 40 characters of
+    // label stay on one line at 360 px, and 43 wrap there.
     const pages = ['index.html', 'managed-agents.html', 'contract-spend.html', 'contract-spend-tool.html', 'claims-check.html', 'guided-buying.html', 'guided-buying-tool.html']
     for (const file of pages) {
       const bar = topbar(file)
       const labels = [...bar.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => (m[1] as string).replace(/&[a-z]+;/g, '.').trim())
       expect(labels.length, file).toBeGreaterThanOrEqual(2)
       expect(labels.length, file).toBeLessThanOrEqual(3)
-      expect(labels.join('').length, file).toBeLessThanOrEqual(44)
+      expect(labels.join('').length, file).toBeLessThanOrEqual(40)
       expect(labels[labels.length - 1], file).toBe('View source')
       expect(bar, file).not.toContain('<script')
     }
@@ -169,7 +170,7 @@ describe('the teardowns link to each other', () => {
   it('links back from the contract-spend teardown, and on to its tool and its source', () => {
     const bar = within(page('contract-spend.html'), '<nav class="topbar"', '</nav>')
     expect(bar).toContain('href="index.html"')
-    expect(bar).toContain('href="contract-spend-tool.html">Try the tool')
+    expect(bar).toContain('href="contract-spend-tool.html">Recorded run')
     expect(bar).toContain('>View source</a>')
     expect(within(page('contract-spend-tool.html'), '<nav class="topbar"', '</nav>')).toContain('href="contract-spend.html"')
   })
@@ -187,7 +188,7 @@ describe('the teardowns link to each other', () => {
     for (const file of ['index.html', 'managed-agents.html', 'contract-spend.html', 'claims-check.html']) expect(within(page(file), '<footer', '</footer>'), file).toContain('href="guided-buying.html"')
     const bar = topbar('guided-buying.html')
     expect(bar).toContain('href="index.html"')
-    expect(bar).toContain('href="guided-buying-tool.html">Try the tool')
+    expect(bar).toContain('href="guided-buying-tool.html">Recorded run')
     expect(bar).toContain('>View source</a>')
     const foot = within(page('guided-buying.html'), '<footer', '</footer>')
     for (const href of ['guided-buying-tool.html', 'index.html', 'managed-agents.html', 'contract-spend.html', 'claims-check.html']) expect(foot, href).toContain(`href="${href}"`)

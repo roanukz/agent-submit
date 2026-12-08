@@ -6,14 +6,14 @@
     <title>Can My Agent Find It? The Search Explorer</title>
     <meta
       name="description"
-      content="A recorded explorer of a catalog search test on synthetic data: pick one of the test requests and see what each of six searches returned for it, item by item, with the grade each item earned. Then pick a request the agent worked and see every lookup it made with each search and how the session ended. Nothing here is searched live."
+      content="A recorded explorer of a catalog search test on synthetic data: pick one of the test requests and see what each of five searches, the last on two models, returned for it, item by item, with the grade each item earned. Then pick a request the agent worked and see every lookup it made with each search and how the session ended. Nothing here is searched live."
     />
     <meta name="author" content="Roanuk Zaman" />
     <meta property="article:author" content="Roanuk Zaman" />
     <meta property="og:title" content="Can My Agent Find It? The Search Explorer" />
     <meta
       property="og:description"
-      content="Pick a request and see what six catalog searches returned for it, side by side, as recorded: the first items, whether each is the right one, and where a search returned nothing. Then see what the agent did with two of those searches as its lookup tool."
+      content="Pick a request and see what five catalog searches, the last on two models, returned for it, side by side, as recorded: the first items, whether each is the right one, and where a search returned nothing. Then see what the agent did with two of those searches as its lookup tool."
     />
     <meta property="og:url" content="https://roanukz.github.io/agent-submit/guided-buying-tool.html" />
     <meta property="og:type" content="article" />
@@ -45,6 +45,12 @@
       .filters > div { min-width: 0; }
       .filters label { display: block; font-size: var(--size-13); line-height: var(--lh-13); font-weight: 600; color: var(--text-heading); margin-bottom: var(--space-4); }
       .filters select { width: 100%; font: inherit; color: var(--text-body); background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius); padding: var(--space-8) var(--space-12); }
+      .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-12); margin: 0 0 var(--space-16); }
+      .pick { font: inherit; text-align: left; color: var(--text-body); background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: var(--space-12) var(--space-16); cursor: pointer; min-width: 0; }
+      .pick:hover, .pick:focus-visible { border-color: var(--fill); }
+      .pick[aria-pressed="true"] { border-color: var(--fill); box-shadow: inset 3px 0 0 var(--fill); }
+      .pick strong { display: block; color: var(--text-heading); font-size: var(--size-13); line-height: var(--lh-16); margin-bottom: var(--space-4); }
+      .pick span { display: block; font-size: var(--size-13); line-height: var(--lh-16); color: var(--text-muted); }
       .count { color: var(--text-muted); font-size: var(--size-13); line-height: var(--lh-13); margin: 0 0 var(--space-16); }
       .asked { background: var(--surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--fill); border-radius: var(--radius-lg); padding: var(--space-16) var(--space-24); margin: 0 0 var(--space-16); }
       .asked-text { font-size: var(--size-20); line-height: var(--lh-20); font-weight: 600; color: var(--text-heading); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
@@ -84,8 +90,9 @@
         <p class="eyebrow">Recorded results</p>
         <h1>Can My Agent Find It?</h1>
         <p class="lede">
-          This is what six catalog searches returned for each request on the
-          test half, as recorded, side by side. Pick a request and read the
+          This is what five catalog searches, the last of them on two models,
+          returned for each request on the test half, as recorded, side by
+          side. Pick a request and read the
           first items each search put in front of a buying assistant, or the
           empty result it gave instead. Nothing on this page is searched live:
           every row is read from the recorded run.
@@ -103,19 +110,28 @@
       <main id="main" class="explorer" tabindex="-1">
         <h2>What each search returned</h2>
         <p>
-          A0 is the search that ships today. A1, A2 and A3 each add one thing
-          to the search before it, and A4 has a model rewrite the request
-          before A3 ranks it, on a smaller model and on a larger one. Each
-          card shows how many items the search returned, the first few in the
-          order it ranked them, and its score for this one request.
+          A0 is the search that ships today. A1, A2 and A3 are ranked
+          searches, each built on the one before it, and A4 has a model
+          rewrite the request before A3 ranks it, on a smaller model and on a
+          larger one. Each card shows how many items the search returned, the
+          first few in the order it ranked them, and its score for this one
+          request.
         </p>
-        <p>
-          Three to start with: T063, a described need that A0 and A3 both
-          leave empty and the rewrite answers; T129, a one word request where
-          ranking puts accessories ahead of the thing itself; and T147,
-          something the catalog does not have, which most of the searches
-          answer anyway.
-        </p>
+        <p id="picks-label">Three requests to start with:</p>
+        <div class="picks" role="group" aria-labelledby="picks-label">
+          <button type="button" class="pick" data-query="T063">
+            <strong>T063, a described need</strong>
+            <span>The current search and the ranked one both return nothing, and the model rewrite answers it.</span>
+          </button>
+          <button type="button" class="pick" data-query="T129">
+            <strong>T129, one word</strong>
+            <span>Ranking puts the accessories ahead of the thing itself.</span>
+          </button>
+          <button type="button" class="pick" data-query="T147">
+            <strong>T147, not in the catalog</strong>
+            <span>The right answer is nothing, and most of the searches answer anyway.</span>
+          </button>
+        </div>
         <div class="filters">
           <div>
             <label for="type">Kind of request</label>
@@ -142,6 +158,21 @@
 
         <h2>What the agent did with it</h2>
         <p id="task-intro"></p>
+        <p id="task-picks-label">Three sessions to start with:</p>
+        <div class="picks" role="group" aria-labelledby="task-picks-label">
+          <button type="button" class="pick" data-request="T046">
+            <strong>T046, the agent searches again</strong>
+            <span>Three empty results with the current search, then a find. One lookup with the ranked search.</span>
+          </button>
+          <button type="button" class="pick" data-request="T129">
+            <strong>T129, ranking loses a request</strong>
+            <span>With the ranked search the agent drafts nothing. With the current search it drafts a laptop.</span>
+          </button>
+          <button type="button" class="pick" data-request="T137">
+            <strong>T137, cheapest from the wrong supplier</strong>
+            <span>With the ranked search the agent drafts the cheaper copy, and the runtime holds the write for the buyer.</span>
+          </button>
+        </div>
         <div class="filters">
           <div>
             <label for="request">Request to the agent</label>
@@ -174,11 +205,16 @@
 
     <!-- The recorded rows and sessions, written by packages/guided-buying/src/page.ts.
          A plain script tag, so the page works from a file URL. -->
-    <script src="guided-buying-data.js"></script>
+    <script src="guided-buying-data.js?v=2"></script>
     <script>
       (function () {
         var data = window.GUIDED_BUYING;
-        if (!data) return;
+        if (!data) {
+          var missing = document.createElement('p');
+          missing.textContent = 'The recorded results did not load, so there is nothing to show here. Reload the page, or read the results in the teardown.';
+          document.getElementById('main').insertBefore(missing, document.getElementById('main').firstChild);
+          return;
+        }
 
         var GRADES = { 2: 'Right item', 1: 'Partly right', 0: 'Not relevant' };
         var GRADE_CLASS = { 2: 'chip chip-right', 1: 'chip chip-part', 0: 'chip' };
@@ -338,13 +374,14 @@
           asked.appendChild(askedCard(q.id, q.text, q.type, about));
           data.cells.forEach(function (cell, i) {
             var tr = el('tr');
-            tr.appendChild(el('th', '', cell.short));
+            tr.appendChild(el('th', '', cell.label));
             tr.appendChild(el('td', 'num', q.cells[i][0] === 0 ? 'Nothing' : String(q.cells[i][0])));
             tr.appendChild(el('td', 'num', q.cells[i][2] === null ? 'No score' : q.cells[i][2].toFixed(3)));
             glance.appendChild(tr);
             cells.appendChild(cellCard(cell, q.cells[i], q));
           });
           document.getElementById('query-count').textContent = listed().length + ' of ' + data.queries.length + ' test requests listed. Showing ' + q.id + '.';
+          pressed('data-query', q.id);
         }
 
         function drawRequest() {
@@ -358,6 +395,24 @@
           TASK_ARMS.forEach(function (arm) {
             sessions.appendChild(sessionCard(arm, r[arm]));
           });
+          pressed('data-request', r.id);
+        }
+
+        // The quick picks: say which one, if any, is the request in view.
+        function pressed(attribute, id) {
+          var picks = document.querySelectorAll('[' + attribute + ']');
+          for (var i = 0; i < picks.length; i++) picks[i].setAttribute('aria-pressed', picks[i].getAttribute(attribute) === id ? 'true' : 'false');
+        }
+        // Show a request by id, clearing the kind filter so that it is always in the list.
+        function showQuery(id) {
+          type.value = '';
+          listQueries();
+          if (byId(data.queries, id)) query.value = id;
+          drawQuery();
+        }
+        function showRequest(id) {
+          if (byId(data.task.requests, id)) request.value = id;
+          drawRequest();
         }
 
         fill(type, [{ value: '', label: 'Every kind of request' }].concat(data.types.map(function (t) { return { value: t.key, label: t.label }; })));
@@ -366,13 +421,19 @@
         type.addEventListener('change', function () { listQueries(); drawQuery(); });
         query.addEventListener('change', drawQuery);
         request.addEventListener('change', drawRequest);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-query]'), function (b) {
+          b.addEventListener('click', function () { showQuery(b.getAttribute('data-query')); });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-request]'), function (b) {
+          b.addEventListener('click', function () { showRequest(b.getAttribute('data-request')); });
+        });
 
         // The facts strip and the lines of prose that carry a number, all counted from the same recording.
         var can = data.queries.filter(answerable);
         var emptyWith = function (i) { return can.filter(function (q) { return q.cells[i][0] === 0; }).length; };
         var facts = document.getElementById('facts');
         [
-          [String(data.queries.length), 'Test requests, each with what six searches returned for it'],
+          [String(data.queries.length), 'Test requests, each with what five searches returned for it, the last on two models'],
           [emptyWith(0) + ' of ' + can.length, 'Requests the catalog can answer where A0, the search that ships today, returned nothing'],
           [emptyWith(3) + ' of ' + can.length, 'Where A3, the ranked search with a floor, returned nothing'],
           [String(data.task.requests.length), 'Requests the agent then worked with A0 and with A3 as its lookup tool']
@@ -384,11 +445,11 @@
         });
 
         document.getElementById('legend').textContent = 'Each card shows at most the first ' + data.shown + ' items. Right item: it fully matches the request. Partly right: it is in the same family and misses a detail the request gave. The grades come from a rule, not from a reader. nDCG at 5 is a score from 0 to 1 for the first five items, and it is higher when right items sit nearer the top.';
-        document.getElementById('task-intro').textContent = 'The agent was then given ' + data.task.requests.length + ' of the requests and asked to draft a requisition, once with A0 as its lookup tool and once with A3. As a lookup tool A0 returns every match and A3 returns at most its first ' + data.task.resultLimit + '. These are the sessions of one run, on ' + data.task.model + ', replicate ' + data.task.replicate + ': every lookup the agent made, in order, and how the session ended.';
+        document.getElementById('task-intro').textContent = 'The agent was then given ' + data.task.requests.length + ' of the requests and asked to draft a requisition, once with A0 as its lookup tool and once with A3. As a lookup tool A0 returns every match and A3 returns at most its first ' + data.task.resultLimit + '. These are the sessions of the run the prediction was judged on, the first on ' + data.task.modelName + ': every lookup the agent made, in order, and how the session ended.';
         document.getElementById('provenance').textContent = data.note + ' The test was declared on ' + data.declaredOn + ', before it was run.';
 
-        drawQuery();
-        drawRequest();
+        showQuery(data.start.query);
+        showRequest(data.start.request);
       })();
     </script>
   </body>

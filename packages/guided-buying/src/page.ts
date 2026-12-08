@@ -30,7 +30,7 @@ import { QUERY_TYPES, TYPE_LABELS } from './intents.js'
 import type { QueryScore } from './metrics.js'
 import { JUDGED_MODEL, TASK, taskCellName } from './plan.js'
 import { loadCases, taskRequests } from './queries.js'
-import { CELLS, CELL_LABELS, type CellKey } from './report.js'
+import { CELLS, type CellKey } from './report.js'
 import { approvedLookup, readRows, scoreRows, type RunRow } from './score.js'
 import { readSessions, type SessionRecord } from './task.js'
 import { loadWorld, PKG_ROOT, RESULTS_DIR } from './world.js'
@@ -124,8 +124,22 @@ export function readmeWith(readme: string, block: string): string {
 export const SHOWN = 5
 
 const SHORT: Record<CellKey, string> = { a0: 'A0', a1: 'A1', a2: 'A2', a3: 'A3', 'a4-haiku': 'A4 Haiku', 'a4-sonnet': 'A4 Sonnet' }
+/** The names the teardown gives the searches, so that the explorer and the page read the same. */
+const NAMES: Record<CellKey, string> = {
+  a0: 'A0, the current search',
+  a1: 'A1, ranked and stemmed',
+  a2: 'A2, plus synonyms and spelling repair',
+  a3: 'A3, plus policy and a floor',
+  'a4-haiku': 'A4, rewrite on Claude Haiku 5.5',
+  'a4-sonnet': 'A4, rewrite on Claude Sonnet 5.5'
+}
+const MODEL_NAMES: Record<string, string> = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' }
+/** The kinds of request as the teardown's tables name them, so both pages use one set of words. */
+const KIND_NAMES: Record<string, string> = { ...TYPE_LABELS, synonym: 'everyday name', spec: 'with a spec' }
+/** The request each view of the explorer opens on: a described need, and a session in which the agent searches again. */
+export const EXPLORER_START = { query: 'T063', request: 'T046' }
 const WHAT: Record<CellKey, string> = {
-  a0: 'The search that ships today: every typed word must appear exactly as typed',
+  a0: 'The search that ships today: every typed word must appear in the item, letter for letter',
   a1: 'Stemmed words, any word may match, ranked',
   a2: 'A1 plus a synonym table and spelling repair',
   a3: 'A2 plus policy-aware ranking and a floor below which it returns nothing',
@@ -202,12 +216,13 @@ export function explorerData() {
     note: 'Recorded output of the declared test run. Written by packages/guided-buying/src/page.ts from the recorded rows and sessions. Every item, supplier, price and request is generated test data. Nothing here is searched live.',
     declaredOn: at(loadNumbers(), 'declaredOn'),
     shown: SHOWN,
-    cells: CELLS.map((cell) => ({ key: cell, short: SHORT[cell], label: CELL_LABELS[cell], what: WHAT[cell], model: cell === 'a4-haiku' ? MODELS.haiku : cell === 'a4-sonnet' ? MODELS.sonnet : null })),
-    types: QUERY_TYPES.map((type) => ({ key: type, label: TYPE_LABELS[type] })),
+    cells: CELLS.map((cell) => ({ key: cell, short: SHORT[cell], label: NAMES[cell], what: WHAT[cell], model: cell === 'a4-haiku' ? MODELS.haiku : cell === 'a4-sonnet' ? MODELS.sonnet : null })),
+    types: QUERY_TYPES.map((type) => ({ key: type, label: KIND_NAMES[type] })),
     categories,
     items,
     queries,
-    task: { cell: judged, model: MODELS[JUDGED_MODEL], replicate: TASK.judgedReplicate, resultLimit: RESULT_LIMIT, requests }
+    start: EXPLORER_START,
+    task: { cell: judged, model: MODELS[JUDGED_MODEL], modelName: MODEL_NAMES[MODELS[JUDGED_MODEL]] ?? MODELS[JUDGED_MODEL], replicate: TASK.judgedReplicate, resultLimit: RESULT_LIMIT, requests }
   }
 }
 

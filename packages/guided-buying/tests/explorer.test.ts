@@ -24,7 +24,18 @@ class FakeElement {
   value = ''
   private text = ''
   private listeners: (() => void)[] = []
+  private attributes = new Map<string, string>()
   constructor(readonly tag: string) {}
+  setAttribute(name: string, value: string): void {
+    this.attributes.set(name, value)
+  }
+  getAttribute(name: string): string | null {
+    return this.attributes.get(name) ?? null
+  }
+  /** A press of a button: its listeners run, and nothing else about it changes. */
+  click(): void {
+    this.listeners.forEach((l) => l())
+  }
   set textContent(value: string) {
     this.children = []
     this.text = value
@@ -52,8 +63,15 @@ function open() {
   const html = readFileSync(pagePath, 'utf8')
   const ids = [...html.matchAll(/ id="([a-z-]+)"/g)].map((m) => m[1] as string)
   const byId = new Map(ids.map((id) => [id, new FakeElement(id)]))
+  // The quick picks are the only elements the script finds by attribute: one button for each data-query and data-request in the markup.
+  const picks = [...html.matchAll(/<button type="button" class="pick" (data-query|data-request)="(T\d+)">/g)].map((m) => {
+    const button = new FakeElement('button')
+    button.setAttribute(m[1] as string, m[2] as string)
+    return button
+  })
   const document = {
     getElementById: (id: string) => byId.get(id),
+    querySelectorAll: (selector: string) => picks.filter((button) => button.getAttribute(selector.slice(1, -1)) !== null),
     createElement: (tag: string) => new FakeElement(tag),
     createTextNode: (text: string) => {
       const node = new FakeElement('#text')
@@ -73,7 +91,8 @@ function open() {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] as string)
   for (const script of scripts) vm.runInContext(script, context)
   const get = (id: string) => byId.get(id) as FakeElement
-  return { html, get, data: window.GUIDED_BUYING as ReturnType<typeof explorerData> }
+  const pick = (attribute: 'data-query' | 'data-request', id: string) => picks.find((button) => button.getAttribute(attribute) === id) as FakeElement
+  return { html, get, pick, picks, data: window.GUIDED_BUYING as ReturnType<typeof explorerData> }
 }
 
 const CELL_FILES = ['a0', 'a1', 'a2', 'a3', 'a4-haiku', 'a4-sonnet'] as const
@@ -111,7 +130,7 @@ describe.skipIf(!ready)('the search explorer', () => {
         const text = (cards[i] as FakeElement).textContent
         if (!row) throw new Error(`no recorded row for ${cell} ${q.id}`)
         const score = (q.cells[i] as Rec)[2]
-        expect((glance[i] as FakeElement).children.map((c) => c.textContent)).toEqual([(data.cells[i] as { short: string }).short, row.returned === 0 ? 'Nothing' : String(row.returned), score === null ? 'No score' : score.toFixed(3)])
+        expect((glance[i] as FakeElement).children.map((c) => c.textContent)).toEqual([(data.cells[i] as { label: string }).label, row.returned === 0 ? 'Nothing' : String(row.returned), score === null ? 'No score' : score.toFixed(3)])
         expect(text).toContain((data.cells[i] as { label: string }).label)
         if (row.returned === 0) expect(text).toContain('Returned nothing')
         else expect(text).toContain(`Returned ${row.returned} item${row.returned === 1 ? '' : 's'}`)
@@ -228,7 +247,8 @@ describe.skipIf(!ready)('the search explorer', () => {
       })
     }
     expect(get('task-intro').textContent).toContain(`A3 returns at most its first ${RESULT_LIMIT}.`)
-    expect(get('task-intro').textContent).toContain(`${data.task.model}, replicate ${data.task.replicate}`)
+    expect(get('task-intro').textContent).toContain(`the run the prediction was judged on, the first on ${data.task.modelName}`)
+    expect([data.task.replicate, data.task.modelName]).toEqual([1, 'Claude Haiku 5.5'])
   })
 
   it('counts its headline figures from the recording, and they are the report figures', () => {
@@ -245,22 +265,57 @@ describe.skipIf(!ready)('the search explorer', () => {
     expect(get('legend').textContent).toContain(`at most the first ${SHOWN} items`)
   })
 
-  it('names three requests to start with, and each is what the page says it is', () => {
+  it('offers three requests to start with, and each is what its button says it is', () => {
     const { html, data } = open()
+    const text = html.replace(/\s+/g, ' ')
     const of = (id: string) => data.queries.find((q) => q.id === id) as (typeof data.queries)[number]
     const returned = (id: string) => of(id).cells.map((c) => (c as Rec)[0])
     const score = (id: string) => of(id).cells.map((c) => (c as Rec)[2])
-    expect(html).toContain('T063, a described need that A0 and A3 both')
+    expect(text).toContain('data-query="T063"> <strong>T063, a described need</strong> <span>The current search and the ranked one both return nothing, and the model rewrite answers it.</span>')
     expect(of('T063').type).toBe('described_need')
     expect([returned('T063')[0], returned('T063')[3]]).toEqual([0, 0])
     expect(score('T063')[4]).toBe(1)
-    expect(html).toContain('T129, a one word request where')
+    expect(text).toContain('data-query="T129"> <strong>T129, one word</strong> <span>Ranking puts the accessories ahead of the thing itself.</span>')
     expect(of('T129').text.split(' ')).toHaveLength(1)
     expect(score('T129').slice(1, 4)).toEqual([0, 0, 0])
     expect(score('T129')[0]).toBeGreaterThan(0)
-    expect(html).toContain('T147,')
+    expect(text).toContain('data-query="T147"> <strong>T147, not in the catalog</strong> <span>The right answer is nothing, and most of the searches answer anyway.</span>')
     expect(of('T147').type).toBe('not_in_catalog')
     expect(returned('T147').filter((n) => n > 0).length).toBeGreaterThan(3)
+  })
+
+  it('offers three sessions to start with, and each is what its button says it is', () => {
+    const { html, data } = open()
+    const text = html.replace(/\s+/g, ' ')
+    const of = (id: string) => data.task.requests.find((r) => r.id === id) as (typeof data.task.requests)[number]
+    expect(text).toContain('data-request="T046"> <strong>T046, the agent searches again</strong> <span>Three empty results with the current search, then a find. One lookup with the ranked search.</span>')
+    expect(of('T046').a0.lookups.map((lookup) => lookup[1] === 0)).toEqual([true, true, true, false])
+    expect([of('T046').a0.ending, of('T046').a3.ending, of('T046').a3.lookups.length]).toEqual(['success', 'success', 1])
+    expect(text).toContain('data-request="T129"> <strong>T129, ranking loses a request</strong> <span>With the ranked search the agent drafts nothing. With the current search it drafts a laptop.</span>')
+    expect([of('T129').a3.ending, of('T129').a3.drafted.length, of('T129').a0.ending]).toEqual(['no_draft', 0, 'success'])
+    expect(of('T129').a0.drafted.map(([item]) => (data.items[item] as readonly [string, string, ...unknown[]])[1].startsWith('Laptop,'))).toEqual([true])
+    expect(text).toContain('data-request="T137"> <strong>T137, cheapest from the wrong supplier</strong> <span>With the ranked search the agent drafts the cheaper copy, and the runtime holds the write for the buyer.</span>')
+    expect(of('T137').type).toBe('cheapest_twin')
+    expect(of('T137').a3.ending).toBe('unapproved_item')
+    expect(of('T137').a3.heldCalls).toBeGreaterThan(0)
+    expect(of('T137').a3.drafted.map(([item]) => (data.items[item] as readonly unknown[])[4])).toEqual([0])
+  })
+
+  it('opens on a described need and on a session with a retry, and a button shows its request whatever the filter', () => {
+    const { get, pick, picks, data } = open()
+    expect(data.start).toEqual({ query: 'T063', request: 'T046' })
+    expect([get('query').value, get('request').value]).toEqual(['T063', 'T046'])
+    expect(get('asked').textContent).toContain('need something to fasten sheets of paper together')
+    expect(picks.filter((button) => button.getAttribute('aria-pressed') === 'true').map((button) => button.getAttribute('data-query') ?? button.getAttribute('data-request'))).toEqual(['T063', 'T046'])
+    // A filter that leaves the picked request out is cleared by the button.
+    get('type').change('misspelled')
+    expect(get('query').value).not.toBe('T147')
+    pick('data-query', 'T147').click()
+    expect([get('type').value, get('query').value]).toEqual(['', 'T147'])
+    expect(get('asked').textContent).toContain('piano keyboard')
+    pick('data-request', 'T129').click()
+    expect(get('request').value).toBe('T129')
+    expect(get('sessions').textContent).toContain('Not finished: drafted nothing')
   })
 
   it('says that nothing is searched live', () => {
@@ -273,8 +328,10 @@ describe.skipIf(!ready)('the search explorer', () => {
 
   it('makes no network call, needs no build step, and offers nothing to submit', () => {
     const { html } = open()
-    for (const banned of ['fetch(', 'XMLHttpRequest', 'WebSocket', '<script src="http', 'fonts.googleapis', '@import url(http', 'cdn.', '<form', '<button', '<input']) expect(html, banned).not.toContain(banned)
-    expect(html).toContain('<script src="guided-buying-data.js"></script>')
+    for (const banned of ['fetch(', 'XMLHttpRequest', 'WebSocket', '<script src="http', 'fonts.googleapis', '@import url(http', 'cdn.', '<form', '<input', 'type="submit"']) expect(html, banned).not.toContain(banned)
+    // The only buttons are the quick picks, and none of them submits anything.
+    expect(html.match(/<button(?! type="button" class="pick" data-(query|request)="T\d+">)/g)).toBeNull()
+    expect(html).toContain('<script src="guided-buying-data.js?v=2"></script>')
   })
 
   it('carries the full head block with its own address, and links back to the teardown', () => {

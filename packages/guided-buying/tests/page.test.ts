@@ -6,7 +6,7 @@ import { DATA_PATH, DOCS_DIR, FORMATS, PAGE_PATH, README_END, README_PATH, READM
 import { loadCases } from '../src/queries.js'
 import { approvedLookup, readRows, scoreRows } from '../src/score.js'
 import { readSessions } from '../src/task.js'
-import { loadWorld } from '../src/world.js'
+import { loadWorld, PKG_ROOT } from '../src/world.js'
 
 /**
  * Every number on the teardown page and in the README's results block comes
@@ -114,22 +114,24 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
     expect(['H1', 'H2', 'H3', 'H4'].map((id) => at(numbers, `hypotheses.${id}.holds`))).toEqual([false, true, false, false])
     expect([n('verdicts.held'), n('verdicts.declared')]).toEqual([1, 4])
     expect(flat(page)).toContain('One prediction held and three failed, and the most useful failure is that better search did not help the agent finish more requests.')
-    expect(part('tldr')).toContain('Three of my four predictions still failed.')
+    expect(part('tldr')).toContain('Three of my four predictions still failed, so the ranked search did not ship.')
     expect(part('summary')).toContain('One of the four predictions held.')
     expect(part('results')).toContain('One prediction held and three failed.')
     // H1 and H3 each failed on one of their two parts, and those two parts are the two the floor reaches.
     expect(part('results')).toContain('H1 and H3 each failed on one part')
     expect([at(numbers, 'hypotheses.H1.zeroResultHolds'), at(numbers, 'hypotheses.H1.gainHolds'), at(numbers, 'hypotheses.H3.safeHolds'), at(numbers, 'hypotheses.H3.costHolds')]).toEqual([false, true, false, true])
-    expect(flat(page)).toContain('That is what failed two of the predictions')
-    expect(part('summary')).toContain('which failed two predictions')
+    // H1 is the prediction that gated shipping, and the hero says what its failure decided.
+    expect(flat(page)).toContain('The one that gated shipping failed, so the ranked search did not ship')
+    expect(at(numbers, 'hypotheses.H1.holds')).toBe(false)
+    expect(part('summary')).toContain('<em>Compliance without a relevance tax</em> failed on the same')
   })
 
   it('words the thirty-second version only as far as the numbers go', () => {
     const tldr = part('tldr')
-    expect(tldr).toContain('returned nothing for two thirds of ordinary requests')
+    expect(tldr).toContain('returned nothing for two thirds of requests it should have answered')
     expect(n('offline.a0.overall.zeroResult.rate')).toBeGreaterThan(0.63)
     expect(n('offline.a0.overall.zeroResult.rate')).toBeLessThan(0.7)
-    expect(flat(page)).toContain('returns nothing for most ordinary requests')
+    expect(flat(page)).toContain('returned nothing for two thirds of the requests it should have answered')
     expect(tldr).toContain('Ranked search fixed that offline')
     for (const cell of ['a1', 'a2']) expect(n(`offline.${cell}.overall.zeroResult.rate`), cell).toBeLessThan(0.03)
     // The rewrite helped where the request does not use the catalog's words, and nowhere the requester already does.
@@ -139,7 +141,7 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
     expect(tldr).toContain('emptied good answers instead')
     expect(n('floor.emptied')).toBeGreaterThan(0)
     expect(n('floor.emptiedWhereA2ScoredAboveZero')).toBeGreaterThan(0)
-    expect(tldr).toContain('better search did not help the agent finish more requests, because the agent simply searched again')
+    expect(tldr).toContain('better search did not help the agent finish more requests, because the agent searched again')
     for (const run of RUNS) expect(n(`task.cells.${run}.arms.a3.success.k`), run).toBeLessThanOrEqual(n(`task.cells.${run}.arms.a0.success.k`))
     for (const run of RUNS) expect(n(`task.cells.${run}.arms.a0.succeededAfterAnEmptyLookup`), run).toBeGreaterThan(0)
   })
@@ -174,9 +176,19 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
     for (const cell of RANKED) expect(ndcg(cell, 'plural'), cell).toBe(1)
     expect(kinds).toContain('Without a model no search got above')
     for (const cell of ['a0', 'a1', 'a3']) expect(ndcg(cell, 'described_need'), cell).toBeLessThanOrEqual(ndcg('a2', 'described_need'))
-    expect(kinds).toContain('No search scored above')
+    // The two one-word requests of the accessory kind are the only test requests on which A3 scored below the current search.
+    expect(kinds).toContain('Two requests of this kind are one word, laptop and whiteboard, and they are the only')
+    const offline = readRows('test', 'offline')
+    const scoreOf = (arm: string) => new Map(scoreRows(offline.filter((row) => row.arm === arm)).map((score) => [score.id, score.ndcgRelevance]))
+    const [current, ranked] = [scoreOf('a0'), scoreOf('a3')]
+    const worse = [...ranked].filter(([id, score]) => score !== null && (current.get(id) ?? 0) > score).map(([id]) => id).sort()
+    const oneWord = loadCases('test').filter(({ intent, query }) => intent.type === 'accessory' && query.trim().split(/\s+/).length === 1)
+    expect(oneWord.map(({ query }) => query).sort()).toEqual(['laptop', 'whiteboard'])
+    expect(worse).toEqual(oneWord.map(({ intent }) => intent.id).sort())
+    expect(worse).toHaveLength(n('hypotheses.H1.gain.sign.negative'))
+    expect(kinds).toContain('so the kind as a whole tops out at')
     for (const cell of CELLS) expect(ndcg(cell, 'accessory'), cell).toBeLessThanOrEqual(ndcg('a1', 'accessory'))
-    expect(kinds).toContain('the rewrite did not help')
+    expect(kinds).toContain('The rewrite did not help')
     for (const cell of ['a4-haiku', 'a4-sonnet']) expect(ndcg(cell, 'accessory'), cell).toBeLessThanOrEqual(ndcg('a3', 'accessory'))
   })
 
@@ -216,7 +228,7 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
 
   it('says what the rewrite bought and cost only as far as the recorded rows go', () => {
     const rewrite = part('rewrite')
-    expect(rewrite).toContain('H2 held.')
+    expect(rewrite).toContain("The one prediction that held is the rewrite's, H2.")
     expect(rewrite).toContain('the rewrite adds nothing')
     expect(rewrite).toContain('Neither model returned an answer the code could not use')
     for (const cell of ['a4-haiku', 'a4-sonnet']) expect(n(`latency.rewrite.${cell}.unusable`), cell).toBe(0)
@@ -239,10 +251,12 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
     expect(task).toContain('In none of the four runs did the ranked search finish more than the current one.')
     expect(Object.keys(at(numbers, 'task.cells') as object)).toEqual(RUNS)
     for (const run of RUNS) expect(n(`task.cells.${run}.arms.a3.success.k`), run).toBeLessThanOrEqual(n(`task.cells.${run}.arms.a0.success.k`))
-    expect(task).toContain('No session asked the requester a question, and every session ended on its own before the turn limit.')
+    expect(task).toContain('The agent was told the requester could not answer questions, and no session asked one. Every session ended on its own before the turn limit.')
     expect(sessions.filter((s) => s.ending === 'asked_a_question' || s.stop !== 'end_turn')).toEqual([])
     expect(task).toContain('an offline relevance score and a live task score measured different things')
-    expect(task).toContain('I set the H4 bar without knowing the agent would retry')
+    // The declaration warned that the agent's retries might sink H4, and the page says the bar was kept anyway.
+    expect(task).toContain('the declaration names that as a reason H4 might fail. I kept the bar, and it failed as warned')
+    expect(readFileSync(join(PKG_ROOT, 'eval', 'prereg.yaml'), 'utf8')).toContain('H4 may fail for that reason')
     expect(100 * (1 - n('hypotheses.H4.a0.rate'))).toBeLessThan(n('bars.h4PointsAtLeast'))
     // Asked for a measuring tape: nothing, then other words, then a right draft.
     const tape = sessions.find((s) => s.cell === 'haiku-r1' && s.arm === 'a0' && s.id === 'T039')!

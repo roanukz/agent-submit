@@ -94,6 +94,37 @@ describe.skipIf(!ready)('the findings explorer', () => {
     })
   })
 
+  it('opens on the largest claim, which rests on a clause, and says on the page what the order is', () => {
+    const { html, data } = open()
+    const amounts = data.claims.map((c) => c.overchargeDollars)
+    expect([...amounts].sort((a, b) => b - a)).toEqual(amounts)
+    expect(data.claims[0]!.quote).not.toBeNull()
+    expect(html.replace(/\s+/g, ' ')).toContain('Claims are listed by the amount over, largest first.')
+  })
+
+  it('says a claim has a contract sentence only where it has one: a line billed twice shows its twin line', () => {
+    const { html, data } = open()
+    const noClause = data.claims.filter((c) => c.quote === null)
+    expect(noClause.length).toBeGreaterThan(0)
+    expect(noClause.every((c) => c.type === 'duplicate_line' && c.twinLineId !== null)).toBe(true)
+    const page = html.replace(/\s+/g, ' ')
+    expect(page).toContain('or the twin line when a line is billed twice')
+    expect(page).not.toContain('the arithmetic and the contract sentence it rests on')
+  })
+
+  it('writes a price that is not a whole number of cents to four places, so the row agrees with the arithmetic under it', () => {
+    const { get, data } = open()
+    const cards = get('claims').all('finding')
+    const wholeCents = (x: number) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-7
+    const divided = data.claims.map((claim, i) => ({ claim, text: (cards[i] as FakeElement).textContent })).filter(({ claim }) => claim.expected !== null && claim.type !== 'duplicate_line' && claim.type !== 'freight_charged' && !wholeCents(claim.expected))
+    expect(divided.length).toBeGreaterThan(0)
+    for (const { claim, text } of divided) {
+      const expected = `$${(claim.expected as number).toFixed(4)}`
+      expect(text, claim.lineId).toContain(`${expected} expected against`)
+      expect(claim.arithmetic, claim.lineId).toContain(`${expected} contract`)
+    }
+  })
+
   it('lists the lines where the contract does not say, with the reason and nothing claimed', () => {
     const { get, data } = open()
     const cards = get('silent').all('finding')
@@ -133,7 +164,8 @@ describe.skipIf(!ready)('the findings explorer', () => {
   it('makes no network call, needs no build step, and offers nothing that sends or pays', () => {
     const { html } = open()
     for (const banned of ['fetch(', 'XMLHttpRequest', 'WebSocket', '<script src="http', 'fonts.googleapis', '@import url(http', 'cdn.', '<form', '<button']) expect(html, banned).not.toContain(banned)
-    expect(html).toContain('<script src="contract-spend-data.js"></script>')
+    // The version on the tag changes whenever the data file changes shape or order, so a browser holding the old file fetches the new one.
+    expect(html).toContain('<script src="contract-spend-data.js?v=2"></script>')
   })
 
   it('carries the full head block with its own address', () => {

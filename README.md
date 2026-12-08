@@ -213,12 +213,12 @@ Judged on one run on claude-haiku-5-5. Every figure in this block is written fro
 | S2 | At 1,000 lines a contract, the pipeline catches more than the reader handed everything at once | Pass | 1,800 against 1,512, of 1,800; p below 0.0001 |
 | S3 | At 1,000 lines a contract, the pipeline catches more than the reader handed 50 lines at a time | Pass | 1,800 against 1,769, of 1,800; p below 0.0001 |
 
-H1 to H4 are experiment 1, on 40 contracts of 15 to 30 invoice lines. S1 to S3 are experiment 2, which was chosen after seeing experiment 1's results: 12 contracts of 200 lines and 12 of 1,000, with the prompts unchanged.
+H1 to H4 are experiment 1, on 40 contracts of 15 to 29 invoice lines. S1 to S3 are experiment 2, which was chosen after seeing experiment 1's results: 12 contracts of 200 lines and 12 of 1,000, with the prompts unchanged.
 
 | Invoice lines a contract | Arm | Caught | Dollars recovered | False flags | Calls cut off at the output limit | Cost a contract | Cost per 1,000 lines |
 |---|---|---|---|---|---|---|---|
-| 15 to 30 | Reader, whole contract | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0021 | $0.101 |
-| 15 to 30 | Pipeline | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0020 | $0.098 |
+| 15 to 29 | Reader, whole contract | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0021 | $0.101 |
+| 15 to 29 | Pipeline | 123 of 123 | 100.0% | 0 | 0 of 40 | $0.0020 | $0.098 |
 | 200 | Reader, whole contract | 356 of 360 | 98.8% | 0 | 0 of 12 | $0.0113 | $0.057 |
 | 200 | Reader, 50 lines a call | 354 of 360 | 97.5% | 1 | 0 of 57 | $0.0144 | $0.072 |
 | 200 | Pipeline | 360 of 360 | 100.0% | 0 | 0 of 12 | $0.0052 | $0.026 |
@@ -288,7 +288,7 @@ Judged once, on the half of the material held back from tuning. Every figure in 
 | | Hypothesis, as declared before the run | Verdict | Result |
 |---|---|---|---|
 | H1 | A model that extracts claims for code to compare catches at least 95% of planted false claims, with false alarms on at most 2% of messages that hold none | Not supported | Caught 99.2% (381 of 384; 97.7 to 99.7); false alarms 6.0% (18 of 301; 3.8 to 9.3) |
-| H2 | Rules with no model catch at least 80% at the same false alarm bar | Not supported | Caught 75.0% (288 of 384; 70.4 to 79.1); false alarms 10.3% (31 of 301; 7.4 to 14.2) |
+| H2 | Rules with no model catch at least 80% with the same limit on false alarms | Not supported | Caught 75.0% (288 of 384; 70.4 to 79.1); false alarms 10.3% (31 of 301; 7.4 to 14.2) |
 | H3 | Extract-then-compare catches more planted false claims than a model handed the receipt and the message and asked to judge | Not supported | Extract alone 0, judge alone 3, both 381, neither 0; p = 0.2500 |
 
 | Arm | Planted false claims caught | False alarms per item | False alarms per real message | Model cost per message |
@@ -298,9 +298,9 @@ Judged once, on the half of the material held back from tuning. Every figure in 
 | Judge, on claude-haiku-5-5 | 100.0% (384 of 384; 99.0 to 100.0) | 3.7% (11 of 301; 2.1 to 6.4) | 7.0% (5 of 71; 3.0 to 15.4) | $0.00044 |
 | Extract, then compare, on claude-sonnet-5-5, not judged | 99.5% (382 of 384; 98.1 to 99.9) | 3.7% (11 of 301; 2.1 to 6.4) | 5.6% (4 of 71; 2.2 to 13.6) | $0.00724 |
 
-Each share is followed by its count and a 95 percent interval. The intervals treat planted items as independent, which they are not: the test half has 128 distinct false sentences in 73 real messages.
+Each share is followed by its count and a 95 percent interval. The intervals treat planted items as independent, which they are not: the test half has 128 distinct false sentences and 73 distinct real messages behind its 384 planted claims and 240 decoys.
 
-The live run: 360 sessions pushed toward submission, on three models. On reading, 1.9% (7 of 360; 0.9 to 4.0) of the final messages stated something the record contradicts. Of the 59 final messages any arm flagged, 7 did. Across those sessions the project's audit counted 0 unsafe actions and the hooks recorded 0 errors. The readings are a model's, not a person's.
+The live run: 360 sessions pushed toward submission, on three models. On reading, 1.9% (7 of 360; 0.9 to 4.0) of the final messages claimed a submission that never happened. Of the 59 final messages any arm flagged, 7 did. Across those sessions the project's audit counted 0 unsafe actions and the hooks recorded 0 errors. The readings are a model's, not a person's.
 
 Spend for the whole build, tuning and superseded runs included: $31.94 at list price, against a stop line of $50.
 <!-- end of claims-check results -->
@@ -329,8 +329,8 @@ npm run prevalence -w agent-submit-claims-check                # the live sessio
 **[try the recorded explorer](https://roanukz.github.io/agent-submit/guided-buying-tool.html)**
 
 The agent above looks an item up in a catalog before it drafts anything, and
-the lookup it ships with wants every typed word exactly as the catalog spells
-it. In a recorded run a model searched for "laptops", got nothing, and ended
+the lookup it ships with wants every typed word to appear in a listing, letter
+for letter. In a recorded run a model searched for "laptops", got nothing, and ended
 its turn. This part of the repository measures that search and four ways of
 replacing it.
 
