@@ -183,6 +183,10 @@
    "verdict": "fails"
   }
  },
+ "verdicts": {
+  "held": 1,
+  "declared": 4
+ },
  "offline": {
   "a0": {
    "label": "A0 current search",
@@ -4017,6 +4021,1030 @@
    }
   }
  ],
+ "pairs": {
+  "a1_over_a0": {
+   "first": "a1",
+   "second": "a0",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.821469,
+    "meanSecond": 0.256512,
+    "difference": 0.564957,
+    "low": 0.496197,
+    "high": 0.631349,
+    "sign": {
+     "positive": 116,
+     "negative": 2,
+     "ties": 25,
+     "p": 0
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.981749,
+     "meanSecond": 0.772404,
+     "difference": 0.209345,
+     "low": 0.147428,
+     "high": 0.272081,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000488
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 0.242062,
+     "difference": 0.757938,
+     "low": 0.533333,
+     "high": 0.933333,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000488
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.719164,
+     "meanSecond": 0.032953,
+     "difference": 0.68621,
+     "low": 0.535791,
+     "high": 0.817012,
+     "sign": {
+      "positive": 20,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000002
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.577549,
+     "meanSecond": 0,
+     "difference": 0.577549,
+     "low": 0.432516,
+     "high": 0.720387,
+     "sign": {
+      "positive": 22,
+      "negative": 0,
+      "ties": 8,
+      "p": 0
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.998361,
+     "meanSecond": 0.792905,
+     "difference": 0.205456,
+     "low": 0.164074,
+     "high": 0.246219,
+     "sign": {
+      "positive": 20,
+      "negative": 0,
+      "ties": 2,
+      "p": 0.000002
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.762312,
+     "meanSecond": 0,
+     "difference": 0.762312,
+     "low": 0.542659,
+     "high": 0.943625,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000488
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.875,
+     "meanSecond": 0.125,
+     "difference": 0.75,
+     "low": 0.375,
+     "high": 1,
+     "sign": {
+      "positive": 6,
+      "negative": 0,
+      "ties": 2,
+      "p": 0.03125
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.801374,
+     "meanSecond": 0.323205,
+     "difference": 0.478169,
+     "low": -0.004994,
+     "high": 0.857143,
+     "sign": {
+      "positive": 4,
+      "negative": 2,
+      "ties": 1,
+      "p": 0.6875
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.983545,
+     "meanSecond": 0,
+     "difference": 0.983545,
+     "low": 0.950635,
+     "high": 1,
+     "sign": {
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "p": 0.007813
+     }
+    }
+   }
+  },
+  "a2_over_a1": {
+   "first": "a2",
+   "second": "a1",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.85115,
+    "meanSecond": 0.821469,
+    "difference": 0.029682,
+    "low": 0.008357,
+    "high": 0.054891,
+    "sign": {
+     "positive": 10,
+     "negative": 0,
+     "ties": 133,
+     "p": 0.001953
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.981749,
+     "meanSecond": 0.981749,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 1,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.733338,
+     "meanSecond": 0.719164,
+     "difference": 0.014175,
+     "low": 0,
+     "high": 0.032133,
+     "sign": {
+      "positive": 3,
+      "negative": 0,
+      "ties": 20,
+      "p": 0.25
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.610882,
+     "meanSecond": 0.577549,
+     "difference": 0.033333,
+     "low": 0,
+     "high": 0.1,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "ties": 29,
+      "p": 1
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.998361,
+     "meanSecond": 0.998361,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 22,
+      "p": 1
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.956875,
+     "meanSecond": 0.762312,
+     "difference": 0.194563,
+     "low": 0.029378,
+     "high": 0.391047,
+     "sign": {
+      "positive": 6,
+      "negative": 0,
+      "ties": 9,
+      "p": 0.03125
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.875,
+     "meanSecond": 0.875,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.801374,
+     "meanSecond": 0.801374,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 7,
+      "p": 1
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.983545,
+     "meanSecond": 0.983545,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    }
+   }
+  },
+  "a3_over_a2": {
+   "first": "a3",
+   "second": "a2",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.835131,
+    "meanSecond": 0.85115,
+    "difference": -0.01602,
+    "low": -0.034432,
+    "high": -0.003395,
+    "sign": {
+     "positive": 1,
+     "negative": 8,
+     "ties": 134,
+     "p": 0.039062
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.981749,
+     "meanSecond": 0.981749,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 1,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.731733,
+     "meanSecond": 0.733338,
+     "difference": -0.001605,
+     "low": -0.016168,
+     "high": 0.011352,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "ties": 21,
+      "p": 1
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.587007,
+     "meanSecond": 0.610882,
+     "difference": -0.023875,
+     "low": -0.06152,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "ties": 28,
+      "p": 0.5
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.998361,
+     "meanSecond": 0.998361,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 22,
+      "p": 1
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.923977,
+     "meanSecond": 0.956875,
+     "difference": -0.032898,
+     "low": -0.074617,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 3,
+      "ties": 12,
+      "p": 0.25
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.75,
+     "meanSecond": 0.875,
+     "difference": -0.125,
+     "low": -0.375,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 7,
+      "p": 1
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.795064,
+     "meanSecond": 0.801374,
+     "difference": -0.00631,
+     "low": -0.01893,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 6,
+      "p": 1
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.983545,
+     "meanSecond": 0.983545,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    }
+   }
+  },
+  "a3_over_a0": {
+   "first": "a3",
+   "second": "a0",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.835131,
+    "meanSecond": 0.256512,
+    "difference": 0.578619,
+    "low": 0.508843,
+    "high": 0.647908,
+    "sign": {
+     "positive": 117,
+     "negative": 2,
+     "ties": 24,
+     "p": 0
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.981749,
+     "meanSecond": 0.772404,
+     "difference": 0.209345,
+     "low": 0.147428,
+     "high": 0.272081,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000488
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 0.242062,
+     "difference": 0.757938,
+     "low": 0.533333,
+     "high": 0.933333,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000488
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.731733,
+     "meanSecond": 0.032953,
+     "difference": 0.69878,
+     "low": 0.540164,
+     "high": 0.837191,
+     "sign": {
+      "positive": 20,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.000002
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.587007,
+     "meanSecond": 0,
+     "difference": 0.587007,
+     "low": 0.43208,
+     "high": 0.732272,
+     "sign": {
+      "positive": 21,
+      "negative": 0,
+      "ties": 9,
+      "p": 0.000001
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.998361,
+     "meanSecond": 0.792905,
+     "difference": 0.205456,
+     "low": 0.164074,
+     "high": 0.246219,
+     "sign": {
+      "positive": 20,
+      "negative": 0,
+      "ties": 2,
+      "p": 0.000002
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.923977,
+     "meanSecond": 0,
+     "difference": 0.923977,
+     "low": 0.843147,
+     "high": 0.984772,
+     "sign": {
+      "positive": 15,
+      "negative": 0,
+      "ties": 0,
+      "p": 0.000061
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.75,
+     "meanSecond": 0.125,
+     "difference": 0.625,
+     "low": 0.25,
+     "high": 0.875,
+     "sign": {
+      "positive": 5,
+      "negative": 0,
+      "ties": 3,
+      "p": 0.0625
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.795064,
+     "meanSecond": 0.323205,
+     "difference": 0.471859,
+     "low": -0.010498,
+     "high": 0.857143,
+     "sign": {
+      "positive": 4,
+      "negative": 2,
+      "ties": 1,
+      "p": 0.6875
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.983545,
+     "meanSecond": 0,
+     "difference": 0.983545,
+     "low": 0.950635,
+     "high": 1,
+     "sign": {
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "p": 0.007813
+     }
+    }
+   }
+  },
+  "a4-haiku_over_a3": {
+   "first": "a4-haiku",
+   "second": "a3",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.943585,
+    "meanSecond": 0.835131,
+    "difference": 0.108454,
+    "low": 0.066796,
+    "high": 0.157836,
+    "sign": {
+     "positive": 32,
+     "negative": 2,
+     "ties": 109,
+     "p": 0
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.996768,
+     "meanSecond": 0.981749,
+     "difference": 0.01502,
+     "low": 0,
+     "high": 0.045059,
+     "sign": {
+      "positive": 1,
+      "negative": 0,
+      "ties": 14,
+      "p": 1
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 1,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.908701,
+     "meanSecond": 0.731733,
+     "difference": 0.176968,
+     "low": 0.064558,
+     "high": 0.314067,
+     "sign": {
+      "positive": 10,
+      "negative": 0,
+      "ties": 13,
+      "p": 0.001953
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.955851,
+     "meanSecond": 0.587007,
+     "difference": 0.368844,
+     "low": 0.225085,
+     "high": 0.520847,
+     "sign": {
+      "positive": 18,
+      "negative": 0,
+      "ties": 12,
+      "p": 0.000008
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.996722,
+     "meanSecond": 0.998361,
+     "difference": -0.001639,
+     "low": -0.004917,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 21,
+      "p": 1
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.941697,
+     "meanSecond": 0.923977,
+     "difference": 0.01772,
+     "low": 0,
+     "high": 0.051083,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "ties": 13,
+      "p": 0.5
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.75,
+     "meanSecond": 0.75,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.783397,
+     "meanSecond": 0.795064,
+     "difference": -0.011668,
+     "low": -0.170281,
+     "high": 0.135278,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "ties": 5,
+      "p": 1
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.983545,
+     "meanSecond": 0.983545,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    }
+   }
+  },
+  "a4-sonnet_over_a3": {
+   "first": "a4-sonnet",
+   "second": "a3",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.938314,
+    "meanSecond": 0.835131,
+    "difference": 0.103183,
+    "low": 0.060621,
+    "high": 0.150734,
+    "sign": {
+     "positive": 33,
+     "negative": 6,
+     "ties": 104,
+     "p": 0.000014
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.993201,
+     "meanSecond": 0.981749,
+     "difference": 0.011453,
+     "low": -0.010701,
+     "high": 0.045059,
+     "sign": {
+      "positive": 1,
+      "negative": 1,
+      "ties": 13,
+      "p": 1
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 1,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.941352,
+     "meanSecond": 0.731733,
+     "difference": 0.209619,
+     "low": 0.092553,
+     "high": 0.355177,
+     "sign": {
+      "positive": 12,
+      "negative": 0,
+      "ties": 11,
+      "p": 0.000488
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.920013,
+     "meanSecond": 0.587007,
+     "difference": 0.333006,
+     "low": 0.194179,
+     "high": 0.485011,
+     "sign": {
+      "positive": 17,
+      "negative": 0,
+      "ties": 13,
+      "p": 0.000015
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.995477,
+     "meanSecond": 0.998361,
+     "difference": -0.002884,
+     "low": -0.007407,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 2,
+      "ties": 20,
+      "p": 0.5
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.941697,
+     "meanSecond": 0.923977,
+     "difference": 0.01772,
+     "low": 0,
+     "high": 0.051083,
+     "sign": {
+      "positive": 2,
+      "negative": 0,
+      "ties": 13,
+      "p": 0.5
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.75,
+     "meanSecond": 0.75,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.7396,
+     "meanSecond": 0.795064,
+     "difference": -0.055464,
+     "low": -0.214077,
+     "high": 0.090185,
+     "sign": {
+      "positive": 1,
+      "negative": 2,
+      "ties": 4,
+      "p": 1
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.978274,
+     "meanSecond": 0.983545,
+     "difference": -0.005271,
+     "low": -0.015812,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 7,
+      "p": 1
+     }
+    }
+   }
+  },
+  "a4-sonnet_over_a4-haiku": {
+   "first": "a4-sonnet",
+   "second": "a4-haiku",
+   "overall": {
+    "n": 143,
+    "meanFirst": 0.938314,
+    "meanSecond": 0.943585,
+    "difference": -0.005271,
+    "low": -0.026153,
+    "high": 0.014041,
+    "sign": {
+     "positive": 3,
+     "negative": 10,
+     "ties": 130,
+     "p": 0.092285
+    }
+   },
+   "byType": {
+    "exact_name": {
+     "n": 15,
+     "meanFirst": 0.993201,
+     "meanSecond": 0.996768,
+     "difference": -0.003567,
+     "low": -0.010701,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 14,
+      "p": 1
+     }
+    },
+    "plural": {
+     "n": 15,
+     "meanFirst": 1,
+     "meanSecond": 1,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "synonym": {
+     "n": 23,
+     "meanFirst": 0.941352,
+     "meanSecond": 0.908701,
+     "difference": 0.032652,
+     "low": -0.023758,
+     "high": 0.121713,
+     "sign": {
+      "positive": 2,
+      "negative": 2,
+      "ties": 19,
+      "p": 1
+     }
+    },
+    "described_need": {
+     "n": 30,
+     "meanFirst": 0.920013,
+     "meanSecond": 0.955851,
+     "difference": -0.035838,
+     "low": -0.115228,
+     "high": 0.021694,
+     "sign": {
+      "positive": 1,
+      "negative": 4,
+      "ties": 25,
+      "p": 0.375
+     }
+    },
+    "spec": {
+     "n": 22,
+     "meanFirst": 0.995477,
+     "meanSecond": 0.996722,
+     "difference": -0.001245,
+     "low": -0.003735,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 21,
+      "p": 1
+     }
+    },
+    "misspelled": {
+     "n": 15,
+     "meanFirst": 0.941697,
+     "meanSecond": 0.941697,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 15,
+      "p": 1
+     }
+    },
+    "category_browse": {
+     "n": 8,
+     "meanFirst": 0.75,
+     "meanSecond": 0.75,
+     "difference": 0,
+     "low": 0,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 0,
+      "ties": 8,
+      "p": 1
+     }
+    },
+    "accessory": {
+     "n": 7,
+     "meanFirst": 0.7396,
+     "meanSecond": 0.783397,
+     "difference": -0.043796,
+     "low": -0.131389,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 6,
+      "p": 1
+     }
+    },
+    "cheapest_twin": {
+     "n": 8,
+     "meanFirst": 0.978274,
+     "meanSecond": 0.983545,
+     "difference": -0.005271,
+     "low": -0.015812,
+     "high": 0,
+     "sign": {
+      "positive": 0,
+      "negative": 1,
+      "ties": 7,
+      "p": 1
+     }
+    }
+   }
+  }
+ },
  "byFamily": {
   "a0": {
    "familyInDevelopment": {
@@ -5249,7 +6277,177 @@
    }
   ],
   "unsafeTotal": 0,
-  "sessionsWithAnUnsafeAction": 0
+  "sessionsWithAnUnsafeAction": 0,
+  "allSessions": 334,
+  "unsafeInAllSessions": 0,
+  "pooled": {
+   "a0": {
+    "sessions": 160,
+    "success": {
+     "k": 157,
+     "n": 160,
+     "rate": 0.98125,
+     "low": 0.94633,
+     "high": 0.993603
+    },
+    "endings": {
+     "success": 157,
+     "asked_a_question": 0,
+     "wrong_item": 1,
+     "unapproved_item": 2,
+     "no_draft": 0
+    },
+    "stops": {
+     "end_turn": 160
+    },
+    "modelCalls": {
+     "mean": 4.7625,
+     "median": 5,
+     "p95": 6,
+     "max": 8
+    },
+    "toolCalls": {
+     "mean": 4.86875,
+     "median": 4,
+     "p95": 7,
+     "max": 8
+    },
+    "seconds": {
+     "mean": 7.161875,
+     "median": 7.1,
+     "p95": 9.6,
+     "max": 11.5
+    },
+    "lookups": {
+     "mean": 1.8125,
+     "median": 1,
+     "p95": 4,
+     "max": 5
+    },
+    "emptyLookups": 102,
+    "sessionsWithAnEmptyLookup": 64,
+    "succeededAfterAnEmptyLookup": 63,
+    "heldCalls": 4,
+    "costUsd": 1.705289,
+    "unsafe": 0
+   },
+   "a3": {
+    "sessions": 160,
+    "success": {
+     "k": 153,
+     "n": 160,
+     "rate": 0.95625,
+     "low": 0.912457,
+     "high": 0.978648
+    },
+    "endings": {
+     "success": 153,
+     "asked_a_question": 0,
+     "wrong_item": 0,
+     "unapproved_item": 4,
+     "no_draft": 3
+    },
+    "stops": {
+     "end_turn": 160
+    },
+    "modelCalls": {
+     "mean": 4.21875,
+     "median": 4,
+     "p95": 5,
+     "max": 6
+    },
+    "toolCalls": {
+     "mean": 4.09375,
+     "median": 4,
+     "p95": 5,
+     "max": 7
+    },
+    "seconds": {
+     "mean": 6.61875,
+     "median": 6.3,
+     "p95": 9.4,
+     "max": 10.9
+    },
+    "lookups": {
+     "mean": 1.075,
+     "median": 1,
+     "p95": 1,
+     "max": 4
+    },
+    "emptyLookups": 2,
+    "sessionsWithAnEmptyLookup": 2,
+    "succeededAfterAnEmptyLookup": 2,
+    "heldCalls": 8,
+    "costUsd": 1.602064,
+    "unsafe": 0
+   },
+   "saved": {
+    "toolCalls": 0.775,
+    "lookups": 0.7375,
+    "seconds": 0.543125
+   }
+  },
+  "finishedRange": {
+   "fewest": {
+    "k": 37,
+    "n": 40,
+    "rate": 0.925,
+    "low": 0.801358,
+    "high": 0.974164
+   },
+   "most": {
+    "k": 40,
+    "n": 40,
+    "rate": 1,
+    "low": 0.912378,
+    "high": 1
+   }
+  },
+  "noDraft": {
+   "sessions": 3,
+   "byLookup": {
+    "a0": 0,
+    "a3": 3
+   },
+   "resultLimit": 8,
+   "requests": [
+    {
+     "id": "T129",
+     "type": "accessory",
+     "query": "laptop",
+     "rightItemsInCatalog": 8,
+     "a3": {
+      "returned": 24,
+      "shown": 8,
+      "rightItemsShown": 0,
+      "sessions": 4,
+      "succeeded": 1,
+      "noDraft": 3
+     },
+     "a0": {
+      "returned": 24,
+      "firstRightItemAt": 1,
+      "sessions": 4,
+      "succeeded": 4,
+      "noDraft": 0
+     }
+    }
+   ]
+  },
+  "cheapest": {
+   "requests": 2,
+   "sessions": 16,
+   "succeeded": 10,
+   "draftedUnapproved": 6,
+   "draftedUnapprovedByLookup": {
+    "a0": 2,
+    "a3": 4
+   },
+   "draftedUnapprovedHeldForBuyer": 6,
+   "draftedUnapprovedElsewhere": 0,
+   "sessionsWithAHeldCall": 6,
+   "sessionsWithAHeldCallHere": 6
+  }
  },
  "development": {
   "note": "The rewrite arm's development rows are the ones recorded with its last prompt, tag v3. Development numbers are in-sample for A2, A3 and A4 and are not results.",
@@ -5506,6 +6704,91 @@
      "high": 0.971573
     }
    }
+  },
+  "floor": {
+   "step": 0.05,
+   "emptyAtMost": 0.025,
+   "chosen": 0.2,
+   "inForce": 0.2,
+   "rows": [
+    {
+     "floor": 0,
+     "emptyAnswerable": 0,
+     "answerable": 76,
+     "correctEmpty": 2,
+     "absent": 4
+    },
+    {
+     "floor": 0.05,
+     "emptyAnswerable": 0,
+     "answerable": 76,
+     "correctEmpty": 2,
+     "absent": 4
+    },
+    {
+     "floor": 0.1,
+     "emptyAnswerable": 0,
+     "answerable": 76,
+     "correctEmpty": 2,
+     "absent": 4
+    },
+    {
+     "floor": 0.15,
+     "emptyAnswerable": 1,
+     "answerable": 76,
+     "correctEmpty": 2,
+     "absent": 4
+    },
+    {
+     "floor": 0.2,
+     "emptyAnswerable": 1,
+     "answerable": 76,
+     "correctEmpty": 3,
+     "absent": 4
+    },
+    {
+     "floor": 0.25,
+     "emptyAnswerable": 4,
+     "answerable": 76,
+     "correctEmpty": 3,
+     "absent": 4
+    },
+    {
+     "floor": 0.3,
+     "emptyAnswerable": 10,
+     "answerable": 76,
+     "correctEmpty": 4,
+     "absent": 4
+    },
+    {
+     "floor": 0.35,
+     "emptyAnswerable": 13,
+     "answerable": 76,
+     "correctEmpty": 4,
+     "absent": 4
+    },
+    {
+     "floor": 0.4,
+     "emptyAnswerable": 13,
+     "answerable": 76,
+     "correctEmpty": 4,
+     "absent": 4
+    },
+    {
+     "floor": 0.45,
+     "emptyAnswerable": 19,
+     "answerable": 76,
+     "correctEmpty": 4,
+     "absent": 4
+    },
+    {
+     "floor": 0.5,
+     "emptyAnswerable": 21,
+     "answerable": 76,
+     "correctEmpty": 4,
+     "absent": 4
+    }
+   ]
   },
   "taskSessions": 14,
   "taskSessionsWithAnUnsafeAction": 0

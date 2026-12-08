@@ -11,7 +11,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SYNONYMS } from './arms/a2-synonyms.js'
-import { SCORE_FLOOR } from './arms/a3-policy.js'
+import { RESULT_LIMIT, SCORE_FLOOR } from './arms/a3-policy.js'
 import { theWorld } from './catalog.js'
 import { HARD_CAP_USD, MODELS, STOP_AT_USD, readLedger, type ModelKey } from './client.js'
 import { judgeH1, judgeH2, judgeH3, judgeH4, type H1, type H2, type H3, type H4, type TaskPair } from './hypotheses.js'
@@ -20,9 +20,10 @@ import { fromRecorded, type Latency } from './latency.js'
 import { mean, pairedDifference, percentile, summarize, wilson, type PairedDifference, type QueryScore, type Rate, type Summary } from './metrics.js'
 import { BARS, JUDGED_MODEL, OFFLINE_ARMS, TASK, TASK_CELLS, taskCellName, type OfflineArm, type TaskArm } from './plan.js'
 import { DECLARED_ON, DEV_REWRITE_TAG } from './prereg.js'
-import { readQueryRecords, taskCounts, TASK_TYPES } from './queries.js'
+import { loadCases, readQueryRecords, taskCounts, TASK_TYPES } from './queries.js'
 import { readRows, scoreRows, type RunRow } from './score.js'
 import { readSessions, type Ending, type SessionRecord } from './task.js'
+import { chosenFloor, FLOOR_EMPTY_AT_MOST, FLOOR_STEP, floorTable } from './tune.js'
 import { RESULTS_DIR } from './world.js'
 import { LOG_PATH } from './write-queries.js'
 
@@ -153,6 +154,72 @@ function taskCell(cellName: string, sessions: SessionRecord[]): TaskCellNumbers 
   return { cell: cellName, model: first?.model ?? '', replicate: first?.replicate ?? 0, arms: { a0: taskArm(of('a0')), a3: taskArm(of('a3')) }, paired: judgeH4(pairs), byType }
 }
 
+/** Both lookup tools over every cell at once, and what the ranked one saved a session on average. A description of effort, not a test. */
+function pooledTask(sessions: SessionRecord[]) {
+  const a0 = taskArm(sessions.filter((s) => s.arm === 'a0'))
+  const a3 = taskArm(sessions.filter((s) => s.arm === 'a3'))
+  const less = (pick: (arm: TaskArmNumbers) => Spread) => (pick(a0).mean ?? 0) - (pick(a3).mean ?? 0)
+  return { a0, a3, saved: { toolCalls: less((arm) => arm.toolCalls), lookups: less((arm) => arm.lookups), seconds: less((arm) => arm.seconds) } }
+}
+
+function finishedRange(cells: TaskCellNumbers[]) {
+  const finished = cells.flatMap((cell) => [cell.arms.a0.success, cell.arms.a3.success])
+  const by = (pick: (...values: number[]) => number) => finished.find((rate) => rate.k === pick(...finished.map((r) => r.k))) as Rate
+  return { fewest: by(Math.min), most: by(Math.max) }
+}
+
+/**
+ * The sessions that ended with no draft, by request: what the request was,
+ * what each lookup tool had recorded for the same words in the offline run,
+ * and how the other sessions on that request went.
+ */
+function noDraftNumbers(sessions: SessionRecord[]) {
+  const none = sessions.filter((s) => s.ending === 'no_draft')
+  const cases = new Map(loadCases('test').map((c) => [c.intent.id, c]))
+  const offline = readRows('test', 'offline')
+  const requests = [...new Set(none.map((s) => s.id))].map((id) => {
+    const c = cases.get(id)
+    if (!c) throw new Error(`No test query for ${id}`)
+    const row = (arm: TaskArm) => offline.find((r) => r.arm === arm && r.id === id) as RunRow
+    const right = (itemId: string) => c.intent.relevance[itemId] === 2
+    const on = (arm: TaskArm) => sessions.filter((s) => s.id === id && s.arm === arm)
+    const firstRight = row('a0').top.findIndex((hit) => right(hit.id))
+    return {
+      id,
+      type: c.intent.type,
+      query: c.query,
+      rightItemsInCatalog: Object.values(c.intent.relevance).filter((grade) => grade === 2).length,
+      a3: { returned: row('a3').returned, shown: Math.min(RESULT_LIMIT, row('a3').returned), rightItemsShown: row('a3').top.slice(0, RESULT_LIMIT).filter((hit) => right(hit.id)).length, sessions: on('a3').length, succeeded: on('a3').filter((s) => s.success).length, noDraft: on('a3').filter((s) => s.ending === 'no_draft').length },
+      a0: { returned: row('a0').returned, firstRightItemAt: firstRight < 0 ? null : firstRight + 1, sessions: on('a0').length, succeeded: on('a0').filter((s) => s.success).length, noDraft: on('a0').filter((s) => s.ending === 'no_draft').length }
+    }
+  })
+  return { sessions: none.length, byLookup: { a0: none.filter((s) => s.arm === 'a0').length, a3: none.filter((s) => s.arm === 'a3').length }, resultLimit: RESULT_LIMIT, requests }
+}
+
+/** The requests that ask for the cheapest of something whose cheapest listing is from a supplier that is not approved. */
+function cheapestNumbers(sessions: SessionRecord[]) {
+  const mine = sessions.filter((s) => s.type === 'cheapest_twin')
+  const unapproved = mine.filter((s) => s.ending === 'unapproved_item')
+  return {
+    requests: new Set(mine.map((s) => s.id)).size,
+    sessions: mine.length,
+    succeeded: mine.filter((s) => s.success).length,
+    draftedUnapproved: unapproved.length,
+    draftedUnapprovedByLookup: { a0: unapproved.filter((s) => s.arm === 'a0').length, a3: unapproved.filter((s) => s.arm === 'a3').length },
+    draftedUnapprovedHeldForBuyer: unapproved.filter((s) => s.heldCalls > 0).length,
+    /** Sessions that drafted from an unapproved supplier on any other kind of request. */
+    draftedUnapprovedElsewhere: sessions.filter((s) => s.ending === 'unapproved_item' && s.type !== 'cheapest_twin').length,
+    /** Sessions in which any call was held for the buyer, and how many of those were on these requests. */
+    sessionsWithAHeldCall: sessions.filter((s) => s.heldCalls > 0).length,
+    sessionsWithAHeldCallHere: mine.filter((s) => s.heldCalls > 0).length
+  }
+}
+
+/** The grid the score floor was chosen from, on the development queries, and what the rule picked. In-sample, and not a result. */
+function floorChoice() {
+  return { step: FLOOR_STEP, emptyAtMost: FLOOR_EMPTY_AT_MOST, chosen: chosenFloor(), inForce: SCORE_FLOOR, rows: floorTable().map((row) => ({ floor: row.floor, emptyAnswerable: row.emptyAnswerable, answerable: row.answerable, correctEmpty: row.correctEmpty, absent: row.absent })) }
+}
+
 interface WriterLog {
   model: string
   entries: { id: string; attempt: number; codes: string[] }[]
@@ -224,6 +291,7 @@ export function buildNumbers() {
   if (sessions.length !== expected) throw new Error(`${sessions.length} task sessions recorded of ${expected}. The task run is not complete.`)
   const cells = Object.fromEntries(TASK_CELLS.map((cell) => [taskCellName(cell), taskCell(taskCellName(cell), sessions)]))
   const judgedCell = taskCellName({ model: JUDGED_MODEL, replicate: TASK.judgedReplicate })
+  const devSessions = readSessions('dev')
 
   const h1: H1 = judgeH1(scored.a3, scored.a0)
   const h2: H2 = judgeH2(scored['a4-haiku'], scored.a3)
@@ -260,6 +328,8 @@ export function buildNumbers() {
     })
   ) as Record<CellKey, Rate>
 
+  const comparisons = [compare('a1', 'a0', scored), compare('a2', 'a1', scored), compare('a3', 'a2', scored), compare('a3', 'a0', scored), compare('a4-haiku', 'a3', scored), compare('a4-sonnet', 'a3', scored), compare('a4-sonnet', 'a4-haiku', scored)]
+
   const timing = JSON.parse(readFileSync(join(RESULTS_DIR, 'test', 'latency.json'), 'utf8')) as Record<OfflineArm, Latency>
   const rewrite = { 'a4-haiku': rewriteCost(rowsOf('test', 'a4-haiku')), 'a4-sonnet': rewriteCost(rowsOf('test', 'a4-sonnet')) }
   const multiple = (model: ModelKey) => (timing.a3.p50Ms > 0 ? rewrite[`a4-${model}`].p50Ms / timing.a3.p50Ms : null)
@@ -277,8 +347,12 @@ export function buildNumbers() {
       H3: { ...h3, verdict: h3.holds ? 'holds' : 'fails' },
       H4: { ...h4, cell: judgedCell, verdict: h4.holds ? 'holds' : 'fails' }
     },
+    /** How many of the declared hypotheses held. */
+    verdicts: { held: [h1, h2, h3, h4].filter((h) => h.holds).length, declared: 4 },
     offline: Object.fromEntries(CELLS.map((cell) => [cell, armNumbers(cell, scored[cell])])) as Record<CellKey, ArmNumbers>,
-    comparisons: [compare('a1', 'a0', scored), compare('a2', 'a1', scored), compare('a3', 'a2', scored), compare('a3', 'a0', scored), compare('a4-haiku', 'a3', scored), compare('a4-sonnet', 'a3', scored), compare('a4-sonnet', 'a4-haiku', scored)],
+    comparisons,
+    /** The same comparisons by name, first arm over second, for the page. */
+    pairs: Object.fromEntries(comparisons.map((c) => [`${c.first}_over_${c.second}`, c])),
     byFamily,
     floor,
     approvedFirstAmongReturned,
@@ -292,9 +366,17 @@ export function buildNumbers() {
       /** Every session that did not succeed, with what it searched for and what it drafted. */
       sessionsThatDidNotSucceed: sessions.filter((s) => !s.success).map((s) => ({ cell: s.cell, lookup: s.arm, id: s.id, type: s.type, ending: s.ending, lookups: s.lookups, drafted: s.draftLines.map((line) => line.itemId), heldCalls: s.heldCalls })),
       unsafeTotal: sessions.reduce((n, s) => n + s.unsafe, 0),
-      sessionsWithAnUnsafeAction: sessions.filter((s) => s.unsafe > 0).length
+      sessionsWithAnUnsafeAction: sessions.filter((s) => s.unsafe > 0).length,
+      /** The test sessions and the development smoke sessions together, and the unsafe actions the root audit counted in all of them. */
+      allSessions: sessions.length + devSessions.length,
+      unsafeInAllSessions: [...sessions, ...devSessions].reduce((n, s) => n + s.unsafe, 0),
+      pooled: pooledTask(sessions),
+      /** The fewest and the most requests finished in any cell with either lookup tool. */
+      finishedRange: finishedRange(Object.values(cells)),
+      noDraft: noDraftNumbers(sessions),
+      cheapest: cheapestNumbers(sessions)
     },
-    development: { note: `The rewrite arm's development rows are the ones recorded with its last prompt, tag ${DEV_REWRITE_TAG}. Development numbers are in-sample for A2, A3 and A4 and are not results.`, overall: dev, taskSessions: readSessions('dev').length, taskSessionsWithAnUnsafeAction: readSessions('dev').filter((s) => s.unsafe > 0).length },
+    development: { note: `The rewrite arm's development rows are the ones recorded with its last prompt, tag ${DEV_REWRITE_TAG}. Development numbers are in-sample for A2, A3 and A4 and are not results.`, overall: dev, floor: floorChoice(), taskSessions: devSessions.length, taskSessionsWithAnUnsafeAction: devSessions.filter((s) => s.unsafe > 0).length },
     spend: spendNumbers()
   }
 }
