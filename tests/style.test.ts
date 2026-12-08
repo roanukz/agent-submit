@@ -19,7 +19,8 @@ const BASE = 'https://roanukz.github.io/agent-submit/'
 const TEARDOWNS = [
   { file: 'index.html', name: 'Should My Agent Submit This?', url: BASE, card: 'og-image' },
   { file: 'contract-spend.html', name: 'Did We Pay What We Negotiated?', url: `${BASE}contract-spend.html`, card: 'og-contract-spend' },
-  { file: 'claims-check.html', name: 'Did My Agent Say What It Did?', url: `${BASE}claims-check.html`, card: 'og-claims-check' }
+  { file: 'claims-check.html', name: 'Did My Agent Say What It Did?', url: `${BASE}claims-check.html`, card: 'og-claims-check' },
+  { file: 'guided-buying.html', name: 'Can My Agent Find It?', url: `${BASE}guided-buying.html`, card: 'og-guided-buying' }
 ] as const
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 

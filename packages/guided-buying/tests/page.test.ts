@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { a3Policy, RESULT_LIMIT } from '../src/arms/a3-policy.js'
-import { DATA_PATH, FORMATS, PAGE_PATH, README_END, README_PATH, README_START, README_TEMPLATE_PATH, TEMPLATE_PATH, at, dataFileText, loadNumbers, readmeWith, render, tokensIn } from '../src/page.js'
+import { DATA_PATH, DOCS_DIR, FORMATS, PAGE_PATH, README_END, README_PATH, README_START, README_TEMPLATE_PATH, TEMPLATE_PATH, at, dataFileText, loadNumbers, readmeWith, render, tokensIn } from '../src/page.js'
 import { loadCases } from '../src/queries.js'
 import { approvedLookup, readRows, scoreRows } from '../src/score.js'
 import { readSessions } from '../src/task.js'
@@ -338,6 +339,27 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
       expect(columns).toBeLessThanOrEqual(8)
       if (columns > 6) expect(table[1], `a table of ${columns} columns`).toBe(' class="dense"')
     }
+  })
+
+  it('draws its share card from a recorded row, and describes the card as drawn', () => {
+    const svg = readFileSync(join(DOCS_DIR, 'og-guided-buying.svg'), 'utf8')
+    const shown = loadCases('test').find((c) => c.intent.id === 'T017')!
+    const offline = readRows('test', 'offline').filter((r) => r.id === 'T017')
+    expect(svg).toContain(`>${shown.query}</text>`)
+    expect(svg).toContain('request T017')
+    // The search that ships today returned nothing for it, and the ranked search returned these three first.
+    expect(offline.find((r) => r.arm === 'a0')!.returned).toBe(0)
+    expect(svg).toContain('>0 results</text>')
+    const first = offline.find((r) => r.arm === 'a3')!.top.slice(0, 3)
+    const names = new Map(loadWorld().items.map((item) => [item.id, item.name]))
+    expect([...svg.matchAll(/>(Flash drive[^<]*)<\/text>/g)].map((m) => m[1])).toEqual(first.map((hit) => names.get(hit.id)))
+    expect(svg).toContain('>APPROVED SUPPLIER</text>')
+    expect(approvedLookup()(first[0]!.id)).toBe(true)
+    expect(shown.intent.relevance[first[0]!.id]).toBe(2)
+    const alt = (page.match(/property="og:image:alt"\s+content="([^"]+)"/) as RegExpMatchArray)[1] as string
+    expect(alt).toContain(`one request, ${shown.query}, sent to two searches`)
+    expect(alt).toContain('returns 0 results and no error')
+    expect(alt).toContain('three flash drives, the first from an approved supplier')
   })
 
   it('links to the explorer, the main teardown and the source, and outside the site only to the repository', () => {

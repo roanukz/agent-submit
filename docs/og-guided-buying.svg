@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Share card for the guided-buying teardown and its explorer.
+  Coordinate space 1200x627; og-guided-buying.png is rendered from this file at
+  2x, 2400x1254, because a 1x asset softens on high DPI screens. Edit here, not
+  there. The render command is in the README.
+
+  LAYOUT IS CENTERED ON PURPOSE. LinkedIn's profile Featured section ignores
+  the 1.91:1 ratio and center crops to roughly a square. Every element lives
+  inside a 540px wide center column (x 330 to 870) so it survives that crop and
+  still reads as a deliberate centered card at full width. Same rule as the
+  sibling cards in this folder.
+
+  The illustration is the project's problem in one picture: one request, typed
+  once, and two searches. The search that ships today returns nothing and
+  raises no error. The ranked search returns the items, with one from an
+  approved supplier first. The request and the three items are a recorded row
+  of the test half, request T017. The empty result carries the warning color
+  and the ranked one carries the calm one.
+
+  Colors are literal values from tokens.css. An SVG cannot read a stylesheet,
+  and this file must not fetch anything. Fonts are a plain system stack.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+
+  <rect width="1200" height="627" fill="#10141a"/>
+
+  <!-- ============ the request, typed once ============ -->
+
+  <rect x="380" y="40" width="440" height="54" rx="14" fill="#1b2028" stroke="#3f4653" stroke-width="2"/>
+  <!-- a magnifier, drawn so no glyph is needed -->
+  <circle cx="410" cy="65" r="8" fill="none" stroke="#9aa3b0" stroke-width="3"/>
+  <line x1="416" y1="71" x2="424" y2="79" stroke="#9aa3b0" stroke-width="3" stroke-linecap="round"/>
+  <text x="440" y="74" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#f7f8f9">flash drives</text>
+
+  <!-- the one request goes to both searches -->
+  <line x1="486" y1="96" x2="486" y2="110" stroke="#6f7887" stroke-width="3" stroke-linecap="round"/>
+  <line x1="714" y1="96" x2="714" y2="110" stroke="#6f7887" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- ============ the search that ships today ============ -->
+
+  <rect x="380" y="112" width="212" height="192" rx="14" fill="#1b2028" stroke="#3f4653" stroke-width="2"/>
+  <text x="398" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9aa3b0">THE SEARCH TODAY</text>
+  <rect x="398" y="154" width="176" height="46" rx="8" fill="#551d16" stroke="#c04430" stroke-width="2"/>
+  <text x="486" y="184" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f5bcb2">0 results</text>
+  <text x="398" y="234" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#c8ced7">Nothing came back.</text>
+  <text x="398" y="260" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#c8ced7">No error either.</text>
+
+  <!-- ============ the ranked search ============ -->
+
+  <rect x="608" y="112" width="212" height="192" rx="14" fill="#1b2028" stroke="#3f4653" stroke-width="2"/>
+  <text x="626" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#7fbdcd">A RANKED SEARCH</text>
+  <rect x="626" y="154" width="176" height="46" rx="8" fill="#163f4c" stroke="#2b7d94" stroke-width="2"/>
+  <text x="638" y="174" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#b0d8e2">Flash drive, 64 GB</text>
+  <text x="638" y="191" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#7fbdcd">APPROVED SUPPLIER</text>
+  <rect x="626" y="208" width="176" height="32" rx="8" fill="#10141a" stroke="#3f4653" stroke-width="2"/>
+  <text x="638" y="229" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c8ced7">Flash drive, 32 GB</text>
+  <rect x="626" y="248" width="176" height="32" rx="8" fill="#10141a" stroke="#3f4653" stroke-width="2"/>
+  <text x="638" y="269" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c8ced7">Flash drive, 256 GB</text>
+
+  <!-- ============ type ============ -->
+
+  <text x="600" y="350" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3.4" fill="#4c9bb0">PRODUCT TEARDOWN</text>
+
+  <text x="600" y="418" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f7f8f9">Can My Agent</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f7f8f9">Find It?</text>
+
+  <rect x="545" y="496" width="110" height="5" rx="2.5" fill="#4c9bb0"/>
+
+  <text x="600" y="545" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#c8ced7">Better search found more.</text>
+  <text x="600" y="580" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#c8ced7">The agent finished no more.</text>
+
+</svg>
