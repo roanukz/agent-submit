@@ -314,7 +314,7 @@ describe.skipIf(!built)('the guided-buying page, its data file and the README bl
 
   it('says what a model did under direction, and not that a model wrote the package', () => {
     const method = part('method')
-    expect(method).toContain('The building was done, under my direction, by an AI model that I will call the builder.')
+    expect(method).toContain('The tuning was done, under my direction, by an AI model that I will call the builder.')
     expect(method).toContain("wrote the catalog's families and their everyday names, built the synonym table from development misses, and tuned the searches")
     expect(flat(page)).not.toMatch(/(package|project|code) was written by (a|an AI) model/)
   })

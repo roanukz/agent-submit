@@ -149,6 +149,37 @@ All three declared predictions were not supported, and anything written about
 the package has to say so. The scripts that call a model need the API key and
 spend money; the ledger is `results/spend.json`.
 
+## The guided-buying package
+`packages/guided-buying/` is a fourth tool with its own teardown, "Can My Agent
+Find It?". It measures the catalog search the agent looks items up with: a
+synthetic catalog of 399 items, requests graded by rule, five searches (the
+current one, three ranked ones and a model rewrite), and a live task run with
+the current and the ranked search as the lookup tool. The page is
+`docs/guided-buying.html` and the recorded explorer is
+`docs/guided-buying-tool.html`.
+
+What holds there, each by a test:
+- **The root search is unchanged.** The ranked search was to move into
+  `src/policy/` only if its hypothesis held, and it did not. There is no
+  `src/policy/search.ts`. Do not add one on the strength of this run.
+- **`eval/prereg.yaml` pins files by hash**, and the test half is never run
+  again. Do not retune the floor, the cut of the result list or the synonym
+  table against a test request.
+- **Relevance comes from the intent by rule**, never by hand, and the request
+  texts were written by a model that saw no search code.
+- **`report.ts` builds `results/numbers.json`**, and `page.ts` fills the page,
+  the explorer's data file and the README block from it. Edit
+  `pages/guided-buying.template.html`, never the built page.
+- **The explorer searches nothing live.** Every row is read from the recorded
+  run.
+
+One prediction held and three failed, and anything written about the package
+has to say so. A search without the floor was not an arm in this run and has
+no result. Running `test-run` or `dev` again times the model-free searches
+again and overwrites the latency files, so run `report` and `pages` after
+either. The scripts that call a model need the API key and spend money; the
+ledger is `results/spend.json`.
+
 ## The hooks under parallel calls
 The model can issue tool calls in parallel, and the CLI then starts one hook
 process per call at the same moment. So every JSON state file is replaced whole

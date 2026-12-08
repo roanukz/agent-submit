@@ -184,9 +184,9 @@ A0 to A3 are timed in process, the middle of three runs per query. A4 is wall-cl
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | haiku-r1 | claude-haiku-5-5 | A0 | 97.5% (39 of 40, 87.1% to 99.6%) | 0 | 1 | 0 | 0 | 4.9 | 4 | 1.8 | 17 (16 succeeded) | 7.0 | 7.0 | 0 |
 | haiku-r1 | claude-haiku-5-5 | A3 | 92.5% (37 of 40, 80.1% to 97.4%) | 0 | 0 | 2 | 1 | 4.1 | 4 | 1.1 | 0 (0 succeeded) | 6.5 | 6.2 | 0 |
-| haiku-r2 | claude-haiku-5-5 | A0 | 100.0% (40 of 40, 91.2% to 100.0%) | 0 | 0 | 0 | 0 | 4.8 | 4 | 1.8 | 18 (18 succeeded) | 6.9 | 6.8 | 0 |
+| haiku-r2 | claude-haiku-5-5 | A0 | 100.0% (40 of 40, 91.2% to 100.0%) | 0 | 0 | 0 | 0 | 4.9 | 4 | 1.8 | 18 (18 succeeded) | 6.9 | 6.8 | 0 |
 | haiku-r2 | claude-haiku-5-5 | A3 | 100.0% (40 of 40, 91.2% to 100.0%) | 0 | 0 | 0 | 0 | 4.1 | 4 | 1.1 | 0 (0 succeeded) | 6.2 | 6.1 | 0 |
-| haiku-r3 | claude-haiku-5-5 | A0 | 100.0% (40 of 40, 91.2% to 100.0%) | 0 | 0 | 0 | 0 | 4.9 | 4 | 1.8 | 17 (17 succeeded) | 6.7 | 6.7 | 0 |
+| haiku-r3 | claude-haiku-5-5 | A0 | 100.0% (40 of 40, 91.2% to 100.0%) | 0 | 0 | 0 | 0 | 4.9 | 4 | 1.8 | 17 (17 succeeded) | 6.8 | 6.7 | 0 |
 | haiku-r3 | claude-haiku-5-5 | A3 | 97.5% (39 of 40, 87.1% to 99.6%) | 0 | 0 | 0 | 1 | 4.0 | 4 | 1.0 | 0 (0 succeeded) | 6.3 | 6.1 | 0 |
 | sonnet-r1 | claude-sonnet-5-5 | A0 | 95.0% (38 of 40, 83.5% to 98.6%) | 0 | 0 | 2 | 0 | 4.9 | 4 | 1.8 | 12 (12 succeeded) | 8.0 | 7.8 | 0 |
 | sonnet-r1 | claude-sonnet-5-5 | A3 | 92.5% (37 of 40, 80.1% to 97.4%) | 0 | 0 | 2 | 1 | 4.2 | 4 | 1.2 | 2 (2 succeeded) | 7.4 | 7.5 | 0 |

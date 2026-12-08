@@ -387,7 +387,9 @@ export type Numbers = ReturnType<typeof buildNumbers>
 export const numbersText = (numbers: Numbers) => `${JSON.stringify(numbers, (_key, value) => (typeof value === 'number' && !Number.isInteger(value) ? Math.round(value * 1e6) / 1e6 : value), 1)}\n`
 
 const f3 = (n: number | null | undefined) => (n === null || n === undefined ? 'none' : n.toFixed(3))
-const f1 = (n: number | null | undefined) => (n === null || n === undefined ? 'none' : n.toFixed(1))
+/** One place, rounded from the value as numbers.json stores it, so this file and the page print a tie such as 4.85 the same way. */
+const f1 = (n: number | null | undefined) =>
+  n === null || n === undefined ? 'none' : (Math.round(n * 1e6) / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
 const pct = (n: number | null) => (n === null ? 'none' : `${(100 * n).toFixed(1)}%`)
 const rate = (r: Rate) => (r.rate === null ? `none (0 of ${r.n})` : `${pct(r.rate)} (${r.k} of ${r.n}, ${pct(r.low)} to ${pct(r.high)})`)
 const short = (r: Rate) => (r.rate === null ? 'none' : `${pct(r.rate)} (${r.k}/${r.n})`)
