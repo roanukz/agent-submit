@@ -88,6 +88,8 @@ export const FORMATS: Record<string, (value: Json) => string> = {
   num2f: (v) => Number(v).toFixed(2),
   /** Milliseconds as seconds, to one place: 2087 becomes "2.1". */
   sec1: (v) => (Number(v) / 1000).toFixed(1),
+  /** A large count to the nearest thousand, for a figure that is an order of magnitude: 39602 becomes "40,000". */
+  thousand: (v) => (1000 * Math.round(Number(v) / 1000)).toLocaleString('en-US'),
   /** A p-value to three places, or a floor when three places cannot show it. */
   p3: (v) => (Number(v) < 0.001 ? 'under 0.001' : Number(v).toFixed(3)),
   held: (v) => (v === true ? 'Held' : 'Failed')

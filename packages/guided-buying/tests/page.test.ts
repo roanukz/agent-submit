@@ -31,6 +31,7 @@ describe('the token filler of the guided-buying page', () => {
   it('writes a score, a signed difference, seconds, a p-value and a verdict', () => {
     expect(render('{{num3:gain}} {{signed3:gain}} {{signed3:loss}} {{num3:score}}', numbers)).toBe('0.579 +0.579 -0.016 none')
     expect(render('{{signed1:points}} {{abs1:points}} {{sec1:ms}}', numbers)).toBe('-5.0 5.0 2.1')
+    expect(render('{{thousand:multiple}}', { multiple: 39602 })).toBe('40,000')
     expect(render('{{p3:p}} {{p3:q}} {{held:ok}} {{held:yes}}', numbers)).toBe('under 0.001 0.625 Failed Held')
   })
 
